@@ -382,6 +382,62 @@
     .hs-final { margin-top: 14px; background: rgba(37,135,102,.13); border: 1px solid var(--green); border-radius: 12px; padding: 13px 15px; color: var(--ink); font-family: Georgia, serif; font-size: 1.05rem; line-height: 1.6; }
     .hs-final span { display: block; font-family: "DM Sans", sans-serif; font-size: .76rem; font-weight: 700; letter-spacing: .06em; color: var(--green); margin-bottom: 4px; }
 
+    .fc-subject-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .fc-subject { border: 1px solid var(--line); background: var(--sheet); color: var(--muted); border-radius: 999px; padding: 10px 18px; cursor: pointer; font-weight: 700; font-size: .95rem; min-height: 44px; }
+    .fc-subject.active { background: var(--navy); color: var(--paper); border-color: var(--navy); }
+    @media (prefers-color-scheme: dark) { .fc-subject.active { background: #eef4ff; color: #101827; border-color: #eef4ff; } }
+    .fc-subject .fc-soon { font-size: .72rem; font-weight: 700; background: var(--yellow); color: #11182a; border-radius: 999px; padding: 2px 8px; margin-left: 7px; vertical-align: 2px; }
+    .fc-layout { display: grid; grid-template-columns: 1.25fr .75fr; gap: 18px; align-items: start; }
+    .fc-stage { perspective: 1200px; }
+    .fc-card { position: relative; width: 100%; min-height: 320px; border: 0; padding: 0; background: transparent; cursor: pointer; text-align: left; display: block; font: inherit; color: inherit; }
+    .fc-inner { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .55s cubic-bezier(.2,.7,.3,1); }
+    .fc-card.flipped .fc-inner { transform: rotateY(180deg); }
+    .fc-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 22px; padding: 28px; display: flex; flex-direction: column; overflow: hidden; }
+    .fc-front { background: var(--navy); color: #fff; box-shadow: var(--shadow); }
+    @media (prefers-color-scheme: dark) { .fc-front { background: #e9f1ff; color: #101827; } }
+    .fc-back { background: var(--yellow); color: #11182a; transform: rotateY(180deg); box-shadow: var(--shadow); }
+    .fc-tag { align-self: flex-start; font-size: .76rem; font-weight: 700; letter-spacing: .05em; border: 1px solid currentColor; border-radius: 999px; padding: 5px 11px; opacity: .85; }
+    .fc-q { font-family: "DM Serif Display", serif; font-size: clamp(1.6rem, 4vw, 2.4rem); font-weight: 400; line-height: 1.25; margin: auto 0; }
+    .fc-a { font-family: Georgia, serif; font-size: clamp(1.3rem, 3.4vw, 1.9rem); line-height: 1.45; margin: auto 0 14px; overflow-wrap: anywhere; }
+    .fc-tip { font-size: .95rem; line-height: 1.55; margin: 0; opacity: .85; }
+    .fc-hint { font-size: .85rem; font-weight: 700; opacity: .7; display: flex; align-items: center; gap: 8px; }
+    .fc-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 16px; }
+    .fc-progress { font-weight: 700; color: var(--muted); font-size: .92rem; }
+    .fc-bar { height: 8px; background: var(--line); border-radius: 999px; overflow: hidden; margin-top: 14px; }
+    .fc-bar i { display: block; height: 100%; background: var(--green); border-radius: 999px; transition: width .3s ease; }
+    .fc-side { background: var(--sheet); border: 1px solid var(--line); border-radius: 22px; padding: 24px; }
+    .fc-side h3 { font-size: 1.3rem; margin: 0 0 10px; }
+    .fc-side p { color: var(--muted); line-height: 1.6; margin: 0 0 16px; font-size: .95rem; }
+    .fc-score { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+    .fc-score div { background: var(--paper); border-radius: 12px; padding: 14px; text-align: center; }
+    .fc-score strong { display: block; font-size: 1.7rem; line-height: 1.1; }
+    .fc-score span { font-size: .8rem; font-weight: 700; color: var(--muted); }
+    .fc-mark-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .fc-mark { flex: 1 1 130px; border-radius: 10px; padding: 12px 14px; font-weight: 700; cursor: pointer; min-height: 48px; border: 1px solid var(--line); background: var(--sheet); color: var(--ink); }
+    .fc-mark.know { background: var(--green); border-color: var(--green); color: #fff; }
+    .fc-mark.review { background: transparent; border-color: var(--coral); color: var(--coral); }
+    .fc-coming { background: var(--sheet); border: 1px dashed var(--line); border-radius: 22px; padding: 30px; }
+    .fc-coming h3 { font-family: "DM Serif Display", serif; font-size: 2rem; font-weight: 400; margin: 0 0 12px; }
+    .fc-coming p { color: var(--muted); line-height: 1.65; margin: 0 0 18px; max-width: 640px; }
+    .fc-coming ul { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+    .fc-coming li { border: 1px solid var(--line); border-radius: 999px; padding: 7px 13px; font-weight: 700; font-size: .85rem; color: var(--muted); }
+    @media (max-width: 900px) { .fc-layout { grid-template-columns: 1fr; } }
+    @media (max-width: 620px) { .fc-card { min-height: 290px; } .fc-face { padding: 22px; } }
+    @media (prefers-reduced-motion: reduce) { .fc-inner { transition: none; } .fc-bar i { transition: none; } }
+
+    .sv-card { background: var(--sheet); border: 1px solid var(--line); border-radius: 22px; padding: 26px; box-shadow: var(--shadow); }
+    .sv-row { display: flex; gap: 10px; margin-bottom: 14px; }
+    .sv-input { flex: 1 1 auto; min-width: 0; padding: 13px 15px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); color: var(--ink); font-size: 1.05rem; outline: 0; font-family: Georgia, serif; }
+    .sv-input:focus { border-color: var(--blue); }
+    .sv-row .calc-btn { flex: none; padding: 0 22px; }
+    .sv-types { color: var(--muted); font-size: .9rem; line-height: 1.6; margin: 14px 0 0; }
+    .sv-result:empty { display: none; }
+    .sv-title { font-weight: 700; font-size: 1.05rem; margin: 18px 0 6px; color: var(--blue); }
+    .sv-error { margin-top: 18px; background: rgba(236,106,84,.12); border: 1px solid var(--coral); border-radius: 12px; padding: 15px 17px; line-height: 1.6; }
+    .sv-error strong { display: block; margin-bottom: 4px; }
+    .sv-error a { color: var(--blue); font-weight: 700; }
+    @media (max-width: 620px) { .sv-card { padding: 20px; } .sv-row { flex-direction: column; } .sv-row .calc-btn { min-height: 48px; } }
+
     .top-player { padding: 8px 0 36px; }
     .top-player-label { display: flex; align-items: center; gap: 9px; font-weight: 700; font-size: 1.02rem; margin: 0 0 12px; }
     .top-player-label .live-dot { width: 10px; height: 10px; border-radius: 50%; background: #d92323; flex: none; }
@@ -527,6 +583,7 @@
         <p class="hero-copy">Notes, formulas and solved question types for Class <span id="heroClass">9</span> — explained step by step, in the order you actually write them in your paper.</p>
         <div class="hero-actions">
           <a class="btn primary" id="planLink" href="#sure-shot">Start the 8-day plan</a>
+          <a class="btn" href="#flashcards">Flashcards kholo</a>
           <a class="btn" href="#formula-bank">Open formula bank</a>
           <a class="btn youtube" href="https://www.youtube.com/@NumberNomi" target="_blank" rel="noopener noreferrer"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z" fill="currentColor"/></svg>&nbsp;Number Nomi — YouTube Channel</a>
         </div>
@@ -780,6 +837,120 @@
             <div class="formula" data-type="geometry"><strong>Tangent–radius result</strong><span class="equation">Radius ⟂ tangent at contact</span></div>
           </div>
         </article>
+      </div>
+    </section>
+
+    <section class="section wrap" id="flashcards">
+      <div class="section-head">
+        <h2>Flashcards — Tap Karo, Jawab Dekho</h2>
+        <p>Card par tap karo to woh palat jayega — peeche jawab aur ek board tip milega. Pehle zehen mein jawab socho, phir palat kar check karo. Pehle Maths ka deck tayyar hai; Chemistry aur Physics usi tartib mein baad mein ayenge.</p>
+      </div>
+      <div class="fc-subject-row" role="tablist" aria-label="Flashcard subject chuno">
+        <button class="fc-subject active" type="button" data-subject="maths" role="tab" aria-selected="true">Maths</button>
+        <button class="fc-subject" type="button" data-subject="chemistry" role="tab" aria-selected="false">Chemistry<span class="fc-soon">Jald</span></button>
+        <button class="fc-subject" type="button" data-subject="physics" role="tab" aria-selected="false">Physics<span class="fc-soon">Jald</span></button>
+      </div>
+
+      <div id="fcMaths">
+        <div class="chip-row" aria-label="Flashcards class filter" style="margin-bottom:16px">
+          <button class="chip fc-class-chip active" data-fc-class="all">Sab Cards</button>
+          <button class="chip fc-class-chip" data-fc-class="9">Class 9</button>
+          <button class="chip fc-class-chip" data-fc-class="10">Class 10</button>
+        </div>
+        <div class="fc-layout">
+          <div>
+            <div class="fc-stage">
+              <button class="fc-card" type="button" id="fcCard" aria-label="Flashcard — tap karne par jawab nazar ayega">
+                <span class="fc-inner">
+                  <span class="fc-face fc-front">
+                    <span class="fc-tag" id="fcFrontTag">Class 9 · Ch 5</span>
+                    <span class="fc-q" id="fcQuestion"></span>
+                    <span class="fc-hint"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9a8 8 0 0 1 14.9-3M20 15a8 8 0 0 1-14.9 3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M18.5 2.5v4h-4M5.5 21.5v-4h4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Tap karo — card paltega, jawab peeche hai</span>
+                  </span>
+                  <span class="fc-face fc-back">
+                    <span class="fc-tag" id="fcBackTag">Jawab</span>
+                    <span class="fc-a" id="fcAnswer"></span>
+                    <span class="fc-tip" id="fcTip"></span>
+                  </span>
+                </span>
+              </button>
+            </div>
+            <div class="fc-bar" aria-hidden="true"><i id="fcBar" style="width:0%"></i></div>
+            <div class="fc-controls">
+              <button class="btn" type="button" id="fcPrev">← Pichla</button>
+              <span class="fc-progress" id="fcProgress" aria-live="polite">Card 1 / 17</span>
+              <button class="btn" type="button" id="fcNext">Agla →</button>
+              <button class="btn" type="button" id="fcShuffle">Shuffle Karo</button>
+            </div>
+          </div>
+          <aside class="fc-side">
+            <h3>Apna score khud rakho</h3>
+            <p>Har card par pehle khud jawab socho. Agar foran yaad aa gaya to “Aata Hai” dabao, warna “Phir Dekhna Hai” — aakhir mein sirf wohi cards dobara dekho jo reh gaye thay.</p>
+            <div class="fc-score">
+              <div><strong id="fcKnowCount">0</strong><span>AATA HAI</span></div>
+              <div><strong id="fcReviewCount">0</strong><span>PHIR DEKHNA HAI</span></div>
+            </div>
+            <div class="fc-mark-row">
+              <button class="fc-mark know" type="button" id="fcKnow">✓ Aata Hai</button>
+              <button class="fc-mark review" type="button" id="fcReview">↺ Phir Dekhna Hai</button>
+            </div>
+            <div class="fc-controls" style="margin-top:14px">
+              <button class="btn" type="button" id="fcReviewOnly" style="display:none">Sirf “Phir Dekhna Hai” Wale Dekho</button>
+              <button class="btn" type="button" id="fcReset">Deck Reset Karo</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <div class="fc-coming" id="fcChemistry" hidden>
+        <h3>Chemistry flashcards — agla step</h3>
+        <p>Maths ka deck pehle mukammal hoga, phir Chemistry ka deck bilkul isi andaaz mein yahin add hoga — Class 9 aur 10 ke board chapters ke hisaab se. Filhal ye topics line mein hain:</p>
+        <ul>
+          <li>Fundamentals of Chemistry</li>
+          <li>Periodic Table &amp; Periodicity</li>
+          <li>Chemical Bonding</li>
+          <li>Physical States of Matter</li>
+          <li>Electrochemistry</li>
+          <li>Chemical Industries</li>
+        </ul>
+      </div>
+
+      <div class="fc-coming" id="fcPhysics" hidden>
+        <h3>Physics flashcards — Chemistry ke baad</h3>
+        <p>Tartib wohi rahegi jo tay hui hai: pehle Maths, phir Chemistry, phir Physics. Physics deck mein definitions, formulas aur numericals ke chhote cards honge. Filhal ye topics line mein hain:</p>
+        <ul>
+          <li>Kinematics</li>
+          <li>Dynamics</li>
+          <li>Turning Effect of Forces</li>
+          <li>Work &amp; Energy</li>
+          <li>Waves &amp; Sound</li>
+          <li>Electromagnetism</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section wrap" id="solver">
+      <div class="section-head">
+        <h2>Sawal Likho, Hal Dekho</h2>
+        <p>Apna maths sawal box mein likho — poora hal step by step yahin ban jayega, bilkul copy wale andaaz mein: har step ke saath us ki wajah. Square ke liye x^2 ya x², dono chalega.</p>
+      </div>
+      <div class="sv-card">
+        <label class="calc-mini-label" for="svInput">APNA SAWAL LIKHO</label>
+        <div class="sv-row">
+          <input class="sv-input" id="svInput" type="text" placeholder="e.g. 3x + 5 = 20" aria-label="Apna maths sawal likho" autocomplete="off" />
+          <button class="calc-btn" type="button" id="svBtn">Hal Dekho</button>
+        </div>
+        <div class="chip-row" aria-label="Example sawal — tap karo, hal ban jayega">
+          <button class="chip sv-chip" type="button" data-q="3x + 5 = 20">3x + 5 = 20</button>
+          <button class="chip sv-chip" type="button" data-q="x^2 - 5x + 6 = 0">x² − 5x + 6 = 0</button>
+          <button class="chip sv-chip" type="button" data-q="2x + 3y = 12; x - y = 1">2x + 3y = 12 ; x − y = 1</button>
+          <button class="chip sv-chip" type="button" data-q="20% of 250">20% of 250</button>
+          <button class="chip sv-chip" type="button" data-q="HCF of 12 and 18">HCF of 12 and 18</button>
+          <button class="chip sv-chip" type="button" data-q="factorise x^2 + 7x + 12">factorise x² + 7x + 12</button>
+          <button class="chip sv-chip" type="button" data-q="x:5 = 12:15">x : 5 = 12 : 15</button>
+        </div>
+        <p class="sv-types">In types ke sawal hal hote hain: linear equations · quadratic equations · simultaneous equations (do equations ke darmiyan ; lagao) · percentage · ratio &amp; proportion · HCF / LCM · factorisation · brackets expand · simplify. Jo type abhi supported nahi, us ke liye neeche Secret Websites wala section hai.</p>
+        <div class="sv-result" id="svResult" aria-live="polite"></div>
       </div>
     </section>
 
@@ -1652,5 +1823,588 @@
       /* Video cards hamesha teeno nazar ate hain — class switch in par filter nahi lagata */
     }());
   </script>
+
+  <script>
+    (function () {
+      /* Flashcards — Maths deck pehle; Chemistry / Physics tabs sirf tartib dikhate hain.
+         Score sirf isi session ke liye memory mein rehta hai, kahin save nahi hota. */
+      var CARDS = [
+        { cls: '9', tag: 'Class 9 · Ch 5 · Factorization', q: 'a³ + b³ ki factorization kya hai?', a: 'a³ + b³ = (a + b)(a² − ab + b²)', tip: 'Board tip: doosre bracket mein darmiyan wali term ka sign pehle bracket ke opposite hota hai — yahan −ab.' },
+        { cls: '9', tag: 'Class 9 · Ch 5 · Factorization', q: 'a² − b² ko factorize karo.', a: 'a² − b² = (a − b)(a + b)', tip: 'Board tip: difference of squares dekhte hi yehi pattern likho — pehle minus wala bracket, phir plus wala.' },
+        { cls: '9', tag: 'Class 9 · Ch 3 · Logarithms', q: 'log (a × b) kis ke barabar hota hai?', a: 'log(ab) = log a + log b', tip: 'Board tip: multiply andar ho to log bahar ADD ho jata hai; divide andar ho to log MINUS ho jata hai.' },
+        { cls: '9', tag: 'Class 9 · Ch 3 · Logarithms', q: 'log₁₀ 1000 ki value kya hai?', a: 'log₁₀ 1000 = 3', tip: 'Wajah: 10³ = 1000 — power hi log ki value hoti hai. Ye MCQ board mein baar baar ata hai.' },
+        { cls: '9', tag: 'Class 9 · Ch 1 · Matrices', q: 'Matrix A (2 × 3) ko matrix B se multiply kab kiya ja sakta hai?', a: 'Jab B ki rows = 3 hon — yani B ka order 3 × (koi bhi) ho.', tip: 'Board tip: pehli matrix ke COLUMNS doosri ki ROWS ke barabar hone chahiye, warna multiplication mumkin nahi.' },
+        { cls: '9', tag: 'Class 9 · Ch 9 · Coordinate Geometry', q: 'Do points (x₁, y₁) aur (x₂, y₂) ke darmiyan distance ka formula?', a: 'd = √[(x₂ − x₁)² + (y₂ − y₁)²]', tip: 'Board tip: pehle dono differences ke squares ka sum lo, root sab se aakhir mein — darmiyan mein root mat lagao.' },
+        { cls: '9', tag: 'Class 9 · Ch 9 · Coordinate Geometry', q: 'Midpoint ka formula kya hai?', a: 'M = ( (x₁ + x₂) / 2 , (y₁ + y₂) / 2 )', tip: 'Board tip: x aur y alag alag average hote hain — dono ko mila kar kabhi average mat lo.' },
+        { cls: '9', tag: 'Class 9 · Ch 10 · Congruent Triangles', q: 'S.A.S theorem kya kehta hai?', a: 'Agar ek triangle ki do sides aur un ke darmiyan wala angle, doosre triangle ki corresponding do sides aur darmiyan wale angle ke barabar hon, to triangles congruent hote hain.', tip: 'Board tip: angle lazmi dono sides ke DARMIYAN wala hona chahiye — side wala angle S.A.S nahi banata.' },
+        { cls: '9', tag: 'Class 9 · Ch 15 · Pythagoras', q: 'Pythagoras theorem right-angled triangle mein kya kehta hai?', a: 'c² = a² + b² — jahan c hypotenuse (sab se lambi side) hai.', tip: 'Board tip: pehle hypotenuse pehchano — woh right angle ke bilkul saamne wali side hoti hai.' },
+        { cls: '10', tag: 'Class 10 · Ch 1 · Quadratic Equations', q: 'Quadratic formula kya hai?', a: 'x = (−b ± √(b² − 4ac)) / 2a', tip: 'Board tip: ± ki wajah se do jawab ate hain — dono likhna lazmi hai, ek bhi chhoda to marks kat-te hain.' },
+        { cls: '10', tag: 'Class 10 · Ch 2 · Quadratic Theory', q: 'Discriminant b² − 4ac > 0 ho to roots ki nature kya hoti hai?', a: 'Do alag (distinct) real roots hote hain.', tip: 'Board tip: D = 0 par roots equal, D < 0 par koi real root nahi — teeno halatein yaad rakho.' },
+        { cls: '10', tag: 'Class 10 · Ch 2 · Quadratic Theory', q: 'Roots α aur β hon to un ka sum aur product kya hota hai?', a: 'α + β = −b/a &nbsp;·&nbsp; αβ = c/a', tip: 'Board tip: sum mein minus ka sign sab se aam ghalti hai — −b/a likhna mat bhoolo.' },
+        { cls: '10', tag: 'Class 10 · Ch 7 · Trigonometry', q: 'sin²θ + cos²θ ki value hamesha kya hoti hai?', a: 'sin²θ + cos²θ = 1', tip: 'Board tip: identities wale sawal mein sab se pehle isi identity ko dhoondo — aksar sawal yahin se khulta hai.' },
+        { cls: '10', tag: 'Class 10 · Ch 7 · Trigonometry', q: 'tan 45° ki value kya hai?', a: 'tan 45° = 1', tip: 'Standard table: tan 30° = 1/√3, tan 45° = 1, tan 60° = √3 — ye teen values lazmi yaad hon.' },
+        { cls: '10', tag: 'Class 10 · Ch 12 · Circle Angles', q: 'Semicircle mein bana hua angle kitna hota hai?', a: '90° — hamesha right angle hota hai.', tip: 'Board tip: proof mein theorem ka naam pehle likho: “Angle in a semicircle is a right angle.”' },
+        { cls: '10', tag: 'Class 10 · Ch 10 · Tangents', q: 'Tangent aur radius ke darmiyan point of contact par angle kitna hota hai?', a: '90° — radius hamesha tangent par perpendicular hoti hai.', tip: 'Board tip: circle ke proof sawal mein ye line likhte hi aadha sawal hal ho jata hai.' },
+        { cls: '10', tag: 'Class 10 · Ch 6 · Statistics', q: 'Grouped data ke mean ka formula kya hai?', a: 'Mean = Σfx / Σf', tip: 'Board tip: pehle table mein fx wala column banao — baghair us ke mean nikalna mushkil aur ghalti bhara hota hai.' }
+      ];
+
+      var deck = CARDS.slice();
+      var idx = 0;
+      var marks = {}; /* card index in CARDS -> 'know' | 'review' */
+      var reviewOnly = false;
+
+      var cardEl = document.getElementById('fcCard');
+      var qEl = document.getElementById('fcQuestion');
+      var aEl = document.getElementById('fcAnswer');
+      var tipEl = document.getElementById('fcTip');
+      var frontTag = document.getElementById('fcFrontTag');
+      var backTag = document.getElementById('fcBackTag');
+      var progEl = document.getElementById('fcProgress');
+      var barEl = document.getElementById('fcBar');
+      var knowEl = document.getElementById('fcKnowCount');
+      var reviewEl = document.getElementById('fcReviewCount');
+      var reviewOnlyBtn = document.getElementById('fcReviewOnly');
+
+      function counts() {
+        var k = 0, r = 0;
+        Object.keys(marks).forEach(function (key) { if (marks[key] === 'know') k++; else if (marks[key] === 'review') r++; });
+        return { know: k, review: r };
+      }
+      function render() {
+        if (!deck.length) {
+          qEl.textContent = 'Is filter mein koi card nahi.';
+          aEl.textContent = '—'; tipEl.textContent = '';
+          frontTag.textContent = 'Flashcards'; backTag.textContent = 'Jawab';
+          progEl.textContent = 'Card 0 / 0'; barEl.style.width = '0%';
+          return;
+        }
+        if (idx >= deck.length) idx = 0;
+        if (idx < 0) idx = deck.length - 1;
+        var c = deck[idx];
+        cardEl.classList.remove('flipped');
+        frontTag.textContent = c.tag;
+        backTag.textContent = c.tag + ' · Jawab';
+        qEl.textContent = c.q;
+        aEl.innerHTML = c.a;
+        tipEl.textContent = c.tip;
+        progEl.textContent = 'Card ' + (idx + 1) + ' / ' + deck.length;
+        barEl.style.width = (deck.length ? ((idx + 1) / deck.length) * 100 : 0) + '%';
+        var ct = counts();
+        knowEl.textContent = ct.know;
+        reviewEl.textContent = ct.review;
+        reviewOnlyBtn.style.display = ct.review ? '' : 'none';
+        reviewOnlyBtn.textContent = reviewOnly ? 'Poora Deck Dekho' : 'Sirf “Phir Dekhna Hai” Wale Dekho (' + ct.review + ')';
+      }
+      function buildDeck(filterCls) {
+        var base = reviewOnly ? CARDS.filter(function (c, i) { return marks[i] === 'review'; }) : CARDS.slice();
+        deck = filterCls === 'all' ? base : base.filter(function (c) { return c.cls === filterCls; });
+        idx = 0;
+        render();
+      }
+      var activeFilter = 'all';
+
+      cardEl.addEventListener('click', function () { cardEl.classList.toggle('flipped'); });
+      document.getElementById('fcNext').addEventListener('click', function () { idx = (idx + 1) % Math.max(deck.length, 1); render(); });
+      document.getElementById('fcPrev').addEventListener('click', function () { idx = (idx - 1 + Math.max(deck.length, 1)) % Math.max(deck.length, 1); render(); });
+      document.getElementById('fcShuffle').addEventListener('click', function () {
+        for (var i = deck.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = deck[i]; deck[i] = deck[j]; deck[j] = t; }
+        idx = 0; render();
+      });
+      function mark(kind) {
+        if (!deck.length) return;
+        marks[CARDS.indexOf(deck[idx])] = kind;
+        idx = (idx + 1) % deck.length;
+        render();
+      }
+      document.getElementById('fcKnow').addEventListener('click', function () { mark('know'); });
+      document.getElementById('fcReview').addEventListener('click', function () { mark('review'); });
+      reviewOnlyBtn.addEventListener('click', function () { reviewOnly = !reviewOnly; buildDeck(activeFilter); });
+      document.getElementById('fcReset').addEventListener('click', function () {
+        marks = {}; reviewOnly = false; buildDeck(activeFilter);
+      });
+      document.querySelectorAll('.fc-class-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          document.querySelectorAll('.fc-class-chip').forEach(function (c) { c.classList.toggle('active', c === chip); });
+          activeFilter = chip.getAttribute('data-fc-class');
+          buildDeck(activeFilter);
+        });
+      });
+
+      /* Subject tabs — Maths deck live; Chemistry / Physics un ke number par. */
+      var panels = { maths: document.getElementById('fcMaths'), chemistry: document.getElementById('fcChemistry'), physics: document.getElementById('fcPhysics') };
+      document.querySelectorAll('.fc-subject').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.fc-subject').forEach(function (b) {
+            var active = b === btn;
+            b.classList.toggle('active', active);
+            b.setAttribute('aria-selected', String(active));
+          });
+          Object.keys(panels).forEach(function (key) { panels[key].hidden = key !== btn.getAttribute('data-subject'); });
+        });
+      });
+
+      render();
+    }());
+  </script>
+  <script>
+var MathsSolver = (function () {
+  function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { var t = b; b = a % b; a = t; } return a || 1; }
+  function fmt(n) { if (!isFinite(n)) return '—'; var r = Math.round(n * 10000) / 10000; return String(r); }
+  function isInt(n) { return Math.abs(n - Math.round(n)) < 1e-9; }
+  function isSquare(n) { if (n < 0 || !isInt(n)) return false; var r = Math.round(Math.sqrt(n)); return r * r === Math.round(n) ? r : false; }
+  function fracVal(num, den) {
+    if (den === 0) return '—';
+    if (isInt(num) && isInt(den)) {
+      num = Math.round(num); den = Math.round(den);
+      if (den < 0) { num = -num; den = -den; }
+      var g = gcd(num, den); num = num / g; den = den / g;
+      if (den === 1) return String(num);
+      return num + '/' + den + ' (' + fmt(num / den) + ')';
+    }
+    return fmt(num / den);
+  }
+  function coefStr(c, sym) { if (sym === '') return fmt(c); if (c === 1) return sym; if (c === -1) return '−' + sym; return fmt(c) + sym; }
+  function joinParts(parts) {
+    var out = '';
+    parts.forEach(function (p) {
+      if (!p.coef) return;
+      var mag = coefStr(Math.abs(p.coef), p.sym);
+      if (out === '') out = (p.coef < 0 ? '− ' : '') + mag;
+      else out += (p.coef < 0 ? ' − ' : ' + ') + mag;
+    });
+    return out || '0';
+  }
+  function polyStr(A, B, C, v) { return joinParts([{ coef: A, sym: v + '²' }, { coef: B, sym: v }, { coef: C, sym: '' }]); }
+  function linStr(a, b, c) { return joinParts([{ coef: a, sym: 'x' }, { coef: b, sym: 'y' }]) + ' = ' + fmt(c); }
+  function parseCoef(s) {
+    if (s === '' || s === undefined) return 1;
+    if (s.indexOf('/') !== -1) { var p = s.split('/'); return parseFloat(p[0]) / parseFloat(p[1]); }
+    return parseFloat(s);
+  }
+  function splitTerms(s) { return s.match(/([+-]?[^+-]+)/g) || []; }
+
+  function parsePolySide(s, v) {
+    if (!s) return null;
+    var terms = splitTerms(s), res = { a2: 0, a1: 0, a0: 0, list: [] };
+    for (var i = 0; i < terms.length; i++) {
+      var t = terms[i], sign = 1;
+      if (t.charAt(0) === '+') t = t.slice(1); else if (t.charAt(0) === '-') { sign = -1; t = t.slice(1); }
+      if (!t) return null;
+      var m, coef;
+      if ((m = t.match(new RegExp('^([0-9]+(?:\\.[0-9]+)?(?:\\/[0-9]+(?:\\.[0-9]+)?)?)?' + v + '\\^2$')))) {
+        coef = sign * parseCoef(m[1]); res.a2 += coef; res.list.push({ deg: 2, coef: coef });
+      } else if ((m = t.match(new RegExp('^' + v + '\\/([0-9]+(?:\\.[0-9]+)?)$')))) {
+        coef = sign * (1 / parseFloat(m[1])); res.a1 += coef; res.list.push({ deg: 1, coef: coef });
+      } else if ((m = t.match(new RegExp('^([0-9]+(?:\\.[0-9]+)?(?:\\/[0-9]+(?:\\.[0-9]+)?)?)?' + v + '$')))) {
+        coef = sign * parseCoef(m[1]); res.a1 += coef; res.list.push({ deg: 1, coef: coef });
+      } else if (/^[0-9]+(?:\.[0-9]+)?(?:\/[0-9]+(?:\.[0-9]+)?)?$/.test(t)) {
+        coef = sign * parseCoef(t); res.a0 += coef; res.list.push({ deg: 0, coef: coef });
+      } else return null;
+    }
+    return res;
+  }
+
+  function parseXYSide(s) {
+    if (!s) return null;
+    var terms = splitTerms(s), res = { x: 0, y: 0, k: 0 };
+    for (var i = 0; i < terms.length; i++) {
+      var t = terms[i], sign = 1;
+      if (t.charAt(0) === '+') t = t.slice(1); else if (t.charAt(0) === '-') { sign = -1; t = t.slice(1); }
+      if (!t) return null;
+      var m, coef;
+      if ((m = t.match(/^([0-9]+(?:\.[0-9]+)?(?:\/[0-9]+(?:\.[0-9]+)?)?)?([xy])$/))) {
+        coef = sign * parseCoef(m[1]); res[m[2]] += coef;
+      } else if ((m = t.match(/^([xy])\/([0-9]+(?:\.[0-9]+)?)$/))) {
+        coef = sign * (1 / parseFloat(m[2])); res[m[1]] += coef;
+      } else if (/^[0-9]+(?:\.[0-9]+)?(?:\/[0-9]+(?:\.[0-9]+)?)?$/.test(t)) {
+        res.k += sign * parseCoef(t);
+      } else return null;
+    }
+    return res;
+  }
+
+  function fallback() {
+    return { error: 'Ye sawal abhi is solver ke supported types mein nahi hai. Par fikar nahi — neeche “Secret Websites” wale section mein Cymath aur Symbolab par yehi sawal likhne se step-by-step hal mil jata hai.' };
+  }
+
+  /* ---------- Linear equation ---------- */
+  function solveLinear(L, R, v) {
+    var a = L.a1 - R.a1, c = R.a0 - L.a0;
+    var steps = [];
+    steps.push({ math: joinParts([{ coef: L.a1, sym: v }, { coef: L.a0, sym: '' }]) + ' = ' + joinParts([{ coef: R.a1, sym: v }, { coef: R.a0, sym: '' }]), why: 'Sawal ko saaf likha — ' + v + ' wale terms aur numbers alag alag pehchan liye.' });
+    if (a === 0) {
+      if (c === 0) return { title: 'Linear Equation', steps: steps, final: 'Har value chalegi — dono sides hamesha barabar hain (identity).' };
+      steps.push({ math: '0 = ' + fmt(c), why: v + ' wale terms dono taraf se kat gaye, lekin numbers barabar nahi.' });
+      return { title: 'Linear Equation', steps: steps, final: 'Is equation ka koi hal nahi — dono sides kabhi barabar nahi ho sakteen.' };
+    }
+    if (L.a0 !== 0 || R.a1 !== 0) {
+      steps.push({ math: coefStr(a, v) + ' = ' + fmt(c), why: v + ' wale terms left side par aur numbers right side par le aye — side badle to sign badal jata hai.' });
+    }
+    if (a !== 1) {
+      steps.push({ math: v + ' = ' + fmt(c) + ' ÷ ' + fmt(a) + ' = ' + fracVal(c, a), why: 'Dono sides ko ' + fmt(a) + ' se divide kiya, taake ' + v + ' akela reh jaye.' });
+    }
+    return { title: 'Linear Equation', steps: steps, final: v + ' = ' + fracVal(c, a) };
+  }
+
+  /* ---------- Factorisation (returns {steps, factors} or null) ---------- */
+  function factorise(A, B, C, v) {
+    var steps = [];
+    if (C === 0 && A !== 0) {
+      var inside = joinParts([{ coef: A, sym: v }, { coef: B, sym: '' }]);
+      steps.push({ math: polyStr(A, B, C, v) + ' = ' + v + ' (' + inside + ')', why: v + ' dono terms mein common hai — use bahar nikaal liya.' });
+      return { steps: steps, factors: v + ' (' + inside + ')' };
+    }
+    if (B === 0 && C < 0) {
+      var ra = isSquare(A), rc = isSquare(-C);
+      if (ra && rc) {
+        var f1 = joinParts([{ coef: ra, sym: v }, { coef: -rc, sym: '' }]);
+        var f2 = joinParts([{ coef: ra, sym: v }, { coef: rc, sym: '' }]);
+        steps.push({ math: polyStr(A, B, C, v) + ' = (' + coefStr(ra, v) + ')² − (' + fmt(rc) + ')²', why: 'Dono hisse perfect squares hain aur darmiyan mein minus hai — ye difference of squares wala pattern hai.' });
+        steps.push({ math: '= (' + f1 + ')(' + f2 + ')', why: 'Formula: a² − b² = (a − b)(a + b).' });
+        return { steps: steps, factors: '(' + f1 + ')(' + f2 + ')' };
+      }
+    }
+    if (!isInt(A) || !isInt(B) || !isInt(C)) return null;
+    var AC = A * C, m = null, n = null, d;
+    for (d = 1; d <= Math.abs(AC); d++) {
+      if (AC % d !== 0) continue;
+      var pairs = [[d, AC / d], [-d, -AC / d], [AC / d, d], [-AC / d, -d]];
+      for (var i = 0; i < pairs.length; i++) {
+        if (pairs[i][0] + pairs[i][1] === B) { m = pairs[i][0]; n = pairs[i][1]; break; }
+      }
+      if (m !== null) break;
+    }
+    if (m === null) return null;
+    steps.push({ math: 'a × c = ' + fmt(A) + ' × ' + (C < 0 ? '(' + fmt(C) + ')' : fmt(C)) + ' = ' + fmt(AC) + ' ;  do numbers: ' + fmt(m) + ' aur ' + fmt(n), why: 'Aisi do numbers dhoondi jin ka product a × c = ' + fmt(AC) + ' aur sum darmiyan wala coefficient ' + fmt(B) + ' ho: ' + fmt(m) + ' + ' + fmt(n) + ' = ' + fmt(B) + ' ✓' });
+    steps.push({ math: joinParts([{ coef: A, sym: v + '²' }, { coef: m, sym: v }, { coef: n, sym: v }, { coef: C, sym: '' }]), why: 'Darmiyan wali term ' + coefStr(B, v) + ' ko ' + coefStr(m, v) + ' aur ' + coefStr(n, v) + ' mein tor diya.' });
+    if (A === 1) {
+      var insideA = joinParts([{ coef: 1, sym: v }, { coef: m, sym: '' }]);
+      var g1 = v + ' (' + insideA + ')';
+      var g2coef = n === 1 ? '' : n === -1 ? '− ' : (n < 0 ? '− ' + fmt(-n) : '+ ' + fmt(n));
+      var g2 = n === 1 ? '+ (' + insideA + ')' : g2coef + ' (' + insideA + ')';
+      if (n === -1) g2 = '− (' + insideA + ')';
+      if (n > 1) g2 = '+ ' + fmt(n) + ' (' + insideA + ')';
+      if (n < -1) g2 = '− ' + fmt(-n) + ' (' + insideA + ')';
+      steps.push({ math: g1 + ' ' + g2, why: 'Pehle do terms se ' + v + ' common liya, aakhri do se ' + fmt(n) + ' — dono groups mein (' + insideA + ') common aa gaya.' });
+      var fac = '(' + insideA + ')(' + joinParts([{ coef: 1, sym: v }, { coef: n, sym: '' }]) + ')';
+      steps.push({ math: '= ' + fac, why: 'Common bracket ek dafa bahar, baaki dono factors doosre bracket mein.' });
+      return { steps: steps, factors: fac };
+    }
+    /* A > 1: grouping — pehle group se g1·v common lo, andar (redA·v + redM) bane;
+       doosra group usi bracket ka multiple hona chahiye. Dono split orders try karo. */
+    var orders = [[m, n], [n, m]], done = null;
+    for (var oi = 0; oi < 2 && !done; oi++) {
+      var mm = orders[oi][0], nn = orders[oi][1];
+      if (mm === 0) continue;
+      var g1 = gcd(A, Math.abs(mm));
+      var redA = A / g1, redM = mm / g1;
+      if (redM === 0 || C % redM !== 0) continue;
+      var k = C / redM;
+      if (k * redA !== nn) continue;
+      done = { g1: g1, redA: redA, redM: redM, k: k };
+    }
+    if (!done) return null;
+    /* split wala step grouping wali tartib se milana — pehle group ki terms pehle */
+    steps[steps.length - 1].math = joinParts([{ coef: A, sym: v + '²' }, { coef: done.g1 * done.redM, sym: v }, { coef: done.k * done.redA, sym: v }, { coef: C, sym: '' }]);
+    var insideB = joinParts([{ coef: done.redA, sym: v }, { coef: done.redM, sym: '' }]);
+    var left = coefStr(done.g1, v) + ' (' + insideB + ')';
+    var kk = done.k;
+    var right = kk === 1 ? '+ (' + insideB + ')' : kk === -1 ? '− (' + insideB + ')' : (kk < 0 ? '− ' + fmt(-kk) : '+ ' + fmt(kk)) + ' (' + insideB + ')';
+    steps.push({ math: left + ' ' + right, why: 'Pehle group se ' + coefStr(done.g1, v) + ' common liya, doosre group se ' + fmt(kk) + ' — dono mein (' + insideB + ') common aa gaya.' });
+    var facB = '(' + insideB + ')(' + joinParts([{ coef: done.g1, sym: v }, { coef: kk, sym: '' }]) + ')';
+    steps.push({ math: '= ' + facB, why: 'Common bracket ek dafa bahar, baaki factors doosre bracket mein.' });
+    return { steps: steps, factors: facB };
+  }
+
+  /* ---------- Quadratic equation ---------- */
+  function solveQuadratic(L, R, v) {
+    var A = L.a2 - R.a2, B = L.a1 - R.a1, C = L.a0 - R.a0;
+    var steps = [];
+    steps.push({ math: polyStr(A, B, C, v) + ' = 0', why: 'Saare terms ek taraf le kar standard form a' + v + '² + b' + v + ' + c = 0 banaya. Yahan a = ' + fmt(A) + ', b = ' + fmt(B) + ', c = ' + fmt(C) + '.' });
+    var D = B * B - 4 * A * C;
+    if (A === 1 && isInt(B) && isInt(C)) {
+      var f = factorise(A, B, C, v);
+      if (f) {
+        f.steps.forEach(function (s) { steps.push(s); });
+        var facStr = f.factors;
+        steps.push({ math: facStr + ' = 0', why: 'Har bracket ko alag zero ke barabar rakho — product zero hai to kam az kam ek factor zero hoga.' });
+        /* roots: factors are (v + m)(v + n) form; recompute m,n */
+        var AC = A * C, p = null, q = null, d;
+        for (d = 1; d <= Math.abs(AC); d++) { if (AC % d === 0) { var pr = [[d, AC / d], [-d, -AC / d]]; for (var i = 0; i < 2; i++) { if (pr[i][0] + pr[i][1] === B) { p = pr[i][0]; q = pr[i][1]; break; } } } if (p !== null) break; }
+        if (p === q) return { title: 'Quadratic Equation — Factorization', steps: steps, final: v + ' = ' + fmt(-p) + ' (dono roots barabar hain)' };
+        return { title: 'Quadratic Equation — Factorization', steps: steps, final: v + ' = ' + fmt(-p) + '  ya  ' + v + ' = ' + fmt(-q) };
+      }
+    }
+    steps.push({ math: 'D = b² − 4ac = (' + fmt(B) + ')² − 4(' + fmt(A) + ')(' + fmt(C) + ') = ' + fmt(D), why: 'Pehle discriminant nikala — yehi batata hai ke roots real hain ya nahi.' });
+    if (D < 0) {
+      return { title: 'Quadratic Equation — Quadratic Formula', steps: steps, final: 'D negative hai, is liye koi real root nahi — negative number ka square root real numbers mein nahi hota.' };
+    }
+    var sq = Math.sqrt(D), sqTxt = isSquare(D) !== false ? fmt(sq) : '≈ ' + fmt(sq);
+    steps.push({ math: v + ' = (−b ± √D) / 2a = (' + fmt(-B) + ' ± ' + sqTxt + ') / ' + fmt(2 * A), why: 'Quadratic formula mein a, b aur D ki values rakh dein.' });
+    if (D === 0) {
+      return { title: 'Quadratic Equation — Quadratic Formula', steps: steps, final: v + ' = ' + fracVal(-B, 2 * A) + ' (dono roots barabar hain)' };
+    }
+    var r1 = (-B + sq) / (2 * A), r2 = (-B - sq) / (2 * A);
+    steps.push({ math: v + ' = ' + fracVal(-B + sq, 2 * A) + '  ya  ' + v + ' = ' + fracVal(-B - sq, 2 * A), why: '± ki wajah se do jawab bane — ek + wala, ek − wala.' });
+    return { title: 'Quadratic Equation — Quadratic Formula', steps: steps, final: v + ' = ' + fmt(r1) + '  ya  ' + v + ' = ' + fmt(r2) };
+  }
+
+  /* ---------- Simultaneous equations ---------- */
+  function solveSimultaneous(low) {
+    var parts = low.replace(/\band\b/g, ';').split(/[;\n,]+/).map(function (s) { return s.replace(/\s+/g, ''); }).filter(Boolean);
+    if (parts.length !== 2) return fallback();
+    var eqs = [];
+    for (var i = 0; i < 2; i++) {
+      var sides = parts[i].split('=');
+      if (sides.length !== 2) return fallback();
+      var L = parseXYSide(sides[0]), R = parseXYSide(sides[1]);
+      if (!L || !R) return fallback();
+      eqs.push({ a: L.x - R.x, b: L.y - R.y, c: R.k - L.k });
+    }
+    var e1 = eqs[0], e2 = eqs[1];
+    var steps = [{ math: linStr(e1.a, e1.b, e1.c) + '   …(1)', why: 'Dono equations ko standard form mein likha.' }, { math: linStr(e2.a, e2.b, e2.c) + '   …(2)', why: '' }];
+    if (e1.a === 0 && e2.a === 0) return fallback();
+    var y, x;
+    if (e1.a === 0 || e2.a === 0) {
+      var noX = e1.a === 0 ? e1 : e2, withX = e1.a === 0 ? e2 : e1;
+      if (noX.b === 0) return fallback();
+      y = noX.c / noX.b;
+      steps.push({ math: 'y = ' + fmt(noX.c) + ' ÷ ' + fmt(noX.b) + ' = ' + fracVal(noX.c, noX.b), why: 'Ek equation mein x hai hi nahi — wahan se y foran nikal aya.' });
+      x = (withX.c - withX.b * y) / withX.a;
+      steps.push({ math: 'x = (' + fmt(withX.c) + ' − ' + fmt(withX.b) + ' × ' + fmt(y) + ') ÷ ' + fmt(withX.a) + ' = ' + fmt(x), why: 'y ki value doosri equation mein rakh kar x nikala.' });
+      return { title: 'Simultaneous Equations', steps: steps, final: 'x = ' + fmt(x) + ' ,  y = ' + fmt(y) };
+    }
+    var lcm = (Math.abs(e1.a) * Math.abs(e2.a)) / gcd(Math.abs(Math.round(e1.a)), Math.abs(Math.round(e2.a)));
+    if (!isInt(e1.a) || !isInt(e2.a)) lcm = Math.abs(e1.a * e2.a);
+    var m1 = lcm / Math.abs(e1.a), m2 = lcm / Math.abs(e2.a);
+    var A1 = e1.a * m1, B1 = e1.b * m1, C1 = e1.c * m1;
+    var A2 = e2.a * m2, B2 = e2.b * m2, C2 = e2.c * m2;
+    steps.push({ math: linStr(A1, B1, C1) + '   …(1′)', why: 'Equation (1) ko ' + fmt(m1) + ' se multiply kiya taake x ka coefficient ' + fmt(Math.abs(A1)) + ' ho jaye.' });
+    steps.push({ math: linStr(A2, B2, C2) + '   …(2′)', why: 'Equation (2) ko ' + fmt(m2) + ' se multiply kiya — ab dono mein x ka coefficient barabar hai.' });
+    var sameSign = (A1 > 0) === (A2 > 0);
+    var By = sameSign ? B1 - B2 : B1 + B2;
+    var Cy = sameSign ? C1 - C2 : C1 + C2;
+    steps.push({ math: coefStr(By, 'y') + ' = ' + fmt(Cy), why: sameSign ? '(1′) mein se (2′) minus kiya — x wale terms kat gaye.' : '(1′) aur (2′) ko add kiya — x wale terms kat gaye.' });
+    if (By === 0) {
+      if (Cy === 0) return { title: 'Simultaneous Equations', steps: steps, final: 'Dono equations asal mein ek hi hain — be-shumar hal hain.' };
+      return { title: 'Simultaneous Equations', steps: steps, final: 'Koi hal nahi — dono lines parallel hain, kabhi nahi milteen.' };
+    }
+    y = Cy / By;
+    steps.push({ math: 'y = ' + fmt(Cy) + ' ÷ ' + fmt(By) + ' = ' + fracVal(Cy, By), why: 'Dono sides ko ' + fmt(By) + ' se divide kiya.' });
+    x = (e1.c - e1.b * y) / e1.a;
+    steps.push({ math: joinParts([{ coef: e1.a, sym: 'x' }]) + ' = ' + fmt(e1.c) + ' − ' + fmt(e1.b) + ' × ' + fmt(y) + ' = ' + fmt(e1.c - e1.b * y) + '  →  x = ' + fmt(x), why: 'y = ' + fmt(y) + ' equation (1) mein rakha aur x akela kar liya.' });
+    return { title: 'Simultaneous Equations', steps: steps, final: 'x = ' + fmt(x) + ' ,  y = ' + fmt(y) };
+  }
+
+  /* ---------- Percentage ---------- */
+  function solvePercent(low) {
+    var m = low.match(/([0-9]+(?:\.[0-9]+)?)\s*(?:%|percent)\s*of\s*([0-9]+(?:\.[0-9]+)?)/);
+    if (!m) {
+      var m2 = low.match(/([0-9]+(?:\.[0-9]+)?)\s*ka\s*([0-9]+(?:\.[0-9]+)?)\s*(?:%|percent)/);
+      if (m2) m = [m2[0], m2[2], m2[1]];
+    }
+    if (!m) return fallback();
+    var p = parseFloat(m[1]), n = parseFloat(m[2]);
+    var steps = [
+      { math: fmt(p) + '% = ' + fmt(p) + ' / 100 = ' + fmt(p / 100), why: 'Percent ka matlab hai “har 100 mein se” — is liye 100 se divide kiya.' },
+      { math: fmt(p / 100) + ' × ' + fmt(n) + ' = ' + fmt(p / 100 * n), why: 'Ab is hisse ko asal number ' + fmt(n) + ' se multiply kar diya.' }
+    ];
+    return { title: 'Percentage', steps: steps, final: fmt(p) + '% of ' + fmt(n) + ' = ' + fmt(p / 100 * n) };
+  }
+
+  /* ---------- Ratio & proportion ---------- */
+  function solveRatio(low) {
+    var s = low.replace(/ratio|proportion|simplify|kar(o|ein)?/g, ' ').replace(/\s+/g, '');
+    if (s.indexOf('=') !== -1) {
+      var sides = s.split('=');
+      if (sides.length !== 2) return fallback();
+      var slots = sides[0].split(':').concat(sides[1].split(':'));
+      if (slots.length !== 4) return fallback();
+      var xi = -1, vals = [];
+      for (var i = 0; i < 4; i++) {
+        if (slots[i] === 'x') { if (xi !== -1) return fallback(); xi = i; vals.push(null); }
+        else if (/^[0-9]+(?:\.[0-9]+)?$/.test(slots[i])) vals.push(parseFloat(slots[i]));
+        else return fallback();
+      }
+      if (xi === -1) return fallback();
+      var a = vals[0], b = vals[1], c = vals[2], d = vals[3];
+      var steps = [{ math: slots.join(' : ').replace(/ : ([^:]+) : /, ' : $1  =  '), why: 'Proportion mein extremes ka product = means ka product hota hai (cross multiplication).' }];
+      var num, den, eqTxt;
+      if (xi === 0) { num = b * c; den = d; eqTxt = 'x × ' + fmt(d) + ' = ' + fmt(b) + ' × ' + fmt(c) + ' = ' + fmt(num); }
+      else if (xi === 1) { num = a * d; den = c; eqTxt = fmt(a) + ' × ' + fmt(d) + ' = x × ' + fmt(c) + '  →  x × ' + fmt(c) + ' = ' + fmt(num); }
+      else if (xi === 2) { num = a * d; den = b; eqTxt = fmt(a) + ' × ' + fmt(d) + ' = ' + fmt(b) + ' × x  →  x × ' + fmt(b) + ' = ' + fmt(num); }
+      else { num = b * c; den = a; eqTxt = fmt(a) + ' × x = ' + fmt(b) + ' × ' + fmt(c) + ' = ' + fmt(num) + '  →  x × ' + fmt(a) + ' = ' + fmt(num); }
+      if (!den) return fallback();
+      steps.push({ math: eqTxt, why: 'Cross multiply kar ke x wala product ek taraf le aye.' });
+      steps.push({ math: 'x = ' + fmt(num) + ' ÷ ' + fmt(den) + ' = ' + fracVal(num, den), why: 'Dono sides ko ' + fmt(den) + ' se divide kiya.' });
+      return { title: 'Ratio & Proportion', steps: steps, final: 'x = ' + fracVal(num, den) };
+    }
+    var parts = s.split(':').map(function (x) { return parseFloat(x); });
+    if (parts.length < 2 || parts.some(function (x) { return isNaN(x) || x <= 0; })) return fallback();
+    var scale = 1;
+    parts.forEach(function (x) { var dec = (String(x).split('.')[1] || '').length; scale = Math.max(scale, Math.pow(10, dec)); });
+    var ints = parts.map(function (x) { return Math.round(x * scale); });
+    var g = ints.reduce(function (acc, x) { return gcd(acc, x); });
+    var steps = [];
+    if (scale > 1) steps.push({ math: parts.join(' : ') + '  →  ' + ints.join(' : '), why: 'Decimals khatam karne ke liye har part ko ' + fmt(scale) + ' se multiply kiya.' });
+    steps.push({ math: 'HCF = ' + fmt(g), why: 'Saare parts ka sab se bara common divisor nikala.' });
+    var simp = ints.map(function (x) { return x / g; });
+    steps.push({ math: ints.join(' : ') + '  →  ' + simp.join(' : '), why: 'Har part ko HCF (' + fmt(g) + ') se divide kiya.' });
+    return { title: 'Ratio — Simplest Form', steps: steps, final: 'Sab se asaan ratio = ' + simp.join(' : ') };
+  }
+
+  /* ---------- HCF / LCM ---------- */
+  function primeFactors(n) {
+    var f = {}, d = 2, x = n;
+    while (d * d <= x) { while (x % d === 0) { f[d] = (f[d] || 0) + 1; x = x / d; } d++; }
+    if (x > 1) f[x] = (f[x] || 0) + 1;
+    return f;
+  }
+  function factorString(n) {
+    var f = primeFactors(n), parts = [];
+    Object.keys(f).forEach(function (p) { for (var i = 0; i < f[p]; i++) parts.push(p); });
+    return parts.length ? parts.join(' × ') : String(n);
+  }
+  function solveHcfLcm(low) {
+    var isLcm = /lcm/.test(low);
+    var nums = (low.match(/[0-9]+/g) || []).map(function (x) { return parseInt(x, 10); }).filter(function (x) { return x > 0; });
+    if (nums.length < 2 || nums.length > 3) return fallback();
+    var steps = nums.map(function (n) {
+      return { math: fmt(n) + ' = ' + factorString(n), why: fmt(n) + ' ko prime factors mein tora.' };
+    });
+    var maps = nums.map(primeFactors);
+    var primes = {};
+    maps.forEach(function (f) { Object.keys(f).forEach(function (p) { primes[p] = true; }); });
+    var result = 1, chosen = [];
+    Object.keys(primes).forEach(function (p) {
+      var exps = maps.map(function (f) { return f[p] || 0; });
+      var e = isLcm ? Math.max.apply(null, exps) : Math.min.apply(null, exps);
+      if (e > 0) { result *= Math.pow(Number(p), e); for (var i = 0; i < e; i++) chosen.push(p); }
+    });
+    steps.push({
+      math: (isLcm ? 'LCM' : 'HCF') + ' = ' + (chosen.length ? chosen.join(' × ') : '1') + ' = ' + fmt(result),
+      why: isLcm ? 'LCM ke liye har prime ki sab se bari power li — jo kisi bhi number mein ayi ho.' : 'HCF ke liye sirf woh primes liye jo saare numbers mein hon, sab se chhoti power ke saath.'
+    });
+    return { title: isLcm ? 'LCM' : 'HCF', steps: steps, final: (isLcm ? 'LCM' : 'HCF') + ' of ' + nums.join(' and ') + ' = ' + fmt(result) };
+  }
+
+  /* ---------- Expand brackets ---------- */
+  function parseBinomial(s, v) {
+    var terms = splitTerms(s), res = { a: 0, b: 0 };
+    for (var i = 0; i < terms.length; i++) {
+      var t = terms[i], sign = 1;
+      if (t.charAt(0) === '+') t = t.slice(1); else if (t.charAt(0) === '-') { sign = -1; t = t.slice(1); }
+      var m;
+      if ((m = t.match(new RegExp('^([0-9]+(?:\\.[0-9]+)?(?:\\/[0-9]+(?:\\.[0-9]+)?)?)?' + v + '$')))) res.a += sign * parseCoef(m[1]);
+      else if (/^[0-9]+(?:\.[0-9]+)?(?:\/[0-9]+(?:\.[0-9]+)?)?$/.test(t)) res.b += sign * parseCoef(t);
+      else return null;
+    }
+    return res;
+  }
+  function solveExpand(s, v) {
+    var m = s.match(/^\(([^)]*)\)\(([^)]*)\)$/);
+    if (!m) return fallback();
+    var p = parseBinomial(m[1], v), q = parseBinomial(m[2], v);
+    if (!p || !q || !p.a || !q.a) return fallback();
+    var A = p.a * q.a, mid1 = p.a * q.b, mid2 = p.b * q.a, C = p.b * q.b;
+    var steps = [
+      { math: joinParts([{ coef: A, sym: v + '²' }, { coef: mid1, sym: v }, { coef: mid2, sym: v }, { coef: C, sym: '' }]), why: 'FOIL tareeqa: pehle bracket ke har term ko doosre bracket ke har term se multiply kiya — First, Outer, Inner, Last.' },
+      { math: polyStr(A, mid1 + mid2, C, v), why: 'Darmiyan wale dono ' + v + ' terms like terms hain — unhe add kar diya.' }
+    ];
+    return { title: 'Brackets Expand Karna', steps: steps, final: polyStr(A, mid1 + mid2, C, v) };
+  }
+
+  /* ---------- Simplify expression ---------- */
+  function solveSimplify(P, v) {
+    var steps = [], groups = { 2: [], 1: [], 0: [] };
+    P.list.forEach(function (t) { groups[t.deg].push(t.coef); });
+    [2, 1, 0].forEach(function (deg) {
+      var g = groups[deg];
+      if (g.length > 1) {
+        var sym = deg === 2 ? v + '²' : deg === 1 ? v : '';
+        var sum = g.reduce(function (a, b) { return a + b; }, 0);
+        steps.push({ math: joinParts(g.map(function (c) { return { coef: c, sym: sym }; })) + ' = ' + coefStr(sum, sym), why: 'Like terms ko add kiya — sirf wohi terms judte hain jin ka variable wala hissa ek jaisa ho.' });
+      }
+    });
+    var result = polyStr(P.a2, P.a1, P.a0, v);
+    if (!steps.length) steps.push({ math: result, why: 'Is expression mein koi like terms nahi — ye pehle se sab se asaan form mein hai.' });
+    return { title: 'Simplify', steps: steps, final: result };
+  }
+
+  /* ---------- Router ---------- */
+  function solve(raw) {
+    var original = (raw || '').trim();
+    if (!original) return { error: 'Pehle upar wale box mein apna sawal likho — jaise 3x + 5 = 20 — phir “Hal Dekho” dabao.' };
+    var low = original.toLowerCase().replace(/−/g, '-').replace(/–/g, '-').replace(/×/g, '*');
+    if (/hcf|gcd|lcm/.test(low)) return solveHcfLcm(low);
+    if (low.indexOf('%') !== -1 || /percent/.test(low)) return solvePercent(low);
+    var eqCount = (low.match(/=/g) || []).length;
+    if (low.indexOf(';') !== -1 || low.indexOf('\n') !== -1 || eqCount >= 2) return solveSimultaneous(low);
+    if (low.indexOf(':') !== -1) return solveRatio(low);
+
+    var wantFactor = /factor/.test(low);
+    var s = low
+      .replace(/\bsolve\b|\bhal\b|\bkaro\b|\bfind\b|\bcalculate\b|\bsimplify\b|\bfactorise\b|\bfactorize\b|\bfactor\b|\bexpand\b|\bthe\b|\bvalue\b/g, ' ')
+      .replace(/\s+/g, '')
+      .replace(/²/g, '^2')
+      .replace(/\*/g, '');
+    var vm = s.match(/([a-z])\^2/) || s.match(/([a-z])/);
+    if (!vm) return fallback();
+    var v = vm[1];
+    if (s.indexOf('(') !== -1) return solveExpand(s, v);
+    if (s.indexOf('=') !== -1) {
+      var sides = s.split('=');
+      if (sides.length !== 2) return fallback();
+      var L = parsePolySide(sides[0], v), R = parsePolySide(sides[1], v);
+      if (!L || !R) return fallback();
+      if ((L.a2 - R.a2) !== 0) return solveQuadratic(L, R, v);
+      return solveLinear(L, R, v);
+    }
+    var P = parsePolySide(s, v);
+    if (!P) return fallback();
+    if (P.a2 !== 0) {
+      var f = factorise(P.a2, P.a1, P.a0, v);
+      if (f) {
+        var steps = [{ math: polyStr(P.a2, P.a1, P.a0, v), why: 'Is expression ko factorise karna hai — yani brackets wali shakal mein likhna hai.' }].concat(f.steps);
+        return { title: 'Factorisation', steps: steps, final: polyStr(P.a2, P.a1, P.a0, v) + ' = ' + f.factors };
+      }
+      if (wantFactor) return { error: 'Ye trinomial asaan integer factors mein nahi toot raha. Agar ye equation hai to aakhir mein “= 0” laga kar likho — quadratic formula se hal nikal ayega. Warna neeche Secret Websites par Cymath/Symbolab try karo.' };
+      return solveSimplify(P, v);
+    }
+    if (wantFactor) return fallback();
+    return solveSimplify(P, v);
+  }
+
+  return { solve: solve };
+})();
+
+  </script>
+  <script>
+    (function () {
+      var input = document.getElementById('svInput');
+      var btn = document.getElementById('svBtn');
+      var out = document.getElementById('svResult');
+      function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+      function run() {
+        var r = MathsSolver.solve(input.value);
+        if (r.error) {
+          out.innerHTML = '<div class="sv-error"><strong>Ye wala abhi nahi ho paya</strong>' + esc(r.error) + '<br><a href="#secret-websites">Secret Websites dekho →</a></div>';
+          return;
+        }
+        var html = '<p class="sv-title">' + esc(r.title) + '</p><div class="sv-steps">';
+        r.steps.forEach(function (s, i) {
+          html += '<div class="hs-step"><span class="hs-n">' + (i + 1) + '</span><div><p class="hs-math">' + esc(s.math) + '</p>' + (s.why ? '<p class="hs-why"><b>Wajah:</b> ' + esc(s.why) + '</p>' : '') + '</div></div>';
+        });
+        html += '</div><div class="hs-final"><span>FINAL JAWAB</span>' + esc(r.final) + '</div>';
+        out.innerHTML = html;
+      }
+      btn.addEventListener('click', run);
+      input.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); run(); } });
+      document.querySelectorAll('.sv-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () { input.value = chip.getAttribute('data-q'); run(); });
+      });
+    }());
+  </script>
+
 </body>
 </html>
