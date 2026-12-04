@@ -308,6 +308,23 @@
     .pp-card .pp-link svg { flex: none; }
     .pp-note { margin: 18px 0 0; color: var(--muted); font-size: .92rem; line-height: 1.55; }
 
+    .dg-card { background: var(--sheet); border: 1px solid var(--line); border-radius: 18px; padding: 18px; display: flex; flex-direction: column; position: relative; overflow: hidden; }
+    .dg-card img { width: 100%; height: auto; display: block; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
+    .dg-badge { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; font-family: "DM Serif Display", serif; font-size: 1.3rem; line-height: 1; }
+    .dg-card:nth-child(1) .dg-badge { background: var(--blue); color: #fff; }
+    .dg-card:nth-child(2) .dg-badge { background: var(--cyan); color: #071b21; }
+    .dg-card:nth-child(3) .dg-badge { background: var(--yellow); color: #11182a; }
+    .dg-card:nth-child(4) .dg-badge { background: var(--coral); color: #fff; }
+    .dg-card:nth-child(5) .dg-badge { background: var(--green); color: #fff; }
+    .dg-card:nth-child(6) .dg-badge { background: var(--navy); color: var(--paper); }
+    .dg-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+    .dg-meta span { font-size: .74rem; font-weight: 700; letter-spacing: .02em; border: 1px solid var(--line); border-radius: 999px; padding: 4px 9px; color: var(--muted); white-space: nowrap; }
+    .dg-card h3 { font-size: 1.25rem; margin: 14px 0 8px; }
+    .dg-card p { color: var(--muted); margin: 0 0 18px; line-height: 1.55; font-size: .95rem; }
+    .dg-card .dg-link { margin-top: auto; align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; font-weight: 700; color: var(--blue); text-decoration: none; }
+    .dg-card .dg-link:hover { text-decoration: underline; }
+    .dg-card .dg-link svg { flex: none; }
+
     .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
     .calc-card { background: var(--sheet); border: 1px solid var(--line); border-radius: 18px; padding: 22px; position: relative; overflow: hidden; }
     .calc-badge { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; font-family: "DM Serif Display", serif; font-size: 1.3rem; line-height: 1; }
@@ -942,6 +959,58 @@
           <a class="site-link" href="https://sehrish64.github.io/chemistry-lab/">Chemistry Lab Kholo <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </article>
       </div>
+    </section>
+
+    <section class="section wrap" id="diagram-practice">
+      <div class="section-head">
+        <h2>Diagram Practice — Board Diagrams</h2>
+        <p>Physics ke woh diagrams jo Karachi Board mein baar baar aate hain — saaf drawing, saare labels aur reading ke saath. Paper mein bilkul aise hi banana hai — roz ek diagram ki practice karo.</p>
+      </div>
+      <div class="pp-grid">
+        <article class="dg-card">
+          <img src="diagrams/vernier-caliper.svg" alt="Vernier caliper diagram — labelled parts aur reading 2.36 cm" loading="lazy" />
+          <div class="dg-meta"><span>Class 9</span><span>Physics</span><span>Measurement</span></div>
+          <h3>Vernier Caliper</h3>
+          <p>Vernier caliper chhoti lambai 0.01 cm tak naapta hai — board mein is ki reading wala sawal lazmi aata hai.</p>
+          <a class="dg-link" href="diagrams/vernier-caliper.svg" target="_blank" rel="noopener noreferrer">Bara Diagram Dekho <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </article>
+        <article class="dg-card">
+          <img src="diagrams/screw-gauge.svg" alt="Screw gauge diagram — labelled parts aur reading 5.78 mm" loading="lazy" />
+          <div class="dg-meta"><span>Class 9</span><span>Physics</span><span>Measurement</span></div>
+          <h3>Screw Gauge (Micrometer)</h3>
+          <p>Screw gauge baal jitni motai 0.01 mm tak naapta hai — is ki reading ka sawal har saal repeat hota hai.</p>
+          <a class="dg-link" href="diagrams/screw-gauge.svg" target="_blank" rel="noopener noreferrer">Bara Diagram Dekho <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </article>
+        <article class="dg-card">
+          <img src="diagrams/convex-lens-ray.svg" alt="Convex lens ray diagram — object 2F se aage, image F aur 2F ke darmiyan" loading="lazy" />
+          <div class="dg-meta"><span>Class 10</span><span>Physics</span><span>Ray Diagram</span></div>
+          <h3>Convex Lens — Ray Diagram</h3>
+          <p>Convex lens ka ray diagram board ka sab se zyada repeat honay wala diagram hai — teenon rays lazmi seekho.</p>
+          <a class="dg-link" href="diagrams/convex-lens-ray.svg" target="_blank" rel="noopener noreferrer">Bara Diagram Dekho <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </article>
+        <article class="dg-card">
+          <img src="diagrams/electric-circuit.svg" alt="Series circuit diagram — ammeter series mein, voltmeter resistor ke across" loading="lazy" />
+          <div class="dg-meta"><span>Class 10</span><span>Physics</span><span>Circuit</span></div>
+          <h3>Series Circuit — Ammeter &amp; Voltmeter</h3>
+          <p>Ammeter hamesha series mein lagta hai, voltmeter resistor ke parallel (across) lagta hai — yehi farq board mein lazmi poochha jata hai.</p>
+          <a class="dg-link" href="diagrams/electric-circuit.svg" target="_blank" rel="noopener noreferrer">Bara Diagram Dekho <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </article>
+        <article class="dg-card">
+          <img src="diagrams/bar-magnet-field.svg" alt="Bar magnet ki magnetic field lines — N se nikal kar S mein jati hui" loading="lazy" />
+          <div class="dg-meta"><span>Class 10</span><span>Physics</span><span>Magnetism</span></div>
+          <h3>Magnetic Field Lines — Bar Magnet</h3>
+          <p>Field lines N se nikal kar S mein jati hain aur kabhi ek dusre ko kaat'ti nahi — direction hamesha N se S ki taraf.</p>
+          <a class="dg-link" href="diagrams/bar-magnet-field.svg" target="_blank" rel="noopener noreferrer">Bara Diagram Dekho <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </article>
+        <article class="dg-card">
+          <img src="diagrams/moments-seesaw.svg" alt="Principle of moments — balanced seesaw diagram, 20 N guna 2 m barabar 40 N guna 1 m" loading="lazy" />
+          <div class="dg-meta"><span>Class 9</span><span>Physics</span><span>Chapter 4</span></div>
+          <h3>Principle of Moments — Balanced Seesaw</h3>
+          <p>Tawazun ke liye dono moments barabar honay chahiye — yahi principle of moments hai, Physics Chapter 4 ka dil.</p>
+          <a class="dg-link" href="diagrams/moments-seesaw.svg" target="_blank" rel="noopener noreferrer">Bara Diagram Dekho <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </article>
+      </div>
+      <p class="pp-note">Har diagram board wale style mein hai — safed background, saaf lines, labels bahar ki taraf. Convex Lens wala diagram to Number Nomi par step-by-step video mein bhi banta hai — channel par lazmi dekho!</p>
     </section>
 
     <section class="section wrap" id="solver">

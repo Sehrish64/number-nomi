@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="950" viewBox="0 0 1700 950">
+<rect width="1700" height="950" fill="white"/>
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="black"/>
+  </marker>
+</defs>
+<style>
+  .t  { font-family:"DejaVu Sans",sans-serif; font-size:40px; font-weight:bold; fill:black; }
+  .lb { font-family:"DejaVu Sans",sans-serif; font-size:30px; fill:black; }
+  .pt { font-family:"DejaVu Sans",sans-serif; font-size:28px; font-weight:bold; fill:black; }
+  .rd { font-family:"DejaVu Sans",sans-serif; font-size:32px; font-weight:bold; fill:black; }
+  .cap{ font-family:"DejaVu Sans",sans-serif; font-size:29px; font-style:italic; fill:black; }
+  .lead{ stroke:black; stroke-width:1.8; }
+  .ray{ stroke:black; stroke-width:2.5; fill:none; }
+</style>
+
+<!-- principal axis -->
+<line x1="110" y1="430" x2="1590" y2="430" stroke="black" stroke-width="1.8" stroke-dasharray="14 9"/>
+
+<!-- rays (drawn first, lens on top) -->
+<!-- R1: parallel then through far F -->
+<line class="ray" x1="550" y1="340" x2="850" y2="340" marker-end="url(#arr)"/>
+<line class="ray" x1="850" y1="340" x2="1050" y2="490" marker-end="url(#arr)"/>
+<line class="ray" x1="1050" y1="490" x2="1092" y2="522"/>
+<!-- R2: through near F then parallel -->
+<line class="ray" x1="550" y1="340" x2="850" y2="490" marker-end="url(#arr)"/>
+<line class="ray" x1="850" y1="490" x2="1050" y2="490" marker-end="url(#arr)"/>
+<line class="ray" x1="1050" y1="490" x2="1108" y2="490"/>
+<!-- R3: through optical centre, straight -->
+<line class="ray" x1="550" y1="340" x2="1050" y2="490" marker-end="url(#arr)"/>
+<line class="ray" x1="1050" y1="490" x2="1112" y2="509"/>
+
+<!-- lens -->
+<path d="M850,170 Q935,430 850,690 Q765,430 850,170 Z" fill="white" stroke="black" stroke-width="3"/>
+<line x1="850" y1="170" x2="850" y2="690" stroke="black" stroke-width="1.4"/>
+<polygon points="850,146 837,176 863,176" fill="black"/>
+<polygon points="850,714 837,684 863,684" fill="black"/>
+
+<!-- focal points -->
+<g fill="black">
+  <circle cx="610" cy="430" r="5.5"/><circle cx="730" cy="430" r="5.5"/>
+  <circle cx="970" cy="430" r="5.5"/><circle cx="1090" cy="430" r="5.5"/>
+</g>
+<g class="pt" text-anchor="middle">
+  <text x="610" y="500">2F</text><text x="730" y="500">F</text>
+  <text x="850" y="500">O</text>
+  <text x="970" y="548">F</text><text x="1090" y="578">2F</text>
+</g>
+
+<!-- object arrow (up) at x=550, beyond 2F (610) -->
+<line x1="550" y1="430" x2="550" y2="340" stroke="black" stroke-width="4.5"/>
+<polygon points="550,320 539,348 561,348" fill="black"/>
+<!-- image arrow (down) at x=1050, between F(970) and 2F(1090) -->
+<line x1="1050" y1="430" x2="1050" y2="490" stroke="black" stroke-width="4.5"/>
+<polygon points="1050,510 1039,482 1061,482" fill="black"/>
+
+<!-- labels -->
+<text class="lb" x="550" y="300" text-anchor="middle">Object</text>
+<text class="lb" x="850" y="122" text-anchor="middle">Convex lens</text>
+<line class="lead" x1="850" y1="132" x2="850" y2="162"/>
+<text class="lb" x="1400" y="482" text-anchor="middle">Principal axis</text>
+<text class="lb" x="1180" y="600">Image</text>
+<text class="lb" x="1180" y="638" font-size="26">(real, inverted, diminished)</text>
+<line class="lead" x1="1172" y1="588" x2="1065" y2="505"/>
+
+<text class="rd" x="850" y="828" text-anchor="middle">Object beyond 2F &#8594; image between F and 2F: real, inverted, diminished</text>
+</svg>

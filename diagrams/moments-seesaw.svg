@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="1000" viewBox="0 0 1700 1000">
+<rect width="1700" height="1000" fill="white"/>
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="black"/>
+  </marker>
+  <marker id="arrS" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="black"/>
+  </marker>
+</defs>
+<style>
+  .t  { font-family:"DejaVu Sans",sans-serif; font-size:40px; font-weight:bold; fill:black; }
+  .lb { font-family:"DejaVu Sans",sans-serif; font-size:30px; fill:black; }
+  .wt { font-family:"DejaVu Sans",sans-serif; font-size:32px; font-weight:bold; fill:black; }
+  .rd { font-family:"DejaVu Sans",sans-serif; font-size:32px; font-weight:bold; fill:black; }
+  .cap{ font-family:"DejaVu Sans",sans-serif; font-size:29px; font-style:italic; fill:black; }
+  .lead{ stroke:black; stroke-width:1.8; }
+  .main{ stroke:black; stroke-width:3; fill:white; }
+</style>
+
+<!-- moment arcs -->
+<path d="M345,395 Q225,500 345,655" fill="none" stroke="black" stroke-width="3" marker-end="url(#arr)"/>
+<path d="M1355,395 Q1475,500 1355,655" fill="none" stroke="black" stroke-width="3" marker-end="url(#arr)"/>
+<text class="lb" x="60" y="292">Anticlockwise moment</text>
+<text class="lb" x="60" y="332">= 20 N &#215; 2 m = 40 N m</text>
+<text class="lb" x="1640" y="292" text-anchor="end">Clockwise moment</text>
+<text class="lb" x="1640" y="332" text-anchor="end">= 40 N &#215; 1 m = 40 N m</text>
+
+<!-- beam -->
+<rect class="main" x="240" y="545" width="1220" height="23"/>
+<line x1="850" y1="530" x2="850" y2="545" stroke="black" stroke-width="3"/>
+
+<!-- weights -->
+<rect class="main" x="350" y="445" width="120" height="100"/>
+<text class="wt" x="410" y="508" text-anchor="middle">20 N</text>
+<line x1="508" y1="462" x2="508" y2="528" stroke="black" stroke-width="3" marker-end="url(#arrS)"/>
+<rect class="main" x="1010" y="445" width="120" height="100"/>
+<text class="wt" x="1070" y="508" text-anchor="middle">40 N</text>
+<line x1="972" y1="462" x2="972" y2="528" stroke="black" stroke-width="3" marker-end="url(#arrS)"/>
+
+<!-- fulcrum -->
+<polygon class="main" points="850,568 795,700 905,700"/>
+<line x1="690" y1="700" x2="1010" y2="700" stroke="black" stroke-width="3"/>
+<g stroke="black" stroke-width="2">
+  <line x1="715" y1="700" x2="700" y2="716"/><line x1="755" y1="700" x2="740" y2="716"/>
+  <line x1="795" y1="700" x2="780" y2="716"/><line x1="835" y1="700" x2="820" y2="716"/>
+  <line x1="875" y1="700" x2="860" y2="716"/><line x1="915" y1="700" x2="900" y2="716"/>
+  <line x1="955" y1="700" x2="940" y2="716"/><line x1="990" y1="700" x2="975" y2="716"/>
+</g>
+<text class="lb" x="1090" y="668">Fulcrum (pivot)</text>
+<line class="lead" x1="1082" y1="660" x2="902" y2="642"/>
+
+<!-- distance arrows -->
+<line x1="410" y1="762" x2="850" y2="762" stroke="black" stroke-width="2" marker-start="url(#arrS)" marker-end="url(#arrS)"/>
+<line x1="850" y1="762" x2="1070" y2="762" stroke="black" stroke-width="2" marker-start="url(#arrS)" marker-end="url(#arrS)"/>
+<text class="lb" x="630" y="748" text-anchor="middle">2 m</text>
+<text class="lb" x="960" y="748" text-anchor="middle">1 m</text>
+
+<text class="rd" x="850" y="852" text-anchor="middle">Clockwise moment = Anticlockwise moment &#8594; the seesaw is balanced</text>
+</svg>

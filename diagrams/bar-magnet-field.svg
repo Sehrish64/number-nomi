@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="1000" viewBox="0 0 1700 1000">
+<rect width="1700" height="1000" fill="white"/>
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="black"/>
+  </marker>
+</defs>
+<style>
+  .t  { font-family:"DejaVu Sans",sans-serif; font-size:40px; font-weight:bold; fill:black; }
+  .lb { font-family:"DejaVu Sans",sans-serif; font-size:30px; fill:black; }
+  .pole{ font-family:"DejaVu Sans",sans-serif; font-size:46px; font-weight:bold; fill:black; }
+  .cap{ font-family:"DejaVu Sans",sans-serif; font-size:29px; font-style:italic; fill:black; }
+  .lead{ stroke:black; stroke-width:1.8; }
+  .fl { stroke:black; stroke-width:2.5; fill:none; }
+</style>
+
+<!-- field lines: top loops N -> S -->
+<path class="fl" d="M715,408 C745,345 955,345 985,408" marker-end="url(#arr)"/>
+<path class="fl" d="M700,408 C720,300 980,300 1000,408" marker-end="url(#arr)"/>
+<path class="fl" d="M690,408 C680,215 1020,215 1010,408" marker-end="url(#arr)"/>
+<!-- field lines: bottom loops N -> S -->
+<path class="fl" d="M715,492 C745,555 955,555 985,492" marker-end="url(#arr)"/>
+<path class="fl" d="M700,492 C720,600 980,600 1000,492" marker-end="url(#arr)"/>
+<path class="fl" d="M690,492 C680,685 1020,685 1010,492" marker-end="url(#arr)"/>
+<!-- left side lines: leaving N -->
+<path class="fl" d="M598,425 C520,400 500,340 562,298" marker-end="url(#arr)"/>
+<path class="fl" d="M598,475 C520,500 500,560 562,602" marker-end="url(#arr)"/>
+<!-- right side lines: entering S -->
+<path class="fl" d="M1138,298 C1200,340 1180,400 1102,425" marker-end="url(#arr)"/>
+<path class="fl" d="M1138,602 C1200,560 1180,500 1102,475" marker-end="url(#arr)"/>
+<!-- magnet body -->
+<rect x="600" y="410" width="500" height="80" fill="white" stroke="black" stroke-width="3.5"/>
+<line x1="850" y1="410" x2="850" y2="490" stroke="black" stroke-width="3"/>
+<text class="pole" x="725" y="470" text-anchor="middle" style="paint-order:stroke;stroke:white;stroke-width:7">N</text>
+<text class="pole" x="975" y="470" text-anchor="middle" style="paint-order:stroke;stroke:white;stroke-width:7">S</text>
+<!-- inside the magnet: S -> N (dashed), drawn over the body -->
+<path d="M1085,450 L618,450" stroke="black" stroke-width="2" stroke-dasharray="10 8" fill="none" marker-end="url(#arr)"/>
+
+<!-- neutral points (on perpendicular bisector, with Earth's field) -->
+<g stroke="black" stroke-width="3">
+  <line x1="838" y1="108" x2="862" y2="132"/><line x1="862" y1="108" x2="838" y2="132"/>
+  <line x1="838" y1="768" x2="862" y2="792"/><line x1="862" y1="768" x2="838" y2="792"/>
+</g>
+<text class="lb" x="882" y="130">Neutral point</text>
+<text class="lb" x="882" y="790">Neutral point</text>
+<text class="lb" x="882" y="826" font-size="24">(field = zero, with Earth's field)</text>
+
+<!-- labels -->
+<text class="lb" x="215" y="185">Magnetic field lines</text>
+<line class="lead" x1="480" y1="196" x2="768" y2="250"/>
+<text class="lb" x="255" y="458" text-anchor="middle">Bar magnet</text>
+<line class="lead" x1="378" y1="455" x2="596" y2="450"/>
+
+</svg>
