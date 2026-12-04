@@ -578,6 +578,23 @@
       footer { flex-direction: column; }
     }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+    /* ---- Diagram Practice (id="diagram-practice") ---- */
+    .diagram-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .diagram-card { background: var(--sheet); border: 1px solid var(--line); border-radius: 18px; padding: 22px; display: flex; flex-direction: column; }
+    .diagram-tag { font-size: .78rem; font-weight: 700; letter-spacing: .04em; color: var(--blue); }
+    .diagram-card h3 { font-family: "DM Serif Display", serif; font-size: 1.5rem; font-weight: 400; line-height: 1.2; margin: 9px 0 14px; }
+    .diagram-stage { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 8px; margin-bottom: 14px; }
+    .diagram-stage svg { display: block; width: 100%; height: auto; }
+    .diagram-key { font-weight: 700; color: var(--ink); margin: 0 0 8px; line-height: 1.55; font-size: .98rem; }
+    .diagram-caption { color: var(--muted); margin: 0 0 16px; line-height: 1.55; font-size: .95rem; font-style: italic; }
+    .diagram-actions { margin-top: auto; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .diagram-replay { border: 1px solid var(--navy); background: var(--navy); color: var(--paper); border-radius: 10px; padding: 10px 16px; font-weight: 700; cursor: pointer; min-height: 44px; }
+    @media (prefers-color-scheme: dark) { .diagram-replay { background: #eef4ff; color: #101827; border-color: #eef4ff; } }
+    .diagram-open { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; color: var(--blue); text-decoration: none; }
+    .diagram-open:hover { text-decoration: underline; }
+    @media (max-width: 900px) { .diagram-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 620px) { .diagram-grid { grid-template-columns: 1fr; } .diagram-card { padding: 20px; } }
   </style>
 </head>
 <body>
@@ -1474,6 +1491,550 @@
         <div class="pattern-part"><b>Round 2</b><h3>Method</h3><p>Solve one standard question from each chapter with complete working.</p></div>
         <div class="pattern-part"><b>Round 3</b><h3>Timing</h3><p>Attempt a mixed paper, circle weak questions and revise those chapters again.</p></div>
       </div>
+    </section>
+
+    <section class="section wrap" id="diagram-practice">
+      <div class="section-head">
+        <h2>Diagram Practice</h2>
+        <p>Board ke repeat diagrams — pehle khud bante hue dekho, phir copy par khud banao. Har diagram line by line draw hota hai; dobara dekhne ke liye "Phir se dekho" dabao.</p>
+      </div>
+      <div class="diagram-grid">
+        <!-- DIAGRAM — Vernier Caliper: to add a new diagram, copy this whole <article> block,
+             paste it below, and change the tag / title / key / caption plus the
+             inline SVG (exported from assets/diagrams/<slug>.svg, classes and
+             marker ids namespaced with the new slug). The draw animation + replay
+             button work automatically for any .diagram-card in this grid. -->
+        <article class="diagram-card" data-diagram="vernier-caliper">
+          <span class="diagram-tag">DIAGRAM 1 · CLASS 9 · CH 1 — PHYSICAL QUANTITIES</span>
+          <h3>Vernier Caliper</h3>
+          <div class="diagram-stage">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="35 113 1402 720" class="diagram-svg" role="img">
+            <defs>
+              <marker id="arr-vernier-caliper" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M0,0 L10,5 L0,10 z" fill="black"/>
+              </marker>
+            </defs>
+            <style>
+              .t-vernier-caliper  { font-family:"DejaVu Sans",sans-serif; font-size:40px; font-weight:bold; fill:black; }
+              .lb-vernier-caliper { font-family:"DejaVu Sans",sans-serif; font-size:30px; fill:black; }
+              .sm-vernier-caliper { font-family:"DejaVu Sans",sans-serif; font-size:24px; fill:black; }
+              .num-vernier-caliper{ font-family:"DejaVu Sans",sans-serif; font-size:26px; fill:black; }
+              .vn-vernier-caliper { font-family:"DejaVu Sans",sans-serif; font-size:22px; fill:black; }
+              .rd-vernier-caliper { font-family:"DejaVu Sans",sans-serif; font-size:34px; font-weight:bold; fill:black; }
+              .cap-vernier-caliper{ font-family:"DejaVu Sans",sans-serif; font-size:29px; font-style:italic; fill:black; }
+              .lead-vernier-caliper{ stroke:black; stroke-width:1.8; }
+              .main-vernier-caliper{ stroke:black; stroke-width:3; fill:white; }
+            </style>
+            <!-- beam -->
+            <rect class="main-vernier-caliper" x="300" y="300" width="950" height="90"/>
+            <!-- depth rod -->
+            <rect x="1250" y="338" width="95" height="13" fill="white" stroke="black" stroke-width="2.5"/>
+            <!-- main scale: zero at x=350, 1mm = 10px -->
+            <g stroke="black">
+              <!-- mm marks generated manually in groups of 10 per cm -->
+              <!-- cm 0..9 long marks + numbers -->
+            </g>
+            <g stroke="black" stroke-width="2">
+              <!-- cm0 x=350 -->
+              <line x1="350" y1="300" x2="350" y2="334" stroke-width="3"/>
+              <line x1="360" y1="300" x2="360" y2="316"/><line x1="370" y1="300" x2="370" y2="316"/><line x1="380" y1="300" x2="380" y2="316"/><line x1="390" y1="300" x2="390" y2="316"/>
+              <line x1="400" y1="300" x2="400" y2="324"/>
+              <line x1="410" y1="300" x2="410" y2="316"/><line x1="420" y1="300" x2="420" y2="316"/><line x1="430" y1="300" x2="430" y2="316"/><line x1="440" y1="300" x2="440" y2="316"/>
+              <!-- cm1 x=450 -->
+              <line x1="450" y1="300" x2="450" y2="334" stroke-width="3"/>
+              <line x1="460" y1="300" x2="460" y2="316"/><line x1="470" y1="300" x2="470" y2="316"/><line x1="480" y1="300" x2="480" y2="316"/><line x1="490" y1="300" x2="490" y2="316"/>
+              <line x1="500" y1="300" x2="500" y2="324"/>
+              <line x1="510" y1="300" x2="510" y2="316"/><line x1="520" y1="300" x2="520" y2="316"/><line x1="530" y1="300" x2="530" y2="316"/><line x1="540" y1="300" x2="540" y2="316"/>
+              <!-- cm2 x=550 -->
+              <line x1="550" y1="300" x2="550" y2="334" stroke-width="3"/>
+              <line x1="560" y1="300" x2="560" y2="316"/><line x1="570" y1="300" x2="570" y2="316"/><line x1="580" y1="300" x2="580" y2="316"/><line x1="590" y1="300" x2="590" y2="316"/>
+              <line x1="600" y1="300" x2="600" y2="324"/>
+              <line x1="610" y1="300" x2="610" y2="316"/><line x1="620" y1="300" x2="620" y2="316"/><line x1="630" y1="300" x2="630" y2="316"/><line x1="640" y1="300" x2="640" y2="318" stroke-width="3.5"/>
+              <!-- cm3 x=650 -->
+              <line x1="650" y1="300" x2="650" y2="334" stroke-width="3"/>
+              <line x1="660" y1="300" x2="660" y2="316"/><line x1="670" y1="300" x2="670" y2="316"/><line x1="680" y1="300" x2="680" y2="316"/><line x1="690" y1="300" x2="690" y2="316"/>
+              <line x1="700" y1="300" x2="700" y2="324"/>
+              <line x1="710" y1="300" x2="710" y2="316"/><line x1="720" y1="300" x2="720" y2="316"/><line x1="730" y1="300" x2="730" y2="316"/><line x1="740" y1="300" x2="740" y2="316"/>
+              <!-- cm4 x=750 -->
+              <line x1="750" y1="300" x2="750" y2="334" stroke-width="3"/>
+              <line x1="760" y1="300" x2="760" y2="316"/><line x1="770" y1="300" x2="770" y2="316"/><line x1="780" y1="300" x2="780" y2="316"/><line x1="790" y1="300" x2="790" y2="316"/>
+              <line x1="800" y1="300" x2="800" y2="324"/>
+              <line x1="810" y1="300" x2="810" y2="316"/><line x1="820" y1="300" x2="820" y2="316"/><line x1="830" y1="300" x2="830" y2="316"/><line x1="840" y1="300" x2="840" y2="316"/>
+              <!-- cm5 x=850 -->
+              <line x1="850" y1="300" x2="850" y2="334" stroke-width="3"/>
+              <line x1="860" y1="300" x2="860" y2="316"/><line x1="870" y1="300" x2="870" y2="316"/><line x1="880" y1="300" x2="880" y2="316"/><line x1="890" y1="300" x2="890" y2="316"/>
+              <line x1="900" y1="300" x2="900" y2="324"/>
+              <line x1="910" y1="300" x2="910" y2="316"/><line x1="920" y1="300" x2="920" y2="316"/><line x1="930" y1="300" x2="930" y2="316"/><line x1="940" y1="300" x2="940" y2="316"/>
+              <!-- cm6 x=950 -->
+              <line x1="950" y1="300" x2="950" y2="334" stroke-width="3"/>
+              <line x1="960" y1="300" x2="960" y2="316"/><line x1="970" y1="300" x2="970" y2="316"/><line x1="980" y1="300" x2="980" y2="316"/><line x1="990" y1="300" x2="990" y2="316"/>
+              <line x1="1000" y1="300" x2="1000" y2="324"/>
+              <line x1="1010" y1="300" x2="1010" y2="316"/><line x1="1020" y1="300" x2="1020" y2="316"/><line x1="1030" y1="300" x2="1030" y2="316"/><line x1="1040" y1="300" x2="1040" y2="316"/>
+              <!-- cm7 x=1050 -->
+              <line x1="1050" y1="300" x2="1050" y2="334" stroke-width="3"/>
+              <line x1="1060" y1="300" x2="1060" y2="316"/><line x1="1070" y1="300" x2="1070" y2="316"/><line x1="1080" y1="300" x2="1080" y2="316"/><line x1="1090" y1="300" x2="1090" y2="316"/>
+              <line x1="1100" y1="300" x2="1100" y2="324"/>
+              <line x1="1110" y1="300" x2="1110" y2="316"/><line x1="1120" y1="300" x2="1120" y2="316"/><line x1="1130" y1="300" x2="1130" y2="316"/><line x1="1140" y1="300" x2="1140" y2="316"/>
+              <!-- cm8 x=1150 -->
+              <line x1="1150" y1="300" x2="1150" y2="334" stroke-width="3"/>
+              <line x1="1160" y1="300" x2="1160" y2="316"/><line x1="1170" y1="300" x2="1170" y2="316"/><line x1="1180" y1="300" x2="1180" y2="316"/><line x1="1190" y1="300" x2="1190" y2="316"/>
+              <line x1="1200" y1="300" x2="1200" y2="324"/>
+              <line x1="1210" y1="300" x2="1210" y2="316"/><line x1="1220" y1="300" x2="1220" y2="316"/><line x1="1230" y1="300" x2="1230" y2="316"/><line x1="1240" y1="300" x2="1240" y2="316"/>
+            </g>
+            <g class="num-vernier-caliper" text-anchor="middle">
+              <text x="350" y="268">0</text><text x="450" y="268">1</text><text x="550" y="268">2</text>
+              <text x="650" y="268">3</text><text x="750" y="268">4</text><text x="850" y="268">5</text>
+              <text x="950" y="268">6</text><text x="1050" y="268">7</text><text x="1150" y="268">8</text>
+            </g>
+            <text class="num-vernier-caliper" x="1302" y="326" text-anchor="middle">cm</text>
+            <!-- fixed jaw (measuring face at x=350) -->
+            <polygon class="main-vernier-caliper" points="310,390 355,390 355,465 350,465 350,700 320,700 312,545"/>
+            <!-- cylinder between faces: centre (468,600) r=110 -> spans x 358..578 approx; faces at 350 and 586: use r=118 centre (468,600): 350..586 -->
+            <circle cx="468" cy="600" r="118" fill="white" stroke="black" stroke-width="3"/>
+            <circle cx="468" cy="600" r="30" fill="none" stroke="black" stroke-width="2"/>
+            <!-- slider frame -->
+            <rect x="520" y="282" width="420" height="26" fill="white" stroke="black" stroke-width="3"/>
+            <rect x="520" y="282" width="26" height="200" fill="white" stroke="black" stroke-width="3"/>
+            <rect x="914" y="282" width="26" height="200" fill="white" stroke="black" stroke-width="3"/>
+            <rect x="520" y="438" width="420" height="44" fill="white" stroke="black" stroke-width="3"/>
+            <!-- vernier scale: zero at x=586, 10 div = 90px, each 9px; marks hang from y=438 upward into strip -->
+            <g stroke="black" stroke-width="2">
+              <line x1="586" y1="438" x2="586" y2="412" stroke-width="3"/>
+              <line x1="595" y1="438" x2="595" y2="420"/><line x1="604" y1="438" x2="604" y2="420"/>
+              <line x1="613" y1="438" x2="613" y2="420"/><line x1="622" y1="438" x2="622" y2="420"/>
+              <line x1="631" y1="438" x2="631" y2="414"/>
+              <line x1="640" y1="438" x2="640" y2="410" stroke-width="3.5"/>
+              <line x1="649" y1="438" x2="649" y2="420"/><line x1="658" y1="438" x2="658" y2="420"/>
+              <line x1="667" y1="438" x2="667" y2="420"/>
+              <line x1="676" y1="438" x2="676" y2="412" stroke-width="3"/>
+            </g>
+            <g class="vn-vernier-caliper" text-anchor="middle">
+              <text x="586" y="472">0</text><text x="631" y="472">5</text><text x="676" y="472">10</text>
+            </g>
+            <!-- coincidence highlight -->
+            <rect x="624" y="296" width="32" height="148" fill="none" stroke="black" stroke-width="1.6" stroke-dasharray="6 5"/>
+            <!-- movable jaw (measuring face at x=586) -->
+            <polygon class="main-vernier-caliper" points="560,482 604,482 604,575 594,702 586,702 586,482"/>
+            <!-- locking screw -->
+            <rect x="872" y="252" width="24" height="30" fill="white" stroke="black" stroke-width="2.5"/>
+            <rect x="860" y="222" width="48" height="30" fill="white" stroke="black" stroke-width="2.5"/>
+            <line x1="872" y1="222" x2="872" y2="252" stroke="black" stroke-width="1.6"/>
+            <line x1="884" y1="222" x2="884" y2="252" stroke="black" stroke-width="1.6"/>
+            <line x1="896" y1="222" x2="896" y2="252" stroke="black" stroke-width="1.6"/>
+            <!-- labels -->
+            <text class="lb-vernier-caliper" x="60" y="445">Fixed jaw</text>
+            <line class="lead-vernier-caliper" x1="225" y1="438" x2="318" y2="530"/>
+            <text class="lb-vernier-caliper" x="60" y="720">Object</text>
+            <text class="lb-vernier-caliper" x="60" y="758">(cylinder)</text>
+            <line class="lead-vernier-caliper" x1="235" y1="712" x2="368" y2="645"/>
+            <text class="lb-vernier-caliper" x="712" y="800">Movable jaw</text>
+            <line class="lead-vernier-caliper" x1="700" y1="772" x2="598" y2="672"/>
+            <text class="lb-vernier-caliper" x="1330" y="180" text-anchor="middle">Main scale</text>
+            <line class="lead-vernier-caliper" x1="1305" y1="192" x2="1160" y2="296"/>
+            <text class="lb-vernier-caliper" x="1010" y="180">Locking screw</text>
+            <line class="lead-vernier-caliper" x1="1005" y1="192" x2="898" y2="228"/>
+            <text class="lb-vernier-caliper" x="1000" y="540">Vernier scale</text>
+            <line class="lead-vernier-caliper" x1="995" y1="522" x2="700" y2="462"/>
+            <text class="sm-vernier-caliper" x="330" y="168">6th vernier division</text>
+            <text class="sm-vernier-caliper" x="330" y="196">coincides with a main-scale mark</text>
+            <line class="lead-vernier-caliper" x1="560" y1="210" x2="636" y2="318"/>
+            </svg>
+          </div>
+          <p class="diagram-key">Reading = 2.3 cm + 6 × 0.01 cm = 2.36 cm</p>
+          <p class="diagram-caption">Vernier caliper chhoti lambai 0.01 cm tak naapta hai — board mein is ki reading wala sawal lazmi aata hai.</p>
+          <div class="diagram-actions">
+            <button class="diagram-replay" type="button">&#8635; Phir se dekho</button>
+            <a class="diagram-open" href="assets/diagrams/vernier-caliper.svg" target="_blank" rel="noopener noreferrer">Bari tasveer dekho &nearr;</a>
+          </div>
+        </article>
+        <!-- DIAGRAM — Screw Gauge (Micrometer): to add a new diagram, copy this whole <article> block,
+             paste it below, and change the tag / title / key / caption plus the
+             inline SVG (exported from assets/diagrams/<slug>.svg, classes and
+             marker ids namespaced with the new slug). The draw animation + replay
+             button work automatically for any .diagram-card in this grid. -->
+        <article class="diagram-card" data-diagram="screw-gauge">
+          <span class="diagram-tag">DIAGRAM 2 · CLASS 9 · CH 1 — PHYSICAL QUANTITIES</span>
+          <h3>Screw Gauge (Micrometer)</h3>
+          <div class="diagram-stage">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="65 235 1499 608" class="diagram-svg" role="img">
+            <style>
+              .t-screw-gauge  { font-family:"DejaVu Sans",sans-serif; font-size:40px; font-weight:bold; fill:black; }
+              .lb-screw-gauge { font-family:"DejaVu Sans",sans-serif; font-size:30px; fill:black; }
+              .num-screw-gauge{ font-family:"DejaVu Sans",sans-serif; font-size:24px; fill:black; }
+              .tn-screw-gauge { font-family:"DejaVu Sans",sans-serif; font-size:22px; fill:black; }
+              .rd-screw-gauge { font-family:"DejaVu Sans",sans-serif; font-size:34px; font-weight:bold; fill:black; }
+              .cap-screw-gauge{ font-family:"DejaVu Sans",sans-serif; font-size:29px; font-style:italic; fill:black; }
+              .lead-screw-gauge{ stroke:black; stroke-width:1.8; }
+              .main-screw-gauge{ stroke:black; stroke-width:3; fill:white; }
+            </style>
+            <!-- frame: C shape -->
+            <path d="M545,430 L365,430 Q272,430 272,545 Q272,700 432,700 L615,700 Q700,700 705,455" fill="none" stroke="black" stroke-width="24" stroke-linejoin="round"/>
+            <!-- anvil -->
+            <rect class="main-screw-gauge" x="520" y="404" width="60" height="52"/>
+            <!-- object: wire/ball between anvil face (580) and spindle face (653) -->
+            <circle cx="617" cy="430" r="36" fill="white" stroke="black" stroke-width="3"/>
+            <!-- spindle -->
+            <rect class="main-screw-gauge" x="653" y="410" width="117" height="40"/>
+            <!-- sleeve -->
+            <rect class="main-screw-gauge" x="760" y="392" width="330" height="76"/>
+            <!-- datum (reference) line -->
+            <line x1="775" y1="430" x2="925" y2="430" stroke="black" stroke-width="2"/>
+            <!-- main scale marks above datum: mm 0..5 at x=800+22k -->
+            <g stroke="black" stroke-width="2">
+              <line x1="800" y1="430" x2="800" y2="402"/><line x1="822" y1="430" x2="822" y2="402"/>
+              <line x1="844" y1="430" x2="844" y2="402"/><line x1="866" y1="430" x2="866" y2="402"/>
+              <line x1="888" y1="430" x2="888" y2="402"/><line x1="910" y1="430" x2="910" y2="402"/>
+              <!-- half-mm marks below datum -->
+              <line x1="811" y1="430" x2="811" y2="456"/><line x1="833" y1="430" x2="833" y2="456"/>
+              <line x1="855" y1="430" x2="855" y2="456"/><line x1="877" y1="430" x2="877" y2="456"/>
+              <line x1="899" y1="430" x2="899" y2="456"/><line x1="921" y1="430" x2="921" y2="456" stroke-width="3"/>
+            </g>
+            <g class="num-screw-gauge" text-anchor="middle">
+              <text x="800" y="382">0</text><text x="822" y="382">1</text><text x="844" y="382">2</text>
+              <text x="866" y="382">3</text><text x="888" y="382">4</text><text x="910" y="382">5</text>
+            </g>
+            <!-- thimble: edge at x=930 -->
+            <polygon class="main-screw-gauge" points="930,382 1250,382 1290,430 1250,478 930,478"/>
+            <!-- thimble stripes -->
+            <g stroke="black" stroke-width="1.4">
+              <line x1="958" y1="390" x2="958" y2="470"/><line x1="972" y1="390" x2="972" y2="470"/>
+              <line x1="986" y1="390" x2="986" y2="470"/><line x1="1000" y1="390" x2="1000" y2="470"/>
+              <line x1="1014" y1="390" x2="1014" y2="470"/><line x1="1028" y1="390" x2="1028" y2="470"/>
+              <line x1="1042" y1="390" x2="1042" y2="470"/><line x1="1056" y1="390" x2="1056" y2="470"/>
+              <line x1="1070" y1="390" x2="1070" y2="470"/><line x1="1084" y1="390" x2="1084" y2="470"/>
+              <line x1="1098" y1="390" x2="1098" y2="470"/><line x1="1112" y1="390" x2="1112" y2="470"/>
+              <line x1="1126" y1="390" x2="1126" y2="470"/><line x1="1140" y1="390" x2="1140" y2="470"/>
+              <line x1="1154" y1="390" x2="1154" y2="470"/><line x1="1168" y1="390" x2="1168" y2="470"/>
+              <line x1="1182" y1="390" x2="1182" y2="470"/><line x1="1196" y1="390" x2="1196" y2="470"/>
+              <line x1="1210" y1="390" x2="1210" y2="470"/><line x1="1224" y1="390" x2="1224" y2="470"/>
+              <line x1="1238" y1="390" x2="1238" y2="470"/>
+            </g>
+            <!-- aligned division (28) at thimble edge, on datum line -->
+            <line x1="937" y1="386" x2="937" y2="474" stroke="black" stroke-width="4.5"/>
+            <line x1="925" y1="430" x2="985" y2="430" stroke="black" stroke-width="2.5"/>
+            <g class="tn-screw-gauge" text-anchor="middle">
+              <text x="937" y="516" font-weight="bold" font-size="26">28</text>
+              <text x="1007" y="516">30</text><text x="1077" y="516">35</text>
+              <text x="1147" y="516">40</text><text x="1217" y="516">45</text>
+            </g>
+            <!-- ratchet -->
+            <rect class="main-screw-gauge" x="1290" y="404" width="62" height="52"/>
+            <g stroke="black" stroke-width="1.6">
+              <line x1="1302" y1="456" x2="1318" y2="404"/><line x1="1318" y1="456" x2="1334" y2="404"/>
+              <line x1="1334" y1="456" x2="1350" y2="404"/>
+            </g>
+            <rect class="main-screw-gauge" x="1352" y="414" width="18" height="32"/>
+            <!-- labels -->
+            <text class="lb-screw-gauge" x="90" y="290">Frame</text>
+            <line class="lead-screw-gauge" x1="200" y1="298" x2="282" y2="455"/>
+            <text class="lb-screw-gauge" x="395" y="290">Anvil</text>
+            <line class="lead-screw-gauge" x1="490" y1="298" x2="540" y2="398"/>
+            <text class="lb-screw-gauge" x="640" y="290">Spindle</text>
+            <line class="lead-screw-gauge" x1="720" y1="298" x2="715" y2="404"/>
+            <text class="lb-screw-gauge" x="555" y="580" text-anchor="middle">Object (wire)</text>
+            <line class="lead-screw-gauge" x1="590" y1="562" x2="605" y2="472"/>
+            <text class="lb-screw-gauge" x="855" y="605" text-anchor="middle">Sleeve (main scale)</text>
+            <line class="lead-screw-gauge" x1="815" y1="578" x2="842" y2="472"/>
+            <text class="lb-screw-gauge" x="1215" y="600" text-anchor="middle">Thimble (circular scale)</text>
+            <line class="lead-screw-gauge" x1="1165" y1="582" x2="1165" y2="482"/>
+            <text class="lb-screw-gauge" x="1440" y="672" text-anchor="middle">Ratchet stop</text>
+            <line class="lead-screw-gauge" x1="1408" y1="654" x2="1332" y2="460"/>
+            <text class="lb-screw-gauge" x="330" y="810">Reference (datum) line</text>
+            <line class="lead-screw-gauge" x1="520" y1="795" x2="782" y2="442"/>
+            </svg>
+          </div>
+          <p class="diagram-key">Reading = 5.5 mm + 28 × 0.01 mm = 5.78 mm</p>
+          <p class="diagram-caption">Screw gauge baal jitni motai 0.01 mm tak naapta hai — is ki reading ka sawal har saal repeat hota hai.</p>
+          <div class="diagram-actions">
+            <button class="diagram-replay" type="button">&#8635; Phir se dekho</button>
+            <a class="diagram-open" href="assets/diagrams/screw-gauge.svg" target="_blank" rel="noopener noreferrer">Bari tasveer dekho &nearr;</a>
+          </div>
+        </article>
+        <!-- DIAGRAM — Convex Lens — Ray Diagram: to add a new diagram, copy this whole <article> block,
+             paste it below, and change the tag / title / key / caption plus the
+             inline SVG (exported from assets/diagrams/<slug>.svg, classes and
+             marker ids namespaced with the new slug). The draw animation + replay
+             button work automatically for any .diagram-card in this grid. -->
+        <article class="diagram-card" data-diagram="convex-lens-ray">
+          <span class="diagram-tag">DIAGRAM 3 · CLASS 10 · CH 12 — GEOMETRICAL OPTICS</span>
+          <h3>Convex Lens — Ray Diagram</h3>
+          <div class="diagram-stage">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="85 67 1530 672" class="diagram-svg" role="img">
+            <defs>
+              <marker id="arr-convex-lens-ray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                <path d="M0,0 L10,5 L0,10 z" fill="black"/>
+              </marker>
+            </defs>
+            <style>
+              .t-convex-lens-ray  { font-family:"DejaVu Sans",sans-serif; font-size:40px; font-weight:bold; fill:black; }
+              .lb-convex-lens-ray { font-family:"DejaVu Sans",sans-serif; font-size:30px; fill:black; }
+              .pt-convex-lens-ray { font-family:"DejaVu Sans",sans-serif; font-size:28px; font-weight:bold; fill:black; }
+              .rd-convex-lens-ray { font-family:"DejaVu Sans",sans-serif; font-size:32px; font-weight:bold; fill:black; }
+              .cap-convex-lens-ray{ font-family:"DejaVu Sans",sans-serif; font-size:29px; font-style:italic; fill:black; }
+              .lead-convex-lens-ray{ stroke:black; stroke-width:1.8; }
+              .ray-convex-lens-ray{ stroke:black; stroke-width:2.5; fill:none; }
+            </style>
+            <!-- principal axis -->
+            <line x1="110" y1="430" x2="1590" y2="430" stroke="black" stroke-width="1.8" stroke-dasharray="14 9"/>
+            <!-- rays (drawn first, lens on top) -->
+            <!-- R1: parallel then through far F -->
+            <line class="ray-convex-lens-ray" x1="550" y1="340" x2="850" y2="340" marker-end="url(#arr-convex-lens-ray)"/>
+            <line class="ray-convex-lens-ray" x1="850" y1="340" x2="1050" y2="490" marker-end="url(#arr-convex-lens-ray)"/>
+            <line class="ray-convex-lens-ray" x1="1050" y1="490" x2="1092" y2="522"/>
+            <!-- R2: through near F then parallel -->
+            <line class="ray-convex-lens-ray" x1="550" y1="340" x2="850" y2="490" marker-end="url(#arr-convex-lens-ray)"/>
+            <line class="ray-convex-lens-ray" x1="850" y1="490" x2="1050" y2="490" marker-end="url(#arr-convex-lens-ray)"/>
+            <line class="ray-convex-lens-ray" x1="1050" y1="490" x2="1108" y2="490"/>
+            <!-- R3: through optical centre, straight -->
+            <line class="ray-convex-lens-ray" x1="550" y1="340" x2="1050" y2="490" marker-end="url(#arr-convex-lens-ray)"/>
+            <line class="ray-convex-lens-ray" x1="1050" y1="490" x2="1112" y2="509"/>
+            <!-- lens -->
+            <path d="M850,170 Q935,430 850,690 Q765,430 850,170 Z" fill="white" stroke="black" stroke-width="3"/>
+            <line x1="850" y1="170" x2="850" y2="690" stroke="black" stroke-width="1.4"/>
+            <polygon points="850,146 837,176 863,176" fill="black"/>
+            <polygon points="850,714 837,684 863,684" fill="black"/>
+            <!-- focal points -->
+            <g fill="black">
+              <circle cx="610" cy="430" r="5.5"/><circle cx="730" cy="430" r="5.5"/>
+              <circle cx="970" cy="430" r="5.5"/><circle cx="1090" cy="430" r="5.5"/>
+            </g>
+            <g class="pt-convex-lens-ray" text-anchor="middle">
+              <text x="610" y="500">2F</text><text x="730" y="500">F</text>
+              <text x="850" y="500">O</text>
+              <text x="970" y="548">F</text><text x="1090" y="578">2F</text>
+            </g>
+            <!-- object arrow (up) at x=550, beyond 2F (610) -->
+            <line x1="550" y1="430" x2="550" y2="340" stroke="black" stroke-width="4.5"/>
+            <polygon points="550,320 539,348 561,348" fill="black"/>
+            <!-- image arrow (down) at x=1050, between F(970) and 2F(1090) -->
+            <line x1="1050" y1="430" x2="1050" y2="490" stroke="black" stroke-width="4.5"/>
+            <polygon points="1050,510 1039,482 1061,482" fill="black"/>
+            <!-- labels -->
+            <text class="lb-convex-lens-ray" x="550" y="300" text-anchor="middle">Object</text>
+            <text class="lb-convex-lens-ray" x="850" y="122" text-anchor="middle">Convex lens</text>
+            <line class="lead-convex-lens-ray" x1="850" y1="132" x2="850" y2="162"/>
+            <text class="lb-convex-lens-ray" x="1400" y="482" text-anchor="middle">Principal axis</text>
+            <text class="lb-convex-lens-ray" x="1180" y="600">Image</text>
+            <text class="lb-convex-lens-ray" x="1180" y="638" font-size="26">(real, inverted, diminished)</text>
+            <line class="lead-convex-lens-ray" x1="1172" y1="588" x2="1065" y2="505"/>
+            </svg>
+          </div>
+          <p class="diagram-key">Object beyond 2F &rarr; image between F and 2F: real, inverted, diminished</p>
+          <p class="diagram-caption">Convex lens ka ray diagram board ka sab se zyada repeat honay wala diagram hai — teenon rays lazmi seekho.</p>
+          <div class="diagram-actions">
+            <button class="diagram-replay" type="button">&#8635; Phir se dekho</button>
+            <a class="diagram-open" href="assets/diagrams/convex-lens-ray.svg" target="_blank" rel="noopener noreferrer">Bari tasveer dekho &nearr;</a>
+          </div>
+        </article>
+        <!-- DIAGRAM — Series Circuit — Ammeter & Voltmeter: to add a new diagram, copy this whole <article> block,
+             paste it below, and change the tag / title / key / caption plus the
+             inline SVG (exported from assets/diagrams/<slug>.svg, classes and
+             marker ids namespaced with the new slug). The draw animation + replay
+             button work automatically for any .diagram-card in this grid. -->
+        <article class="diagram-card" data-diagram="electric-circuit">
+          <span class="diagram-tag">DIAGRAM 4 · CLASS 10 · CH 14 — CURRENT ELECTRICITY</span>
+          <h3>Series Circuit — Ammeter & Voltmeter</h3>
+          <div class="diagram-stage">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="149 73 1396 752" class="diagram-svg" role="img">
+            <style>
+              .t-electric-circuit  { font-family:"DejaVu Sans",sans-serif; font-size:40px; font-weight:bold; fill:black; }
+              .lb-electric-circuit { font-family:"DejaVu Sans",sans-serif; font-size:30px; fill:black; }
+              .sym-electric-circuit{ font-family:"DejaVu Sans",sans-serif; font-size:40px; font-weight:bold; fill:black; }
+              .cap-electric-circuit{ font-family:"DejaVu Sans",sans-serif; font-size:29px; font-style:italic; fill:black; }
+              .lead-electric-circuit{ stroke:black; stroke-width:1.8; }
+              .wire-electric-circuit{ stroke:black; stroke-width:3; fill:none; }
+            </style>
+            <!-- voltmeter branch (across resistor) -->
+            <path class="wire-electric-circuit" d="M700,280 L700,150 L836,150"/>
+            <path class="wire-electric-circuit" d="M924,150 L1060,150 L1060,280"/>
+            <circle cx="880" cy="150" r="44" fill="white" stroke="black" stroke-width="3"/>
+            <text class="sym-electric-circuit" x="880" y="165" text-anchor="middle">V</text>
+            <circle cx="700" cy="280" r="6.5" fill="black"/>
+            <circle cx="1060" cy="280" r="6.5" fill="black"/>
+            <!-- main loop wires -->
+            <path class="wire-electric-circuit" d="M420,280 L740,280"/>
+            <!-- resistor zigzag 740..1020 -->
+            <path class="wire-electric-circuit" d="M740,280 L760,250 L800,310 L840,250 L880,310 L920,250 L960,310 L1000,250 L1020,280"/>
+            <path class="wire-electric-circuit" d="M1020,280 L1300,280 L1300,436"/>
+            <!-- ammeter -->
+            <circle cx="1300" cy="480" r="44" fill="white" stroke="black" stroke-width="3"/>
+            <text class="sym-electric-circuit" x="1300" y="495" text-anchor="middle">A</text>
+            <path class="wire-electric-circuit" d="M1300,524 L1300,720 L880,720"/>
+            <!-- switch (open) -->
+            <circle cx="880" cy="720" r="5.5" fill="black"/>
+            <line x1="800" y1="720" x2="874" y2="676" stroke="black" stroke-width="3.5"/>
+            <circle cx="800" cy="720" r="6.5" fill="black"/>
+            <path class="wire-electric-circuit" d="M800,720 L420,720 L420,540"/>
+            <!-- battery: two cells on left side. long plate = +, short thick = - -->
+            <line x1="390" y1="512" x2="450" y2="512" stroke="black" stroke-width="3"/>
+            <line x1="404" y1="534" x2="436" y2="534" stroke="black" stroke-width="9"/>
+            <line x1="390" y1="456" x2="450" y2="456" stroke="black" stroke-width="3"/>
+            <line x1="404" y1="478" x2="436" y2="478" stroke="black" stroke-width="9"/>
+            <path class="wire-electric-circuit" d="M420,456 L420,280"/>
+            <text class="lb-electric-circuit" x="466" y="466">+</text>
+            <text class="lb-electric-circuit" x="466" y="548">&#8722;</text>
+            <!-- current direction arrows -->
+            <polygon points="614,280 592,270 592,290" fill="black"/>
+            <polygon points="420,346 410,368 430,368" fill="black"/>
+            <polygon points="1300,634 1290,612 1310,612" fill="black"/>
+            <polygon points="1086,720 1108,710 1108,730" fill="black"/>
+            <text class="lb-electric-circuit" x="600" y="248" text-anchor="middle" font-size="26">Current</text>
+            <!-- labels -->
+            <text class="lb-electric-circuit" x="1255" y="128" text-anchor="middle">Voltmeter</text>
+            <text class="lb-electric-circuit" x="1255" y="164" text-anchor="middle" font-size="26">(across the resistor)</text>
+            <line class="lead-electric-circuit" x1="1150" y1="142" x2="928" y2="148"/>
+            <text class="lb-electric-circuit" x="880" y="222" text-anchor="middle">Resistor</text>
+            <text class="lb-electric-circuit" x="1362" y="468">Ammeter</text>
+            <text class="lb-electric-circuit" x="1362" y="504" font-size="26">(in series)</text>
+            <text class="lb-electric-circuit" x="238" y="482" text-anchor="middle">Battery</text>
+            <text class="lb-electric-circuit" x="238" y="518" text-anchor="middle" font-size="26">(2 cells)</text>
+            <line class="lead-electric-circuit" x1="330" y1="490" x2="398" y2="492"/>
+            <text class="lb-electric-circuit" x="838" y="792" text-anchor="middle">Switch (open)</text>
+            <line class="lead-electric-circuit" x1="838" y1="776" x2="838" y2="730"/>
+            </svg>
+          </div>
+          <p class="diagram-caption">Ammeter hamesha series mein lagta hai, voltmeter resistor ke parallel (across) lagta hai — yehi farq board mein lazmi poochha jata hai.</p>
+          <div class="diagram-actions">
+            <button class="diagram-replay" type="button">&#8635; Phir se dekho</button>
+            <a class="diagram-open" href="assets/diagrams/electric-circuit.svg" target="_blank" rel="noopener noreferrer">Bari tasveer dekho &nearr;</a>
+          </div>
+        </article>
+        <!-- DIAGRAM — Magnetic Field Lines — Bar Magnet: to add a new diagram, copy this whole <article> block,
+             paste it below, and change the tag / title / key / caption plus the
+             inline SVG (exported from assets/diagrams/<slug>.svg, classes and
+             marker ids namespaced with the new slug). The draw animation + replay
+             button work automatically for any .diagram-card in this grid. -->
+        <article class="diagram-card" data-diagram="bar-magnet-field">
+          <span class="diagram-tag">DIAGRAM 5 · CLASS 10 · CH 15 — ELECTROMAGNETISM</span>
+          <h3>Magnetic Field Lines — Bar Magnet</h3>
+          <div class="diagram-stage">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="148 75 1208 784" class="diagram-svg" role="img">
+            <defs>
+              <marker id="arr-bar-magnet-field" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                <path d="M0,0 L10,5 L0,10 z" fill="black"/>
+              </marker>
+            </defs>
+            <style>
+              .t-bar-magnet-field  { font-family:"DejaVu Sans",sans-serif; font-size:40px; font-weight:bold; fill:black; }
+              .lb-bar-magnet-field { font-family:"DejaVu Sans",sans-serif; font-size:30px; fill:black; }
+              .pole-bar-magnet-field{ font-family:"DejaVu Sans",sans-serif; font-size:46px; font-weight:bold; fill:black; }
+              .cap-bar-magnet-field{ font-family:"DejaVu Sans",sans-serif; font-size:29px; font-style:italic; fill:black; }
+              .lead-bar-magnet-field{ stroke:black; stroke-width:1.8; }
+              .fl-bar-magnet-field { stroke:black; stroke-width:2.5; fill:none; }
+            </style>
+            <!-- field lines: top loops N -> S -->
+            <path class="fl-bar-magnet-field" d="M715,408 C745,345 955,345 985,408" marker-end="url(#arr-bar-magnet-field)"/>
+            <path class="fl-bar-magnet-field" d="M700,408 C720,300 980,300 1000,408" marker-end="url(#arr-bar-magnet-field)"/>
+            <path class="fl-bar-magnet-field" d="M690,408 C680,215 1020,215 1010,408" marker-end="url(#arr-bar-magnet-field)"/>
+            <!-- field lines: bottom loops N -> S -->
+            <path class="fl-bar-magnet-field" d="M715,492 C745,555 955,555 985,492" marker-end="url(#arr-bar-magnet-field)"/>
+            <path class="fl-bar-magnet-field" d="M700,492 C720,600 980,600 1000,492" marker-end="url(#arr-bar-magnet-field)"/>
+            <path class="fl-bar-magnet-field" d="M690,492 C680,685 1020,685 1010,492" marker-end="url(#arr-bar-magnet-field)"/>
+            <!-- left side lines: leaving N -->
+            <path class="fl-bar-magnet-field" d="M598,425 C520,400 500,340 562,298" marker-end="url(#arr-bar-magnet-field)"/>
+            <path class="fl-bar-magnet-field" d="M598,475 C520,500 500,560 562,602" marker-end="url(#arr-bar-magnet-field)"/>
+            <!-- right side lines: entering S -->
+            <path class="fl-bar-magnet-field" d="M1138,298 C1200,340 1180,400 1102,425" marker-end="url(#arr-bar-magnet-field)"/>
+            <path class="fl-bar-magnet-field" d="M1138,602 C1200,560 1180,500 1102,475" marker-end="url(#arr-bar-magnet-field)"/>
+            <!-- magnet body -->
+            <rect x="600" y="410" width="500" height="80" fill="white" stroke="black" stroke-width="3.5"/>
+            <line x1="850" y1="410" x2="850" y2="490" stroke="black" stroke-width="3"/>
+            <text class="pole-bar-magnet-field" x="725" y="470" text-anchor="middle" style="paint-order:stroke;stroke:white;stroke-width:7">N</text>
+            <text class="pole-bar-magnet-field" x="975" y="470" text-anchor="middle" style="paint-order:stroke;stroke:white;stroke-width:7">S</text>
+            <!-- inside the magnet: S -> N (dashed), drawn over the body -->
+            <path d="M1085,450 L618,450" stroke="black" stroke-width="2" stroke-dasharray="10 8" fill="none" marker-end="url(#arr-bar-magnet-field)"/>
+            <!-- neutral points (on perpendicular bisector, with Earth's field) -->
+            <g stroke="black" stroke-width="3">
+              <line x1="838" y1="108" x2="862" y2="132"/><line x1="862" y1="108" x2="838" y2="132"/>
+              <line x1="838" y1="768" x2="862" y2="792"/><line x1="862" y1="768" x2="838" y2="792"/>
+            </g>
+            <text class="lb-bar-magnet-field" x="882" y="130">Neutral point</text>
+            <text class="lb-bar-magnet-field" x="882" y="790">Neutral point</text>
+            <text class="lb-bar-magnet-field" x="882" y="826" font-size="24">(field = zero, with Earth's field)</text>
+            <!-- labels -->
+            <text class="lb-bar-magnet-field" x="215" y="185">Magnetic field lines</text>
+            <line class="lead-bar-magnet-field" x1="480" y1="196" x2="768" y2="250"/>
+            <text class="lb-bar-magnet-field" x="255" y="458" text-anchor="middle">Bar magnet</text>
+            <line class="lead-bar-magnet-field" x1="378" y1="455" x2="596" y2="450"/>
+            </svg>
+          </div>
+          <p class="diagram-caption">Field lines N se nikal kar S mein jati hain aur kabhi ek dusre ko kaat'ti nahi — direction hamesha N se S ki taraf.</p>
+          <div class="diagram-actions">
+            <button class="diagram-replay" type="button">&#8635; Phir se dekho</button>
+            <a class="diagram-open" href="assets/diagrams/bar-magnet-field.svg" target="_blank" rel="noopener noreferrer">Bari tasveer dekho &nearr;</a>
+          </div>
+        </article>
+        <!-- DIAGRAM — Principle of Moments — Balanced Seesaw: to add a new diagram, copy this whole <article> block,
+             paste it below, and change the tag / title / key / caption plus the
+             inline SVG (exported from assets/diagrams/<slug>.svg, classes and
+             marker ids namespaced with the new slug). The draw animation + replay
+             button work automatically for any .diagram-card in this grid. -->
+        <article class="diagram-card" data-diagram="moments-seesaw">
+          <span class="diagram-tag">DIAGRAM 6 · CLASS 9 · CH 4 — TURNING EFFECT</span>
+          <h3>Principle of Moments — Balanced Seesaw</h3>
+          <div class="diagram-stage">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="35 237 1630 550" class="diagram-svg" role="img">
+            <defs>
+              <marker id="arr-moments-seesaw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                <path d="M0,0 L10,5 L0,10 z" fill="black"/>
+              </marker>
+              <marker id="arrS-moments-seesaw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+                <path d="M0,0 L10,5 L0,10 z" fill="black"/>
+              </marker>
+            </defs>
+            <style>
+              .t-moments-seesaw  { font-family:"DejaVu Sans",sans-serif; font-size:40px; font-weight:bold; fill:black; }
+              .lb-moments-seesaw { font-family:"DejaVu Sans",sans-serif; font-size:30px; fill:black; }
+              .wt-moments-seesaw { font-family:"DejaVu Sans",sans-serif; font-size:32px; font-weight:bold; fill:black; }
+              .rd-moments-seesaw { font-family:"DejaVu Sans",sans-serif; font-size:32px; font-weight:bold; fill:black; }
+              .cap-moments-seesaw{ font-family:"DejaVu Sans",sans-serif; font-size:29px; font-style:italic; fill:black; }
+              .lead-moments-seesaw{ stroke:black; stroke-width:1.8; }
+              .main-moments-seesaw{ stroke:black; stroke-width:3; fill:white; }
+            </style>
+            <!-- moment arcs -->
+            <path d="M345,395 Q225,500 345,655" fill="none" stroke="black" stroke-width="3" marker-end="url(#arr-moments-seesaw)"/>
+            <path d="M1355,395 Q1475,500 1355,655" fill="none" stroke="black" stroke-width="3" marker-end="url(#arr-moments-seesaw)"/>
+            <text class="lb-moments-seesaw" x="60" y="292">Anticlockwise moment</text>
+            <text class="lb-moments-seesaw" x="60" y="332">= 20 N &#215; 2 m = 40 N m</text>
+            <text class="lb-moments-seesaw" x="1640" y="292" text-anchor="end">Clockwise moment</text>
+            <text class="lb-moments-seesaw" x="1640" y="332" text-anchor="end">= 40 N &#215; 1 m = 40 N m</text>
+            <!-- beam -->
+            <rect class="main-moments-seesaw" x="240" y="545" width="1220" height="23"/>
+            <line x1="850" y1="530" x2="850" y2="545" stroke="black" stroke-width="3"/>
+            <!-- weights -->
+            <rect class="main-moments-seesaw" x="350" y="445" width="120" height="100"/>
+            <text class="wt-moments-seesaw" x="410" y="508" text-anchor="middle">20 N</text>
+            <line x1="508" y1="462" x2="508" y2="528" stroke="black" stroke-width="3" marker-end="url(#arrS-moments-seesaw)"/>
+            <rect class="main-moments-seesaw" x="1010" y="445" width="120" height="100"/>
+            <text class="wt-moments-seesaw" x="1070" y="508" text-anchor="middle">40 N</text>
+            <line x1="972" y1="462" x2="972" y2="528" stroke="black" stroke-width="3" marker-end="url(#arrS-moments-seesaw)"/>
+            <!-- fulcrum -->
+            <polygon class="main-moments-seesaw" points="850,568 795,700 905,700"/>
+            <line x1="690" y1="700" x2="1010" y2="700" stroke="black" stroke-width="3"/>
+            <g stroke="black" stroke-width="2">
+              <line x1="715" y1="700" x2="700" y2="716"/><line x1="755" y1="700" x2="740" y2="716"/>
+              <line x1="795" y1="700" x2="780" y2="716"/><line x1="835" y1="700" x2="820" y2="716"/>
+              <line x1="875" y1="700" x2="860" y2="716"/><line x1="915" y1="700" x2="900" y2="716"/>
+              <line x1="955" y1="700" x2="940" y2="716"/><line x1="990" y1="700" x2="975" y2="716"/>
+            </g>
+            <text class="lb-moments-seesaw" x="1090" y="668">Fulcrum (pivot)</text>
+            <line class="lead-moments-seesaw" x1="1082" y1="660" x2="902" y2="642"/>
+            <!-- distance arrows -->
+            <line x1="410" y1="762" x2="850" y2="762" stroke="black" stroke-width="2" marker-start="url(#arrS-moments-seesaw)" marker-end="url(#arrS-moments-seesaw)"/>
+            <line x1="850" y1="762" x2="1070" y2="762" stroke="black" stroke-width="2" marker-start="url(#arrS-moments-seesaw)" marker-end="url(#arrS-moments-seesaw)"/>
+            <text class="lb-moments-seesaw" x="630" y="748" text-anchor="middle">2 m</text>
+            <text class="lb-moments-seesaw" x="960" y="748" text-anchor="middle">1 m</text>
+            </svg>
+          </div>
+          <p class="diagram-key">Clockwise moment = Anticlockwise moment &rarr; the seesaw is balanced</p>
+          <p class="diagram-caption">Tawazun ke liye dono moments barabar honay chahiye — yahi principle of moments hai, Physics Chapter 4 ka dil.</p>
+          <div class="diagram-actions">
+            <button class="diagram-replay" type="button">&#8635; Phir se dekho</button>
+            <a class="diagram-open" href="assets/diagrams/moments-seesaw.svg" target="_blank" rel="noopener noreferrer">Bari tasveer dekho &nearr;</a>
+          </div>
+        </article>
+      </div>
+      <p class="pp-note">Neeche Class 9 aur Class 10 Physics ke 6 sab se repeat honay wale diagrams hain — Vernier Caliper, Screw Gauge, Convex Lens, Series Circuit, Bar Magnet aur Moments. Har chapter ke aur diagrams isi section mein jald aa rahe hain.</p>
     </section>
 
     <section class="section wrap" id="chapters">
@@ -2488,6 +3049,96 @@ var MathsSolver = (function () {
         chip.addEventListener('click', function () { input.value = chip.getAttribute('data-q'); run(); });
       });
     }());
+  </script>
+
+  <script>
+    /* Diagram Practice — self-draw animation.
+       Works for every .diagram-card in #diagram-practice: stroked shapes draw
+       themselves one by one (document order), filled shapes and dashed lines
+       fade in, labels fade in last. "Phir se dekho" replays that card only.
+       To add a diagram, copy a .diagram-card block — no JS change needed. */
+    (function () {
+      var cards = document.querySelectorAll('#diagram-practice .diagram-card');
+      if (!cards.length) return;
+      var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function setupDraw(svg) {
+        var drawItems = [], fadeItems = [], labels = [];
+        var shapes = svg.querySelectorAll('path, line, polyline, polygon, circle, ellipse, rect');
+        shapes.forEach(function (el, i) {
+          var cs = window.getComputedStyle(el);
+          var hasDash = el.getAttribute('stroke-dasharray');
+          var stroke = el.getAttribute('stroke') || cs.stroke;
+          var len = 0;
+          try { len = el.getTotalLength(); } catch (e) { len = 0; }
+          var delay = reduceMotion ? 0 : Math.min(i * 22, 2000);
+          if (!hasDash && len > 0 && stroke && stroke !== 'none') {
+            drawItems.push({ el: el, len: len, delay: delay,
+              markerEnd: el.getAttribute('marker-end'), markerStart: el.getAttribute('marker-start') });
+          } else {
+            fadeItems.push({ el: el, delay: delay });
+          }
+        });
+        svg.querySelectorAll('text').forEach(function (el, j) {
+          labels.push({ el: el, delay: reduceMotion ? 0 : Math.min(1500 + j * 70, 2600) });
+        });
+        var runId = 0;
+        function reset() {
+          drawItems.forEach(function (d) {
+            d.el.style.transition = 'none';
+            d.el.style.strokeDasharray = d.len;
+            d.el.style.strokeDashoffset = d.len;
+            if (d.markerEnd) d.el.removeAttribute('marker-end');
+            if (d.markerStart) d.el.removeAttribute('marker-start');
+          });
+          fadeItems.forEach(function (f) { f.el.style.transition = 'none'; f.el.style.opacity = '0'; });
+          labels.forEach(function (l) { l.el.style.transition = 'none'; l.el.style.opacity = '0'; });
+        }
+        function play() {
+          var id = ++runId;
+          reset();
+          void svg.getBoundingClientRect();
+          var dur = reduceMotion ? 0 : 550;
+          drawItems.forEach(function (d) {
+            d.el.style.transition = 'stroke-dashoffset ' + dur + 'ms ease ' + d.delay + 'ms';
+            d.el.style.strokeDashoffset = '0';
+            setTimeout(function () {
+              if (id !== runId) return;
+              d.el.style.transition = 'none';
+              d.el.style.strokeDasharray = 'none';
+              if (d.markerEnd) d.el.setAttribute('marker-end', d.markerEnd);
+              if (d.markerStart) d.el.setAttribute('marker-start', d.markerStart);
+            }, d.delay + dur + 30);
+          });
+          fadeItems.forEach(function (f) {
+            f.el.style.transition = 'opacity ' + (reduceMotion ? 0 : 500) + 'ms ease ' + f.delay + 'ms';
+            f.el.style.opacity = '1';
+          });
+          labels.forEach(function (l) {
+            l.el.style.transition = 'opacity ' + (reduceMotion ? 0 : 500) + 'ms ease ' + l.delay + 'ms';
+            l.el.style.opacity = '1';
+          });
+        }
+        reset();
+        return { play: play };
+      }
+
+      var io = ('IntersectionObserver' in window) ? new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) { en.target._playDiagram(); io.unobserve(en.target); }
+        });
+      }, { threshold: 0.2 }) : null;
+
+      cards.forEach(function (card) {
+        var svg = card.querySelector('.diagram-svg');
+        if (!svg) return;
+        var api = setupDraw(svg);
+        card._playDiagram = api.play;
+        var btn = card.querySelector('.diagram-replay');
+        if (btn) btn.addEventListener('click', api.play);
+        if (io) io.observe(card); else api.play();
+      });
+    })();
   </script>
 
 </body>

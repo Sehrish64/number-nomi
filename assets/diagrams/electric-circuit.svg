@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="1000" viewBox="0 0 1700 1000">
+<rect width="1700" height="1000" fill="white"/>
+<style>
+  .t  { font-family:"DejaVu Sans",sans-serif; font-size:40px; font-weight:bold; fill:black; }
+  .lb { font-family:"DejaVu Sans",sans-serif; font-size:30px; fill:black; }
+  .sym{ font-family:"DejaVu Sans",sans-serif; font-size:40px; font-weight:bold; fill:black; }
+  .cap{ font-family:"DejaVu Sans",sans-serif; font-size:29px; font-style:italic; fill:black; }
+  .lead{ stroke:black; stroke-width:1.8; }
+  .wire{ stroke:black; stroke-width:3; fill:none; }
+</style>
+
+<text class="t" x="60" y="78">4. Series Circuit — Ammeter &amp; Voltmeter</text>
+
+<!-- voltmeter branch (across resistor) -->
+<path class="wire" d="M700,280 L700,150 L836,150"/>
+<path class="wire" d="M924,150 L1060,150 L1060,280"/>
+<circle cx="880" cy="150" r="44" fill="white" stroke="black" stroke-width="3"/>
+<text class="sym" x="880" y="165" text-anchor="middle">V</text>
+<circle cx="700" cy="280" r="6.5" fill="black"/>
+<circle cx="1060" cy="280" r="6.5" fill="black"/>
+
+<!-- main loop wires -->
+<path class="wire" d="M420,280 L740,280"/>
+<!-- resistor zigzag 740..1020 -->
+<path class="wire" d="M740,280 L760,250 L800,310 L840,250 L880,310 L920,250 L960,310 L1000,250 L1020,280"/>
+<path class="wire" d="M1020,280 L1300,280 L1300,436"/>
+<!-- ammeter -->
+<circle cx="1300" cy="480" r="44" fill="white" stroke="black" stroke-width="3"/>
+<text class="sym" x="1300" y="495" text-anchor="middle">A</text>
+<path class="wire" d="M1300,524 L1300,720 L880,720"/>
+<!-- switch (open) -->
+<circle cx="880" cy="720" r="5.5" fill="black"/>
+<line x1="800" y1="720" x2="874" y2="676" stroke="black" stroke-width="3.5"/>
+<circle cx="800" cy="720" r="6.5" fill="black"/>
+<path class="wire" d="M800,720 L420,720 L420,540"/>
+<!-- battery: two cells on left side. long plate = +, short thick = - -->
+<line x1="390" y1="512" x2="450" y2="512" stroke="black" stroke-width="3"/>
+<line x1="404" y1="534" x2="436" y2="534" stroke="black" stroke-width="9"/>
+<line x1="390" y1="456" x2="450" y2="456" stroke="black" stroke-width="3"/>
+<line x1="404" y1="478" x2="436" y2="478" stroke="black" stroke-width="9"/>
+<path class="wire" d="M420,456 L420,280"/>
+<text class="lb" x="466" y="466">+</text>
+<text class="lb" x="466" y="548">&#8722;</text>
+
+<!-- current direction arrows -->
+<polygon points="614,280 592,270 592,290" fill="black"/>
+<polygon points="420,346 410,368 430,368" fill="black"/>
+<polygon points="1300,634 1290,612 1310,612" fill="black"/>
+<polygon points="1086,720 1108,710 1108,730" fill="black"/>
+<text class="lb" x="600" y="248" text-anchor="middle" font-size="26">Current</text>
+
+<!-- labels -->
+<text class="lb" x="1255" y="128" text-anchor="middle">Voltmeter</text>
+<text class="lb" x="1255" y="164" text-anchor="middle" font-size="26">(across the resistor)</text>
+<line class="lead" x1="1150" y1="142" x2="928" y2="148"/>
+<text class="lb" x="880" y="222" text-anchor="middle">Resistor</text>
+<text class="lb" x="1362" y="468">Ammeter</text>
+<text class="lb" x="1362" y="504" font-size="26">(in series)</text>
+<text class="lb" x="238" y="482" text-anchor="middle">Battery</text>
+<text class="lb" x="238" y="518" text-anchor="middle" font-size="26">(2 cells)</text>
+<line class="lead" x1="330" y1="490" x2="398" y2="492"/>
+<text class="lb" x="838" y="792" text-anchor="middle">Switch (open)</text>
+<line class="lead" x1="838" y1="776" x2="838" y2="730"/>
+
+<text class="cap" x="850" y="908" text-anchor="middle">Ammeter hamesha series mein lagta hai, voltmeter resistor ke parallel (across) lagta hai —</text>
+<text class="cap" x="850" y="950" text-anchor="middle">yehi farq board mein lazmi poochha jata hai.</text>
+</svg>
