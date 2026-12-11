@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧮</text></svg>">
-<title>BoardBuddy — sawal likho, board par samjho</title>
+<title>BoardBuddy — ask a question, learn it on the board</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0}
@@ -149,14 +149,14 @@
 <header style="max-width:1000px;margin:0 auto 12px;background:#fff8ef;border:2px solid #f2c894;border-radius:16px;padding:12px 14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,system-ui,sans-serif">
   <div style="display:flex;align-items:center;gap:10px">
     <span aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:10px;background:#ff7a1a;color:#fff;font-weight:900;font-size:22px">N</span>
-    <span style="line-height:1.15"><b style="color:#173a3a;font-size:17px">Number Nomi</b><br><span style="color:#0e7c86;font-size:12px;font-weight:700">ka BoardBuddy</span></span>
+    <span style="line-height:1.15"><b style="color:#173a3a;font-size:17px">Number Nomi</b><br><span style="color:#0e7c86;font-size:12px;font-weight:700">BoardBuddy</span></span>
   </div>
   <a href="index.html" style="display:inline-block;background:#0e7c86;color:#fff;text-decoration:none;font-weight:800;font-size:15px;padding:12px 18px;border-radius:12px">← Wapas Number Nomi Home</a>
 </header>
 
 <div class="wrap">
   <div class="top">
-    <div class="logo">Board<b>Buddy</b> <span class="lite">sawal likho, board par samjho</span></div>
+    <div class="logo">Board<b>Buddy</b> <span class="lite">ask a question, learn it on the board</span></div>
     <button id="voice" class="vbtn plead" type="button">🔇 <span id="vtxt">Voice off</span></button>
     <div class="spacer"></div>
     <div class="tag" id="lessonTag">ask a question</div>
@@ -196,7 +196,7 @@
     <svg id="board" viewBox="0 0 1000 640" role="img" aria-label="Whiteboard lesson">
       <g id="scene"></g>
     </svg>
-    <div class="boardhint" id="boardHint">Board tayyar ho raha hai…<small>sawal likho, board par samjho</small></div>
+    <div class="boardhint" id="boardHint">The board is getting ready…<small>ask a question, learn it on the board</small></div>
   </div>
 
   <div class="caption"><span class="spk"></span><span id="cap"></span></div>
@@ -3609,6 +3609,11 @@ function buildBeatInst(beat,ctx){
 }
 
 /* ---------- caption / voice ---------- */
+/* BB_LANG: 'en' = English (Sehrish ka hukum 11 Dec 2026, jab tak Roman Urdu
+   theek nahi hoti). Roman Urdu wapas on karne ke liye BB_LANG='ur' karo aur
+   Urdu strings boardbuddy-urdu-backup.html se wapas lao. URDU_WORDS aur
+   toUrduScript neeche mehfooz hain, delete nahi kiye. */
+var BB_LANG='en';
 var voice={on:false,supported:false,blocked:false,started:false,v:null,busy:false,queue:[],utt:null,startedAt:0,fails:0};
 var capWords=[], capTarget='', capChars=0;
 try{ voice.supported=!!(window.speechSynthesis && window.SpeechSynthesisUtterance); }catch(e){}
@@ -3622,7 +3627,7 @@ function pickVoice(){
   function score(v){
     var L=(v.lang||'').replace('_','-').toLowerCase();
     var name=(v.name||'').toLowerCase(), sc=0;
-    if(L==='ur-pk') sc+=100; else if(L.indexOf('ur')===0) sc+=90;
+    if(BB_LANG==='ur'&&L==='ur-pk') sc+=100; else if(BB_LANG==='ur'&&L.indexOf('ur')===0) sc+=90;
     else if(L==='en-in') sc+=40; else if(L.indexOf('en')===0) sc+=30;
     if(/female|woman|uzma|zira|heera|priya|veena/.test(name)) sc+=10;
     if(/male|ravi|hemant/.test(name)) sc-=5;
@@ -3644,7 +3649,7 @@ function voiceNote(){
     top.appendChild(note);
   }
   note.textContent=(voice.on&&voice.supported&&!voice.urdu)
-    ? 'Is phone mein Urdu awaz nahi hai, jawab board par Urdu mein hai.'
+    ? ''
     : '';
 }
 /* Roman Urdu -> Urdu script (aam alfaaz), taake ur-PK awaz sahi parhe */
@@ -3670,7 +3675,7 @@ var URDU_WORDS={hai:'ہے',hain:'ہیں',karo:'کرو',kar:'کر',ke:'کے',ka:'
  to:'تو',bhi:'بھی',hi:'ہی',na:'نہ',mat:'مت',chhota:'چھوٹا',bara:'بڑا',
  neeche:'نیچے',upar:'اوپر',andar:'اندر',bahar:'باہر',saamne:'سامنے'};
 function toUrduScript(text){
-  if(!voice.urdu) return text;
+  if(BB_LANG!=='ur'||!voice.urdu) return text;
   return String(text).replace(/[A-Za-z]+/g,function(w){
     var u=URDU_WORDS[w.toLowerCase()];
     return u||w;
@@ -3707,7 +3712,7 @@ function nextChunk(){
   var u=new SpeechSynthesisUtterance(toUrduScript(c.t));
   if(voice.v) u.voice=voice.v;
   u.onstart=function(){ voice.started=true; if(voice.blocked){ voice.blocked=false; voiceUI(); } };
-  u.lang=(voice.v&&voice.v.lang)||'ur-PK';
+  u.lang=(voice.v&&voice.v.lang)||(BB_LANG==='ur'?'ur-PK':'en-US');
   u.rate=1.0; u.pitch=1.02; u.volume=1;
   u.onboundary=function(ev){ if(typeof ev.charIndex==='number') highlightAt(c.start+ev.charIndex); };
   u.onend=function(){ if(voice.utt===u) nextChunk(); };
@@ -3761,7 +3766,7 @@ function voiceUI(){
   vbtn.classList.toggle('on',voice.on);
   vbtn.classList.toggle('plead',!voice.on);
   if(!document.getElementById('vtxt')) vbtn.innerHTML='🔇 <span id="vtxt">Voice off</span>';
-  document.getElementById('vtxt').textContent=voice.on?(voice.urdu?'Urdu awaz on':'Voice on'):'Voice off';
+  document.getElementById('vtxt').textContent=voice.on?'Voice on':'Voice off';
   voiceNote();
   vbtn.firstChild.nodeValue = voice.on?'🔊 ':'🔇 ';
 }
@@ -3771,7 +3776,7 @@ function enableVoice(){
   voice.on=true; if(!voice.v) pickVoice();
   capChars=capTarget.length; applyChars(capChars);
   voiceUI();
-  speak(capTarget && capTarget.trim() ? capTarget : 'Awaz on hai. Sawal likho, board par samjho.');
+  speak(capTarget && capTarget.trim() ? capTarget : 'Voice is on. Ask a question and learn it on the board.');
 }
 
 /* ---------- player state ---------- */
@@ -4383,18 +4388,18 @@ function makeLesson(title,steps,answer,quizQ){
     beats.push({dur:Math.max(1700,st.say.length*55),say:st.say,ops:ops});
     y-=0.98;
   });
-  beats.push({dur:2400,say:'To jawab hai '+answer+'.',
+  beats.push({dur:2400,say:'So the answer is '+answer+'.',
     ops:[{op:'polygon',points:[[0.5,y-0.25],[7.6,y-0.25],[7.6,y+0.72],[0.5,y+0.72]],fill:'#eaf7ef',color:'green',width:2.4},
-         {op:'text',at:[0.95,y+0.18],text:'Jawab: '+answer,size:44,color:'green',hand:true}]});
+         {op:'text',at:[0.95,y+0.18],text:'Answer: '+answer,size:44,color:'green',hand:true}]});
   var am=String(answer).match(/(-?\d+(?:\.\d+)?)(.*)$/);
   var wrong1=am?fmt(parseFloat(am[1])+2)+am[2]:'2', wrong2=am?fmt(parseFloat(am[1])-1)+am[2]:'1';
   return {id:'solved',title:title,view:{x:[0,12],y:[0,8],pad:{l:40,r:40,t:30,b:30}},
     beats:beats,
     quiz:{q:quizQ||('What is the answer to: '+title+'?'),
       options:[String(answer),wrong1,wrong2],answer:String(answer),
-      hint:'Board par steps dobara dekho.',good:'Bilkul sahi! '+answer,
+      hint:'Look at the steps on the board again.',good:'Exactly right! '+answer,
       onCorrect:[{op:'text',at:[6.0,1.1],text:'✓ '+answer,size:30,color:'green',anchor:'middle'}]},
-    qa:[],fallback:'Sawal likho, main board par step by step samjha dunga.'};
+    qa:[],fallback:'Type a question and I will explain it step by step on the board.'};
 }
 /* ---------- chemistry: balancing equations + physics numericals ----------
    Bacha equation likhe ("CH4 + O2 -> CO2 + H2O", "balance H2 + O2 = H2O",
@@ -4561,16 +4566,16 @@ function balanceNullspace(species,elements){
   return x;
 }
 function chemUnknown(){
-  return {id:'unknown',title:'Equation samajh nahi aayi',
+  return {id:'unknown',title:'Equation not understood',
     view:{x:[0,12],y:[0,8],pad:{l:40,r:40,t:30,b:30}},
     beats:[
-      {dur:2800,say:'Ye equation mujhe samajh nahi aayi. Formula sahi likho, darmiyan mein arrow lagao.',
-       ops:[{op:'text',at:[0.6,7.0],text:'Equation samajh nahi aayi',size:34,color:'ink',hand:true}]},
-      {dur:3600,say:'Is tarah likho: C H 4 plus O 2 arrow C O 2 plus H 2 O. Main board par step by step balance kar dunga.',
-       ops:[{op:'text',at:[0.6,5.9],text:'Aise likho:',size:27,color:'curve',hand:true},
+      {dur:2800,say:'I could not understand this equation. Write the formula correctly, with an arrow in the middle.',
+       ops:[{op:'text',at:[0.6,7.0],text:'Equation not understood',size:34,color:'ink',hand:true}]},
+      {dur:3600,say:'Write it like this: C H 4 plus O 2 arrow C O 2 plus H 2 O. I will balance it step by step on the board.',
+       ops:[{op:'text',at:[0.6,5.9],text:'Write it like this:',size:27,color:'curve',hand:true},
             {op:'text',at:[0.6,4.9],text:'CH₄ + O₂ -> CO₂ + H₂O',size:30,color:'ink',hand:true},
-            {op:'text',at:[0.6,3.9],text:'ya: balance H2 + O2 = H2O',size:27,color:'ink',hand:true}]}],
-    quiz:null,qa:[],fallback:'Equation aise likho: CH4 + O2 -> CO2 + H2O'};
+            {op:'text',at:[0.6,3.9],text:'or: balance H2 + O2 = H2O',size:27,color:'ink',hand:true}]}],
+    quiz:null,qa:[],fallback:'Write the equation like this: CH4 + O2 -> CO2 + H2O'};
 }
 function solveChemistry(rawQ){
   var species=parseEquation(rawQ);
@@ -4624,42 +4629,42 @@ function solveChemistry(rawQ){
   }
   var beats=[];
   beats.push(eqBeat(ones,
-    'Equation balance karni hai. Balance ka matlab hai: dono taraf har element ke atoms barabar hon. Formula kabhi nahi badalna, sirf aage number, yani coefficient, lagana hai.',
-    [{op:'text',at:[6,5.55],text:'Dono taraf har atom barabar!',size:27,color:'curve',anchor:'middle',hand:true}]));
+    'We have to balance the equation. Balanced means: every element has the same number of atoms on both sides. Never change a formula, only put a number, the coefficient, in front.',
+    [{op:'text',at:[6,5.55],text:'Same atoms on both sides!',size:27,color:'curve',anchor:'middle',hand:true}]));
   /* atom tally */
-  var tallyOps=[{op:'text',at:[1.1,7.15],text:'Atom tally (ginti):',size:29,color:'curve',hand:true}];
+  var tallyOps=[{op:'text',at:[1.1,7.15],text:'Atom tally (count):',size:29,color:'curve',hand:true}];
   var tallySay=[];
   order.forEach(function(el,i){
     var t=tallyOf(species,ones,el), eq2=Math.abs(t[0]-t[1])<1e-9;
     tallyOps.push({op:'text',at:[1.4,6.25-i*0.82],
       text:(ELNAME[el]||el)+' ('+el+') :   left '+fmt(t[0])+'    right '+fmt(t[1])+'   '+(eq2?'✓':'✗'),
       size:28,color:eq2?'green':'accent',hand:true});
-    tallySay.push((ELNAME[el]||el)+' left par '+fmt(t[0])+', right par '+fmt(t[1])+(eq2?', barabar hai':', barabar nahi'));
+    tallySay.push((ELNAME[el]||el)+' on the left '+fmt(t[0])+', on the right '+fmt(t[1])+(eq2?', equal':', not equal'));
   });
   beats.push({dur:Math.max(3000,tallySay.join('. ').length*52),
-    say:'Pehle ginti karo. '+tallySay.join('. ')+'.',ops:tallyOps});
+    say:'First, count the atoms. '+tallySay.join('. ')+'.',ops:tallyOps});
   if(alreadyBalanced){
-    beats.push(eqBeat(final,'Ye equation pehle se balanced hai. Har atom dono taraf barabar hai. Kuch lagane ki zaroorat nahi.'));
+    beats.push(eqBeat(final,'This equation is already balanced. Every atom is equal on both sides. Nothing needs to be added.'));
   } else {
     var hasCHO=elements.indexOf('C')>=0||elements.indexOf('H')>=0;
     beats.push({dur:3200,
-      say:hasCHO?'Order yaad rakho: pehle Carbon, phir Hydrogen, aur Oxygen sab se aakhir mein. Yehi CHO order hai.'
-               :'Ek ek element ko barabar karo. Oxygen hamesha sab se aakhir mein rakho, kyunke wo aksar do jagah hota hai.',
-      ops:[{op:'text',at:[6,6.3],text:hasCHO?'Order:  C  →  H  →  O':'Oxygen sab se aakhir mein!',
+      say:hasCHO?'Remember the order: Carbon first, then Hydrogen, and Oxygen last of all. This is the C H O order.'
+               :'Balance one element at a time. Always keep Oxygen for last, because it often appears in two places.',
+      ops:[{op:'text',at:[6,6.3],text:hasCHO?'Order:  C  →  H  →  O':'Oxygen last of all!',
             size:38,color:'curve',anchor:'middle',hand:true},
-           {op:'text',at:[6,5.35],text:'(Oxygen sab se aakhir mein)',size:25,color:'muted',anchor:'middle',hand:true}]});
+           {op:'text',at:[6,5.35],text:'(Oxygen last of all)',size:25,color:'muted',anchor:'middle',hand:true}]});
     steps.forEach(function(st){
       var sp=species[st.idx], name=ELNAME[st.el]||st.el;
       var cf=fmtCoeff(st.coeffs[st.idx])||'1';
       var say,line;
       if(st.before){
-        say=name+' dekho: left par '+fmt(st.before[0])+', right par '+fmt(st.before[1])+
-          '. '+sp.f+' ke aage '+cf+' lagao. Ab '+name+' '+fmt(st.after[0])+' barabar '+fmt(st.after[1])+' ho gaya.';
+        say='Look at '+name+': on the left '+fmt(st.before[0])+', on the right '+fmt(st.before[1])+
+          '. Put '+cf+' in front of '+sp.f+'. Now '+name+' is '+fmt(st.after[0])+' equals '+fmt(st.after[1])+'.';
         line=name+': '+fmt(st.before[0])+' ≠ '+fmt(st.before[1])+
-          '  →  '+subFormula(sp.f)+' ke aage '+cf+' lagao  →  '+fmt(st.after[0])+' = '+fmt(st.after[1])+' ✓';
+          '  →  put '+cf+' in front of '+subFormula(sp.f)+'  →  '+fmt(st.after[0])+' = '+fmt(st.after[1])+' ✓';
       } else {
-        say=sp.f+' ke aage '+cf+' lagao.';
-        line=subFormula(sp.f)+' ke aage '+cf+' lagao';
+        say='Put '+cf+' in front of '+sp.f+'.';
+        line='put '+cf+' in front of '+subFormula(sp.f);
       }
       beats.push(eqBeat(st.coeffs,say,
         [{op:'text',at:[6,5.3],text:line,size:line.length>44?24:27,
@@ -4668,7 +4673,7 @@ function solveChemistry(rawQ){
     if(needScale){
       var mult=lcm/gAll;
       beats.push(eqBeat(final,
-        'Fraction aa gaya hai. Sab coefficients ko '+fmt(mult)+' se multiply kar do, fraction khatam ho jayega. Equation ab bhi balanced rahegi.',
+        'A fraction has appeared. Multiply every coefficient by '+fmt(mult)+' and the fraction will disappear. The equation stays balanced.',
         [{op:'text',at:[6,5.3],text:'Sab ko × '+fmt(mult)+'  (fraction khatam)',size:28,
           color:'curve',anchor:'middle',hand:true}]));
     }
@@ -4680,8 +4685,8 @@ function solveChemistry(rawQ){
     return el+' '+fmt(t[0])+'='+fmt(t[1])+' ✓';
   }).join('    ');
   beats.push({dur:3600,
-    say:'Balanced equation tayyar hai: '+finalEq.replace(/→/g,'banta hai')+
-      '. Aakhir mein ginti check karo, har atom dono taraf barabar hai.',
+    say:'The balanced equation is ready: '+finalEq.replace(/→/g,'gives')+
+      '. Finally check the count, every atom is equal on both sides.',
     ops:[{op:'polygon',points:[[0.5,5.55],[11.5,5.55],[11.5,7.15],[0.5,7.15]],
           fill:'#eaf7ef',color:'green',width:2.4},
          {op:'text',at:[6,6.45],text:finalEq,size:eqSize(finalEq),color:'green',anchor:'middle',hand:true},
@@ -4697,12 +4702,12 @@ function solveChemistry(rawQ){
   return {id:'chemistry',title:'Balance: '+finalEq,
     view:{x:[0,12],y:[0,8],pad:{l:40,r:40,t:30,b:30}},
     beats:beats,
-    quiz:{q:'Balanced equation mein '+subFormula(species[quizIdx].f)+' ka coefficient kya hai?',
+    quiz:{q:'In the balanced equation, what is the coefficient of '+subFormula(species[quizIdx].f)+'?',
       options:qOpts,answer:qAns,
-      hint:'Board par aakhri equation dekho.',
-      good:'Bilkul sahi! Coefficient '+qAns+' hai.',
+      hint:'Look at the final equation on the board.',
+      good:'Exactly right! The coefficient is '+qAns+'.',
       onCorrect:[{op:'text',at:[6,3.4],text:'✓ '+finalEq,size:26,color:'green',anchor:'middle'}]},
-    qa:[],fallback:'Equation aise likho: CH4 + O2 -> CO2 + H2O'};
+    qa:[],fallback:'Write the equation like this: CH4 + O2 -> CO2 + H2O'};
 }
 function solvePhysics(rawQ){
   var s=normQ(rawQ);
@@ -4828,11 +4833,11 @@ function solvePhysics(rawQ){
       else if(p===null){ ans=1/(1/f-1/q); ansName='Object distance p'; sub='1/p = 1/'+fmt(f)+' − 1/'+fmt(q); }
       else { ans=1/(1/p+1/q); ansName='Focal length f'; sub='1/f = 1/'+fmt(p)+' + 1/'+fmt(q); }
       if(isFinite(ans)) return makeLesson('Lens/Mirror formula',[
-        {line:'1/f = 1/p + 1/q',say:'Lens aur mirror ka formula hai: one over f barabar one over p jama one over q.'},
-        {line:'Sindh Board: real-is-positive',say:'Yaad rakho, Sindh Board mein real is positive convention hai. Concave mirror ka f positive, convex lens ka f positive.'},
-        {line:'Diya gaya hai: '+(f!==null?'f = '+fmt(f)+' cm  ':'')+(p!==null?'p = '+fmt(p)+' cm  ':'')+(q!==null?'q = '+fmt(q)+' cm':''),
-         say:'Di gayi values formula mein rakho.'},
-        {line:sub,say:'Values rakh kar hisaab karo.'}],
+        {line:'1/f = 1/p + 1/q',say:'The lens and mirror formula is: one over f equals one over p plus one over q.'},
+        {line:'Sindh Board: real-is-positive',say:'Remember, in the Sindh Board the real is positive convention is used. A concave mirror has positive f, a convex lens has positive f.'},
+        {line:'Given: '+(f!==null?'f = '+fmt(f)+' cm  ':'')+(p!==null?'p = '+fmt(p)+' cm  ':'')+(q!==null?'q = '+fmt(q)+' cm':''),
+         say:'Put the given values into the formula.'},
+        {line:sub,say:'Put the values in and calculate.'}],
         ansName+' = '+fmt(ans)+' cm');
     }
   }
@@ -4870,9 +4875,9 @@ function solvePhysics(rawQ){
       return vals[vr[0]]!==undefined?fmt(vals[vr[0]]):vr[0];
     }).join(' , ');
     return makeLesson(j.name+' numerical',[
-      {line:'Diya gaya hai: '+given,say:'Pehle di gayi values likho: '+given+'.'},
-      {line:'Formula: '+j.formula,say:'Formula hai: '+j.formula+'.'},
-      {line:'Values rakho: '+subst,say:'Ab values formula mein rakho aur hisaab karo.'}],
+      {line:'Given: '+given,say:'First write the given values: '+given+'.'},
+      {line:'Formula: '+j.formula,say:'The formula is: '+j.formula+'.'},
+      {line:'Put the values: '+subst,say:'Now put the values into the formula and calculate.'}],
       target[1]+' = '+fmt(answer)+' '+target[2].trim());
   }
   return null;
@@ -4884,82 +4889,82 @@ function solveLocal(rawQ){
   /* square root */
   m=s.match(/(?:square root of|sqrt)\s*(-?\d+(?:\.\d+)?)/) || s.match(/(-?\d+(?:\.\d+)?)\s+ka square root/);
   if(m){ a=parseFloat(m[1]);
-    if(a<0) return makeLesson('Square root nikalo '+fmt(a),[
-      {line:'√'+fmt(a)+' = ?',say:'Square root nikalo '+fmt(a)+'.'},
-      {line:'Negative number ka real square root nahi hota',say:'Negative number ka real square root nahi hota, kyunke koi bhi number apne aap se multiply ho kar positive banta hai.'}],'no real answer');
+    if(a<0) return makeLesson('Find the square root of '+fmt(a),[
+      {line:'√'+fmt(a)+' = ?',say:'Find the square root of '+fmt(a)+'.'},
+      {line:'A negative number has no real square root',say:'A negative number has no real square root, because any number multiplied by itself gives a positive number.'}],'no real answer');
     b=Math.sqrt(a); c=Math.floor(b);
-    if(Math.abs(b-c)<1e-9) return makeLesson('Square root nikalo '+fmt(a),[
-      {line:'√'+fmt(a)+' = ?',say:'Square root nikalo '+fmt(a)+' ka matlab hai: konsa number apne aap se multiply ho kar '+fmt(a)+'?'},
-      {line:'? × ? = '+fmt(a),say:'Humein wo number chahiye jo apne aap se multiply ho kar '+fmt(a)+'.'},
-      {line:fmt(c)+' × '+fmt(c)+' = '+fmt(a)+'  ✓',say:fmt(c)+' multiply '+fmt(c)+' barabar '+fmt(a)+'. Yehi hai!'}],fmt(c));
-    return makeLesson('Square root nikalo '+fmt(a),[
-      {line:'√'+fmt(a)+' = ?',say:'Square root nikalo '+fmt(a)+' ka matlab hai: konsa number apne aap se multiply ho kar '+fmt(a)+'?'},
-      {line:fmt(c)+'² = '+fmt(c*c)+'   aur   '+fmt(c+1)+'² = '+fmt((c+1)*(c+1)),say:fmt(a)+' in ke darmiyan hai: '+fmt(c*c)+' aur '+fmt((c+1)*(c+1))+', to root in ke darmiyan hoga: '+fmt(c)+' aur '+fmt(c+1)+'.'},
-      {line:'√'+fmt(a)+' ≈ '+fmt(b),say:'Calculator se square root nikalo to jawab takreeban '+fmt(a)+' aata hai: '+fmt(b)+'.'}],'≈ '+fmt(b));
+    if(Math.abs(b-c)<1e-9) return makeLesson('Find the square root of '+fmt(a),[
+      {line:'√'+fmt(a)+' = ?',say:'The square root of '+fmt(a)+' means: which number multiplied by itself gives '+fmt(a)+'?'},
+      {line:'? × ? = '+fmt(a),say:'We need the number that multiplied by itself gives '+fmt(a)+'.'},
+      {line:fmt(c)+' × '+fmt(c)+' = '+fmt(a)+'  ✓',say:fmt(c)+' times '+fmt(c)+' equals '+fmt(a)+'. That is it!'}],fmt(c));
+    return makeLesson('Find the square root of '+fmt(a),[
+      {line:'√'+fmt(a)+' = ?',say:'The square root of '+fmt(a)+' means: which number multiplied by itself gives '+fmt(a)+'?'},
+      {line:fmt(c)+'² = '+fmt(c*c)+'   and   '+fmt(c+1)+'² = '+fmt((c+1)*(c+1)),say:fmt(a)+' lies between '+fmt(c*c)+' and '+fmt((c+1)*(c+1))+', so the root lies between '+fmt(c)+' and '+fmt(c+1)+'.'},
+      {line:'√'+fmt(a)+' ≈ '+fmt(b),say:'With a calculator, the square root of '+fmt(a)+' is about '+fmt(b)+'.'}],'≈ '+fmt(b));
   }
   /* percentage */
   m=s.match(/(-?\d+(?:\.\d+)?)\s*(?:%|percent|percentage)\s+of\s+(-?\d+(?:\.\d+)?)/);
   if(m){ a=parseFloat(m[1]); b=parseFloat(m[2]); c=a/100*b;
     return makeLesson(fmt(a)+'% of '+fmt(b),[
       {line:fmt(a)+'% of '+fmt(b)+' = ?',say:'Nikalo: '+fmt(a)+' percent of '+fmt(b)+'?'},
-      {line:'Percent = per 100  →  '+fmt(a)+'/100',say:'Percent ka matlab hai per hundred, to is ko aise likho: '+fmt(a)+' divide 100.'},
-      {line:fmt(a)+'/100 × '+fmt(b)+' = '+fmt(a*b)+'/100',say:'Multiply karo: '+fmt(a)+' divide 100 ko '+fmt(b)+'.'},
-      {line:fmt(a*b)+' ÷ 100 = '+fmt(c),say:'100 se divide karo, jawab '+fmt(c)+'.'}],fmt(c));
+      {line:'Percent = per 100  →  '+fmt(a)+'/100',say:'Percent means per hundred, so write it like this: '+fmt(a)+' divided by 100.'},
+      {line:fmt(a)+'/100 × '+fmt(b)+' = '+fmt(a*b)+'/100',say:'Multiply '+fmt(a)+' divided by 100 by '+fmt(b)+'.'},
+      {line:fmt(a*b)+' ÷ 100 = '+fmt(c),say:'Divide by 100, the answer is '+fmt(c)+'.'}],fmt(c));
   }
   /* area / perimeter */
   if(/area/.test(s)&&/circle/.test(s)){ m=s.match(/radius\s*(?:is|=)?\s*(-?\d+(?:\.\d+)?)/)||s.match(/(-?\d+(?:\.\d+)?)/);
     if(m){ a=parseFloat(m[1]); c=Math.PI*a*a;
       return makeLesson('Area of circle, radius '+fmt(a),[
-        {line:'Area = π × r²',say:'Circle ka area hota hai pi multiply radius ka square.'},
-        {line:'r = '+fmt(a)+'  →  r² = '+fmt(a*a),say:'Radius hai '+fmt(a)+', to radius ka square hua '+fmt(a*a)+'.'},
-        {line:'Area = π × '+fmt(a*a)+' ≈ '+fmt(c),say:'Pi multiply '+fmt(a*a)+' aata hai: '+fmt(c)+'.'}],'≈ '+fmt(c)); } }
+        {line:'Area = π × r²',say:'The area of a circle is pi times the radius squared.'},
+        {line:'r = '+fmt(a)+'  →  r² = '+fmt(a*a),say:'The radius is '+fmt(a)+', so the radius squared is '+fmt(a*a)+'.'},
+        {line:'Area = π × '+fmt(a*a)+' ≈ '+fmt(c),say:'Pi times '+fmt(a*a)+' gives '+fmt(c)+'.'}],'≈ '+fmt(c)); } }
   if(/circumference/.test(s)){ m=s.match(/radius\s*(?:is|=)?\s*(-?\d+(?:\.\d+)?)/)||s.match(/(-?\d+(?:\.\d+)?)/);
     if(m){ a=parseFloat(m[1]); c=2*Math.PI*a;
       return makeLesson('Circumference, radius '+fmt(a),[
-        {line:'Circumference = 2 × π × r',say:'Circumference hota hai do multiply pi multiply radius.'},
-        {line:'= 2 × π × '+fmt(a)+' ≈ '+fmt(c),say:'Do pi multiply '+fmt(a)+' aata hai: '+fmt(c)+'.'}],'≈ '+fmt(c)); } }
+        {line:'Circumference = 2 × π × r',say:'The circumference is two times pi times the radius.'},
+        {line:'= 2 × π × '+fmt(a)+' ≈ '+fmt(c),say:'Two pi times '+fmt(a)+' gives '+fmt(c)+'.'}],'≈ '+fmt(c)); } }
   if(/area/.test(s)&&/triangle/.test(s)){ var ns=nums(s);
     if(ns.length>=2){ a=ns[0]; b=ns[1]; c=a*b/2;
       return makeLesson('Area of triangle '+fmt(a)+' × '+fmt(b),[
-        {line:'Area = ½ × base × height',say:'Triangle ka area hota hai aadha multiply base multiply height.'},
+        {line:'Area = ½ × base × height',say:'The area of a triangle is one half times base times height.'},
         {line:'= ½ × '+fmt(a)+' × '+fmt(b),say:'Base '+fmt(a)+', height '+fmt(b)+'.'},
-        {line:'= '+fmt(a*b)+' ÷ 2 = '+fmt(c),say:'Is ka aadha hua '+fmt(a*b)+' is '+fmt(c)+'.'}],fmt(c)); } }
+        {line:'= '+fmt(a*b)+' ÷ 2 = '+fmt(c),say:'Half of '+fmt(a*b)+' is '+fmt(c)+'.'}],fmt(c)); } }
   if(/(area|perimeter)/.test(s)&&/(rectangle|square)/.test(s)){ var ns2=nums(s);
     if(ns2.length>=1){ a=ns2[0]; b=ns2.length>1?ns2[1]:a;
       if(/perimeter/.test(s)){ c=2*(a+b);
         return makeLesson('Perimeter '+fmt(a)+' × '+fmt(b),[
-          {line:'Perimeter = 2 × (length + width)',say:'Perimeter hota hai do multiply, length jama width.'},
-          {line:'= 2 × ('+fmt(a)+' + '+fmt(b)+') = 2 × '+fmt(a+b),say:'Pehle dono sides jama karo: '+fmt(a+b)+'.'},
-          {line:'= '+fmt(c),say:'Ab do se multiply karo: '+fmt(c)+'.'}],fmt(c)); }
+          {line:'Perimeter = 2 × (length + width)',say:'The perimeter is two times length plus width.'},
+          {line:'= 2 × ('+fmt(a)+' + '+fmt(b)+') = 2 × '+fmt(a+b),say:'First add the two sides: '+fmt(a+b)+'.'},
+          {line:'= '+fmt(c),say:'Now multiply by two: '+fmt(c)+'.'}],fmt(c)); }
       c=a*b;
       return makeLesson('Area '+fmt(a)+' × '+fmt(b),[
-        {line:'Area = length × width',say:'Rectangle ka area hota hai length multiply width.'},
-        {line:'= '+fmt(a)+' × '+fmt(b)+' = '+fmt(c),say:fmt(a)+' multiply '+fmt(b)+' barabar '+fmt(c)+'.'}],fmt(c)); } }
+        {line:'Area = length × width',say:'The area of a rectangle is length times width.'},
+        {line:'= '+fmt(a)+' × '+fmt(b)+' = '+fmt(c),say:fmt(a)+' times '+fmt(b)+' equals '+fmt(c)+'.'}],fmt(c)); } }
   /* fractions */
   m=s.match(/(-?\d+)\s*\/\s*(\d+)\s*(?:\+|add|plus|and|-|minus|\*|x|multiply|times|\/|divide|divided by)\s*(-?\d+)\s*\/\s*(\d+)/);
   if(m){ var n1=+m[1],d1=+m[2],n2=+m[3],d2=+m[4];
     var op=/divide|\//.test(s.split(m[1]+'/'+m[2])[1]||'')&&/\//.test(m[0].slice(m[0].indexOf(m[2])+String(m[2]).length,m[0].lastIndexOf(m[3]))) ? '/' :
       (/multiply|times|\*| x /.test(m[0])?'×':(/-|minus/.test(m[0].slice(m[0].indexOf(m[2])))?'-':'+'));
-    var rn,rd,steps=[{line:n1+'/'+d1+' '+op+' '+n2+'/'+d2+' = ?',say:'Chalo hal karte hain: '+n1+' divide '+d1+' '+op+' '+n2+' divide '+d2+'.'}];
+    var rn,rd,steps=[{line:n1+'/'+d1+' '+op+' '+n2+'/'+d2+' = ?',say:'Let us solve: '+n1+' over '+d1+' '+op+' '+n2+' over '+d2+'.'}];
     if(op==='+'||op==='-'){ var L=d1*d2/gcd(d1,d2);
-      steps.push({line:'Common denominator = '+L,say:'Pehle denominators barabar karo. Common denominator hai '+L+'.'});
-      steps.push({line:'= '+(n1*L/d1)+'/'+L+' '+op+' '+(n2*L/d2)+'/'+L,say:'Dono fractions ko is denominator ke saath dobara likho: '+L+'.'});
+      steps.push({line:'Common denominator = '+L,say:'First make the denominators equal. The common denominator is '+L+'.'});
+      steps.push({line:'= '+(n1*L/d1)+'/'+L+' '+op+' '+(n2*L/d2)+'/'+L,say:'Rewrite both fractions with this denominator: '+L+'.'});
       rn=op==='+'?n1*L/d1+n2*L/d2:n1*L/d1-n2*L/d2; rd=L;
     } else if(op==='×'){ rn=n1*n2; rd=d1*d2;
-      steps.push({line:'= ('+n1+'×'+n2+') / ('+d1+'×'+d2+')',say:'Upar walon ko multiply karo, neeche walon ko bhi multiply karo.'});
+      steps.push({line:'= ('+n1+'×'+n2+') / ('+d1+'×'+d2+')',say:'Multiply the top numbers, and multiply the bottom numbers too.'});
     } else { rn=n1*d2; rd=d1*n2;
-      steps.push({line:'= '+n1+'/'+d1+' × '+d2+'/'+n2,say:'Fraction se divide karna matlab hai us ko ulta karke multiply karna.'});
+      steps.push({line:'= '+n1+'/'+d1+' × '+d2+'/'+n2,say:'Dividing by a fraction means flipping it over and multiplying.'});
     }
     var g=gcd(rn,rd); if(rd<0){rn=-rn;rd=-rd;}
     var ans=(rd/g===1)?fmt(rn/g):(rn/g)+'/'+(rd/g);
-    if(g>1) steps.push({line:'= '+rn+'/'+rd+' = '+ans,say:'Upar neeche dono ko is se divide karke chhota karo: '+g+'.'});
+    if(g>1) steps.push({line:'= '+rn+'/'+rd+' = '+ans,say:'Simplify by dividing the top and bottom by '+g+'.'});
     return makeLesson(n1+'/'+d1+' '+op+' '+n2+'/'+d2,steps,ans);
   }
   /* derivative of a polynomial */
   if(/deriv/.test(s)){
     var expr=s.replace(/.*deriv\w*\s*(?:of)?/,'').replace(/equal.*$/,'').replace(/=.*$/,'').trim();
     var terms=expr.replace(/-/g,'+-').split('+').map(function(t){return t.trim();}).filter(Boolean);
-    var out=[],dsteps=[{line:'d/dx ('+(expr||'x^2')+') = ?',say:'Derivative nikalo. Rule ye hai: power ko neeche le aao, phir power mein se ek kam kar do.'}];
+    var out=[],dsteps=[{line:'d/dx ('+(expr||'x^2')+') = ?',say:'Find the derivative. The rule is: bring the power down, then reduce the power by one.'}];
     var ok=terms.length>0;
     terms.forEach(function(t){
       var tm=t.match(/^(-?\d*(?:\.\d+)?)\s*x(?:\s*\^\s*(\d+))?$/);
@@ -4967,14 +4972,14 @@ function solveLocal(rawQ){
       if(tm){ var coef=tm[1]===''?1:(tm[1]==='-'?-1:parseFloat(tm[1]));
         var pw=tm[2]?parseInt(tm[2],10):1;
         var nc=coef*pw, np=pw-1;
-        dsteps.push({line:t+'  →  '+fmt(coef)+'×'+pw+' x^'+np,say:'Is hisse ke liye: '+t+': power se multiply karo, power hai '+pw+', nayi power hogi '+np+'.'});
+        dsteps.push({line:t+'  →  '+fmt(coef)+'×'+pw+' x^'+np,say:'For this part, '+t+': multiply by the power, the power is '+pw+', the new power will be '+np+'.'});
         out.push(np===0?fmt(nc):(np===1?fmt(nc)+'x':fmt(nc)+'x^'+np));
-      } else if(cm){ dsteps.push({line:t+'  →  0',say:'Constant number badalta nahi, is liye us ka derivative zero hota hai.'}); }
+      } else if(cm){ dsteps.push({line:t+'  →  0',say:'A constant number does not change, so its derivative is zero.'}); }
       else ok=false;
     });
     if(ok&&out.length){
       var dans=out.join(' + ').replace(/\+ -/g,'- ');
-      return makeLesson('Derivative of '+(expr||'x^2'),dsteps,dans,'Derivative kya hoga?');
+      return makeLesson('Derivative of '+(expr||'x^2'),dsteps,dans,'What is the derivative?');
     }
   }
   /* quadratic roots */
@@ -4984,24 +4989,24 @@ function solveLocal(rawQ){
     b=parseFloat(m[3])*(m[2]==='-'?-1:1); c=parseFloat(m[5])*(m[4]==='-'?-1:1);
     var disc=b*b-4*a*c, eq=fmt(a)+'x² '+(b<0?'- '+fmt(-b):'+ '+fmt(b))+'x '+(c<0?'- '+fmt(-c):'+ '+fmt(c))+' = 0';
     if(disc<0) return makeLesson('Roots of '+eq,[
-      {line:eq,say:'Roots nikalo: '+eq+'.'},
-      {line:'b² - 4ac = '+fmt(disc)+'  (negative)',say:'Discriminant negative hai, is liye real roots nahi hain.'}],'no real roots');
+      {line:eq,say:'Find the roots of '+eq+'.'},
+      {line:'b² - 4ac = '+fmt(disc)+'  (negative)',say:'The discriminant is negative, so there are no real roots.'}],'no real roots');
     var r1=(-b+Math.sqrt(disc))/(2*a), r2=(-b-Math.sqrt(disc))/(2*a);
     return makeLesson('Roots of '+eq,[
-      {line:eq,say:'Roots nikalo. Quadratic formula use karo.'},
-      {line:'x = [-b ± √(b²-4ac)] / 2a',say:'x barabar minus b, jama ya minus square root of b square minus chaar a c, poora divide do a.'},
-      {line:'b²-4ac = '+fmt(b*b)+' - '+fmt(4*a*c)+' = '+fmt(disc),say:'Pehle discriminant nikalo: '+fmt(disc)+'.'},
-      {line:'x = ('+fmt(-b)+' ± '+fmt(Math.sqrt(disc))+') / '+fmt(2*a),say:'Ab numbers formula mein rakho.'}],
-      'x = '+fmt(r1)+'  ya  x = '+fmt(r2),'Roots kya hain?');
+      {line:eq,say:'Find the roots. Use the quadratic formula.'},
+      {line:'x = [-b ± √(b²-4ac)] / 2a',say:'x equals minus b, plus or minus the square root of b squared minus four a c, all divided by two a.'},
+      {line:'b²-4ac = '+fmt(b*b)+' - '+fmt(4*a*c)+' = '+fmt(disc),say:'First find the discriminant: '+fmt(disc)+'.'},
+      {line:'x = ('+fmt(-b)+' ± '+fmt(Math.sqrt(disc))+') / '+fmt(2*a),say:'Now put the numbers into the formula.'}],
+      'x = '+fmt(r1)+'  or  x = '+fmt(r2),'What are the roots?');
   }
   /* linear equation ax + b = c */
   m=s.match(/(-?\d*(?:\.\d+)?)\s*x\s*([+-])\s*(\d+(?:\.\d+)?)\s*=\s*(-?\d+(?:\.\d+)?)/);
   if(m){ a=m[1]===''?1:(m[1]==='-'?-1:parseFloat(m[1]));
     b=parseFloat(m[3])*(m[2]==='-'?-1:1); c=parseFloat(m[4]);
     return makeLesson('Solve '+fmt(a)+'x '+(b<0?'- '+fmt(-b):'+ '+fmt(b))+' = '+fmt(c),[
-      {line:fmt(a)+'x '+(b<0?'- '+fmt(-b):'+ '+fmt(b))+' = '+fmt(c),say:'x ki value nikalo. Equation ko dono taraf barabar rakho.'},
-      {line:fmt(a)+'x = '+fmt(c)+' '+(b<0?'+ '+fmt(-b):'- '+fmt(b))+' = '+fmt(c-b),say:'Number ko doosri taraf le jao, sign ulta ho jayega.'},
-      {line:'x = '+fmt(c-b)+' ÷ '+fmt(a),say:'Ab dono taraf is se divide karo: '+fmt(a)+'.'}],'x = '+fmt((c-b)/a));
+      {line:fmt(a)+'x '+(b<0?'- '+fmt(-b):'+ '+fmt(b))+' = '+fmt(c),say:'Find the value of x. Keep both sides of the equation equal.'},
+      {line:fmt(a)+'x = '+fmt(c)+' '+(b<0?'+ '+fmt(-b):'- '+fmt(b))+' = '+fmt(c-b),say:'Take the number to the other side, its sign will flip.'},
+      {line:'x = '+fmt(c-b)+' ÷ '+fmt(a),say:'Now divide both sides by '+fmt(a)+'.'}],'x = '+fmt((c-b)/a));
   }
   /* power / square / cube */
   m=s.match(/(-?\d+(?:\.\d+)?)\s*(?:to the power of|\^)\s*(-?\d+(?:\.\d+)?)/) ||
@@ -5014,16 +5019,16 @@ function solveLocal(rawQ){
   if(m){ a=parseFloat(m[1]); b=parseFloat(m[2]); c=Math.pow(a,b);
     var rep=[]; for(var i=0;i<Math.min(b,6);i++) rep.push(fmt(a));
     return makeLesson(fmt(a)+' ki power '+fmt(b),[
-      {line:fmt(a)+' ^ '+fmt(b)+' = ?',say:fmt(a)+' ki power '+fmt(b)+' ka matlab hai '+fmt(a)+' ko apne aap se '+fmt(b)+' dafa multiply karo.'},
-      {line:'= '+rep.join(' × ')+(b>6?' × …':''),say:'Is ko khol kar likho, bar bar multiply ki soorat mein.'}],fmt(c));
+      {line:fmt(a)+' ^ '+fmt(b)+' = ?',say:fmt(a)+' to the power '+fmt(b)+' means multiply '+fmt(a)+' by itself '+fmt(b)+' times.'},
+      {line:'= '+rep.join(' × ')+(b>6?' × …':''),say:'Write it out as repeated multiplication.'}],fmt(c));
   }
   /* pythagoras with numbers */
   if(/pythag|hypotenuse/.test(s)){ var pn=nums(s);
     if(pn.length>=2){ a=pn[0]; b=pn[1]; c=Math.sqrt(a*a+b*b);
       return makeLesson('Hypotenuse '+fmt(a)+', '+fmt(b),[
-        {line:'c² = a² + b²',say:'Pythagoras ka rule: hypotenuse ka square barabar a ka square jama b ka square.'},
-        {line:'c² = '+fmt(a*a)+' + '+fmt(b*b)+' = '+fmt(a*a+b*b),say:'Dono chhoti sides ka square karke jama karo.'},
-        {line:'c = √'+fmt(a*a+b*b),say:'Ab square root nikalo.'}],fmt(c)); } }
+        {line:'c² = a² + b²',say:'Pythagoras rule: the hypotenuse squared equals a squared plus b squared.'},
+        {line:'c² = '+fmt(a*a)+' + '+fmt(b*b)+' = '+fmt(a*a+b*b),say:'Square the two shorter sides and add them.'},
+        {line:'c = √'+fmt(a*a+b*b),say:'Now take the square root.'}],fmt(c)); } }
   /* simple arithmetic */
   var arith=s.replace(/what is|calculate|find|equals?|\?/g,' ')
     .replace(/\bplus\b/g,'+').replace(/\bminus\b/g,'-')
@@ -5038,24 +5043,24 @@ function solveLocal(rawQ){
         if(toks[pos]==='-'){pos++;return -parseF();} return parseFloat(toks[pos++]); };
       var val=parseE();
       if(isFinite(val)) return makeLesson(arith.replace(/\*/g,'×').replace(/\//g,'÷'),[
-        {line:arith.replace(/\*/g,' × ').replace(/\//g,' ÷ ')+' = ?',say:'Chalo step by step hisaab karte hain. Pehle multiply aur divide, phir jama aur minus.'}],fmt(val));
+        {line:arith.replace(/\*/g,' × ').replace(/\//g,' ÷ ')+' = ?',say:'Let us calculate step by step. Multiply and divide first, then add and subtract.'}],fmt(val));
     }catch(e){}
   }
   return null;
 }
 function unknownLesson(q){
-  return {id:'unknown',title:'Ye sawal samajh nahi aaya',
+  return {id:'unknown',title:'Question not understood',
     view:{x:[0,12],y:[0,8],pad:{l:40,r:40,t:30,b:30}},
     beats:[
-      {dur:2600,say:'Sorry, ye sawal mujhe samajh nahi aaya. Main purana lesson nahi chalaunga.',
-       ops:[{op:'text',at:[0.6,7.0],text:'Ye sawal samajh nahi aaya',size:34,color:'ink',hand:true}]},
-      {dur:3400,say:'Is tarah likh kar try karo: square root of 64. Ya 25 percent of 80. Ya area of a circle with radius 3.',
-       ops:[{op:'text',at:[0.6,5.9],text:'Aise likho:',size:27,color:'curve',hand:true},
+      {dur:2600,say:'Sorry, I could not understand this question. I will not play an old lesson.',
+       ops:[{op:'text',at:[0.6,7.0],text:'Question not understood',size:34,color:'ink',hand:true}]},
+      {dur:3400,say:'Try writing it like this: square root of 64. Or 25 percent of 80. Or area of a circle with radius 3.',
+       ops:[{op:'text',at:[0.6,5.9],text:'Write it like this:',size:27,color:'curve',hand:true},
             {op:'text',at:[0.6,5.0],text:'• square root of 64',size:27,color:'ink',hand:true},
             {op:'text',at:[0.6,4.15],text:'• 25% of 80',size:27,color:'ink',hand:true},
             {op:'text',at:[0.6,3.3],text:'• roots of x² - 4x + 3',size:27,color:'ink',hand:true},
             {op:'text',at:[0.6,2.45],text:'• balance CH4 + O2 -> CO2 + H2O',size:27,color:'ink',hand:true}]}],
-    quiz:null,qa:[],fallback:'Sawal numbers ke saath likho, masalan: square root of 64'};
+    quiz:null,qa:[],fallback:'Write the question with numbers, for example: square root of 64'};
 }
 function pickConcept(q){
   var s=q.toLowerCase();
@@ -5110,7 +5115,7 @@ function local(q,my,reason){
             qa:lesson.qa,fallback:lesson.fallback,source:'offline'};
   TutorApp.startStream(meta);
   setChecks({ok:true,checks:[
-    {name:'local solver',ok:true,detail:'typed sawal ka jawab board par banaya gaya'},
+    {name:'local solver',ok:true,detail:'answer built on the board from the typed question'},
     {name:'stream',ok:true,detail:'local beats, not SSE'}
   ]});
   var i=0;
@@ -5122,7 +5127,7 @@ function local(q,my,reason){
       timer=setTimeout(next,210);
     } else {
       TutorApp.finishStream(lesson.quiz);
-      stage(id==='unknown'?'sawal samajh nahi aaya':'done — jawab board par hai', id==='unknown'?'warn':'ok');
+      stage(id==='unknown'?'question not understood':'done — the answer is on the board', id==='unknown'?'warn':'ok');
     }
   }
   timer=setTimeout(next,300);
@@ -5266,15 +5271,15 @@ var COURSE9={
   }
   function render(){
     host.innerHTML='';
-    host.appendChild(el('h3',null,'📚 Chapter-wise Course — Class 9 se shuruat'));
+    host.appendChild(el('h3',null,'📚 Chapter-wise Course — starting with Class 9'));
     var tabs=el('div','coursetabs');
     ['Class 9','Class 10','Class 11','Class 12'].forEach(function(c,i){
-      var b=el('button',i===0?'on':'soon',c+(i===0?'':' · jald aa raha hai'));
+      var b=el('button',i===0?'on':'soon',c+(i===0?'':' · coming soon'));
       b.type='button';
       b.onclick=function(){
         if(i>0){
           var n=host.querySelector('.coursenote');
-          if(n) n.textContent=c+' ke chapters ahista ahista add honge — abhi Class 9 pakka karo!';
+          if(n) n.textContent=c+' chapters will be added slowly — master Class 9 first!';
         }
       };
       tabs.appendChild(b);
@@ -5305,14 +5310,14 @@ var COURSE9={
           });
         } else {
           ex.appendChild(el('div','coursenote',
-            'Is chapter ki misaalein jald aa rahi hain — tab tak apna sawal upar likh kar pooch lo.'));
+            'Examples for this chapter are coming soon — until then, type your own question above.'));
         }
         list.appendChild(ex);
       }
     });
     host.appendChild(list);
     host.appendChild(el('div','coursenote',
-      'Chapter chuno, misaal tap karo — hal board par step-by-step aayega. Apna sawal bhi upar likh sakte ho.'));
+      'Pick a chapter, tap an example — the solution appears step by step on the board. You can also type your own question above.'));
   }
   render();
 })();
