@@ -1,0 +1,2752 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<title>Virtual Chemistry Lab — Sindh Board (9–12)</title>
+<style>
+  :root{
+    --bg:#fff8ef; --panel:#ffffff; --panel2:#fff3e2; --line:#f3d9b8;
+    --text:#22304a; --muted:#6b7a90; --accent:#0e9f8a; --accent2:#ff7a1a;
+    --orange:#ff7a1a; --teal:#0e9f8a; --yellow:#ffc93d;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{
+    font-family:"Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    background:var(--bg);
+    background-image:radial-gradient(900px 500px at 15% -10%,#ffe3c2 0%,transparent 60%),radial-gradient(700px 420px at 95% 0%,#c8f3ec 0%,transparent 55%);
+    color:var(--text);min-height:100%;
+  }
+  header{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+    padding:14px 20px;border-bottom:3px solid var(--orange);
+    background:rgba(255,255,255,.92);backdrop-filter:blur(8px);
+    position:sticky;top:0;z-index:5;box-shadow:0 4px 18px rgba(255,122,26,.12);
+  }
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-family:"Baloo 2","Nunito",sans-serif;font-size:19px;color:#17324f}
+  .logo{font-size:22px}
+  .badge{font-size:11px;font-weight:800;color:#fff;background:var(--teal);
+    padding:3px 8px;border-radius:999px;margin-left:4px}
+  button{font:inherit;font-weight:700;color:var(--text);background:#fff;border:2px solid var(--line);
+    border-radius:10px;padding:8px 14px;cursor:pointer;transition:.15s}
+  button:hover{background:#fff3e2;border-color:var(--orange)}
+  button:active{transform:scale(.97)}
+  main{display:grid;grid-template-columns:270px minmax(0,1fr) 320px;
+    gap:16px;padding:18px 20px 28px;align-items:start}
+  .panel{background:var(--panel);
+    border:2px solid var(--line);border-radius:22px;padding:16px;box-shadow:0 8px 24px rgba(34,48,74,.07)}
+  h2{font-size:13px;font-weight:800;letter-spacing:.4px;color:var(--teal);margin:0 0 8px}
+  .hint{font-size:12px;color:var(--muted);margin:0 0 12px}
+
+  /* shelf views */
+  .mini-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+  .mini-tab{flex:1;min-width:88px;font-size:11.5px;padding:6px 8px;border-radius:9px;background:#fff8ef;color:var(--muted)}
+  .mini-tab.active{background:#ffe9d2;color:var(--text);border-color:var(--accent2)}
+  .chem-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .bottle{display:flex;flex-direction:column;align-items:flex-start;gap:2px;
+    background:#fff8ef;border:1px solid var(--line);border-radius:12px;
+    padding:8px 9px;cursor:pointer;text-align:left;transition:.15s}
+  .bottle:hover{border-color:var(--accent2);transform:translateY(-2px)}
+  .bottle:active{transform:scale(.96)}
+  .cap{width:18px;height:6px;border-radius:3px;display:block;margin-bottom:4px}
+  .bname{font-size:10.5px;font-weight:600;line-height:1.25}
+  .bsub{font-size:9.5px;color:var(--muted)}
+
+  .chips{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px}
+  .chip{font-size:11px;padding:4px 9px;border-radius:999px;background:#fff8ef;color:var(--muted)}
+  .chip.active{background:var(--accent);color:#fff;font-weight:800;border-color:var(--accent)}
+  .exp-progress{font-size:11px;color:var(--muted);margin-bottom:8px}
+  .exp-search{width:100%;box-sizing:border-box;background:#fff8ef;border:1px solid var(--line);
+    border-radius:9px;padding:7px 10px;color:var(--text);font-size:12px;margin-bottom:9px;outline:none}
+  .exp-search:focus{border-color:var(--accent2)}
+  .exp-search::placeholder{color:var(--muted)}
+  .exp-list{display:flex;flex-direction:column;gap:7px;max-height:390px;overflow-y:auto}
+  .exp-item{display:flex;align-items:center;gap:8px;text-align:left;
+    background:#fff8ef;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+  .exp-item:hover{border-color:var(--accent2)}
+  .exp-item.done{border-color:var(--teal);background:#e6f7f2}
+  .exp-cls{font-size:10px;font-weight:800;color:#fff;background:var(--accent2);
+    border-radius:6px;padding:1px 6px;flex-shrink:0}
+  .exp-item.done .exp-cls{background:var(--accent)}
+  .exp-title{font-size:11.5px;flex:1;line-height:1.3}
+  .exp-check{color:var(--accent);font-size:13px}
+
+  /* bench */
+  .bench{display:flex;flex-direction:column;align-items:center;min-height:440px;padding-top:14px}
+  .tabs{display:flex;gap:8px;margin-bottom:18px}
+  .tab{background:#fff8ef;border:1px solid var(--line);border-radius:999px;
+    padding:6px 14px;font-size:12px;color:var(--muted);cursor:pointer}
+  .tab.active{color:#fff;background:var(--orange);border-color:var(--orange);font-weight:800}
+
+  .hidden{display:none!important}
+  .stage{display:flex;flex-direction:column;align-items:center}
+  .beaker-wrap{position:relative;display:flex;flex-direction:column;align-items:center}
+  .beaker{position:relative;width:180px;height:235px;
+    border:3px solid rgba(71,100,140,.55);border-top:none;
+    border-radius:0 0 26px 26px;overflow:hidden;
+    background:linear-gradient(180deg,rgba(255,255,255,.7),rgba(220,238,255,.25));
+    box-shadow:inset 0 0 30px rgba(120,180,255,.18)}
+  .beaker::before{content:"";position:absolute;top:-2px;left:-3px;right:-3px;height:6px;
+    background:rgba(71,100,140,.45);border-radius:3px}
+  .beaker::after{content:"";position:absolute;inset:0;
+    background:repeating-linear-gradient(180deg,transparent 0 30px,rgba(200,225,255,.16) 30px 32px);
+    clip-path:polygon(0 0,38% 0,38% 100%,0 100%);opacity:.7;pointer-events:none}
+  .liquid{position:absolute;left:0;right:0;bottom:0;height:0;
+    transition:height .55s cubic-bezier(.2,.7,.2,1),background-color .6s}
+  .ppt{position:absolute;left:0;right:0;bottom:0;height:0;
+    transition:height .6s cubic-bezier(.2,.7,.2,1),background-color .6s;
+    filter:blur(.4px);opacity:.95}
+  .bubbles{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+  .bubble{position:absolute;bottom:6%;border-radius:50%;
+    background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.9),rgba(255,255,255,.35));
+    animation:rise linear forwards}
+  @keyframes rise{
+    0%{transform:translate(0,0) scale(.7);opacity:.9}
+    100%{transform:translate(var(--dx,0),-170px) scale(1.15);opacity:0}}
+  .beaker-shadow{width:200px;height:14px;margin-top:6px;border-radius:50%;
+    background:radial-gradient(closest-side,rgba(0,0,0,.5),transparent 75%)}
+
+  /* test tube */
+  .tube-wrap{position:relative;width:80px;display:flex;justify-content:center}
+  .tube{position:relative;width:64px;height:200px;overflow:hidden;
+    border:3px solid rgba(71,100,140,.55);border-top:none;
+    border-radius:0 0 32px 32px;
+    background:linear-gradient(180deg,rgba(255,255,255,.7),rgba(220,238,255,.25));
+    transition:box-shadow .4s}
+  .tube.hot{box-shadow:inset 0 0 42px rgba(255,140,0,.35)}
+  .tube-mat{position:absolute;left:0;right:0;bottom:0;height:0;
+    transition:height .5s ease,background-color .7s;background-blend-mode:overlay}
+  .steam{position:absolute;bottom:100%;left:0;right:0;height:70px;pointer-events:none;z-index:2}
+  .steam i{position:absolute;bottom:0;width:11px;height:11px;border-radius:50%;
+    background:rgba(255,255,255,.35);filter:blur(3px);animation:steam 1.7s ease-out forwards}
+  @keyframes steam{to{transform:translateY(-52px) scale(1.9);opacity:0}}
+  .flash{position:absolute;inset:-24px;border-radius:40px;pointer-events:none;
+    background:radial-gradient(circle,#fff 0%,rgba(255,255,255,.55) 35%,transparent 70%);opacity:0}
+  .flash.go{animation:flash .9s ease-out}
+  @keyframes flash{0%{opacity:1}100%{opacity:0}}
+
+  .burner{display:flex;flex-direction:column;align-items:center;margin-top:10px;
+    cursor:pointer;user-select:none}
+  .flame{width:26px;height:58px;margin-bottom:-4px;
+    background:radial-gradient(ellipse at 50% 78%,#fff3b0 0%,#ffc23d 30%,#ff7a00 55%,#e8340a 72%,transparent 76%);
+    border-radius:50% 50% 42% 42%/62% 62% 38% 38%;
+    filter:blur(1px);opacity:0;transition:opacity .25s;
+    animation:flicker .12s infinite alternate}
+  .flame.on{opacity:1}
+  @keyframes flicker{from{transform:scaleY(1) translateX(0)}to{transform:scaleY(1.09) translateX(1px)}}
+  .burner-body{width:44px;height:30px;border-radius:6px 6px 4px 4px;
+    background:linear-gradient(180deg,#94a3b8,#64748b);border:1px solid #64748b}
+  .burner-base{width:64px;height:10px;border-radius:4px;background:#cbd5e1;border:1px solid #94a3b8}
+  .bench-label{font-size:12px;color:var(--muted);margin-top:8px;text-align:center}
+  .bench-label b{color:var(--accent2);font-weight:600}
+  .tip{margin-top:16px;font-size:12.5px;color:var(--muted);background:#fff8ef;
+    border:2px dashed #f3c48a;border-radius:10px;padding:8px 12px;text-align:center;max-width:340px}
+
+
+  /* guided step bar (sample: neutralisation e1, 11 Dec 2026) */
+  .guide{width:100%;max-width:520px;margin:0 0 14px;background:#e6f7f2;
+    border:2px solid var(--accent);border-radius:14px;padding:12px 14px;text-align:left}
+  .guide.done{border-color:#e6368f;background:#ffe4f1}
+  .guide-top{display:flex;align-items:center;gap:10px}
+  .guide-badge{flex-shrink:0;background:var(--accent);color:#fff;font-weight:800;
+    font-size:13px;border-radius:999px;padding:4px 12px}
+  .guide.done .guide-badge{background:#e6368f;color:#fff}
+  .guide-text{font-size:16px;font-weight:700;line-height:1.35}
+  .guide-sub{font-size:12.5px;color:#33544d;margin-top:6px;line-height:1.45}
+  .guide-dots{display:flex;gap:6px;margin-top:10px}
+  .guide-dots i{flex:1;height:6px;border-radius:3px;background:#cdeee5}
+  .guide-dots i.on{background:var(--accent)}
+  .guide.done .guide-dots i.on{background:#e6368f}
+  .guide-temp{margin-top:8px;font-size:13px;font-weight:700;color:#ffd28a}
+  .guide-btn{margin-top:12px;width:100%;background:var(--accent);color:#fff;
+    font-weight:800;font-size:16px;border:none;border-radius:12px;padding:13px}
+  .bottle.guide-next{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent),0 0 18px rgba(57,208,163,.55);
+    animation:guidePulse 1s infinite alternate}
+  @keyframes guidePulse{from{transform:scale(1)}to{transform:scale(1.045)}}
+
+  .logpanel{max-height:560px;display:flex;flex-direction:column}
+  #log{list-style:none;margin:10px 0 0;padding:0;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
+  #log li{background:#fff8ef;border:1px solid var(--line);border-radius:12px;padding:10px 12px;animation:pop .25s ease}
+  #log li .eq{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:var(--accent2);word-break:break-word}
+  #log li .msg{font-size:12px;color:var(--muted);margin-top:3px}
+  #log li.note .eq{color:var(--accent)}
+  @keyframes pop{from{opacity:0;transform:translateY(-4px)}to{opacity:1}}
+
+  /* modal */
+  .modal{position:fixed;inset:0;background:rgba(34,32,28,.55);backdrop-filter:blur(4px);
+    display:flex;align-items:center;justify-content:center;padding:18px;z-index:20}
+  .modal-card{position:relative;width:min(560px,100%);max-height:86vh;overflow-y:auto;
+    background:#ffffff;border:1px solid var(--line);
+    border-radius:18px;padding:22px 22px 18px;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+  .modal-close{position:absolute;top:12px;right:12px;padding:4px 9px;border-radius:8px;font-size:13px}
+  .mMeta{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1.2px;margin:0 0 2px}
+  #mTitle{margin:0 0 10px;font-size:19px;line-height:1.3}
+  .mBlock{margin-bottom:12px}
+  .mBlock h4{margin:0 0 4px;font-size:11px;text-transform:uppercase;letter-spacing:1.1px;color:var(--accent2)}
+  .mBlock p{margin:0;font-size:13px;color:#334155;line-height:1.5}
+  .mBlock ol{margin:0;padding-left:18px;font-size:13px;color:#334155;line-height:1.55}
+  .mActions{display:flex;align-items:center;gap:12px;margin-top:14px}
+  #mStart{background:var(--accent);color:#fff;font-weight:800;border-color:var(--accent)}
+  #mDone{color:var(--accent);font-size:13px;font-weight:600}
+
+  .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);
+    background:#e6f7f2;border:2px solid var(--teal);color:#0b3d34;font-size:13px;
+    padding:10px 18px;border-radius:999px;opacity:0;pointer-events:none;
+    transition:.3s;z-index:30}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  /* titration */
+  .tit-modes{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap;justify-content:center}
+  .tit-wrap{display:flex;flex-direction:column;align-items:center}
+  .burette{position:relative;width:24px;height:210px;overflow:hidden;
+    border:2px solid rgba(71,100,140,.55);border-radius:4px 4px 0 0;
+    background:rgba(220,238,255,.35)}
+  .burette-liquid{position:absolute;left:0;right:0;bottom:0;height:100%;
+    background:#dff3ff;transition:height .35s,background-color .4s}
+  .burette-marks{position:absolute;inset:0;pointer-events:none;opacity:.7;
+    background:repeating-linear-gradient(180deg,transparent 0 17px,rgba(200,225,255,.35) 17px 18px)}
+  .stopcock{width:34px;height:12px;border-radius:6px;background:#94a3b8;
+    border:1px solid #64748b;position:relative}
+  .stopcock::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:12px;
+    background:rgba(100,140,200,.5);transform:translateX(-50%)}
+  .flask{position:relative;width:132px;height:118px;margin-top:4px}
+  .flask svg{display:block;width:100%;height:100%}
+  .flask-liquid{transition:fill .45s}
+  .tit-reading{font-size:12.5px;color:var(--muted);margin-top:10px;text-align:center}
+  .tit-reading b{color:var(--text)}
+  .tit-controls{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;justify-content:center}
+  .tit-controls button{font-size:12px;padding:7px 11px}
+  .exam-on{background:#fff3c4;border-color:#eab308;color:#713f12}
+
+  /* salt analysis */
+  .salt-tube{position:relative;width:54px;height:140px;overflow:hidden;
+    border:3px solid rgba(71,100,140,.55);border-top:none;border-radius:0 0 26px 26px;
+    background:rgba(220,238,255,.22);margin-bottom:16px}
+  .salt-mat{position:absolute;left:0;right:0;bottom:0;height:26%;
+    transition:background-color .3s}
+  .salt-tests{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:380px}
+  .salt-table{width:100%;max-width:400px;border-collapse:collapse;margin-top:16px;font-size:11.5px}
+  .salt-table th,.salt-table td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+  .salt-table th{color:var(--muted);font-weight:600;background:#fff8ef}
+  .salt-table td:first-child{color:var(--accent2);white-space:nowrap}
+  .salt-table .empty{color:var(--muted);text-align:center}
+  .salt-identify{margin-top:16px;text-align:center;font-size:12px;color:var(--muted)}
+  .salt-options{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+  .salt-hint{font-size:11.5px;color:#f0b37e;margin:6px 0 0;min-height:14px;text-align:center}
+  .tit-table{max-width:320px;margin-top:14px}
+  .tit-table .avgRow td{color:var(--accent);font-weight:600}
+
+  /* pH */
+  .ph-buttons{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:380px}
+  .ph-strip{position:relative;width:300px;max-width:100%;height:16px;border-radius:8px;margin-top:20px;
+    border:1px solid var(--line);background:linear-gradient(90deg,#e53935 0%,#fb8c00 22%,#fdd835 38%,#66bb6a 50%,#1e88e5 68%,#6a1b9a 100%)}
+  .ph-marker{position:absolute;top:-6px;width:12px;height:28px;border-radius:4px;
+    background:#fff;border:2px solid #0b1220;transform:translateX(-50%);transition:left .4s}
+  .ph-scale{display:flex;justify-content:space-between;width:300px;max-width:100%;
+    font-size:10px;color:var(--muted);margin-top:4px}
+  .ph-result{font-size:13px;margin-top:14px;color:var(--muted)}
+  .ph-result b{color:var(--text);font-size:18px}
+
+  /* basics: solubility + separation */
+  .sol-beaker{position:relative;width:120px;height:130px;margin:16px auto 0;
+    border:3px solid rgba(71,100,140,.55);border-top:none;border-radius:0 0 22px 22px;
+    overflow:hidden;background:rgba(220,238,255,.22)}
+  .sol-water{position:absolute;left:0;right:0;bottom:0;height:62%;background:rgba(120,190,255,.35);
+    transition:background-color .3s}
+  .sol-sed{position:absolute;left:0;right:0;bottom:0;height:0;background:#d7ccc8;transition:height .3s}
+  .sep-flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;max-width:600px;margin-top:14px}
+  .sep-box{width:110px;min-height:78px;background:#fff8ef;border:1px solid var(--line);
+    border-radius:10px;padding:8px;text-align:center}
+  .sep-label{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px}
+  .sep-mat{font-size:11.5px;margin-top:8px;color:var(--text);line-height:1.3}
+  .sep-arrow{color:var(--accent);font-size:18px}
+
+  /* chromatography + electrolysis */
+  .chrom-paper{position:relative;width:110px;height:180px;margin:6px 0 14px;overflow:hidden;
+    background:#f7f5ee;border:1px solid #cfc8b8;border-radius:4px}
+  .chrom-front{position:absolute;left:0;right:0;bottom:0;height:0;
+    background:rgba(120,170,255,.18);border-top:1px solid rgba(90,140,255,.4);
+    transition:height 1.2s ease}
+  .chrom-spot{position:absolute;left:50%;bottom:12px;width:14px;height:14px;
+    border-radius:50%;transform:translateX(-50%);background:#111;transition:background-color .3s;z-index:2}
+  .chrom-band{position:absolute;left:14%;right:14%;height:10px;border-radius:4px;
+    opacity:0;transition:opacity .6s;z-index:1}
+  .chrom-band.show{opacity:1}
+  .elec-cell{position:relative;width:230px;height:150px;margin:6px 0 12px;overflow:hidden;
+    border:3px solid rgba(71,100,140,.5);border-top:none;border-radius:0 0 20px 20px;
+    background:rgba(220,238,255,.22)}
+  .elec-fluid{position:absolute;left:0;right:0;bottom:0;height:66%;background:rgba(90,160,255,.3)}
+  .electrode{position:absolute;bottom:20%;width:12px;height:70%;border-radius:3px}
+  .electrode.left{left:26%;background:#607d8b}
+  .electrode.right{right:26%;background:#90a4ae}
+  .electrode .gas{position:absolute;inset:0}
+  .elec-battery{position:absolute;top:4px;left:50%;transform:translateX(-50%);
+    font-size:11px;color:var(--muted);letter-spacing:6px}
+  .elec-bubble{position:absolute;left:50%;bottom:6px;width:5px;height:5px;border-radius:50%;
+    background:rgba(255,255,255,.75);animation:elecRise 1.3s linear forwards}
+  @keyframes elecRise{to{transform:translate(-50%,-78px);opacity:0}}
+  .score-row{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:10px}
+  .score-card{background:#fff8ef;border:1px solid var(--line);border-radius:10px;
+    padding:7px 6px;text-align:center}
+  .score-num{font-size:15px;font-weight:700;color:var(--accent)}
+  .score-lbl{font-size:9.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.8px}
+
+  /* electroplating + rates of reaction */
+  .plate-cell{position:relative;width:210px;height:150px;margin:6px 0 12px;overflow:hidden;
+    border:3px solid rgba(71,100,140,.5);border-top:none;border-radius:0 0 20px 20px;
+    background:rgba(220,238,255,.22)}
+  .plate-fluid{position:absolute;left:0;right:0;bottom:0;height:64%;background:rgba(70,140,220,.34)}
+  .plate-anode{position:absolute;left:16%;bottom:18%;width:14px;height:70%;border-radius:3px;
+    background:linear-gradient(#e08a4a,#a0522d);box-shadow:0 0 10px rgba(224,138,74,.5)}
+  .plate-key{position:absolute;right:20%;bottom:16%;width:30px;height:72%;border-radius:5px 5px 3px 3px;
+    background:#9aa7b5;overflow:hidden}
+  .plate-coat{position:absolute;left:0;right:0;bottom:0;height:0;
+    background:linear-gradient(#e08a4a,#b05a2a);transition:height 1.1s ease}
+  .rate-cell{position:relative;width:170px;height:150px;margin:6px 0 12px;overflow:hidden;
+    border:3px solid rgba(71,100,140,.5);border-top:none;border-radius:0 0 18px 18px;
+    background:rgba(220,238,255,.22)}
+  .rate-fluid{position:absolute;left:0;right:0;bottom:0;height:64%;background:rgba(90,160,255,.3);
+    transition:background-color .4s}
+  .rate-bubbles{position:absolute;inset:0}
+  .rate-bubble{position:absolute;bottom:10px;width:6px;height:6px;border-radius:50%;
+    background:rgba(255,255,255,.8);animation:rateRise 1.15s linear forwards}
+  @keyframes rateRise{to{transform:translateY(-96px);opacity:0}}
+
+  /* water hardness */
+  .hard-tube{position:relative;width:92px;height:132px;margin:12px auto 0;overflow:hidden;
+    border:3px solid rgba(71,100,140,.5);border-top:none;border-radius:0 0 18px 18px;
+    background:rgba(220,238,255,.22)}
+  .hard-water{position:absolute;left:0;right:0;bottom:0;height:58%;
+    background:rgba(120,190,255,.35);transition:background-color .3s}
+  .hard-lather{position:absolute;left:0;right:0;bottom:58%;height:0;transition:height .5s;
+    background:
+      radial-gradient(circle at 22% 100%, #fff 0 9px, transparent 10px),
+      radial-gradient(circle at 52% 100%, #fff 0 11px, transparent 12px),
+      radial-gradient(circle at 80% 100%, #fff 0 8px, transparent 9px);
+    filter:drop-shadow(0 0 4px rgba(255,255,255,.45))}
+
+  /* reactivity series */
+  .react-tube{position:relative;width:84px;height:132px;margin:12px auto;overflow:hidden;
+    border:3px solid rgba(71,100,140,.5);border-top:none;border-radius:0 0 20px 20px;
+    background:rgba(220,238,255,.22)}
+  .react-fluid{position:absolute;left:0;right:0;bottom:0;height:60%;background:rgba(150,210,255,.22)}
+  .react-metal{position:absolute;left:50%;bottom:20%;width:15px;height:56%;
+    transform:translateX(-50%);border-radius:3px;background:#9aa7b5;transition:.4s}
+  .react-bubbles{position:absolute;inset:0}
+  .react-bubble{position:absolute;bottom:12px;width:6px;height:6px;border-radius:50%;
+    background:rgba(255,255,255,.85);animation:rateRise 1.05s linear forwards}
+
+  /* physical vs chemical change */
+  .change-box{display:flex;align-items:center;justify-content:center;gap:10px;margin:14px 0 4px;flex-wrap:wrap}
+  .change-side{width:135px;min-height:62px;background:#fff8ef;border:1px solid var(--line);
+    border-radius:10px;padding:8px}
+  .change-label{font-size:9.5px;text-transform:uppercase;letter-spacing:.7px;color:var(--muted)}
+  .change-text{font-size:12px;color:var(--text);line-height:1.35;margin-top:5px}
+
+  /* organic functional-group tests */
+  .org-head{font-size:11.5px;color:var(--muted);margin-bottom:6px}
+  .org-tube{position:relative;width:74px;height:142px;margin:10px auto;overflow:hidden;
+    border:3px solid rgba(71,100,140,.5);border-top:none;border-radius:0 0 30px 30px;
+    background:rgba(220,238,255,.18)}
+  .org-liquid{position:absolute;left:0;right:0;bottom:0;height:56%;
+    background:rgba(180,210,255,.28);transition:background-color .35s}
+  .org-ppt{position:absolute;left:0;right:0;bottom:0;height:0;
+    background:#c62828;transition:height .35s,background-color .35s}
+  .org-mirror{position:absolute;inset:0;opacity:0;transition:opacity .4s;
+    background:linear-gradient(115deg,rgba(235,240,248,.9),rgba(180,190,205,.18) 55%,rgba(235,240,248,.75))}
+  .org-bubbles{position:absolute;inset:0}
+  .org-bubble{position:absolute;bottom:10px;width:5px;height:5px;border-radius:50%;
+    background:rgba(255,255,255,.85);animation:rateRise 1.15s linear forwards}
+
+  /* viva self-test */
+  .viva-item{border:1px solid var(--line);border-radius:9px;margin-bottom:6px;overflow:hidden}
+  .viva-q{width:100%;display:flex;justify-content:space-between;gap:8px;align-items:flex-start;
+    text-align:left;background:#fff8ef;color:var(--text);font-size:12px;line-height:1.4;
+    padding:8px 10px;border:none;border-radius:0}
+  .viva-q:hover{background:#ffe9d2}
+  .viva-a{font-size:12px;color:#334155;line-height:1.5;padding:8px 10px;
+    border-top:1px solid var(--line);background:#f8fafc}
+
+  /* exam prep / notebook */
+  .prep-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:720px;margin-top:6px}
+  .prep-card{background:#fff8ef;border:1px solid var(--line);border-radius:12px;padding:12px}
+  .prep-card h3{margin:0 0 8px;font-size:13px;color:var(--accent2)}
+  .prep-wide{grid-column:1/-1}
+  .prep-list{margin:0;padding-left:18px;font-size:11.5px;color:#334155;line-height:1.6}
+  .prep-list li{margin-bottom:4px}
+  .prep-table{width:100%;border-collapse:collapse;font-size:11.5px}
+  .prep-table td{padding:5px 6px;border-bottom:1px solid var(--line);color:#334155}
+  .prep-table td:last-child{color:var(--text);text-align:right}
+  .prep-q{font-size:13px;color:var(--text);line-height:1.5;margin:0;min-height:22px}
+  .prep-a{font-size:12px;color:#0b6b5d;line-height:1.55;margin:8px 0 0;background:#e6f7f2;
+    border:2px solid var(--teal);border-radius:8px;padding:8px 10px}
+  .prep-eqs{display:flex;flex-direction:column;gap:6px;max-height:220px;overflow:auto}
+  .prep-eq{font-size:11px;color:#334155;background:#fff8ef;border:1.5px solid var(--line);
+    border-radius:8px;padding:7px 9px;line-height:1.45}
+  .prep-eq b{display:block;color:var(--muted);font-weight:500;margin-bottom:2px;font-size:10px}
+  .prep-template{white-space:pre-wrap;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+    font-size:11px;line-height:1.55;background:#fff8ef;border:1.5px solid var(--line);
+    border-radius:10px;padding:10px;color:#334155;margin:0;max-height:220px;overflow:auto}
+  @media (max-width:700px){.prep-grid{grid-template-columns:1fr}}
+
+  /* print-friendly lab report */
+  .print-only{display:none}
+  @media print{
+    header,main,.toast,.modal{display:none !important}
+    body{background:#fff;color:#000}
+    #printArea{display:block !important;white-space:pre-wrap;color:#000;background:#fff;
+      font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11pt;
+      line-height:1.5;padding:0;margin:0}
+  }
+  .report-pre{white-space:pre-wrap;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+    font-size:11.5px;line-height:1.55;background:#fff8ef;border:1px solid var(--line);
+    border-radius:12px;padding:12px;max-height:46vh;overflow:auto;color:#334155;margin:10px 0 0}
+  .step{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:#334155;
+    line-height:1.5;margin-bottom:5px;cursor:pointer}
+  .step input{accent-color:var(--accent);margin-top:3px;flex-shrink:0}
+  .step input:checked + span{color:var(--muted);text-decoration:line-through}
+
+  @media (max-width:980px){
+    main{grid-template-columns:1fr;padding:12px}
+    .bench{order:-1;min-height:0;padding-top:6px}
+    .logpanel{max-height:300px}
+  }
+
+  /* mobile layout fix (10 Dec 2026): tabs wrap, panels shrink, no side-scroll */
+  .tabs{flex-wrap:wrap;justify-content:center;max-width:100%}
+  main>*{min-width:0}
+  .panel{min-width:0}
+  .stage{max-width:100%}
+  .toast{max-width:92vw;text-align:center}
+  @media (max-width:640px){
+    main{padding:10px;gap:12px}
+    .panel{padding:12px}
+    header{padding:10px 12px}
+    .tab{padding:6px 10px;font-size:11.5px}
+    .beaker{width:min(180px,62vw)}
+    .beaker-shadow{width:min(200px,68vw)}
+    .elec-cell{width:min(230px,78vw)}
+    .plate-cell{width:min(210px,74vw)}
+    .salt-table,.prep-table{display:block;overflow-x:auto}
+    .sep-box{width:min(110px,38vw)}
+    .change-side{width:min(135px,42vw)}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><span class="logo">⚗</span> Virtual Chemistry Lab <span class="badge">Class 9–12</span> <span class="badge" style="background:var(--orange)">Number Nomi</span></div>
+  <button id="examBtn">🎓 Exam mode: off</button>
+  <button id="reportBtn">📄 Report</button>
+  <button id="rinseBtn">↺ Empty / rinse</button>
+</header>
+<main>
+  <section class="panel">
+    <div class="mini-tabs">
+      <button class="mini-tab active" data-view="chems">Chemicals</button>
+      <button class="mini-tab" data-view="exps">Experiments</button>
+    </div>
+    <div id="chemView">
+      <p class="hint">Tap a bottle to add it to the selected vessel.</p>
+      <div id="chemGrid" class="chem-grid"></div>
+    </div>
+    <div id="expView" class="hidden">
+      <div class="chips" id="classChips">
+        <button class="chip active" data-cls="all">All</button>
+        <button class="chip" data-cls="9">Class 9</button>
+        <button class="chip" data-cls="10">Class 10</button>
+        <button class="chip" data-cls="11">Class 11</button>
+        <button class="chip" data-cls="12">Class 12</button>
+      </div>
+      <div class="exp-progress" id="expProgress"></div>
+      <input class="exp-search" id="expSearch" type="search" placeholder="🔍 Experiment dhundein (e.g. titration, flame, pH)">
+      <div class="score-row">
+        <div class="score-card"><div class="score-num" id="scoreXp">0</div><div class="score-lbl">XP</div></div>
+        <div class="score-card"><div class="score-num" id="scoreDone">0</div><div class="score-lbl">Done</div></div>
+        <div class="score-card"><div class="score-num" id="scorePct">0%</div><div class="score-lbl">Progress</div></div>
+      </div>
+      <div class="exp-list" id="expList"></div>
+    </div>
+  </section>
+
+  <section class="panel bench">
+    <div class="tabs">
+      <button class="tab active" data-vessel="beaker">Beaker (solutions)</button>
+      <button class="tab" data-vessel="tube">Test tube + burner</button>
+      <button class="tab" data-vessel="titration">Titration</button>
+      <button class="tab" data-vessel="salt">Salt analysis</button>
+      <button class="tab" data-vessel="ph">pH</button>
+      <button class="tab" data-vessel="basic">Basics</button>
+      <button class="tab" data-vessel="adv">Advanced</button>
+      <button class="tab" data-vessel="prep">Exam Prep</button>
+    </div>
+
+
+    <div class="guide hidden" id="guideBar" role="status" aria-live="polite">
+      <div class="guide-top"><span class="guide-badge" id="guideBadge">Step 1</span>
+      <span class="guide-text" id="guideText"></span></div>
+      <div class="guide-sub" id="guideSub"></div>
+      <div class="guide-temp hidden" id="guideTemp"></div>
+      <button class="guide-btn hidden" id="guideBtn" type="button"></button>
+      <div class="guide-dots" id="guideDots"><i></i><i></i><i></i><i></i></div>
+    </div>
+
+    <div class="stage" id="beakerStage">
+      <div class="beaker-wrap">
+        <div class="beaker" id="beaker">
+          <div class="liquid" id="liquid"></div>
+          <div class="ppt" id="ppt"></div>
+          <div class="bubbles" id="bubbles"></div>
+        </div>
+        <div class="beaker-shadow"></div>
+      </div>
+      <div class="bench-label">250 mL beaker</div>
+    </div>
+
+    <div class="stage hidden" id="tubeStage">
+      <div class="tube-wrap">
+        <div class="steam" id="steam"></div>
+        <div class="flash" id="flash"></div>
+        <div class="tube" id="tube">
+          <div class="tube-mat" id="tubeMat"></div>
+        </div>
+      </div>
+      <div class="burner" id="burner" title="Click to light / put out">
+        <div class="flame" id="flame"></div>
+        <div class="burner-body"></div>
+        <div class="burner-base"></div>
+      </div>
+      <div class="bench-label">Test tube + burner — <b id="heatStatus">burner off</b></div>
+    </div>
+
+    <div class="stage hidden" id="titrationStage">
+      <div class="tit-modes">
+        <button class="chip tit-mode active" data-mode="acidbase">HCl + NaOH</button>
+        <button class="chip tit-mode" data-mode="redox">Oxalic acid + KMnO₄</button>
+      </div>
+      <div class="tit-wrap">
+        <div class="burette">
+          <div class="burette-liquid" id="buretteLiquid"></div>
+          <div class="burette-marks"></div>
+        </div>
+        <div class="stopcock"></div>
+        <div class="flask">
+          <svg viewBox="0 0 120 110">
+            <defs>
+              <clipPath id="flaskClip">
+                <path d="M44 4 h32 v30 l30 62 a6 6 0 0 1 -6 10 h-80 a6 6 0 0 1 -6 -10 l30 -62 z"/>
+              </clipPath>
+            </defs>
+            <path d="M44 4 h32 v30 l30 62 a6 6 0 0 1 -6 10 h-80 a6 6 0 0 1 -6 -10 l30 -62 z"
+                  fill="rgba(180,210,255,.12)" stroke="rgba(71,100,140,.55)" stroke-width="2"/>
+            <g clip-path="url(#flaskClip)">
+              <rect id="flaskLiquid" class="flask-liquid" x="0" y="64" width="120" height="46" fill="#e9f7ff"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <div class="tit-reading">Burette reading: <b id="titReading">0.0 mL</b> · <span id="titStatus">ready</span></div>
+      <div class="tit-controls">
+        <button id="titAdd1">+ 1.0 mL</button>
+        <button id="titAddDrop">+ 0.1 mL drop</button>
+        <button id="titRecord">📋 Record reading</button>
+        <button id="titReset">↺ Reset</button>
+      </div>
+      <table class="salt-table tit-table" id="titTable">
+        <thead><tr><th>Run</th><th>Volume</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <div class="stage hidden" id="saltStage">
+      <div class="salt-tube"><div class="salt-mat" id="saltMat"></div></div>
+      <div class="salt-tests">
+        <button class="chip salt-test" data-test="flame">🔥 Flame test</button>
+        <button class="chip salt-test" data-test="naoh">+ NaOH</button>
+        <button class="chip salt-test" data-test="nh4oh">+ NH₄OH</button>
+        <button class="chip salt-test" data-test="hcl">+ dil. HCl</button>
+        <button class="chip salt-test" data-test="bacl2">+ BaCl₂</button>
+        <button class="chip salt-test" data-test="agno3">+ AgNO₃</button>
+      </div>
+      <table class="salt-table" id="saltTable">
+        <thead><tr><th>Test</th><th>Observation</th></tr></thead>
+        <tbody><tr><td colspan="2" class="empty">Run a test…</td></tr></tbody>
+      </table>
+      <div class="salt-identify">
+        <span>The unknown salt is:</span>
+        <div class="salt-options" id="saltOptions"></div>
+        <p class="salt-hint" id="saltHint"></p>
+      </div>
+      <button id="newSalt" style="margin-top:12px">🔀 New unknown salt</button>
+    </div>
+
+    <div class="stage hidden" id="phStage">
+      <div class="ph-buttons" id="phSamples"></div>
+      <div class="ph-strip"><div class="ph-marker hidden" id="phMarker"></div></div>
+      <div class="ph-scale"><span>1</span><span>4</span><span>7</span><span>10</span><span>14</span></div>
+      <div class="ph-result">pH <b id="phValue">–</b> · <span id="phNature">Koi solution chunein</span></div>
+      <p class="salt-hint" style="max-width:340px">Universal indicator: laal = acidic, sabz = neutral, jamni = basic.</p>
+    </div>
+
+    <div class="stage hidden" id="basicStage">
+      <div class="mini-tabs" style="margin-bottom:10px">
+        <button class="mini-tab active" data-basic="sol">Solubility</button>
+        <button class="mini-tab" data-basic="sep">Separation</button>
+        <button class="mini-tab" data-basic="hard">Hardness</button>
+        <button class="mini-tab" data-basic="react">Reactivity</button>
+        <button class="mini-tab" data-basic="change">Changes</button>
+      </div>
+      <div id="solPanel">
+        <div class="ph-buttons" id="solButtons">
+          <button class="chip" data-sol="nacl">NaCl</button>
+          <button class="chip" data-sol="sugar">Sugar</button>
+          <button class="chip" data-sol="chalk">Chalk (CaCO₃)</button>
+        </div>
+        <div class="sol-beaker">
+          <div class="sol-water" id="solWater"></div>
+          <div class="sol-sed" id="solSed"></div>
+        </div>
+        <div class="ph-result">Added: <b id="solAmt">0</b> spoon(s) · <span id="solStatus">Paani khali hai</span></div>
+        <div class="tit-controls">
+          <button id="solAdd">+ 1 spoon</button>
+          <button id="solReset">↺ Reset</button>
+        </div>
+      </div>
+      <div id="sepPanel" class="hidden">
+        <div class="sep-flow">
+          <div class="sep-box"><div class="sep-label">Mixture</div><div class="sep-mat" id="sepMix">Sand + Salt</div></div>
+          <div class="sep-arrow">→</div>
+          <div class="sep-box"><div class="sep-label">After adding water</div><div class="sep-mat" id="sepWater">—</div></div>
+          <div class="sep-arrow">→</div>
+          <div class="sep-box"><div class="sep-label">Filter</div><div class="sep-mat" id="sepFilter">—</div></div>
+          <div class="sep-arrow">→</div>
+          <div class="sep-box"><div class="sep-label">Evaporate / distil</div><div class="sep-mat" id="sepFinal">—</div></div>
+        </div>
+        <div class="tit-controls" style="margin-top:14px">
+          <button id="sepStep">▶ Next step</button>
+          <button id="sepReset">↺ Reset</button>
+        </div>
+        <p class="salt-hint" id="sepNote" style="max-width:360px">Sand + salt mixture tayyar hai.</p>
+      </div>
+
+      <div id="hardPanel" class="hidden">
+        <div class="ph-buttons" id="hardButtons">
+          <button class="chip" data-hard="soft">Soft water</button>
+          <button class="chip" data-hard="hard">Hard water (Ca²⁺ / Mg²⁺)</button>
+        </div>
+        <div class="hard-tube">
+          <div class="hard-lather" id="hardLather"></div>
+          <div class="hard-water" id="hardWater"></div>
+        </div>
+        <div class="ph-result">Lather: <b id="hardPct">0%</b> · <span id="hardStatus">Water type chunein</span></div>
+        <div class="tit-controls">
+          <button id="hardSoap">🧼 Add soap + shake</button>
+          <button id="hardReset">↺ Reset</button>
+        </div>
+        <p class="salt-hint" style="max-width:360px">Soft water achhi lather deta hai; hard water scum banata hai aur kam lather deta hai.</p>
+      </div>
+
+      <div id="reactPanel" class="hidden">
+        <div class="ph-buttons" id="reactButtons">
+          <button class="chip" data-react="zn">Zinc (Zn)</button>
+          <button class="chip" data-react="fe">Iron (Fe)</button>
+          <button class="chip" data-react="cu">Copper (Cu)</button>
+        </div>
+        <div class="react-tube">
+          <div class="react-metal" id="reactMetal"></div>
+          <div class="react-fluid" id="reactFluid"></div>
+          <div class="react-bubbles" id="reactBubbles"></div>
+        </div>
+        <div class="ph-result">Observation: <b id="reactResult">—</b></div>
+        <div class="tit-controls">
+          <button id="reactAcid">🧪 Add dilute HCl</button>
+          <button id="reactReset">↺ Reset</button>
+        </div>
+        <p class="salt-hint" style="max-width:360px">Zn + HCl → tez H₂; Fe + HCl → dheemi H₂; Cu + HCl → koi reaction nahi.</p>
+      </div>
+
+      <div id="changePanel" class="hidden">
+        <div class="ph-buttons" id="changeButtons">
+          <button class="chip" data-change="dissolve">Dissolve NaCl</button>
+          <button class="chip" data-change="heat">Heat sugar</button>
+          <button class="chip" data-change="rust">Rust iron</button>
+        </div>
+        <div class="change-box">
+          <div class="change-side"><div class="change-label">Before</div><div class="change-text" id="changeBefore">—</div></div>
+          <div class="sep-arrow">→</div>
+          <div class="change-side"><div class="change-label">After</div><div class="change-text" id="changeAfter">—</div></div>
+        </div>
+        <div class="ph-result">Type: <b id="changeType">—</b></div>
+        <p class="salt-hint" id="changeNote" style="max-width:380px">Physical change: koi naya substance nahi banta. Chemical change: naya substance banta hai.</p>
+      </div>
+    </div>
+
+    <div class="stage hidden" id="advStage">
+      <div class="mini-tabs" style="margin-bottom:10px">
+        <button class="mini-tab active" data-adv="chrom">Chromatography</button>
+        <button class="mini-tab" data-adv="elec">Electrolysis</button>
+        <button class="mini-tab" data-adv="plate">Electroplating</button>
+        <button class="mini-tab" data-adv="rate">Rates</button>
+        <button class="mini-tab" data-adv="org">Organic tests</button>
+      </div>
+      <div id="chromPanel">
+        <div class="chrom-paper">
+          <div class="chrom-front" id="chromFront"></div>
+          <div class="chrom-bands" id="chromBands"></div>
+          <div class="chrom-spot" id="chromSpot"></div>
+        </div>
+        <div class="ph-buttons" id="inkButtons">
+          <button class="chip active" data-ink="black">Black ink</button>
+          <button class="chip" data-ink="blue">Blue ink</button>
+          <button class="chip" data-ink="green">Green ink</button>
+        </div>
+        <div class="tit-controls">
+          <button id="chromRun">▶ Run chromatography</button>
+          <button id="chromReset">↺ Reset</button>
+        </div>
+        <p class="salt-hint" style="max-width:360px">Paper chromatography: inks ke dyes alag ho jate hain.</p>
+      </div>
+      <div id="elecPanel" class="hidden">
+        <div class="elec-cell">
+          <div class="elec-fluid"></div>
+          <div class="electrode left"><span class="gas" id="gasO"></span></div>
+          <div class="electrode right"><span class="gas" id="gasH"></span></div>
+          <div class="elec-battery">＋　−</div>
+        </div>
+        <div class="ph-result">Cathode (H₂): <b id="elecH">0</b> · Anode (O₂): <b id="elecO">0</b></div>
+        <div class="tit-controls">
+          <button id="elecStart">⚡ Start electrolysis</button>
+          <button id="elecReset">↺ Reset</button>
+        </div>
+        <p class="salt-hint" style="max-width:360px">2H₂O → 2H₂↑ + O₂↑ (hydrogen : oxygen = 2 : 1)</p>
+      </div>
+
+      <div id="platePanel" class="hidden">
+        <div class="plate-cell">
+          <div class="plate-fluid"></div>
+          <div class="plate-anode"></div>
+          <div class="plate-key"><div class="plate-coat" id="plateCoat"></div></div>
+        </div>
+        <div class="ph-result">Coating: <b id="platePct">0%</b> · <span id="plateStatus">Battery off</span></div>
+        <div class="tit-controls">
+          <button id="plateStart">⚡ Start plating</button>
+          <button id="plateReset">↺ Reset</button>
+        </div>
+        <p class="salt-hint" style="max-width:360px">Cu anode → Cu²⁺ ions → copper deposits on the iron key (cathode).</p>
+      </div>
+
+      <div id="ratePanel" class="hidden">
+        <div class="rate-cell"><div class="rate-fluid" id="rateFluid"></div><div class="rate-bubbles" id="rateBubbles"></div></div>
+        <div class="ph-result">Temperature: <b id="rateTemp">25°C</b> · Rate: <span id="rateLabel">—</span></div>
+        <div class="tit-controls">
+          <button id="rateCold">❄ Cold (10°C)</button>
+          <button id="rateWarm">🔥 Hot (50°C)</button>
+        </div>
+        <p class="salt-hint" style="max-width:360px">Mg + 2HCl → MgCl₂ + H₂↑ — garam solution mein reaction tez hoti hai.</p>
+      </div>
+
+      <div id="orgPanel" class="hidden">
+        <div class="org-head">Sample chunein, phir test chalayen:</div>
+        <div class="ph-buttons" id="orgSamples">
+          <button class="chip active" data-org="ethanol">Ethanol</button>
+          <button class="chip" data-org="ethanal">Ethanal</button>
+          <button class="chip" data-org="propanone">Propanone</button>
+          <button class="chip" data-org="ethanoic">Ethanoic acid</button>
+          <button class="chip" data-org="hexene">Hexene</button>
+        </div>
+        <div class="org-tube">
+          <div class="org-mirror" id="orgMirror"></div>
+          <div class="org-liquid" id="orgLiquid"></div>
+          <div class="org-ppt" id="orgPpt"></div>
+          <div class="org-bubbles" id="orgBubbles"></div>
+        </div>
+        <div class="ph-result">Result: <b id="orgResult">—</b></div>
+        <p class="salt-hint" id="orgNote" style="max-width:380px">Pehle sample aur test chunein.</p>
+        <div class="ph-buttons" id="orgTests">
+          <button class="chip" data-test="na">Na metal</button>
+          <button class="chip" data-test="fehling">Fehling's + heat</button>
+          <button class="chip" data-test="tollens">Tollens'</button>
+          <button class="chip" data-test="bicarb">NaHCO₃</button>
+          <button class="chip" data-test="iodoform">I₂ + NaOH</button>
+          <button class="chip" data-test="bromine">Bromine water</button>
+        </div>
+        <div class="tit-controls">
+          <button id="orgReset">↺ Reset tube</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="stage hidden" id="prepStage">
+      <div class="prep-grid">
+        <div class="prep-card">
+          <h3>🧯 Lab safety rules</h3>
+          <ul class="prep-list">
+            <li>Lab coat, goggles pehnein; baal bandhein.</li>
+            <li>Acid ko hamesha paani mein daalein (ulta nahi).</li>
+            <li>Chemicals ko smell karte waqt haath se hawa karein — seedha na sunghen.</li>
+            <li>Burner jalate waqt loose kapray door rakhein.</li>
+            <li>Spill ya burn ho to foran teacher ko batayen.</li>
+          </ul>
+        </div>
+        <div class="prep-card">
+          <h3>🎨 Quick observation chart</h3>
+          <table class="prep-table">
+            <tr><td>Cu(OH)₂ ppt</td><td>Blue</td></tr>
+            <tr><td>AgCl ppt</td><td>White (curdy)</td></tr>
+            <tr><td>BaSO₄ ppt</td><td>White</td></tr>
+            <tr><td>Fehling’s / aldehyde</td><td>Brick-red ppt</td></tr>
+            <tr><td>Iodoform (CHI₃)</td><td>Yellow ppt</td></tr>
+            <tr><td>Na flame</td><td>Golden yellow</td></tr>
+            <tr><td>K flame</td><td>Lilac</td></tr>
+            <tr><td>Ca flame</td><td>Brick red</td></tr>
+            <tr><td>Cu flame</td><td>Blue-green</td></tr>
+            <tr><td>CO₂ + limewater</td><td>Milky</td></tr>
+            <tr><td>H₂ gas test</td><td>Pop sound</td></tr>
+          </table>
+        </div>
+        <div class="prep-card prep-wide">
+          <h3>🧪 Quick viva (random)</h3>
+          <p class="prep-q" id="vivaQ">Button dabayen — random viva sawal aaye ga.</p>
+          <p class="prep-a hidden" id="vivaA"></p>
+          <div class="tit-controls" style="margin-top:8px">
+            <button id="vivaNext">🎲 Naya sawal</button>
+            <button id="vivaShow">👁 Jawab dekhein</button>
+          </div>
+        </div>
+        <div class="prep-card prep-wide">
+          <h3>📘 Important equations (practicals se)</h3>
+          <div class="prep-eqs" id="prepEqs"></div>
+        </div>
+        <div class="prep-card prep-wide">
+          <h3>📝 Practical notebook template</h3>
+          <p class="salt-hint" style="max-width:none;margin:0 0 8px">Copy karein aur apni practical copy mein likhein.</p>
+          <pre class="prep-template" id="nbTemplate">PRACTICAL NO. ___    DATE: __________
+
+AIM:
+  (Experiment ka maqsad)
+
+APPARATUS / CHEMICALS:
+  (List)
+
+DIAGRAM:
+  (Labelled diagram)
+
+PROCEDURE:
+  1.
+  2.
+  3.
+
+OBSERVATION:
+  (Jo dekha)
+
+RESULT / CONCLUSION:
+  (Nateeja + equation)
+
+PRECAUTIONS:
+  1.
+  2.</pre>
+          <div class="tit-controls" style="margin-top:8px">
+            <button id="nbCopy">📋 Copy template</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tip" id="tip">Experiments tab → choose a practical → Start</div>
+  </section>
+
+  <section class="panel logpanel">
+    <h2>Observation log</h2>
+    <ul id="log"></ul>
+  </section>
+</main>
+
+<div class="modal hidden" id="modal">
+  <div class="modal-card">
+    <button class="modal-close" id="mClose">✕</button>
+    <p class="mMeta" id="mMeta"></p>
+    <h3 id="mTitle"></h3>
+    <div class="mBlock"><h4>Aim</h4><p id="mAim"></p></div>
+    <div class="mBlock"><h4>Apparatus &amp; chemicals</h4><p id="mApp"></p></div>
+    <div class="mBlock"><h4>Procedure</h4><ol id="mSteps"></ol></div>
+    <div class="mBlock" id="mObsBlock"><h4>Observation</h4><p id="mObs"></p></div>
+    <div class="mBlock" id="mConBlock"><h4>Conclusion</h4><p id="mCon"></p></div>
+    <div class="mBlock" id="mVivaBlock">
+      <h4>Viva / self-test</h4>
+      <div id="mViva"></div>
+    </div>
+    <div class="mActions">
+      <button id="mStart">▶ Start experiment</button>
+      <span class="hidden" id="mDone">✓ Completed</span>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<pre id="printArea" class="print-only"></pre>
+
+<div class="modal hidden" id="reportModal">
+  <div class="modal-card">
+    <button class="modal-close" id="reportClose">✕</button>
+    <p class="mMeta" id="reportMeta">Generated just now</p>
+    <h3>Lab report</h3>
+    <pre class="report-pre" id="reportText"></pre>
+    <div class="mActions">
+      <button id="reportCopy">📋 Copy report</button>
+      <button id="reportDl">⬇ Download .txt</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ==================================================================
+   1. Chemical data
+================================================================== */
+const CHEM = {
+  hcl:  {name:'Hydrochloric acid',  sub:'HCl',       color:'#d7f0ff', cap:'#7cc4f0'},
+  naoh: {name:'Sodium hydroxide',   sub:'NaOH',      color:'#eaf6ff', cap:'#9ad0e8'},
+  cuso4:{name:'Copper(II) sulfate', sub:'solution',  color:'#1e88e5', cap:'#1565c0'},
+  fe:   {name:'Iron filings',       sub:'Fe',        color:'#8d6e63', cap:'#6d4c41'},
+  phen: {name:'Phenolphthalein',    sub:'indicator', color:'#f7f7f7', cap:'#cfd8dc'},
+  agno3:{name:'Silver nitrate',     sub:'AgNO₃',     color:'#f1f5f7', cap:'#b0bec5'},
+  nacl: {name:'Sodium chloride',    sub:'NaCl solution', color:'#ffffff', cap:'#e0e0e0'},
+  zn:   {name:'Zinc granules',      sub:'Zn',        color:'#b0bec5', cap:'#78909c'},
+  caco3:{name:'Calcium carbonate',  sub:'CaCO₃',     color:'#f5f5f5', cap:'#d7ccc8'},
+  cuso4s:{name:'CuSO₄ crystals',    sub:'CuSO₄·5H₂O',color:'#2f7bd6', cap:'#1c5fb5', solid:true},
+  mg:   {name:'Magnesium ribbon',   sub:'Mg',        color:'#cfd8dc', cap:'#9aa7b4', solid:true},
+  sugar:{name:'Sugar',              sub:'C₁₂H₂₂O₁₁', color:'#f2ece0', cap:'#d9d2c2', solid:true},
+  nh4cl:{name:'Ammonium chloride',  sub:'NH₄Cl',     color:'#f5f7f8', cap:'#cfd8dd', solid:true},
+  fe3o4:{name:'Iron filings (solid)',sub:'Fe',       color:'#6d4c41', cap:'#4e342e', solid:true},
+  naclS:{name:'NaCl crystals',      sub:'flame test',color:'#ffffff', cap:'#e0e0e0', solid:true},
+  kcl:  {name:'KCl crystals',       sub:'potassium', color:'#fafafa', cap:'#e8eaf6', solid:true},
+  cacl2:{name:'CaCl₂ crystals',     sub:'calcium',   color:'#f5f5f5', cap:'#eceff1', solid:true},
+  cucl2:{name:'CuCl₂ crystals',     sub:'copper',    color:'#4db6ac', cap:'#00897b', solid:true},
+  limewater:{name:'Limewater',      sub:'Ca(OH)₂',   color:'#eef7f4', cap:'#b2dfdb'},
+  bacl2: {name:'Barium chloride',   sub:'BaCl₂',     color:'#f2f8f7', cap:'#cfd8dc'},
+  na2so4:{name:'Sodium sulfate',    sub:'Na₂SO₄',    color:'#f7fafc', cap:'#e0e0e0'}
+};
+
+/* ==================================================================
+   2. State
+================================================================== */
+const S = {
+  vessel:'beaker',
+  beaker:{contents:{}, vol:0, last:null},
+  tube:{contents:{}, amount:0, last:null},
+  burner:false,
+  heatingTimer:null,
+  tit:{mode:'acidbase', dispensed:0, eq:12.4, done:false, readings:[]}
+};
+
+const $ = id => document.getElementById(id);
+const liquidEl=$('liquid'), pptEl=$('ppt'), bubblesEl=$('bubbles');
+const tubeEl=$('tube'), tubeMat=$('tubeMat'), flameEl=$('flame');
+const steamEl=$('steam'), flashEl=$('flash'), logEl=$('log'), tipEl=$('tip');
+const toastEl=$('toast');
+
+/* ==================================================================
+   3. Shelf
+================================================================== */
+const grid = $('chemGrid');
+for (const [id,c] of Object.entries(CHEM)){
+  const b = document.createElement('button');
+  b.className='bottle'; b.dataset.chem=id;
+  b.innerHTML = `<span class="cap" style="background:${c.cap}"></span>
+    <span class="bname">${c.name}</span>
+    <span class="bsub">${c.sub}</span>`;
+  b.addEventListener('click', () => pour(id));
+  grid.appendChild(b);
+}
+
+/* ==================================================================
+   4. Helpers
+================================================================== */
+function addLog(eq, msg, isNote){
+  const li=document.createElement('li');
+  if (isNote) li.className='note';
+  li.innerHTML=(eq?`<div class="eq">${eq}</div>`:'')+(msg?`<div class="msg">${msg}</div>`:'');
+  logEl.prepend(li);
+  while (logEl.children.length>26) logEl.lastChild.remove();
+}
+function vesselName(){ return S.vessel==='beaker' ? 'beaker' : 'test tube'; }
+
+function spawnBubbles(n, layer){
+  for (let i=0;i<n;i++){
+    const b=document.createElement('i');
+    b.className='bubble';
+    const size=5+Math.random()*7;
+    b.style.left=(8+Math.random()*78)+'%';
+    b.style.width=b.style.height=size+'px';
+    b.style.animationDuration=(1.1+Math.random()*1.3)+'s';
+    b.style.setProperty('--dx',(Math.random()*44-22)+'px');
+    layer.appendChild(b);
+    setTimeout(()=>b.remove(),2600);
+  }
+}
+function spawnSteam(n, hot){
+  for (let i=0;i<n;i++){
+    const s=document.createElement('i');
+    s.style.left=(20+Math.random()*60)+'%';
+    s.style.animationDelay=(i*70)+'ms';
+    s.style.background = hot ? 'rgba(255,220,180,.45)' : 'rgba(255,255,255,.35)';
+    steamEl.appendChild(s);
+    setTimeout(()=>s.remove(),2200);
+  }
+}
+function toast(text){
+  toastEl.textContent=text;
+  toastEl.classList.add('show');
+  clearTimeout(toast.t);
+  toast.t=setTimeout(()=>toastEl.classList.remove('show'),3200);
+}
+
+/* ==================================================================
+   5. Reaction engine (data driven)
+   rule: {id, needs[], heat?, vessel?, result:{liquid,ppt,pptColor,
+          bubbles,steam,flash,flameColor,eq,msg}}
+================================================================== */
+const RULES = [
+  /* ---- flame tests (burner on) ---- */
+  {id:'flame_na', needs:['naclS'], heat:true, vessel:'tube', result:{
+    flameColor:{c1:'#ffe082', c2:'#ffb300'},
+    eq:'Flame test — Na⁺', msg:'Golden yellow flame: sodium confirmed.'}},
+  {id:'flame_k', needs:['kcl'], heat:true, vessel:'tube', result:{
+    flameColor:{c1:'#e1bee7', c2:'#ab47bc'},
+    eq:'Flame test — K⁺', msg:'Lilac (pale violet) flame: potassium confirmed.'}},
+  {id:'flame_ca', needs:['cacl2'], heat:true, vessel:'tube', result:{
+    flameColor:{c1:'#ff8a65', c2:'#e64a19'},
+    eq:'Flame test — Ca²⁺', msg:'Brick red flame: calcium confirmed.'}},
+  {id:'flame_cu', needs:['cucl2'], heat:true, vessel:'tube', result:{
+    flameColor:{c1:'#80cbc4', c2:'#00897b'},
+    eq:'Flame test — Cu²⁺', msg:'Blue-green flame: copper confirmed.'}},
+
+  /* ---- heating (burner on) ---- */
+  {id:'heat_cuso4s', needs:['cuso4s'], heat:true, vessel:'tube', result:{
+    liquid:'#f7f9fb', steam:true,
+    eq:'CuSO₄·5H₂O → CuSO₄ + 5H₂O↑',
+    msg:'Blue hydrated crystals turn white (anhydrous copper sulfate); water vapour escapes.'}},
+  {id:'heat_mg', needs:['mg'], heat:true, vessel:'tube', result:{
+    liquid:'#ffffff', flash:'#ffffff',
+    eq:'2Mg + O₂ → 2MgO',
+    msg:'Magnesium burns with a brilliant white flame; white ash of magnesium oxide remains.'}},
+  {id:'heat_caco3', needs:['caco3'], heat:true, vessel:'tube', result:{
+    liquid:'#f1f1f1', steam:true,
+    eq:'CaCO₃ → CaO + CO₂↑',
+    msg:'Limestone decomposes to quicklime (CaO); carbon dioxide is given off.'}},
+  {id:'heat_sugar', needs:['sugar'], heat:true, vessel:'tube', result:{
+    liquid:'#3e2723',
+    eq:'C₁₂H₂₂O₁₁ → 12C + 11H₂O↑',
+    msg:'Sugar melts, then chars to a black residue (carbon).'}},
+  {id:'heat_nh4cl', needs:['nh4cl'], heat:true, vessel:'tube', result:{
+    liquid:'#eef2f5', steam:true,
+    eq:'NH₄Cl ⇌ NH₃ + HCl',
+    msg:'White fumes appear — the salt sublimes into ammonia and hydrogen chloride.'}},
+  {id:'heat_fe', needs:['fe3o4'], heat:true, vessel:'tube', result:{
+    liquid:'#5d4037',
+    eq:'Fe (heated in air) → Fe₃O₄',
+    msg:'Iron filings glow and become black magnetic iron oxide.'}},
+
+  /* ---- precipitates & displacement ---- */
+  {id:'cuso4_naoh', needs:['cuso4','naoh'], result:{
+    liquid:'#8fb9ff', ppt:32, pptColor:'#1b52c9',
+    eq:'CuSO₄ + 2NaOH → Cu(OH)₂↓ + Na₂SO₄',
+    msg:'Blue gelatinous precipitate of copper(II) hydroxide.'}},
+  {id:'agno3_nacl', needs:['agno3','nacl'], result:{
+    liquid:'#e3edf2', ppt:28, pptColor:'#f6fafc',
+    eq:'AgNO₃ + NaCl → AgCl↓ + NaNO₃',
+    msg:'White curdy precipitate of silver chloride.'}},
+  {id:'sulfate_test', needs:['bacl2','na2so4'], result:{
+    liquid:'#eef4f5', ppt:26, pptColor:'#ffffff',
+    eq:'BaCl₂ + Na₂SO₄ → BaSO₄↓ + 2NaCl',
+    msg:'White precipitate of barium sulfate confirms SO₄²⁻ ions.'}},
+  {id:'ammonium_test', needs:['nh4cl','naoh'], result:{
+    liquid:'#eef7ff', bubbles:5,
+    eq:'NH₄Cl + NaOH → NaCl + H₂O + NH₃↑',
+    msg:'Pungent ammonia gas is evolved on warming — NH₄⁺ confirmed.'}},
+  {id:'cuso4_fe', needs:['cuso4','fe'], result:{
+    liquid:'#8fce6a', ppt:7, pptColor:'#b5651d',
+    eq:'CuSO₄ + Fe → FeSO₄ + Cu↓',
+    msg:'Blue colour fades to pale green; reddish-brown copper deposits on the iron.'}},
+  {id:'cuso4_zn', needs:['cuso4','zn'], result:{
+    liquid:'#d8e8c8', ppt:6, pptColor:'#8d6e63',
+    eq:'CuSO₄ + Zn → ZnSO₄ + Cu↓',
+    msg:'Zinc displaces copper: the blue fades and a brown copper layer forms.'}},
+  {id:'phen_naoh', needs:['phen','naoh'], result:{
+    liquid:'#e6368f',
+    eq:'Phenolphthalein in NaOH',
+    msg:'Indicator turns deep pink / magenta in a base.'}}
+];
+
+function evaluate(contents, heated, vessel){
+  const has = k => (contents[k]||0) > 0;
+  const out = {liquid:null, ppt:0, pptColor:null, bubbles:0, steam:false,
+               flash:null, flameColor:null, eq:'', msg:'', id:''};
+
+  if (heated){
+    for (const r of RULES){
+      if (!r.heat) continue;
+      if (r.vessel==='tube' && vessel!=='tube') continue;
+      if (r.needs.every(has)) return {...out, ...r.result, id:r.id};
+    }
+  }
+
+  /* limewater test (CO₂ source from CaCO₃ + acid, or heated CaCO₃) */
+  if (has('limewater') && has('caco3') && (has('hcl') || heated)){
+    return {...out, liquid:'#f2f7f5', ppt:20, pptColor:'#ffffff', id:'limewater_test',
+      eq:'CO₂ + Ca(OH)₂ → CaCO₃↓ + H₂O',
+      msg:'Limewater turns milky — carbon dioxide confirmed.'};
+  }
+
+  /* neutralisation end-point: phenolphthalein turns faint pink and stays */
+  if (has('hcl') && has('naoh') && has('phen') && (contents.naoh||0) >= (contents.hcl||0)){
+    return {...out, liquid:'#f48fb1', id:'neutralisation',
+      eq:'HCl + NaOH → NaCl + H₂O',
+      msg:'Gulabi rang ruk gaya — acid poori tarah neutralise ho gaya! Salt (NaCl) aur paani bana, beaker halka garam bhi hua.'};
+  }
+  /* neutralisation (indicator colour is lost) */
+  if (has('hcl') && has('naoh') && (contents.naoh||0) <= (contents.hcl||0)){
+    return {...out, liquid:'#e9f7ff', id:'neutralisation',
+      eq:'HCl + NaOH → NaCl + H₂O',
+      msg:'Neutralisation — the solution becomes neutral; indicator colour fades.'};
+  }
+
+  if (has('zn') && has('hcl')){
+    return {...out, liquid:'#e3f2fd', bubbles:10, id:'zn_hcl',
+      eq:'Zn + 2HCl → ZnCl₂ + H₂↑',
+      msg:'Steady stream of hydrogen bubbles; the zinc slowly dissolves.'};
+  }
+  if (has('caco3') && has('hcl')){
+    return {...out, liquid:'#eaf6ff', bubbles:14, id:'caco3_hcl',
+      eq:'CaCO₃ + 2HCl → CaCl₂ + H₂O + CO₂↑',
+      msg:'Vigorous fizzing — carbon dioxide is released.'};
+  }
+  if (has('fe') && has('hcl')){
+    return {...out, liquid:'#cfe8c9', bubbles:4, id:'fe_hcl',
+      eq:'Fe + 2HCl → FeCl₂ + H₂↑',
+      msg:'Slow bubbling; a pale green iron(II) chloride solution forms.'};
+  }
+
+  for (const r of RULES){
+    if (r.heat) continue;
+    if (r.needs.every(has)) return {...out, ...r.result, id:r.id};
+  }
+
+  if (!out.liquid){
+    const last = contents.__last;
+    out.liquid = last && CHEM[last] ? CHEM[last].color : null;
+  }
+  return out;
+}
+
+/* ==================================================================
+   6. Visuals
+================================================================== */
+function applyBeaker(res){
+  liquidEl.style.height = Math.min(80, S.beaker.vol)+'%';
+  if (res.liquid) liquidEl.style.backgroundColor = res.liquid;
+  pptEl.style.height = res.ppt+'%';
+  pptEl.style.backgroundColor = res.pptColor || 'transparent';
+  if (res.bubbles) spawnBubbles(res.bubbles, bubblesEl);
+  if (res.eq){
+    addLog(res.eq, res.msg, true);
+    completeExperiment(res.id);
+  }
+}
+
+function applyTube(res){
+  const amount = Math.min(78, S.tube.amount*19);
+  tubeMat.style.height = amount+'%';
+  if (res.liquid) tubeMat.style.backgroundColor = res.liquid;
+  if (res.bubbles) spawnBubbles(res.bubbles, tubeEl);
+  if (res.steam) spawnSteam(8, false);
+  if (res.flash){
+    flashEl.classList.remove('go');
+    void flashEl.offsetWidth;
+    flashEl.classList.add('go');
+  }
+  if (res.flameColor){
+    flameEl.style.background =
+      `radial-gradient(ellipse at 50% 78%, #fff 0%, ${res.flameColor.c1} 32%, ${res.flameColor.c2} 58%, transparent 78%)`;
+  }
+  if (res.eq){
+    addLog(res.eq, res.msg, true);
+    completeExperiment(res.id);
+  }
+}
+
+
+/* ==================================================================
+   6b. Guided step bar — SAMPLE only: e1 Neutralisation (11 Dec 2026)
+   Sehrish test: step aage nahi barhta tha, NaOH par kuch nazar nahi aata tha.
+================================================================== */
+let guideOn=false;
+const GUIDE_STEPS=[
+ {chem:'hcl',  text:'HCl wali bottle tap karke beaker mein dalo',
+  sub:'Neeche wala bara button dabao, ya chamakti hui HCl bottle tap karo. Ye acid hai.'},
+ {chem:'phen', text:'Ab Phenolphthalein indicator dalo',
+  sub:'Rang nahi badlega — acid mein indicator colourless rehta hai. Yehi theek hai.'},
+ {chem:'naoh', text:'Ab NaOH thora thora dalo',
+  sub:'Har tap par dekho: gulabi rang aata hai ya nahi. Rang ruk jaye to bas, ruk jao.'},
+ {chem:null,   text:'Ho gaya! Gulabi rang ruk gaya 🎉',
+  sub:'Acid poori tarah neutralise ho gaya. HCl + NaOH → NaCl (namak) + H₂O (paani).'}
+];
+function guideStepIndex(){
+  const c=S.beaker.contents;
+  if ((c.hcl||0)===0) return 0;
+  if ((c.phen||0)===0) return 1;
+  if ((c.naoh||0) < (c.hcl||0)) return 2;
+  return 3;
+}
+function renderGuide(){
+  const bar=$('guideBar');
+  if (!guideOn){ bar.classList.add('hidden');
+    document.querySelectorAll('.bottle.guide-next').forEach(b=>b.classList.remove('guide-next'));
+    return; }
+  bar.classList.remove('hidden');
+  const i=guideStepIndex(), st=GUIDE_STEPS[i], c=S.beaker.contents;
+  bar.classList.toggle('done', i===3);
+  $('guideBadge').textContent = i===3 ? '✓ Nateeja' : 'Step '+(i+1)+' / 3';
+  $('guideText').textContent = st.text;
+  $('guideSub').textContent = st.sub;
+  [...$('guideDots').children].forEach((d,j)=>d.classList.toggle('on', j<=i));
+  const temp=$('guideTemp');
+  if ((c.naoh||0)>0){
+    temp.classList.remove('hidden');
+    temp.textContent='🌡 Beaker ka temperature: '+(25+Math.min(6,(c.naoh||0)*6))+'°C — reaction se halki garmi nikli (exothermic)';
+  } else temp.classList.add('hidden');
+  document.querySelectorAll('.bottle').forEach(b=>
+    b.classList.toggle('guide-next', !!st.chem && b.dataset.chem===st.chem));
+  const gb=$('guideBtn');
+  gb.classList.toggle('hidden', !st.chem);
+  if (st.chem) gb.textContent='▶ '+CHEM[st.chem].name+' ('+CHEM[st.chem].sub+') beaker mein dalo';
+  tipEl.textContent = i===3 ? 'Nateeja: gulabi rang = end-point. Dobara karna ho to Empty / rinse dabao.'
+                            : 'Step '+(i+1)+': '+st.text;
+}
+
+$('guideBtn').addEventListener('click', ()=>{
+  if (!guideOn) return;
+  const need=GUIDE_STEPS[guideStepIndex()].chem;
+  if (need) pour(need);
+});
+
+/* ==================================================================
+   7. Pour
+================================================================== */
+function pour(id){
+  if (guideOn && S.vessel==='beaker'){
+    const need=GUIDE_STEPS[guideStepIndex()].chem;
+    if (!need){ addLog('','Experiment mukammal hai — dobara karna ho to Empty / rinse dabao.',true); return; }
+    if (id!==need){
+      addLog('', 'Abhi sirf '+CHEM[need].name+' ('+CHEM[need].sub+') wali chamakti bottle tap karo.', true);
+      renderGuide(); return;
+    }
+  }
+  const v = S[S.vessel];
+  const isSolid = !!CHEM[id].solid;
+
+  if (S.vessel==='beaker'){
+    if (v.vol>=84){ addLog('','The beaker is full — empty it before adding more.',true); return; }
+    v.vol = Math.min(84, v.vol+14);
+  } else {
+    if (v.amount>=4){ addLog('','The test tube is full — empty it first.',true); return; }
+    v.amount = Math.min(4, v.amount+1);
+  }
+
+  v.contents[id] = (v.contents[id]||0)+1;
+  v.contents.__last = id;
+  v.last = id;
+
+  addLog('', `Added ${CHEM[id].name} to the ${vesselName()}${isSolid?' (solid)':''}.`);
+
+  if (S.vessel==='beaker'){ applyBeaker(evaluate(v.contents,false,'beaker')); renderGuide(); }
+  else {
+    applyTube(evaluate(v.contents, false, 'tube'));
+    if (S.burner) scheduleHeat();
+  }
+}
+
+/* ==================================================================
+   8. Burner
+================================================================== */
+function setBurner(on){
+  S.burner = on;
+  flameEl.classList.toggle('on', on);
+  tubeEl.classList.toggle('hot', on);
+  if (!on) flameEl.style.background='';
+  $('heatStatus').textContent = on ? 'burner on' : 'burner off';
+  if (on) scheduleHeat();
+  else clearTimeout(S.heatingTimer);
+}
+
+function scheduleHeat(){
+  clearTimeout(S.heatingTimer);
+  const chems = Object.keys(S.tube.contents).filter(k=>k!=='__last');
+  if (chems.length===0) return;
+  S.heatingTimer = setTimeout(()=>{
+    if (!S.burner || S.vessel!=='tube') return;
+    applyTube(evaluate(S.tube.contents, true, 'tube'));
+  }, 1100);
+}
+
+$('burner').addEventListener('click', () => {
+  if (S.vessel!=='tube') return;
+  const chems = Object.keys(S.tube.contents).filter(k=>k!=='__last');
+  if (!S.burner && chems.length===0){
+    addLog('','The test tube is empty — add a chemical first.',true);
+    return;
+  }
+  setBurner(!S.burner);
+});
+
+/* ==================================================================
+   8b. Titration
+================================================================== */
+const TIT_MODES = {
+  acidbase:{
+    titrant:'NaOH', titrantColor:'#dff3ff', base:'#e9f7ff', end:'#e6368f', flash:'#f8bbd0',
+    rule:'titration_acidbase',
+    eq:'HCl + NaOH → NaCl + H₂O',
+    msg:'Phenolphthalein turns pink at the end-point — the acid is fully neutralised.'
+  },
+  redox:{
+    titrant:'KMnO₄', titrantColor:'#7b1fa2', base:'#f4f8ff', end:'#e17ba3', flash:'#ce93d8',
+    rule:'titration_redox',
+    eq:'2KMnO₄ + 5H₂C₂O₄ + 3H₂SO₄ → K₂SO₄ + 2MnSO₄ + 10CO₂ + 8H₂O',
+    msg:'The first permanent pale pink colour marks the end-point.'
+  }
+};
+
+function titMode(mode){
+  S.tit = {mode, dispensed:0, eq:+(10+Math.random()*6).toFixed(1), done:false, readings:[]};
+  const m = TIT_MODES[mode];
+  $('flaskLiquid').style.fill = m.base;
+  $('buretteLiquid').style.backgroundColor = m.titrantColor;
+  $('buretteLiquid').style.height = '100%';
+  $('titReading').textContent = '0.0 mL';
+  $('titStatus').textContent = 'ready';
+  document.querySelector('#titTable tbody').innerHTML = '';
+  document.querySelectorAll('.tit-mode').forEach(b=>
+    b.classList.toggle('active', b.dataset.mode===mode));
+  $('tip').textContent = mode==='acidbase'
+    ? 'Add NaOH dropwise — pink colour should persist at the end-point.'
+    : 'Add KMnO₄ dropwise — first permanent pink is the end-point.';
+}
+
+function titAdd(amount){
+  const t=S.tit, m=TIT_MODES[t.mode];
+  if (t.done){ addLog('','End-point already reached — tap Reset for a fresh run.',true); return; }
+  t.dispensed = Math.round((t.dispensed+amount)*10)/10;
+  $('titReading').textContent = t.dispensed.toFixed(1)+' mL';
+  $('buretteLiquid').style.height = Math.max(0, (25-t.dispensed)/25*100)+'%';
+  const flask = $('flaskLiquid');
+  if (t.dispensed >= t.eq){
+    t.done = true;
+    flask.style.fill = m.end;
+    $('titStatus').textContent = 'end-point reached';
+    addLog(m.eq, m.msg, true);
+    completeExperiment(m.rule);
+  } else if (t.dispensed >= t.eq-0.9){
+    flask.style.fill = m.flash;
+    clearTimeout(titAdd.t);
+    titAdd.t = setTimeout(()=>{ flask.style.fill = m.base; }, 380);
+    $('titStatus').textContent = 'faint colour — fades on swirling';
+  } else {
+    flask.style.fill = m.base;
+    $('titStatus').textContent = 'no colour change';
+  }
+}
+
+$('titAdd1').addEventListener('click', ()=>titAdd(1.0));
+$('titAddDrop').addEventListener('click', ()=>titAdd(0.1));
+$('titReset').addEventListener('click', ()=>titMode(S.tit.mode));
+document.querySelectorAll('.tit-mode').forEach(b=>
+  b.addEventListener('click', ()=>titMode(b.dataset.mode)));
+
+function titRecord(){
+  const t=S.tit, m=TIT_MODES[t.mode];
+  if (!t.done){ toast('Pehle end-point tak pohanchein, phir reading record karein.'); return; }
+  t.readings.push(t.dispensed);
+  const n=t.readings.length;
+  const tb=document.querySelector('#titTable tbody');
+  const tr=document.createElement('tr');
+  tr.innerHTML=`<td>${n===1?'Rough':'Reading '+n}</td><td>${t.dispensed.toFixed(1)} mL</td>`;
+  tb.appendChild(tr);
+  if (t.readings.length>=2){
+    const acc=t.readings.slice(1);
+    const avg=acc.reduce((a,b)=>a+b,0)/acc.length;
+    let avgRow=document.querySelector('#titTable .avgRow');
+    if (!avgRow){ avgRow=document.createElement('tr'); avgRow.className='avgRow'; tb.appendChild(avgRow); }
+    avgRow.innerHTML=`<td>Average titre</td><td>${avg.toFixed(2)} mL</td>`;
+    addLog('Average titre', `${avg.toFixed(2)} mL (accurate readings only)`, true);
+  }
+  t.dispensed=0; t.done=false;
+  $('titReading').textContent='0.0 mL';
+  $('buretteLiquid').style.height='100%';
+  $('flaskLiquid').style.fill=m.base;
+  $('titStatus').textContent='refilled — ready';
+  toast('Reading recorded.');
+}
+$('titRecord').addEventListener('click', titRecord);
+
+/* ==================================================================
+   8c. Salt analysis
+================================================================== */
+const TEST_LABELS = {
+  flame:'Flame test', naoh:'NaOH', nh4oh:'NH₄OH',
+  hcl:'dil. HCl', bacl2:'BaCl₂', agno3:'AgNO₃'
+};
+
+const SALTS = {
+  cuso4:{formula:'CuSO₄', cryst:'#1e88e5', tests:{
+    flame:'Blue-green flame (Cu²⁺)',
+    naoh:'Pale blue precipitate of Cu(OH)₂',
+    nh4oh:'Deep blue solution (copper–ammonia complex)',
+    hcl:'No visible reaction',
+    bacl2:'White precipitate of BaSO₄',
+    agno3:'No visible reaction'}},
+  nacl:{formula:'NaCl', cryst:'#ffffff', tests:{
+    flame:'Golden yellow flame (Na⁺)',
+    naoh:'No visible reaction',
+    nh4oh:'No visible reaction',
+    hcl:'No visible reaction',
+    bacl2:'No visible reaction',
+    agno3:'White curdy precipitate of AgCl'}},
+  caco3:{formula:'CaCO₃', cryst:'#f5f5f5', tests:{
+    flame:'Brick red flame (Ca²⁺)',
+    naoh:'White precipitate of Ca(OH)₂',
+    nh4oh:'No visible reaction',
+    hcl:'Brisk effervescence — CO₂ evolved',
+    bacl2:'White precipitate of BaCO₃',
+    agno3:'No visible reaction'}},
+  znso4:{formula:'ZnSO₄', cryst:'#fafafa', tests:{
+    flame:'No flame colour',
+    naoh:'White precipitate, soluble in excess NaOH',
+    nh4oh:'White precipitate, soluble in excess NH₄OH',
+    hcl:'No visible reaction',
+    bacl2:'White precipitate of BaSO₄',
+    agno3:'No visible reaction'}},
+  nh4cl:{formula:'NH₄Cl', cryst:'#f8f8f8', tests:{
+    flame:'No flame colour',
+    naoh:'Pungent NH₃ gas on warming',
+    nh4oh:'No visible reaction',
+    hcl:'No visible reaction',
+    bacl2:'No visible reaction',
+    agno3:'White curdy precipitate of AgCl'}}
+};
+
+let saltState = {key:null, tested:{}};
+
+function newSalt(){
+  const keys = Object.keys(SALTS);
+  saltState = {key: keys[Math.floor(Math.random()*keys.length)], tested:{}};
+  $('saltHint').textContent='';
+  renderSalt();
+}
+
+function renderSalt(){
+  const s = SALTS[saltState.key];
+  $('saltMat').style.backgroundColor = s.cryst;
+
+  const tbody = document.querySelector('#saltTable tbody');
+  tbody.innerHTML = '';
+  const rows = Object.keys(saltState.tested);
+  if (rows.length===0){
+    tbody.innerHTML = '<tr><td colspan="2" class="empty">Run a test…</td></tr>';
+  } else {
+    rows.forEach(k=>{
+      const tr=document.createElement('tr');
+      tr.innerHTML = `<td>${TEST_LABELS[k]}</td><td>${s.tests[k]}</td>`;
+      tbody.appendChild(tr);
+    });
+  }
+
+  const opts = $('saltOptions');
+  opts.innerHTML='';
+  Object.keys(SALTS).forEach(k=>{
+    const b=document.createElement('button');
+    b.className='chip';
+    b.textContent=SALTS[k].formula;
+    b.addEventListener('click', ()=>checkSalt(k));
+    opts.appendChild(b);
+  });
+}
+
+function checkSalt(k){
+  if (k===saltState.key){
+    addLog(`Salt identified: ${SALTS[k].formula}`, 'All tests match the observations.', true);
+    toast('✔ Correct — the salt is '+SALTS[k].formula);
+    completeExperiment('salt_analysis');
+  } else {
+    toast('Not quite — review the observations and try again.');
+    $('saltHint').textContent='Hint: flame colour aur precipitate/gas wale tests dobara dekhein.';
+  }
+}
+
+document.querySelectorAll('.salt-test').forEach(b=>{
+  b.addEventListener('click', ()=>{
+    const t=b.dataset.test;
+    saltState.tested[t]=true;
+    renderSalt();
+    addLog(TEST_LABELS[t], SALTS[saltState.key].tests[t], true);
+  });
+});
+$('newSalt').addEventListener('click', newSalt);
+
+/* ==================================================================
+   8d. pH testing
+================================================================== */
+const PH_SAMPLES = [
+  {id:'hcl',    name:'Dilute HCl',      ph:1,   color:'#e53935'},
+  {id:'lemon',  name:'Lemon juice',     ph:2.5, color:'#fb8c00'},
+  {id:'cuso4',  name:'CuSO₄ solution',  ph:4,   color:'#fdd835'},
+  {id:'nacl',   name:'NaCl solution',   ph:7,   color:'#4caf50'},
+  {id:'lime',   name:'Limewater',       ph:10,  color:'#1e88e5'},
+  {id:'naoh',   name:'NaOH solution',   ph:13,  color:'#6a1b9a'}
+];
+const phTested = new Set();
+
+function renderPH(){
+  const wrap = $('phSamples');
+  wrap.innerHTML = '';
+  PH_SAMPLES.forEach(s=>{
+    const b = document.createElement('button');
+    b.className = 'chip';
+    b.textContent = s.name;
+    b.addEventListener('click', ()=>testPH(s));
+    wrap.appendChild(b);
+  });
+}
+
+function testPH(s){
+  const nature = s.ph<7 ? 'Acidic' : s.ph>7 ? 'Basic' : 'Neutral';
+  $('phValue').textContent = s.ph;
+  $('phNature').textContent = nature;
+  const marker = $('phMarker');
+  marker.classList.remove('hidden');
+  marker.style.left = ((s.ph-1)/13*100)+'%';
+  phTested.add(s.id);
+  addLog(`${s.name} — pH ${s.ph}`, `${nature} (universal indicator colour)`, true);
+  if (phTested.size>=3) completeExperiment('ph_test');
+}
+
+/* ==================================================================
+   8e. Lab report
+================================================================== */
+function buildReport(){
+  const items = [...document.querySelectorAll('#log li')].map(li=>{
+    const eq = li.querySelector('.eq');
+    const msg = li.querySelector('.msg');
+    return (eq?eq.textContent+' — ':'') + (msg?msg.textContent:'');
+  }).filter(Boolean).reverse();
+  const head = [
+    'VIRTUAL CHEMISTRY LAB — LAB REPORT',
+    'Date: '+new Date().toLocaleString(),
+    'Experiments completed: '+doneSet.size+' / '+EXPERIMENTS.length,
+    ''
+  ].join('\n');
+  return head + (items.length ? items.map((t,i)=>`${i+1}. ${t}`).join('\n') : 'No observations yet.');
+}
+
+$('reportBtn').addEventListener('click', ()=>{
+  $('reportText').textContent = buildReport();
+  $('reportModal').classList.remove('hidden');
+});
+$('reportClose').addEventListener('click', ()=>$('reportModal').classList.add('hidden'));
+$('reportCopy').addEventListener('click', async ()=>{
+  const text = $('reportText').textContent;
+  try { await navigator.clipboard.writeText(text); toast('Report copied.'); }
+  catch(e){
+    const ta=document.createElement('textarea');
+    ta.value=text; document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); toast('Report copied.'); } catch(_){}
+    ta.remove();
+  }
+});
+$('reportDl').addEventListener('click', ()=>{
+  const blob = new Blob([$('reportText').textContent], {type:'text/plain;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'chem-lab-report.txt';
+  document.body.appendChild(a); a.click();
+  setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  toast('Report downloaded.');
+});
+/* ==================================================================
+   8f. Basic Class 9 practicals: solubility + separation
+================================================================== */
+const SOL_DATA = {
+  nacl: {name:'NaCl', dissolve:'salt paani mein hal ho gaya — clear solution.', sediment:0, color:'rgba(120,190,255,.35)'},
+  sugar:{name:'Sugar', dissolve:'sugar paani mein hal ho gaya — clear solution.', sediment:0, color:'rgba(120,190,255,.35)'},
+  chalk:{name:'Chalk (CaCO₃)', dissolve:'chalk paani mein nahi halta — neeche settle ho gaya.', sediment:16, color:'rgba(150,170,180,.35)'}
+};
+let solState = {key:null, spoons:0};
+
+function solRender(){
+  const s = SOL_DATA[solState.key];
+  $('solWater').style.backgroundColor = solState.key ? s.color : 'rgba(120,190,255,.35)';
+  $('solSed').style.height = (solState.key ? s.sediment : 0)+'%';
+  $('solAmt').textContent = solState.spoons;
+  if (!solState.key) $('solStatus').textContent='Paani khali hai';
+  else $('solStatus').textContent = s.dissolve;
+}
+document.querySelectorAll('#solButtons .chip').forEach(b=>{
+  b.addEventListener('click', ()=>{
+    solState.key = b.dataset.sol;
+    solState.spoons = 1;
+    solRender();
+    addLog('Solubility — '+SOL_DATA[solState.key].name, SOL_DATA[solState.key].dissolve, true);
+    completeExperiment('solubility_test');
+  });
+});
+$('solAdd').addEventListener('click', ()=>{
+  if (!solState.key) { toast('Pehle ek substance chunein.'); return; }
+  solState.spoons++;
+  solRender();
+  if (solState.spoons>=3) toast('Saturation ke qareeb — mazeed salt hal nahi hoga.');
+});
+$('solReset').addEventListener('click', ()=>{ solState={key:null, spoons:0}; solRender(); });
+
+const SEP_STEPS = [
+  {note:'Paani daala — salt hal gaya, sand neeche reh gaya.', water:'Salt solution + sand', filter:'—', final:'—', done:false},
+  {note:'Filtration: sand filter paper par residue ban gaya; salt solution neeche aa gaya.', water:'Salt solution + sand', filter:'Residue: sand; Filtrate: salt solution', final:'—', done:false},
+  {note:'Evaporation: paani ur gaya, salt crystals bach gaye. (Distillation se paani bhi milta hai.)', water:'Salt solution + sand', filter:'Residue: sand; Filtrate: salt solution', final:'Salt crystals (paani evaporate)', done:true}
+];
+let sepIndex = 0;
+
+function sepRender(){
+  const step = SEP_STEPS[Math.min(sepIndex, SEP_STEPS.length-1)];
+  $('sepWater').textContent = step.water;
+  $('sepFilter').textContent = step.filter;
+  $('sepFinal').textContent = step.final;
+  $('sepNote').textContent = step.note;
+  addLog('Separation — step '+(sepIndex+1), step.note, true);
+  if (sepIndex===1) completeExperiment('filtration_test');
+  if (sepIndex===2) completeExperiment('distillation_test');
+}
+$('sepStep').addEventListener('click', ()=>{
+  if (sepIndex>=SEP_STEPS.length-1){ toast('Process mukammal ho chuka hai — Reset karein.'); return; }
+  sepIndex++;
+  sepRender();
+});
+$('sepReset').addEventListener('click', ()=>{
+  sepIndex=0;
+  $('sepWater').textContent='—'; $('sepFilter').textContent='—'; $('sepFinal').textContent='—';
+  $('sepNote').textContent='Sand + salt mixture tayyar hai.';
+});
+
+/* --- water hardness --- */
+const HARD = {
+  soft:{pct:82, water:'rgba(120,190,255,.35)', status:'Achhi lather — soft water.'},
+  hard:{pct:18, water:'rgba(150,175,170,.42)', status:'Kam lather + scum — hard water.'}
+};
+let hardType=null, hardDone=false;
+const hardTried=new Set();
+
+function hardRender(){
+  const d = hardType ? HARD[hardType] : null;
+  $('hardWater').style.backgroundColor = d ? d.water : 'rgba(120,190,255,.35)';
+  $('hardPct').textContent = (d ? d.pct : 0)+'%';
+  $('hardStatus').textContent = d ? d.status : 'Water type chunein';
+  $('hardLather').style.height = (d ? d.pct*0.55 : 0)+'%';
+}
+document.querySelectorAll('#hardButtons .chip').forEach(b=>{
+  b.addEventListener('click', ()=>{
+    hardType=b.dataset.hard;
+    document.querySelectorAll('#hardButtons .chip').forEach(x=>x.classList.toggle('active', x===b));
+    hardRender();
+  });
+});
+$('hardSoap').addEventListener('click', ()=>{
+  if (!hardType){ toast('Pehle soft ya hard water chunein.'); return; }
+  hardRender();
+  const hard = hardType==='hard';
+  addLog('Hardness of water — '+(hard?'hard water':'soft water'),
+    hard ? 'Soap ke saath scum bana; lather kam. Ca²⁺/Mg²⁺ ions soap ko precipitate karte hain.'
+         : 'Soap ne achhi lather di; water soft hai.', true);
+  hardTried.add(hardType);
+  if (hardTried.size>=2 && !hardDone){
+    hardDone=true;
+    completeExperiment('hardness_test');
+  }
+});
+$('hardReset').addEventListener('click', ()=>{
+  hardType=null;
+  document.querySelectorAll('#hardButtons .chip').forEach(x=>x.classList.remove('active'));
+  hardRender();
+});
+
+/* --- reactivity series --- */
+const REACT = {
+  zn:{name:'Zinc', color:'#b0bec5', speed:180, result:'Tez bubbles — Zn active metal', note:'Zn + 2HCl → ZnCl₂ + H₂↑. Zinc hydrogen se zyada reactive hai.'},
+  fe:{name:'Iron', color:'#8d6e63', speed:620, result:'Dheemi bubbles — Fe moderately active', note:'Fe + 2HCl → FeCl₂ + H₂↑. Iron zinc se kam reactive hai.'},
+  cu:{name:'Copper', color:'#c47b3a', speed:0, result:'Koi reaction nahi — Cu less reactive', note:'Cu + HCl → no reaction. Copper hydrogen se kam reactive hai.'}
+};
+let reactSel=null, reactTimer=null;
+const reactTried=new Set();
+
+function reactSpawn(){
+  const b=document.createElement('i');
+  b.className='react-bubble';
+  b.style.left=(16+Math.random()*62)+'%';
+  $('reactBubbles').appendChild(b);
+  setTimeout(()=>b.remove(),1300);
+}
+function reactReset(){
+  if (reactTimer){ clearInterval(reactTimer); reactTimer=null; }
+  reactSel=null;
+  $('reactBubbles').innerHTML='';
+  $('reactResult').textContent='—';
+  $('reactMetal').style.height='56%';
+  $('reactMetal').style.opacity='1';
+  document.querySelectorAll('#reactButtons .chip').forEach(x=>x.classList.remove('active'));
+}
+document.querySelectorAll('#reactButtons .chip').forEach(b=>{
+  b.addEventListener('click', ()=>{
+    reactSel=b.dataset.react;
+    document.querySelectorAll('#reactButtons .chip').forEach(x=>x.classList.toggle('active', x===b));
+    $('reactMetal').style.background=REACT[reactSel].color;
+    $('reactResult').textContent='HCl add karein';
+  });
+});
+$('reactAcid').addEventListener('click', ()=>{
+  if (!reactSel){ toast('Pehle metal chunein.'); return; }
+  const d=REACT[reactSel];
+  if (reactTimer){ clearInterval(reactTimer); reactTimer=null; }
+  $('reactBubbles').innerHTML='';
+  $('reactFluid').style.background='rgba(150,210,255,.28)';
+  $('reactResult').textContent=d.result;
+  addLog('Reactivity series — '+d.name+' + HCl', d.note, true);
+  if (d.speed){
+    reactTimer=setInterval(reactSpawn, d.speed);
+    setTimeout(()=>{ if(reactTimer){ clearInterval(reactTimer); reactTimer=null; } }, 5000);
+    $('reactMetal').style.height='46%';
+  } else {
+    $('reactMetal').style.opacity='1';
+  }
+  reactTried.add(reactSel);
+  if (reactTried.size>=3) completeExperiment('reactivity_test');
+});
+$('reactReset').addEventListener('click', reactReset);
+
+/* --- physical vs chemical change --- */
+const CHANGES = {
+  dissolve:{before:'NaCl crystals + water', after:'Clear salt solution (salt recoverable)', type:'Physical change',
+    note:'Sirf state/arrangement badla; koi naya substance nahi bana. Evaporate kar ke salt wapas mil jata hai.', kind:'physical'},
+  heat:{before:'White sugar crystals', after:'Black char + water vapour', type:'Chemical change',
+    note:'Sugar decompose ho kar naya substance (carbon) bana; change reversible nahi.', kind:'chemical'},
+  rust:{before:'Shiny iron nail', after:'Reddish-brown rust (Fe₂O₃·xH₂O)', type:'Chemical change',
+    note:'Iron oxygen aur moisture se react kar ke naya substance rust banata hai.', kind:'chemical'}
+};
+const changeTried=new Set();
+function showChange(key){
+  const d=CHANGES[key];
+  $('changeBefore').textContent=d.before;
+  $('changeAfter').textContent=d.after;
+  $('changeType').textContent=d.type;
+  $('changeNote').textContent=d.note;
+  addLog('Physical vs chemical change — '+d.before, d.type+'. '+d.note, true);
+  changeTried.add(d.kind);
+  if (changeTried.has('physical') && changeTried.has('chemical')) completeExperiment('changes_test');
+}
+document.querySelectorAll('#changeButtons .chip').forEach(b=>{
+  b.addEventListener('click', ()=>{
+    document.querySelectorAll('#changeButtons .chip').forEach(x=>x.classList.toggle('active', x===b));
+    showChange(b.dataset.change);
+  });
+});
+
+const BASIC_PANELS = {sol:'solPanel', sep:'sepPanel', hard:'hardPanel', react:'reactPanel', change:'changePanel'};
+document.querySelectorAll('[data-basic]').forEach(b=>{
+  b.addEventListener('click', ()=>{
+    document.querySelectorAll('[data-basic]').forEach(x=>x.classList.toggle('active', x===b));
+    Object.entries(BASIC_PANELS).forEach(([k,id])=>
+      $(id).classList.toggle('hidden', b.dataset.basic!==k));
+  });
+});
+
+/* ==================================================================
+   8g. Advanced: paper chromatography + electrolysis
+================================================================== */
+const INKS = {
+  black:{note:'Black ink separates into red, blue and yellow dyes — a mixture of pigments.',
+    bands:[['#e53935',66],['#1e88e5',50],['#fdd835',32]]},
+  blue:{note:'Blue ink separates into light and dark blue dyes.',
+    bands:[['#1e88e5',58],['#0d47a1',34]]},
+  green:{note:'Green ink separates into yellow, green and blue dyes.',
+    bands:[['#fdd835',64],['#43a047',46],['#1e88e5',26]]}
+};
+let chromInk = 'black';
+
+function chromClear(){
+  $('chromFront').style.height='0%';
+  $('chromBands').innerHTML='';
+}
+function setInk(k){
+  chromInk = k;
+  $('chromSpot').style.background = k==='black' ? '#111' : k==='blue' ? '#1e88e5' : '#2e7d32';
+  chromClear();
+  document.querySelectorAll('#inkButtons .chip').forEach(b=>
+    b.classList.toggle('active', b.dataset.ink===k));
+}
+function chromRun(){
+  const data = INKS[chromInk];
+  chromClear();
+  $('chromFront').style.height='82%';
+  data.bands.forEach(([c,pos],i)=>{
+    const d=document.createElement('div');
+    d.className='chrom-band';
+    d.style.background=c;
+    d.style.bottom=pos+'%';
+    $('chromBands').appendChild(d);
+    setTimeout(()=>d.classList.add('show'), 600+i*300);
+  });
+  addLog('Paper chromatography — '+chromInk+' ink', data.note, true);
+  completeExperiment('chromatography_test');
+}
+
+const elec = {timer:null, h:0, o:0, done:false};
+function elecBubble(host){
+  const b=document.createElement('i');
+  b.className='elec-bubble';
+  host.appendChild(b);
+  setTimeout(()=>b.remove(),1400);
+}
+function elecStop(){ if (elec.timer){ clearInterval(elec.timer); elec.timer=null; } }
+function elecStart(){
+  if (elec.timer) return;
+  elec.timer=setInterval(()=>{
+    elec.h+=2; elec.o+=1;
+    $('elecH').textContent=elec.h;
+    $('elecO').textContent=elec.o;
+    elecBubble($('gasH')); elecBubble($('gasH')); elecBubble($('gasO'));
+    if (elec.h>=6 && !elec.done){
+      elec.done=true;
+      completeExperiment('electrolysis_test');
+    }
+    if (elec.h>=16) elecStop();
+  }, 420);
+}
+function elecReset(){
+  elecStop();
+  elec.h=0; elec.o=0; elec.done=false;
+  $('elecH').textContent='0'; $('elecO').textContent='0';
+  $('gasH').innerHTML=''; $('gasO').innerHTML='';
+}
+
+/* --- electroplating: copper on an iron key --- */
+const plate = {timer:null, pct:0, done:false};
+function plateStop(){ if (plate.timer){ clearInterval(plate.timer); plate.timer=null; } }
+function plateRender(){
+  $('plateCoat').style.height = plate.pct+'%';
+  $('platePct').textContent = plate.pct+'%';
+}
+function plateStart(){
+  if (plate.timer || plate.pct>=100) return;
+  $('plateStatus').textContent = 'Copper deposit ho raha hai…';
+  plate.timer = setInterval(()=>{
+    plate.pct = Math.min(100, plate.pct+10);
+    plateRender();
+    if (plate.pct>=100){
+      plateStop();
+      $('plateStatus').textContent = 'Copper coating complete — key shiny ho gayi.';
+      if (!plate.done){
+        plate.done = true;
+        addLog('Electroplating — copper on iron key',
+          'Cu anode dissolves as Cu²⁺ ions and deposits as a copper layer on the iron cathode.', true);
+        completeExperiment('electroplating_test');
+      }
+    }
+  }, 400);
+}
+function plateReset(){
+  plateStop();
+  plate.pct=0; plate.done=false;
+  plateRender();
+  $('plateStatus').textContent='Battery off';
+}
+
+/* --- rates of reaction: Mg + HCl at different temperatures --- */
+const rate = {timer:null, temp:25};
+function rateBubble(){
+  const b=document.createElement('i');
+  b.className='rate-bubble';
+  b.style.left=(10+Math.random()*78)+'%';
+  b.style.animationDuration=(1.0+Math.random()*0.5)+'s';
+  $('rateBubbles').appendChild(b);
+  setTimeout(()=>b.remove(), 1700);
+}
+function rateSet(temp){
+  if (rate.timer){ clearInterval(rate.timer); rate.timer=null; }
+  rate.temp = temp;
+  const fast = temp>=50;
+  $('rateTemp').textContent = temp+'°C';
+  $('rateLabel').textContent = fast ? 'Fast — tez bubbling' : 'Slow — halki bubbling';
+  $('rateFluid').style.backgroundColor = fast ? 'rgba(255,140,60,.3)' : 'rgba(90,160,255,.3)';
+  rate.timer = setInterval(()=>{
+    rateBubble();
+    if (fast) rateBubble();
+  }, fast ? 260 : 820);
+  addLog('Rates of reaction — '+temp+'°C',
+    fast ? 'At 50°C the Mg + HCl reaction is fast; brisk bubbling of H₂.'
+         : 'At 10°C the Mg + HCl reaction is slow; only a few bubbles.', true);
+  if (fast) completeExperiment('rate_test');
+}
+function rateReset(){
+  if (rate.timer){ clearInterval(rate.timer); rate.timer=null; }
+  rate.temp=25;
+  $('rateBubbles').innerHTML='';
+  $('rateTemp').textContent='25°C';
+  $('rateLabel').textContent='—';
+  $('rateFluid').style.backgroundColor='rgba(90,160,255,.3)';
+}
+
+/* --- organic functional-group tests --- */
+const TEST_NAMES = {
+  na:'Na metal', fehling:'Fehling’s + heat', tollens:'Tollens’ reagent',
+  bicarb:'NaHCO₃', iodoform:'I₂ + NaOH', bromine:'Bromine water'
+};
+const ORG = {
+  ethanol:{name:'Ethanol', color:'rgba(190,215,255,.24)', tests:{
+    na:{label:'Brisk H₂ bubbles', type:'gas', target:'org_alcohol',
+      note:'Ethanol + Na → sodium ethoxide + H₂↑. Alcohol confirm (O–H group).'},
+    fehling:{label:'No change', type:'none',
+      note:'Fehling’s solution aldehyde ko oxidise karta hai; ethanol negative.'},
+    tollens:{label:'No silver mirror', type:'none',
+      note:'Tollens’ reagent aldehyde detect karta hai; ethanol negative.'},
+    bicarb:{label:'No effervescence', type:'none',
+      note:'Carboxylic acid nahi; NaHCO₃ se CO₂ nahi nikalti.'},
+    iodoform:{label:'Yellow ppt (CHI₃)', type:'yellow',
+      note:'Ethanol pehle ethanal mein oxidise hota hai, phir iodoform test positive.'},
+    bromine:{label:'No decolourisation', type:'none',
+      note:'Ethanol unsaturated nahi; bromine water orange rehta hai.'}
+  }},
+  ethanal:{name:'Ethanal', color:'rgba(200,220,255,.22)', tests:{
+    na:{label:'No significant reaction', type:'none',
+      note:'Sodium metal test mainly alcohols/acids ke liye hai.'},
+    fehling:{label:'Brick-red ppt (Cu₂O)', type:'red', target:'org_aldehyde',
+      note:'Ethanal + Fehling’s → red Cu₂O precipitate on heating. Aldehyde confirm.'},
+    tollens:{label:'Silver mirror', type:'silver', target:'org_aldehyde',
+      note:'Ethanal reduces Tollens’ reagent to a silver mirror. Aldehyde confirm.'},
+    bicarb:{label:'No effervescence', type:'none',
+      note:'Aldehyde acidic nahi; CO₂ nahi nikalti.'},
+    iodoform:{label:'Yellow ppt (CHI₃)', type:'yellow',
+      note:'Ethanal (CH₃CHO) iodoform test positive deta hai.'},
+    bromine:{label:'Bromine decolourised', type:'decolour',
+      note:'Ethanal oxidise ho kar ethanoic acid banta hai; bromine water colourless.'}
+  }},
+  propanone:{name:'Propanone', color:'rgba(200,220,255,.22)', tests:{
+    na:{label:'No significant reaction', type:'none',
+      note:'Ketone sodium ke saath characteristic H₂ test nahi deta.'},
+    fehling:{label:'No change', type:'none',
+      note:'Ketone Fehling’s solution ko reduce nahi karta — aldehyde se distinction.'},
+    tollens:{label:'No silver mirror', type:'none',
+      note:'Ketone Tollens’ reagent ko reduce nahi karta.'},
+    bicarb:{label:'No effervescence', type:'none',
+      note:'Ketone acidic nahi; CO₂ nahi nikalti.'},
+    iodoform:{label:'Yellow ppt (CHI₃)', type:'yellow', target:'org_ketone',
+      note:'Propanone (CH₃COCH₃) iodoform test positive — methyl ketone confirm.'},
+    bromine:{label:'No decolourisation', type:'none',
+      note:'Ketone bromine water ko decolourise nahi karta.'}
+  }},
+  ethanoic:{name:'Ethanoic acid', color:'rgba(200,220,255,.22)', tests:{
+    na:{label:'H₂ bubbles', type:'gas',
+      note:'2CH₃COOH + 2Na → 2CH₃COONa + H₂↑.'},
+    fehling:{label:'No change', type:'none',
+      note:'Carboxylic acid Fehling’s ko reduce nahi karta.'},
+    tollens:{label:'No silver mirror', type:'none',
+      note:'Carboxylic acid Tollens’ reagent ko reduce nahi karta.'},
+    bicarb:{label:'Brisk CO₂ bubbles', type:'gas', target:'org_acid',
+      note:'CH₃COOH + NaHCO₃ → CH₃COONa + H₂O + CO₂↑. Gas limewater ko milky karti hai.'},
+    iodoform:{label:'No yellow ppt', type:'none',
+      note:'Ethanoic acid iodoform test negative.'},
+    bromine:{label:'No decolourisation', type:'none',
+      note:'Saturated acid bromine water ko decolourise nahi karta.'}
+  }},
+  hexene:{name:'Hexene', color:'rgba(220,210,160,.2)', tests:{
+    na:{label:'No significant reaction', type:'none',
+      note:'Alkene sodium ke saath H₂ nahi deta.'},
+    fehling:{label:'No change', type:'none',
+      note:'Alkene Fehling’s ko reduce nahi karta.'},
+    tollens:{label:'No silver mirror', type:'none',
+      note:'Alkene Tollens’ reagent ko reduce nahi karta.'},
+    bicarb:{label:'No effervescence', type:'none',
+      note:'Alkene acidic nahi; CO₂ nahi nikalti.'},
+    iodoform:{label:'No yellow ppt', type:'none',
+      note:'Iodoform test negative.'},
+    bromine:{label:'Bromine decolourised', type:'decolour', target:'unsaturation_test',
+      note:'Hexene + Br₂ → dibromohexane. Orange bromine water colourless — unsaturation confirm.'}
+  }}
+};
+let orgSample='ethanol';
+
+function orgClear(){
+  $('orgPpt').style.height='0';
+  $('orgMirror').style.opacity='0';
+  $('orgBubbles').innerHTML='';
+}
+function orgReset(){
+  orgClear();
+  $('orgLiquid').style.backgroundColor = ORG[orgSample].color;
+  $('orgResult').textContent='—';
+  $('orgNote').textContent='Sample aur test chunein.';
+}
+function orgBurst(){
+  let n=0;
+  const t=setInterval(()=>{
+    const b=document.createElement('i');
+    b.className='org-bubble';
+    b.style.left=(20+Math.random()*56)+'%';
+    $('orgBubbles').appendChild(b);
+    setTimeout(()=>b.remove(),1300);
+    if (++n>=8) clearInterval(t);
+  }, 110);
+}
+function runOrg(test){
+  const sample=ORG[orgSample];
+  const res=sample.tests[test];
+  orgClear();
+  $('orgLiquid').style.backgroundColor = test==='bromine' ? 'rgba(224,138,60,.55)' : sample.color;
+  $('orgResult').textContent=res.label;
+  $('orgNote').textContent=res.note;
+  if (res.type==='red'){
+    $('orgPpt').style.background='#c62828';
+    setTimeout(()=>{ $('orgPpt').style.height='24%'; }, 120);
+  } else if (res.type==='yellow'){
+    $('orgPpt').style.background='#fbc02d';
+    setTimeout(()=>{ $('orgPpt').style.height='20%'; }, 120);
+  } else if (res.type==='silver'){
+    setTimeout(()=>{ $('orgMirror').style.opacity='1'; }, 120);
+  } else if (res.type==='decolour'){
+    setTimeout(()=>{ $('orgLiquid').style.backgroundColor='rgba(190,215,255,.16)'; }, 400);
+  } else if (res.type==='gas'){
+    orgBurst();
+  }
+  addLog('Organic test — '+sample.name+' + '+TEST_NAMES[test], res.note, true);
+  if (res.target) completeExperiment(res.target);
+}
+document.querySelectorAll('#orgSamples .chip').forEach(b=>{
+  b.addEventListener('click', ()=>{
+    orgSample=b.dataset.org;
+    document.querySelectorAll('#orgSamples .chip').forEach(x=>x.classList.toggle('active', x===b));
+    orgReset();
+  });
+});
+document.querySelectorAll('#orgTests .chip').forEach(b=>{
+  b.addEventListener('click', ()=>runOrg(b.dataset.test));
+});
+$('orgReset').addEventListener('click', orgReset);
+
+document.querySelectorAll('#inkButtons .chip').forEach(b=>
+  b.addEventListener('click', ()=>setInk(b.dataset.ink)));
+$('chromRun').addEventListener('click', chromRun);
+$('chromReset').addEventListener('click', ()=>setInk(chromInk));
+$('elecStart').addEventListener('click', elecStart);
+$('elecReset').addEventListener('click', elecReset);
+$('plateStart').addEventListener('click', plateStart);
+$('plateReset').addEventListener('click', plateReset);
+$('rateCold').addEventListener('click', ()=>rateSet(10));
+$('rateWarm').addEventListener('click', ()=>rateSet(50));
+const ADV_PANELS = {chrom:'chromPanel', elec:'elecPanel', plate:'platePanel', rate:'ratePanel', org:'orgPanel'};
+document.querySelectorAll('[data-adv]').forEach(b=>{
+  b.addEventListener('click', ()=>{
+    document.querySelectorAll('[data-adv]').forEach(x=>x.classList.toggle('active', x===b));
+    Object.entries(ADV_PANELS).forEach(([k,id])=>
+      $(id).classList.toggle('hidden', b.dataset.adv!==k));
+    if (b.dataset.adv!=='elec') elecStop();
+    if (b.dataset.adv!=='plate') plateStop();
+    if (b.dataset.adv!=='rate') rateReset();
+    if (b.dataset.adv!=='org') orgReset();
+  });
+});
+
+/* ==================================================================
+   9. Experiments data (BSEK Class 9–10 / BIEK Class 11–12)
+================================================================== */
+const EXPERIMENTS = [
+  {id:'e1', cls:9, title:'Neutralisation of HCl with NaOH',
+   aim:'To study the neutralisation reaction between hydrochloric acid and sodium hydroxide.',
+   app:'Beaker, HCl solution, NaOH solution, phenolphthalein',
+   chems:['hcl','naoh','phen'], vessel:'beaker', target:'neutralisation',
+   steps:['HCl (hydrochloric acid) wali bottle tap karke beaker mein dalo.',
+          'Phenolphthalein indicator dalo — acid mein rang nahi badlega.',
+          'NaOH thora thora dalo aur gulabi rang dekho.',
+          'Gulabi rang ruk jaye to ruk jao — acid neutralise ho gaya!'],
+   obs:'The pink colour appears and persists when the acid is completely neutralised.',
+   con:'HCl + NaOH → NaCl + H₂O. An acid and a base neutralise to give salt and water.'},
+
+  {id:'e2', cls:9, title:'Phenolphthalein as an indicator',
+   aim:'To test the behaviour of phenolphthalein in acidic and basic solutions.',
+   app:'Beaker, phenolphthalein, NaOH, HCl',
+   chems:['phen','naoh','hcl'], vessel:'beaker', target:'phen_naoh',
+   steps:['Add phenolphthalein to the beaker (colourless).',
+          'Add NaOH solution — a pink colour appears.',
+          'Add dilute HCl slowly — the pink colour disappears.'],
+   obs:'Colourless in acid, pink in base; the colour fades again on adding acid.',
+   con:'Indicators show the acidic or basic nature of a solution by a colour change.'},
+
+  {id:'e3', cls:9, title:'Test for carbon dioxide (limewater)',
+   aim:'To identify the gas evolved when dilute HCl reacts with calcium carbonate.',
+   app:'Beaker, CaCO₃, dilute HCl, limewater',
+   chems:['caco3','hcl','limewater'], vessel:'beaker', target:'limewater_test',
+   steps:['Put a little CaCO₃ in the beaker.',
+          'Add dilute HCl — brisk fizzing starts.',
+          'Add limewater and swirl gently.'],
+   obs:'Limewater turns milky.',
+   con:'The gas is CO₂: CO₂ + Ca(OH)₂ → CaCO₃↓ + H₂O.'},
+
+  {id:'e4', cls:10, title:'Zinc displaces copper from CuSO₄',
+   aim:'To study the displacement of copper by zinc and confirm the reactivity series.',
+   app:'Beaker, CuSO₄ solution, zinc granules',
+   chems:['cuso4','zn'], vessel:'beaker', target:'cuso4_zn',
+   steps:['Take blue CuSO₄ solution in the beaker.',
+          'Add a few zinc granules.',
+          'Leave for a few minutes and observe.'],
+   obs:'The blue colour fades and a brown deposit of copper appears.',
+   con:'Zinc is more reactive than copper: CuSO₄ + Zn → ZnSO₄ + Cu.'},
+
+  {id:'e5', cls:10, title:'Iron displaces copper from CuSO₄',
+   aim:'To compare the reactivity of iron and copper.',
+   app:'Beaker, CuSO₄ solution, iron filings',
+   chems:['cuso4','fe'], vessel:'beaker', target:'cuso4_fe',
+   steps:['Take CuSO₄ solution in the beaker.',
+          'Add iron filings.',
+          'Observe the colour change after a few minutes.'],
+   obs:'Blue fades to pale green; reddish-brown copper deposits on the iron.',
+   con:'Iron is more reactive than copper: CuSO₄ + Fe → FeSO₄ + Cu.'},
+
+  {id:'e6', cls:10, title:'Hydrogen gas from Zn + dilute HCl',
+   aim:'To prepare hydrogen gas by the action of dilute HCl on zinc.',
+   app:'Beaker, dilute HCl, zinc granules',
+   chems:['hcl','zn'], vessel:'beaker', target:'zn_hcl',
+   steps:['Take dilute HCl in the beaker.',
+          'Add zinc granules.',
+          'Watch the bubbles rising from the metal.'],
+   obs:'A steady stream of gas bubbles; zinc slowly dissolves.',
+   con:'Zn + 2HCl → ZnCl₂ + H₂↑. The gas burns with a pop.'},
+
+  {id:'e7', cls:10, title:'Blue precipitate of copper(II) hydroxide',
+   aim:'To prepare an insoluble base by precipitation.',
+   app:'Beaker, CuSO₄ solution, NaOH solution',
+   chems:['cuso4','naoh'], vessel:'beaker', target:'cuso4_naoh',
+   steps:['Take CuSO₄ solution in the beaker.',
+          'Add NaOH solution drop by drop.'],
+   obs:'A blue gelatinous precipitate forms.',
+   con:'CuSO₄ + 2NaOH → Cu(OH)₂↓ + Na₂SO₄.'},
+
+  {id:'e8', cls:10, title:'Test for chloride ions (AgNO₃)',
+   aim:'To test for chloride ions using silver nitrate solution.',
+   app:'Beaker, NaCl solution, AgNO₃ solution',
+   chems:['nacl','agno3'], vessel:'beaker', target:'agno3_nacl',
+   steps:['Take NaCl solution in the beaker.',
+          'Add silver nitrate solution.'],
+   obs:'A white curdy precipitate forms.',
+   con:'AgNO₃ + NaCl → AgCl↓ + NaNO₃. The precipitate dissolves in ammonia.'},
+
+  {id:'e9', cls:11, title:'Flame test — sodium',
+   aim:'To identify sodium ions by flame test.',
+   app:'Test tube, burner, NaCl crystals',
+   chems:['naclS'], vessel:'tube', target:'flame_na',
+   steps:['Put a few NaCl crystals in the test tube.',
+          'Light the burner and hold the tube over the flame.',
+          'Note the colour of the flame.'],
+   obs:'A golden yellow flame.',
+   con:'Na⁺ gives a golden yellow flame.'},
+
+  {id:'e10', cls:11, title:'Flame test — potassium',
+   aim:'To identify potassium ions by flame test.',
+   app:'Test tube, burner, KCl crystals',
+   chems:['kcl'], vessel:'tube', target:'flame_k',
+   steps:['Put a few KCl crystals in the test tube.',
+          'Light the burner and heat gently.',
+          'Note the colour of the flame.'],
+   obs:'A lilac (pale violet) flame.',
+   con:'K⁺ gives a lilac flame.'},
+
+  {id:'e11', cls:11, title:'Water of crystallisation in CuSO₄·5H₂O',
+   aim:'To show that blue copper sulfate crystals contain water of crystallisation.',
+   app:'Test tube, burner, CuSO₄ crystals',
+   chems:['cuso4s'], vessel:'tube', target:'heat_cuso4s',
+   steps:['Place blue CuSO₄·5H₂O crystals in the test tube.',
+          'Heat gently over the burner.',
+          'Observe the colour and droplets on the tube walls.'],
+   obs:'Blue crystals turn white; water vapour condenses on the cooler walls.',
+   con:'CuSO₄·5H₂O → CuSO₄ + 5H₂O. The white salt turns blue again on adding water.'},
+
+  {id:'e12', cls:11, title:'Burning of magnesium ribbon',
+   aim:'To study the combustion of magnesium in air.',
+   app:'Test tube, burner, magnesium ribbon',
+   chems:['mg'], vessel:'tube', target:'heat_mg',
+   steps:['Hold a small piece of magnesium ribbon in the test tube.',
+          'Heat it strongly over the burner.',
+          'Do not look directly at the flame.'],
+   obs:'Brilliant white flame; a white ash is left.',
+   con:'2Mg + O₂ → 2MgO. The white ash is magnesium oxide.'},
+
+  {id:'e13', cls:12, title:'Thermal decomposition of CaCO₃',
+   aim:'To decompose limestone by heating and identify the products.',
+   app:'Test tube, burner, CaCO₃',
+   chems:['caco3'], vessel:'tube', target:'heat_caco3',
+   steps:['Put a little CaCO₃ in the test tube.',
+          'Heat strongly over the burner.',
+          'Observe the residue and escaping gas.'],
+   obs:'The solid glows; a white residue (CaO) remains and CO₂ escapes.',
+   con:'CaCO₃ → CaO + CO₂↑. This is the industrial preparation of quicklime.'},
+
+  {id:'e14', cls:12, title:'Charring of sugar',
+   aim:'To show the dehydration of sugar on heating.',
+   app:'Test tube, burner, sugar',
+   chems:['sugar'], vessel:'tube', target:'heat_sugar',
+   steps:['Put a little sugar in the test tube.',
+          'Heat gently, then strongly.',
+          'Observe the colour change.'],
+   obs:'Sugar melts, browns, then turns into black carbon.',
+   con:'C₁₂H₂₂O₁₁ → 12C + 11H₂O↑. Concentrated H₂SO₄ does the same at room temperature.'},
+
+  {id:'e15', cls:12, title:'Sublimation of ammonium chloride',
+   aim:'To demonstrate the sublimation of NH₄Cl.',
+   app:'Test tube, burner, NH₄Cl',
+   chems:['nh4cl'], vessel:'tube', target:'heat_nh4cl',
+   steps:['Place a little NH₄Cl in the test tube.',
+          'Heat gently over the burner.',
+          'Observe the fumes and the deposit on the cooler walls.'],
+   obs:'White fumes rise and a white sublimate forms on the cooler part.',
+   con:'NH₄Cl ⇌ NH₃ + HCl. On cooling the gases recombine as solid NH₄Cl.'},
+
+  {id:'e16', cls:11, title:'Acid–base titration (HCl vs NaOH)',
+   aim:'To determine the end-point of hydrochloric acid against sodium hydroxide using phenolphthalein.',
+   app:'Burette, conical flask, HCl, NaOH, phenolphthalein',
+   vessel:'titration', titMode:'acidbase', target:'titration_acidbase',
+   steps:['Fill the burette with NaOH solution.',
+          'Take a known volume of HCl in the conical flask and add 2–3 drops of phenolphthalein.',
+          'Run NaOH dropwise, swirling after each addition.',
+          'Stop at the first permanent pale pink colour and note the reading.'],
+   obs:'A pale pink colour appears and persists; the burette reading gives the volume of NaOH used.',
+   con:'HCl + NaOH → NaCl + H₂O. From the titre value the concentration of the acid can be calculated.'},
+
+  {id:'e17', cls:12, title:'Redox titration (KMnO₄ vs oxalic acid)',
+   aim:'To find the end-point of oxalic acid against potassium permanganate.',
+   app:'Burette, conical flask, KMnO₄ solution, oxalic acid, dilute H₂SO₄',
+   vessel:'titration', titMode:'redox', target:'titration_redox',
+   steps:['Fill the burette with KMnO₄ solution.',
+          'Take oxalic acid + dilute H₂SO₄ in the conical flask (warm gently).',
+          'Add KMnO₄ dropwise with swirling; the purple colour decolourises at first.',
+          'Stop at the first permanent pale pink colour.'],
+   obs:'The purple drops decolourise until the end-point, where a pale pink colour persists.',
+   con:'KMnO₄ oxidises oxalic acid; the first permanent pink is the end-point of this redox titration.'},
+
+  {id:'e18', cls:12, title:'Salt analysis — identify an unknown salt',
+   aim:'To identify the cation and anion of an unknown salt by qualitative analysis.',
+   app:'Unknown salt, test tube, burner, NaOH, NH₄OH, dilute HCl, BaCl₂, AgNO₃',
+   vessel:'salt', target:'salt_analysis',
+   steps:['Note the colour of the salt.',
+          'Run the flame test.',
+          'Add NaOH and warm — look for a precipitate or NH₃ gas.',
+          'Add NH₄OH, dilute HCl, BaCl₂ and AgNO₃ one by one.',
+          'Fill the observation table and identify the salt.'],
+   obs:'Observations depend on the ions present (flame colour, precipitates, gas, effervescence).',
+   con:'The cation is identified by flame colour and NaOH/NH₄OH tests; the anion by HCl, BaCl₂ and AgNO₃ tests.'},
+
+  {id:'e19', cls:10, title:'Test for sulfate ions (SO₄²⁻)',
+   aim:'To test for sulfate ions using barium chloride solution.',
+   app:'Beaker, Na₂SO₄ solution, BaCl₂ solution',
+   vessel:'beaker', target:'sulfate_test',
+   steps:['Take sodium sulfate solution in the beaker.',
+          'Add barium chloride solution.',
+          'Observe the precipitate formed.'],
+   obs:'A white precipitate of barium sulfate appears.',
+   con:'BaCl₂ + Na₂SO₄ → BaSO₄↓ + 2NaCl. White BaSO₄ (insoluble in dilute acids) confirms SO₄²⁻.'},
+
+  {id:'e20', cls:11, title:'Test for ammonium ions (NH₄⁺)',
+   aim:'To test for ammonium ions using sodium hydroxide.',
+   app:'Beaker, NH₄Cl, NaOH solution',
+   vessel:'beaker', target:'ammonium_test',
+   steps:['Take a little NH₄Cl in the beaker.',
+          'Add NaOH solution.',
+          'Warm gently and smell the gas carefully.'],
+   obs:'A pungent gas (ammonia) is evolved.',
+   con:'NH₄Cl + NaOH → NaCl + H₂O + NH₃↑. Ammonia turns moist red litmus blue.'},
+
+  {id:'e21', cls:10, title:'Test for carbonate ions (CO₃²⁻)',
+   aim:'To test for carbonate ions using dilute hydrochloric acid.',
+   app:'Beaker, CaCO₃, dilute HCl',
+   vessel:'beaker', target:'caco3_hcl',
+   steps:['Take a little CaCO₃ in the beaker.',
+          'Add dilute HCl dropwise.',
+          'Observe the effervescence and test the gas with limewater.'],
+   obs:'Brisk effervescence of a colourless gas.',
+   con:'CaCO₃ + 2HCl → CaCl₂ + H₂O + CO₂↑. The gas turns limewater milky, confirming CO₃²⁻.'},
+
+  {id:'e22', cls:9, title:'pH of common solutions',
+   aim:'To determine the pH of common solutions using universal indicator.',
+   app:'Test tubes, universal indicator / pH paper, HCl, NaOH, NaCl, CuSO₄, limewater',
+   vessel:'ph', target:'ph_test',
+   steps:['Take a few drops of each solution in separate test tubes.',
+          'Add 1–2 drops of universal indicator.',
+          'Match the colour with the pH chart.',
+          'Record the pH and note acidic / basic / neutral.'],
+   obs:'Colours range from red (acidic) through green (neutral) to purple (basic).',
+   con:'pH < 7 is acidic, pH = 7 is neutral, pH > 7 is basic. The indicator colour gives the approximate pH.'},
+
+  {id:'e23', cls:9, title:'Separation by filtration (sand + salt)',
+   aim:'To separate a mixture of sand and salt by filtration.',
+   app:'Beaker, funnel, filter paper, sand + salt mixture, water',
+   vessel:'basic', target:'filtration_test',
+   steps:['Mix sand and salt, add water and stir (salt dissolves).',
+          'Pour the mixture through filter paper in a funnel.',
+          'Sand stays as residue; salt solution passes through as filtrate.'],
+   obs:'Sand remains on the filter paper; a clear salt solution collects below.',
+   con:'Filtration separates an insoluble solid (sand) from a soluble salt solution.'},
+
+  {id:'e24', cls:9, title:'Recovering salt (evaporation / distillation)',
+   aim:'To recover dissolved salt by evaporation and explain simple distillation.',
+   app:'Evaporating dish / beaker, burner, salt solution',
+   vessel:'basic', target:'distillation_test',
+   steps:['Take the salt solution (filtrate) in a dish.',
+          'Heat gently until the water evaporates.',
+          'Salt crystals remain; in distillation the vapour is condensed to recover water.'],
+   obs:'Water evaporates and white salt crystals are left behind; distillation also recovers pure water.',
+   con:'Evaporation recovers the dissolved solid; distillation separates and recovers both solvent and solute.'},
+
+  {id:'e25', cls:9, title:'Solubility of common substances',
+   aim:'To compare the solubility of NaCl, sugar and chalk in water.',
+   app:'Beaker, water, NaCl, sugar, CaCO₃ (chalk)',
+   vessel:'basic', target:'solubility_test',
+   steps:['Take some water in a beaker.',
+          'Add NaCl or sugar and stir — it dissolves.',
+          'Add chalk and stir — it does not dissolve; it settles.'],
+   obs:'NaCl and sugar dissolve completely; chalk remains undissolved and settles at the bottom.',
+   con:'Soluble substances dissolve in water; insoluble substances settle at the bottom.'},
+
+  {id:'e26', cls:11, title:'Paper chromatography of inks',
+   aim:'To separate the dyes present in ink by paper chromatography.',
+   app:'Chromatography paper, ink, solvent (water/ethanol), beaker',
+   vessel:'adv', target:'chromatography_test',
+   steps:['Put a small spot of ink near the bottom of the paper.',
+          'Dip the bottom edge in solvent (spot above the solvent line).',
+          'Let the solvent rise; the dyes travel at different speeds.'],
+   obs:'The spot separates into coloured bands at different heights.',
+   con:'Chromatography separates a mixture of dyes; each dye has its own Rf value.'},
+
+  {id:'e27', cls:12, title:'Electrolysis of water',
+   aim:'To electrolyse water and collect hydrogen and oxygen.',
+   app:'Electrolysis cell, electrodes, battery, acidified water',
+   vessel:'adv', target:'electrolysis_test',
+   steps:['Fill the cell with acidified water.',
+          'Connect the electrodes to the battery and switch on.',
+          'Collect the gases at the cathode and anode; compare volumes.'],
+   obs:'Bubbles form at both electrodes; hydrogen (cathode) is twice the volume of oxygen (anode).',
+   con:'2H₂O → 2H₂↑ + O₂↑. Electrolysis decomposes water into hydrogen and oxygen in a 2 : 1 ratio.'},
+
+  {id:'e28', cls:12, title:'Electroplating of copper on an iron key',
+   aim:'To electroplate an iron key with a layer of copper.',
+   app:'Copper anode, iron key (cathode), CuSO₄ solution, battery',
+   vessel:'adv', target:'electroplating_test',
+   steps:['Clean the iron key and connect it to the negative terminal (cathode).',
+          'Connect a copper strip to the positive terminal (anode).',
+          'Dip both in CuSO₄ solution and switch on the battery.',
+          'Copper deposits on the key as a reddish-brown layer.'],
+   obs:'A reddish-brown copper coating forms on the iron key; the blue colour of CuSO₄ fades slowly.',
+   con:'At the anode Cu → Cu²⁺ + 2e⁻; at the cathode Cu²⁺ + 2e⁻ → Cu. Electroplating coats one metal with another using electrolysis.'},
+
+  {id:'e29', cls:12, title:'Effect of temperature on reaction rate',
+   aim:'To study how temperature affects the rate of reaction between magnesium and dilute HCl.',
+   app:'Test tube, Mg ribbon, dilute HCl, water bath (cold / hot)',
+   vessel:'adv', target:'rate_test',
+   steps:['Take dilute HCl in two test tubes.',
+          'Keep one in cold water (10°C) and one in hot water (50°C).',
+          'Add equal pieces of Mg ribbon to both.',
+          'Compare the speed of bubbling and how fast the Mg disappears.'],
+   obs:'The hot tube bubbles briskly and the Mg dissolves quickly; the cold tube reacts slowly.',
+   con:'Raising the temperature increases particle energy and collision frequency, so the reaction rate increases.'},
+
+  {id:'e30', cls:9, title:'Physical vs chemical change',
+   aim:'To compare a physical change with a chemical change.',
+   app:'Beaker, NaCl, water, sugar, burner, iron nail',
+   vessel:'basic', target:'changes_test',
+   steps:['Dissolve NaCl in water — salt can be recovered by evaporation.',
+          'Heat sugar — it chars into a new black substance.',
+          'Compare: was a new substance formed?'],
+   obs:'Dissolving salt is reversible and forms no new substance; heating sugar gives black carbon and water vapour.',
+   con:'Physical change: no new substance, usually reversible. Chemical change: new substance formed, usually irreversible.'},
+
+  {id:'e31', cls:10, title:'Hardness of water (soap test)',
+   aim:'To compare lather formation in soft and hard water.',
+   app:'Test tubes, soft water, hard water (Ca²⁺/Mg²⁺), soap solution',
+   vessel:'basic', target:'hardness_test',
+   steps:['Take soft water in one tube and hard water in another.',
+          'Add equal amounts of soap solution to both.',
+          'Shake well and compare the lather.'],
+   obs:'Soft water gives good lather; hard water gives little lather and a white scum.',
+   con:'Ca²⁺ and Mg²⁺ ions in hard water react with soap to form insoluble scum, so more soap is needed.'},
+
+  {id:'e32', cls:10, title:'Reactivity series — metals with dilute HCl',
+   aim:'To compare the reactivity of zinc, iron and copper with dilute HCl.',
+   app:'Test tubes, Zn, Fe, Cu, dilute HCl',
+   vessel:'basic', target:'reactivity_test',
+   steps:['Take dilute HCl in three test tubes.',
+          'Add a piece of Zn to one, Fe to the second and Cu to the third.',
+          'Compare the rate of bubbling in each tube.'],
+   obs:'Zinc gives brisk bubbles, iron gives slow bubbles, copper gives no reaction.',
+   con:'Reactivity order: Zn > Fe > Cu. Metals above hydrogen displace H₂ from dilute acids.'},
+
+  {id:'e33', cls:11, title:'Flame test — calcium',
+   aim:'To identify calcium ions by a flame test.',
+   app:'Nichrome wire, burner, CaCl₂ crystals',
+   chems:['cacl2'], vessel:'tube', target:'flame_ca',
+   steps:['Clean the wire in concentrated HCl and heat it.',
+          'Dip the wire in CaCl₂ and place it in the burner flame.',
+          'Note the flame colour.'],
+   obs:'A brick-red flame is seen.',
+   con:'Ca²⁺ gives a brick-red flame; the colour identifies the metal ion.'},
+
+  {id:'e34', cls:11, title:'Flame test — copper',
+   aim:'To identify copper ions by a flame test.',
+   app:'Nichrome wire, burner, CuCl₂ crystals',
+   chems:['cucl2'], vessel:'tube', target:'flame_cu',
+   steps:['Clean the wire and moisten it with concentrated HCl.',
+          'Dip it in CuCl₂ and hold it in the flame.',
+          'Note the flame colour.'],
+   obs:'A blue-green flame is seen.',
+   con:'Cu²⁺ gives a blue-green flame; flame colour is characteristic of the metal ion.'},
+
+  {id:'e35', cls:12, title:'Test for unsaturation (bromine water)',
+   aim:'To test whether hexene is unsaturated using bromine water.',
+   app:'Test tube, hexene, bromine water',
+   vessel:'adv', target:'unsaturation_test',
+   steps:['Take a little hexene in a test tube.',
+          'Add bromine water dropwise and shake.',
+          'Observe the colour change.'],
+   obs:'The orange colour of bromine water disappears (decolourised).',
+   con:'Hexene + Br₂ → dibromohexane. Decolourisation of bromine water confirms a C=C double bond (unsaturation).'},
+
+  {id:'e36', cls:12, title:'Test for alcohol (ethanol + sodium)',
+   aim:'To confirm the alcoholic –OH group in ethanol.',
+   app:'Test tube, ethanol, sodium metal',
+   vessel:'adv', target:'org_alcohol',
+   steps:['Take a little ethanol in a dry test tube.',
+          'Add a small piece of sodium metal.',
+          'Observe the gas evolved (test with a burning splint).'],
+   obs:'Brisk bubbles of hydrogen gas evolve; sodium dissolves.',
+   con:'2CH₃CH₂OH + 2Na → 2CH₃CH₂ONa + H₂↑. Evolution of H₂ confirms the –OH group.'},
+
+  {id:'e37', cls:12, title:'Test for aldehyde (Fehling’s / Tollens’)',
+   aim:'To identify the aldehyde group in ethanal.',
+   app:'Test tube, water bath, ethanal, Fehling’s solution, Tollens’ reagent',
+   vessel:'adv', target:'org_aldehyde',
+   steps:['Take ethanal in a test tube.',
+          'Add Fehling’s solution and warm in a water bath.',
+          'Alternatively add Tollens’ reagent and warm gently.'],
+   obs:'Fehling’s gives a brick-red Cu₂O precipitate; Tollens’ gives a silver mirror.',
+   con:'Aldehydes reduce Fehling’s solution and Tollens’ reagent; ketones do not.'},
+
+  {id:'e38', cls:12, title:'Test for ketone (iodoform test)',
+   aim:'To identify the methyl ketone group in propanone.',
+   app:'Test tube, propanone, iodine solution, NaOH solution, water bath',
+   vessel:'adv', target:'org_ketone',
+   steps:['Take propanone in a test tube.',
+          'Add iodine solution and NaOH solution.',
+          'Warm gently in a water bath.'],
+   obs:'A yellow precipitate of iodoform (CHI₃) forms.',
+   con:'Propanone (CH₃COCH₃) gives the iodoform test; the yellow ppt confirms a methyl ketone.'},
+
+  {id:'e39', cls:12, title:'Test for carboxylic acid (NaHCO₃)',
+   aim:'To confirm the carboxylic acid group in ethanoic acid.',
+   app:'Test tube, ethanoic acid, sodium hydrogencarbonate, limewater',
+   vessel:'adv', target:'org_acid',
+   steps:['Take ethanoic acid in a test tube.',
+          'Add a pinch of NaHCO₃.',
+          'Pass the gas through limewater.'],
+   obs:'Brisk effervescence of CO₂; limewater turns milky.',
+   con:'CH₃COOH + NaHCO₃ → CH₃COONa + H₂O + CO₂↑. This confirms the –COOH group.'}
+];
+
+/* ==================================================================
+   10. Experiment UI + completion tracking
+================================================================== */
+const DONE_KEY='chemLabDone';
+const doneSet = new Set();
+try { JSON.parse(localStorage.getItem(DONE_KEY)||'[]').forEach(x=>doneSet.add(x)); } catch(e){}
+
+let currentChip='all';
+let expQuery='';
+
+function saveDone(){
+  try { localStorage.setItem(DONE_KEY, JSON.stringify([...doneSet])); } catch(e){}
+}
+
+function completeExperiment(ruleId){
+  if (!ruleId) return;
+  let changed=false;
+  for (const e of EXPERIMENTS){
+    if (e.target===ruleId && !doneSet.has(e.id)){
+      doneSet.add(e.id); changed=true;
+      toast('✔ Experiment complete: '+e.title);
+    }
+  }
+  if (changed){ saveDone(); renderExpList(); }
+}
+
+function renderExpList(){
+  const list=$('expList');
+  list.innerHTML='';
+  EXPERIMENTS
+    .filter(e=>currentChip==='all' || String(e.cls)===currentChip)
+    .filter(e=>{
+      if (!expQuery) return true;
+      return (e.title+' '+e.aim+' class '+e.cls).toLowerCase().includes(expQuery);
+    })
+    .forEach(e=>{
+      const done=doneSet.has(e.id);
+      const item=document.createElement('button');
+      item.className='exp-item'+(done?' done':'');
+      item.innerHTML=`<span class="exp-cls">${e.cls}</span>
+        <span class="exp-title">${e.title}</span>
+        <span class="exp-check">${done?'✓':''}</span>`;
+      item.addEventListener('click',()=>openExperiment(e));
+      list.appendChild(item);
+    });
+  if (!list.children.length){
+    list.innerHTML='<p class="hint" style="margin:4px 0">Koi experiment match nahi hua.</p>';
+  }
+  $('expProgress').textContent =
+    `${doneSet.size} of ${EXPERIMENTS.length} experiments completed`;
+  $('scoreXp').textContent = doneSet.size*10;
+  $('scoreDone').textContent = doneSet.size+'/'+EXPERIMENTS.length;
+  $('scorePct').textContent = Math.round(doneSet.size/EXPERIMENTS.length*100)+'%';
+}
+
+document.querySelectorAll('#classChips .chip').forEach(chip=>{
+  chip.addEventListener('click',()=>{
+    currentChip=chip.dataset.cls;
+    document.querySelectorAll('#classChips .chip').forEach(c=>
+      c.classList.toggle('active', c===chip));
+    renderExpList();
+  });
+});
+$('expSearch').addEventListener('input', ev=>{
+  expQuery = ev.target.value.trim().toLowerCase();
+  renderExpList();
+});
+
+/* shelf view switch */
+document.querySelectorAll('.mini-tab[data-view]').forEach(tab=>{
+  tab.addEventListener('click',()=>{
+    document.querySelectorAll('.mini-tab[data-view]').forEach(t=>t.classList.toggle('active', t===tab));
+    const showChems = tab.dataset.view==='chems';
+    $('chemView').classList.toggle('hidden', !showChems);
+    $('expView').classList.toggle('hidden', showChems);
+    if (!showChems) renderExpList();
+  });
+});
+
+/* exam mode */
+let examMode=false;
+function applyExamMode(){
+  $('examBtn').textContent = '🎓 Exam mode: ' + (examMode?'on':'off');
+  $('examBtn').classList.toggle('exam-on', examMode);
+}
+$('examBtn').addEventListener('click', ()=>{
+  examMode=!examMode;
+  applyExamMode();
+});
+
+/* modal */
+const STEP_KEY='chemLabSteps';
+let stepState={};
+try { stepState = JSON.parse(localStorage.getItem(STEP_KEY)||'{}'); } catch(e){}
+
+let currentExp=null;
+function openExperiment(e){
+  currentExp=e;
+  $('mMeta').textContent = `Class ${e.cls} · ${e.cls<=10?'BSEK':'BIEK'} practical`;
+  $('mTitle').textContent=e.title;
+  $('mAim').textContent=e.aim;
+  $('mApp').textContent=e.app;
+  $('mSteps').innerHTML = e.steps.map((s,i)=>
+    `<li><label class="step"><input type="checkbox" data-i="${i}"><span>${s}</span></label></li>`
+  ).join('');
+  const saved = stepState[e.id] || [];
+  const boxes = $('mSteps').querySelectorAll('input');
+  boxes.forEach((cb,i)=>{
+    cb.checked = !!saved[i];
+    cb.addEventListener('change', ()=>{
+      stepState[e.id] = [...boxes].map(b=>b.checked);
+      try { localStorage.setItem(STEP_KEY, JSON.stringify(stepState)); } catch(err){}
+    });
+  });
+  $('mObs').textContent=e.obs;
+  $('mCon').textContent=e.con;
+
+  /* viva / self-test questions with hidden answers */
+  const viva=$('mViva');
+  viva.innerHTML='';
+  const qs=[
+    {q:'Is experiment ka aim kya hai?', a:e.aim},
+    {q:'Expected observation kya hogi?', a:e.obs},
+    {q:'Equation / conclusion likhein.', a:e.con}
+  ];
+  qs.forEach((item,i)=>{
+    const wrap=document.createElement('div'); wrap.className='viva-item';
+    const btn=document.createElement('button'); btn.type='button'; btn.className='viva-q';
+    const qt=document.createElement('span'); qt.textContent=`Q${i+1}. ${item.q}`;
+    const arrow=document.createElement('span'); arrow.textContent='▾';
+    btn.append(qt,arrow);
+    const ans=document.createElement('div'); ans.className='viva-a hidden'; ans.textContent=item.a;
+    btn.addEventListener('click',()=>{
+      ans.classList.toggle('hidden');
+      arrow.textContent=ans.classList.contains('hidden')?'▾':'▴';
+    });
+    wrap.append(btn,ans); viva.appendChild(wrap);
+  });
+
+  const hide = examMode && !doneSet.has(e.id);
+  $('mObsBlock').classList.toggle('hidden', hide);
+  $('mConBlock').classList.toggle('hidden', hide);
+  $('mVivaBlock').classList.toggle('hidden', hide);
+  $('mDone').classList.toggle('hidden', !doneSet.has(e.id));
+  $('modal').classList.remove('hidden');
+}
+function closeModal(){ $('modal').classList.add('hidden'); }
+$('mClose').addEventListener('click', closeModal);
+$('modal').addEventListener('click', ev=>{ if (ev.target.id==='modal') closeModal(); });
+
+$('mStart').addEventListener('click', ()=>{
+  if (!currentExp) return;
+  startExperiment(currentExp);
+  closeModal();
+});
+
+function clearVessels(logIt){
+  S.beaker={contents:{}, vol:0, last:null};
+  S.tube={contents:{}, amount:0, last:null};
+  setBurner(false);
+  liquidEl.style.height='0%'; liquidEl.style.backgroundColor='transparent';
+  pptEl.style.height='0%'; pptEl.style.backgroundColor='transparent';
+  bubblesEl.innerHTML=''; tubeMat.style.height='0%'; steamEl.innerHTML='';
+  titMode(S.tit.mode);
+  if (logIt) addLog('','All vessels rinsed with distilled water.',true);
+  renderGuide();
+}
+
+function setVesselTab(vessel){
+  S.vessel=vessel;
+  if (vessel!=='tube') setBurner(false);
+  document.querySelectorAll('.tab').forEach(t=>
+    t.classList.toggle('active', t.dataset.vessel===vessel));
+  $('beakerStage').classList.toggle('hidden', vessel!=='beaker');
+  $('tubeStage').classList.toggle('hidden', vessel!=='tube');
+  $('titrationStage').classList.toggle('hidden', vessel!=='titration');
+  $('saltStage').classList.toggle('hidden', vessel!=='salt');
+  $('phStage').classList.toggle('hidden', vessel!=='ph');
+  $('basicStage').classList.toggle('hidden', vessel!=='basic');
+  $('advStage').classList.toggle('hidden', vessel!=='adv');
+  $('prepStage').classList.toggle('hidden', vessel!=='prep');
+  if (vessel==='beaker') tipEl.textContent='Add the chemicals shown in the procedure.';
+  else if (vessel==='tube') tipEl.textContent='Add the solid, then tap the burner 🔥';
+  else if (vessel==='salt') tipEl.textContent='Run the tests, fill the table, then identify the salt.';
+  else if (vessel==='ph') tipEl.textContent='Solution chunein — pH aur nature dekhein.';
+  else if (vessel==='basic') tipEl.textContent='Solubility, hardness, reactivity ya changes chunein.';
+  else if (vessel==='adv') tipEl.textContent='Chromatography, electrolysis, plating, rates ya organic tests chunein.';
+  else if (vessel==='prep') tipEl.textContent='Exam prep: safety rules, viva, equations, notebook template.';
+  if (guideOn && vessel==='beaker') renderGuide();
+}
+
+function startExperiment(e){
+  clearVessels(false);
+  if (e.titMode) titMode(e.titMode);
+  if (e.vessel==='salt') newSalt();
+  if (e.vessel==='basic'){
+    solState={key:null, spoons:0}; solRender();
+    sepIndex=0;
+    $('sepWater').textContent='—'; $('sepFilter').textContent='—'; $('sepFinal').textContent='—';
+    $('sepNote').textContent='Sand + salt mixture tayyar hai.';
+    hardType=null; hardRender();
+    document.querySelectorAll('#hardButtons .chip').forEach(x=>x.classList.remove('active'));
+    reactReset();
+    $('changeBefore').textContent='—'; $('changeAfter').textContent='—';
+    $('changeType').textContent='—'; $('changeNote').textContent='Physical change: koi naya substance nahi banta. Chemical change: naya substance banta hai.';
+    document.querySelectorAll('#changeButtons .chip').forEach(x=>x.classList.remove('active'));
+  }
+  if (e.vessel==='adv'){ setInk('black'); elecReset(); plateReset(); rateReset(); orgReset(); }
+  guideOn = (e.id==='e1');
+  setVesselTab(e.vessel);
+  addLog('', `Experiment: ${e.title}`, true);
+  renderGuide();
+  addLog('', `Aim: ${e.aim}`);
+  if (!guideOn) tipEl.textContent = e.steps[0];
+}
+
+/* ==================================================================
+   11. Tabs + rinse
+================================================================== */
+document.querySelectorAll('.tab').forEach(tab=>{
+  tab.addEventListener('click', ()=>setVesselTab(tab.dataset.vessel));
+});
+
+$('rinseBtn').addEventListener('click', ()=>clearVessels(true));
+
+/* ==================================================================
+   12. Init
+================================================================== */
+/* exam prep */
+const VIVA = [
+  {q:'Neutralisation kya hai?', a:'Acid aur base mil kar salt aur water banate hain. Example: HCl + NaOH → NaCl + H₂O.'},
+  {q:'Phenolphthalein base mein kya colour deta hai?', a:'Pink / gulabi.'},
+  {q:'CO₂ gas ka test kya hai?', a:'Limewater milky ho jata hai: Ca(OH)₂ + CO₂ → CaCO₃↓ + H₂O.'},
+  {q:'H₂ gas ko kaise identify karte hain?', a:'Burning splint se pop sound aata hai.'},
+  {q:'Copper ka flame test colour?', a:'Blue-green.'},
+  {q:'Sodium ka flame test colour?', a:'Golden yellow.'},
+  {q:'Fehling’s test kis group ko detect karta hai?', a:'Aldehyde group ko (brick-red Cu₂O ppt).'},
+  {q:'Carboxylic acid ka confirmation test?', a:'NaHCO₃ ke saath brisk CO₂ effervescence.'},
+  {q:'Titration ka end-point kya hota hai?', a:'Woh point jahan reaction complete ho jaye (indicator colour permanently change).'},
+  {q:'Hard water kyun scum banata hai?', a:'Ca²⁺/Mg²⁺ ions soap se insoluble scum banate hain.'},
+  {q:'Electrolysis of water mein H₂ aur O₂ ka ratio?', a:'2 : 1 (cathode par hydrogen zyada).'},
+  {q:'Physical aur chemical change mein farq?', a:'Physical mein naya substance nahi banta; chemical mein naya substance banta hai.'}
+];
+function showViva(){
+  const item = VIVA[Math.floor(Math.random()*VIVA.length)];
+  $('vivaQ').textContent = item.q;
+  $('vivaA').textContent = item.a;
+  $('vivaA').classList.add('hidden');
+}
+$('vivaNext').addEventListener('click', showViva);
+$('vivaShow').addEventListener('click', ()=> $('vivaA').classList.toggle('hidden'));
+$('nbCopy').addEventListener('click', async ()=>{
+  const t=$('nbTemplate').textContent;
+  try{ await navigator.clipboard.writeText(t); toast('Template copied.'); }
+  catch(e){ const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy'); toast('Template copied.');}catch(_){} ta.remove(); }
+});
+function renderPrepEqs(){
+  const box=$('prepEqs'); box.innerHTML='';
+  const seen=new Set();
+  EXPERIMENTS.forEach(e=>{
+    const m=(e.con||'').match(/[^.]*[=→⇌][^.]*\./);
+    if(!m) return;
+    const eq=m[0].trim();
+    if(seen.has(eq)) return; seen.add(eq);
+    const d=document.createElement('div'); d.className='prep-eq';
+    d.innerHTML='<b>'+e.title+'</b>'+eq;
+    box.appendChild(d);
+  });
+}
+
+applyExamMode();
+renderExpList();
+titMode('acidbase');
+newSalt();
+renderPH();
+solRender();
+setInk('black');
+plateReset();
+rateReset();
+hardRender();
+reactReset();
+orgReset();
+renderPrepEqs();
+showViva();
+</script>
+</body>
+</html>
