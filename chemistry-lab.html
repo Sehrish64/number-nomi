@@ -26,8 +26,13 @@
     background:rgba(255,255,255,.92);backdrop-filter:blur(8px);
     position:sticky;top:0;z-index:5;box-shadow:0 4px 18px rgba(255,122,26,.12);
   }
-  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-family:"Baloo 2","Nunito",sans-serif;font-size:19px;color:#17324f}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-family:"Baloo 2","Nunito",sans-serif;font-size:19px;color:#17324f;flex-wrap:wrap}
   .logo{font-size:22px}
+  .nn-mark{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--orange),#ffb03a);color:#fff;font-family:"Baloo 2","Nunito",sans-serif;font-weight:800;font-size:22px;box-shadow:inset 0 -3px 0 var(--teal)}
+  .nn-name{color:var(--orange)} .nn-name b{color:var(--teal)}
+  .nn-home{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:12px 18px;border-radius:999px;background:var(--teal);color:#fff;font-weight:800;font-size:16px;text-decoration:none;box-shadow:0 4px 14px rgba(14,159,138,.35)}
+  .nn-home:active{transform:scale(.97)}
+  @media(max-width:640px){.nn-home{width:100%;justify-content:center;font-size:17px}}
   .badge{font-size:11px;font-weight:800;color:#fff;background:var(--teal);
     padding:3px 8px;border-radius:999px;margin-left:4px}
   button{font:inherit;font-weight:700;color:var(--text);background:#fff;border:2px solid var(--line);
@@ -438,7 +443,8 @@
 </head>
 <body>
 <header>
-  <div class="brand"><span class="logo">⚗</span> Virtual Chemistry Lab <span class="badge">Class 9–12</span> <span class="badge" style="background:var(--orange)">Number Nomi</span></div>
+  <div class="brand"><span class="nn-mark">N</span> <span class="nn-name">Number <b>Nomi</b></span> <span class="logo">⚗</span> Virtual Chemistry Lab <span class="badge">Class 9–12</span></div>
+  <a class="nn-home" href="index.html">← Wapas Number Nomi Home</a>
   <button id="examBtn">🎓 Exam mode: off</button>
   <button id="reportBtn">📄 Report</button>
   <button id="rinseBtn">↺ Empty / rinse</button>
