@@ -1,0 +1,5326 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧮</text></svg>">
+<title>BoardBuddy — sawal likho, board par samjho</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0}
+  body{
+    background:radial-gradient(900px 480px at 50% -12%,#1c2942,#0a0e16 62%);
+    color:#e9effc;
+    font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui,sans-serif;
+    padding:16px 12px 36px;
+  }
+  .wrap{max-width:1000px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+  .top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .logo{font-weight:800;font-size:17px;letter-spacing:-.02em}
+  .logo b{color:#7aa6ff}
+  .tag{font-size:11px;color:#94a6c6;border:1px solid #26334a;background:#101a29;padding:3px 9px;border-radius:99px}
+  .vbtn{font:inherit;font-size:12px;color:#9fb0cc;border:1px solid #2a3547;background:#101a29;padding:5px 12px;
+    border-radius:99px;display:inline-flex;gap:6px;align-items:center;cursor:pointer}
+  .vbtn.on{color:#9ce5c2;border-color:#1f8a63;background:#0d2419}
+  .vbtn:disabled{opacity:.55}
+  .vbtn.plead{animation:plead 2.2s infinite}
+  @keyframes plead{50%{border-color:#2f6bff;color:#cfe0ff}}
+  #cap .w{transition:opacity .1s linear}
+  #cap .w.hl{color:#fff;background:rgba(91,140,255,.38);border-radius:4px;box-shadow:0 0 0 2px rgba(91,140,255,.38)}
+  .boardwrap{border-radius:20px;overflow:hidden;background:#fbf8f1;
+    box-shadow:0 26px 60px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.07)}
+  svg{display:block;width:100%;height:auto}
+  .axis{stroke:#b3bdcf;stroke-width:2.8;fill:none;stroke-linecap:round}
+  .tickline{stroke:#cfd6e2;stroke-width:1.6;fill:none}
+  .tnum{font-size:19px;fill:#9aa5b8;font-weight:600}
+  .guide{stroke:#c9c2b1;stroke-width:1.5;stroke-dasharray:5 6;fill:none}
+  .curve{stroke:#2a4f9c;stroke-width:4.2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+  .secant{stroke:#e0642c;stroke-width:3.2;stroke-dasharray:9 8;fill:none;stroke-linecap:round}
+  .tangent{stroke:#1f8a63;stroke-width:3.8;fill:none;stroke-linecap:round}
+  .hand{font-family:"Segoe Script","Bradley Hand","Comic Sans MS",ui-rounded,"Trebuchet MS",sans-serif}
+
+  .caption{display:flex;gap:10px;align-items:flex-start;background:#0f1725;border:1px solid #1d2a3f;
+    border-radius:14px;padding:12px 14px;min-height:58px;color:#c9d6ee}
+  .caption .spk{width:8px;height:8px;border-radius:50%;background:#3f7bff;margin-top:8px;flex:none;
+    box-shadow:0 0 12px #3f7bff;animation:pulse 1.6s infinite}
+  @keyframes pulse{50%{opacity:.3}}
+  #cap{font-size:15px}
+
+  .controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  button{font:inherit;color:#dbe6fb;background:#141f31;border:1px solid #26334a;border-radius:12px;
+    padding:9px 14px;cursor:pointer;transition:background .15s}
+  button:hover{background:#1a2739}
+  button:active{transform:translateY(1px)}
+  .play{background:#2f6bff;border-color:#2f6bff;color:#fff;width:52px;height:44px;font-size:16px;
+    display:grid;place-items:center;border-radius:14px}
+  .icon{width:44px;height:44px;font-size:20px;padding:0;display:grid;place-items:center;border-radius:14px}
+  .ghost{background:transparent}
+  .spacer{flex:1}
+  .dots{display:flex;gap:6px}
+  .dot{width:9px;height:9px;border-radius:50%;background:#26334a;border:0;padding:0;cursor:pointer}
+  .dot.on{background:#5b8cff}
+  .dot.cur{background:#a9c2ff;box-shadow:0 0 0 3px rgba(91,140,255,.18)}
+  select{background:#141f31;color:#dbe6fb;border:1px solid #26334a;border-radius:12px;padding:10px;font:inherit}
+
+  .quiz{display:none;background:#0f1725;border:1px solid #1d2a3f;border-radius:14px;padding:13px 14px}
+  .quiz.show{display:block}
+  .qtitle{font-weight:700;margin-bottom:9px;color:#dfe9fd}
+  .opts{display:flex;gap:8px;flex-wrap:wrap}
+  .opt{min-width:76px}
+  .opt.good{background:#10402c;border-color:#1f8a63;color:#9ce5c2}
+  .opt.bad{background:#3a1720;border-color:#a13a52;color:#ffb3c1}
+  #qmsg{margin-top:9px;font-size:13.5px;color:#93a4c4;min-height:20px}
+
+  .ask{background:#0f1725;border:1px solid #1d2a3f;border-radius:14px;padding:12px}
+  .chips{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px}
+  .chip{font-size:12.5px;padding:6px 11px;border-radius:99px;background:#152136;border-color:#22304a}
+  .log{display:flex;flex-direction:column;gap:8px;max-height:190px;overflow:auto;margin-bottom:10px}
+  .log:empty{display:none}
+  .msg{max-width:88%;padding:8px 12px;border-radius:12px;font-size:13.5px;line-height:1.5}
+  .me{align-self:flex-end;background:#1d3a7a;color:#e5eeff;border-bottom-right-radius:4px}
+  .ai{align-self:flex-start;background:#131e2f;border:1px solid #22304a;color:#cfdcf4;border-bottom-left-radius:4px}
+  .inputrow{display:flex;gap:8px}
+  .inputrow input{flex:1;min-width:0;background:#0b1320;border:1px solid #22304a;border-radius:12px;
+    padding:11px 13px;color:#e6eefc;font:inherit;outline:none}
+  .inputrow input:focus{border-color:#2f6bff}
+  .course{background:#0f1725;border:1px solid #1d2a3f;border-radius:14px;padding:12px}
+  .course h3{margin:0 0 9px;font-size:14px;color:#dfe9fd}
+  .coursetabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:9px}
+  .coursetabs button{font-size:12.5px;padding:6px 12px;border-radius:99px}
+  .coursetabs button.on{background:#2f6bff;border-color:#2f6bff;color:#fff}
+  .coursetabs button.soon{opacity:.55}
+  .chapters{display:flex;flex-direction:column;gap:6px}
+  .chapters button{text-align:left;font-size:13px;padding:8px 12px}
+  .chapters button.on{border-color:#2f6bff;background:#16263f}
+  .courseex{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
+  .courseex:empty{display:none}
+  .coursenote{font-size:12.5px;color:#93a4c4;margin-top:8px}
+
+  .lite{opacity:.45;font-weight:400}
+  .boardwrap{position:relative}
+  .planner{background:#0f1725;border:1px solid #1d2a3f;border-radius:16px;padding:12px 13px}
+  .promptrow{display:flex;gap:8px}
+  .promptrow input{flex:1;min-width:0;background:#0b1320;border:1px solid #22304a;border-radius:12px;
+    padding:11px 13px;color:#e6eefc;font:inherit;outline:none}
+  .promptrow input:focus{border-color:#2f6bff}
+  .promptrow button{background:#2f6bff;border-color:#2f6bff;color:#fff;border-radius:12px;padding:10px 15px;font-weight:600}
+  .attachrow{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:12px;color:#93a4c4;flex-wrap:wrap}
+  .attachbtn{display:inline-flex;align-items:center;gap:6px;background:#152136;border:1px solid #22304a;
+    border-radius:99px;padding:6px 11px;color:#c7d6f2;cursor:pointer}
+  .attachbtn:hover{border-color:#2f6bff}
+  #file{display:none}
+  .fileinfo{color:#6f83a4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:52vw}
+  .fileinfo.ok{color:#9ce5c2}
+  .fileinfo.bad{color:#ffb3c1}
+  .clearfile{background:none;border:0;color:#6f83a4;text-decoration:underline;cursor:pointer;font:inherit;font-size:11px;padding:0}
+  .extract{margin-top:8px;border-top:1px solid #1b2940;padding-top:8px;display:none}
+  .extract.show{display:block}
+  .extracthead{display:flex;align-items:center;gap:8px;font-size:11.5px;color:#93a4c4;margin-bottom:5px}
+  .extracthead button{margin-left:auto;background:#152136;border:1px solid #22304a;border-radius:99px;
+    padding:4px 9px;color:#c7d6f2;font-size:11px;cursor:pointer}
+  .extract textarea{width:100%;box-sizing:border-box;min-height:58px;max-height:140px;resize:vertical;
+    background:#0b1320;border:1px solid #22304a;border-radius:10px;padding:8px 10px;color:#dfe9fd;
+    font:12px/1.45 inherit;outline:none}
+  .extract textarea:focus{border-color:#2f6bff}
+  .examples{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
+  .examples .chip{font-size:12px;padding:5px 10px;border-radius:99px;background:#152136;border-color:#22304a}
+  .statusrow{display:flex;align-items:center;gap:8px;margin-top:9px;font-size:12px;color:#93a4c4;min-height:18px}
+  .sdot{width:8px;height:8px;border-radius:50%;background:#39465c;flex:none}
+  .sdot.work{background:#5b8cff;box-shadow:0 0 10px #5b8cff;animation:pulse 1.4s infinite}
+  .sdot.ok{background:#1f8a63}
+  .sdot.warn{background:#d79a35}
+  .sdot.bad{background:#d4536b}
+  .src{margin-left:auto;font-size:11px;color:#6f83a4;border:1px solid #26334a;border-radius:99px;padding:2px 8px}
+  .checks{margin-top:8px;display:none;border-top:1px solid #1b2940;padding-top:8px;max-height:98px;overflow:auto}
+  .checks.show{display:block}
+  .checktitle{font-size:11.5px;font-weight:700;color:#9ce5c2;margin-bottom:4px}
+  .checktitle.bad{color:#ffb3c1}
+  .check{font-size:11.5px;color:#a9b9d6;line-height:1.55;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .check .x{color:#ffb3c1}
+  .check .v{color:#9ce5c2}
+  .check .n{color:#dfe9fd}
+  .boardhint{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    background:rgba(251,248,241,.9);color:#22355c;font-weight:700;font-size:15px;text-align:center;padding:20px}
+  .boardhint.hidden{display:none}
+  .boardhint small{display:block;font-weight:400;color:#6f7b90;font-size:12px;margin-top:6px}
+</style>
+</head>
+<body>
+<header style="max-width:1000px;margin:0 auto 12px;background:#fff8ef;border:2px solid #f2c894;border-radius:16px;padding:12px 14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,system-ui,sans-serif">
+  <div style="display:flex;align-items:center;gap:10px">
+    <span aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:10px;background:#ff7a1a;color:#fff;font-weight:900;font-size:22px">N</span>
+    <span style="line-height:1.15"><b style="color:#173a3a;font-size:17px">Number Nomi</b><br><span style="color:#0e7c86;font-size:12px;font-weight:700">ka BoardBuddy</span></span>
+  </div>
+  <a href="index.html" style="display:inline-block;background:#0e7c86;color:#fff;text-decoration:none;font-weight:800;font-size:15px;padding:12px 18px;border-radius:12px">← Wapas Number Nomi Home</a>
+</header>
+
+<div class="wrap">
+  <div class="top">
+    <div class="logo">Board<b>Buddy</b> <span class="lite">sawal likho, board par samjho</span></div>
+    <button id="voice" class="vbtn plead" type="button">🔇 <span id="vtxt">Voice off</span></button>
+    <div class="spacer"></div>
+    <div class="tag" id="lessonTag">ask a question</div>
+  </div>
+
+  <div class="planner">
+    <div class="promptrow">
+      <input id="q" value="Why is the derivative of x² equal to 2x?" autocomplete="off"
+             placeholder="Ask a maths question or brainstorm an idea…">
+      <button id="go" type="button">Teach me</button>
+    </div>
+    <div class="attachrow">
+      <label class="attachbtn" for="file">📎 Photo / PDF</label>
+      <input id="file" type="file" accept=".txt,.md,.pdf,image/*">
+      <span class="fileinfo" id="fileInfo">text-layer PDFs are free; images use local OCR if installed</span>
+      <button id="clearFile" class="clearfile" type="button" hidden>clear</button>
+    </div>
+    <div class="extract" id="extractWrap">
+      <div class="extracthead">
+        <span>Extracted text — edit if needed</span>
+        <button id="useText" type="button">Use as question</button>
+      </div>
+      <textarea id="extracted" rows="3" placeholder="Text from your photo or PDF appears here…"></textarea>
+    </div>
+    <div class="examples" id="examples"></div>
+    <div class="course" id="course"></div>
+    <div class="statusrow">
+      <span id="dot" class="sdot"></span>
+      <span id="status">ready</span>
+      <button id="exportJson" class="clearfile" type="button" style="margin-left:auto">Export JSON</button>
+      <span class="src" id="source"></span>
+    </div>
+    <div class="checks" id="checks"></div>
+  </div>
+
+  <div class="boardwrap">
+    <svg id="board" viewBox="0 0 1000 640" role="img" aria-label="Whiteboard lesson">
+      <g id="scene"></g>
+    </svg>
+    <div class="boardhint" id="boardHint">Board tayyar ho raha hai…<small>sawal likho, board par samjho</small></div>
+  </div>
+
+  <div class="caption"><span class="spk"></span><span id="cap"></span></div>
+
+  <div class="controls">
+    <button id="prev" class="icon" aria-label="Previous step">‹</button>
+    <button id="play" class="play" aria-label="Play">▶</button>
+    <button id="next" class="icon" aria-label="Next step">›</button>
+    <button id="replay" class="ghost">Replay</button>
+    <div class="spacer"></div>
+    <div class="dots" id="dots"></div>
+    <select id="speed" aria-label="Speed">
+      <option value="0.6">0.6×</option>
+      <option value="1" selected>1×</option>
+      <option value="1.5">1.5×</option>
+      <option value="2">2×</option>
+    </select>
+  </div>
+
+  <div class="quiz" id="quiz">
+    <div class="qtitle" id="qtitle"></div>
+    <div class="opts" id="opts"></div>
+    <div id="qmsg"></div>
+  </div>
+
+  <div class="ask" id="askWrap">
+    <div class="chips" id="chips"></div>
+    <div class="log" id="log"></div>
+    <div class="inputrow">
+      <input id="askIn" placeholder="Ask about this lesson…" autocomplete="off">
+      <button id="askGo">Ask</button>
+    </div>
+  </div>
+</div>
+
+<script>
+window.LESSONS = {
+  "derivative": {
+    "title": "What a derivative really is",
+    "view": {
+      "x": [
+        -1.3,
+        5.2
+      ],
+      "y": [
+        -2.2,
+        26.5
+      ],
+      "pad": {
+        "l": 110,
+        "r": 70,
+        "t": 40,
+        "b": 60
+      }
+    },
+    "axes": {
+      "xticks": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "yticks": [
+        5,
+        10,
+        15,
+        20
+      ]
+    },
+    "beats": [
+      {
+        "dur": 1500,
+        "say": "Let's start from an empty board. Two axes — x across, y up. Everything else gets built on these.",
+        "ops": [
+          {
+            "op": "axes"
+          }
+        ]
+      },
+      {
+        "dur": 2100,
+        "say": "This is the curve y = x². It isn't a straight line — every single point on it has its own steepness.",
+        "ops": [
+          {
+            "op": "plot",
+            "fn": "x^2",
+            "from": -0.55,
+            "to": 4.9,
+            "color": "curve",
+            "label": {
+              "text": "y = x²",
+              "at": [
+                3.9,
+                20.5
+              ],
+              "size": 40,
+              "color": "curve"
+            }
+          }
+        ]
+      },
+      {
+        "dur": 1800,
+        "say": "Pick a point on it. Say x = 2. The height is 2² = 4 — so A sits at (2, 4). Read up, then across.",
+        "ops": [
+          {
+            "op": "guide",
+            "from": [
+              2,
+              0
+            ],
+            "to": [
+              2,
+              4
+            ]
+          },
+          {
+            "op": "guide",
+            "from": [
+              0,
+              4
+            ],
+            "to": [
+              2,
+              4
+            ]
+          },
+          {
+            "op": "point",
+            "at": [
+              2,
+              4
+            ],
+            "label": "A (2, 4)",
+            "labelAt": [
+              2.12,
+              2.55
+            ],
+            "size": 28
+          }
+        ]
+      },
+      {
+        "dur": 2100,
+        "say": "To measure steepness, take a second point B and join them. Slope = rise ÷ run. Here that's 5.5.",
+        "ops": [
+          {
+            "op": "secant",
+            "a": [
+              2,
+              4
+            ],
+            "b": [
+              3.5,
+              12.25
+            ],
+            "bLabel": "B",
+            "readout": {
+              "label": "slope between A and B"
+            }
+          }
+        ]
+      },
+      {
+        "dur": 3400,
+        "say": "Now slide B toward A. 5.5 … 4.5 … 4.05 … the average slope is settling on one number: 4.",
+        "ops": [
+          {
+            "op": "secant",
+            "a": [
+              2,
+              4
+            ],
+            "b": [
+              3.5,
+              12.25
+            ],
+            "slide": [
+              2.06,
+              4.2436
+            ],
+            "bLabel": "B",
+            "readout": {
+              "label": "average slope, B → A"
+            },
+            "replace": true
+          }
+        ]
+      },
+      {
+        "dur": 2100,
+        "say": "At the limit the line just grazes the curve at A. That's the tangent — slope 4 — and that number is the derivative at x = 2.",
+        "ops": [
+          {
+            "op": "tangent",
+            "at": [
+              2,
+              4
+            ],
+            "slope": 4,
+            "len": 1.25,
+            "color": "green",
+            "label": {
+              "text": "tangent · slope 4",
+              "at": [
+                2.3,
+                8.6
+              ],
+              "size": 22,
+              "color": "green"
+            }
+          },
+          {
+            "op": "readout",
+            "value": "4.00",
+            "label": "slope at A = derivative"
+          }
+        ]
+      },
+      {
+        "dur": 1800,
+        "say": "Do that at every x and a pattern appears: f prime of x equals 2x. At x = 2 the slope is 4. At x = 3 it's 6.",
+        "ops": [
+          {
+            "op": "text",
+            "at": [
+              0.3,
+              14.2
+            ],
+            "text": "f′(x) = 2x",
+            "size": 54,
+            "color": "curve",
+            "hand": true
+          },
+          {
+            "op": "text",
+            "at": [
+              2.75,
+              13.7
+            ],
+            "text": "slope at any x",
+            "size": 19,
+            "color": "muted"
+          }
+        ]
+      },
+      {
+        "dur": 900,
+        "say": "Your turn — no free answer. What's the slope of y = x² at x = 3?",
+        "ops": []
+      }
+    ],
+    "quiz": {
+      "q": "Your turn — what is the slope of y = x² at x = 3?",
+      "options": [
+        3,
+        6,
+        9
+      ],
+      "answer": 6,
+      "hint": "Take the tangent slope, then put x = 3 into 2x.",
+      "good": "Yes. f′(x) = 2x, so at x = 3 the slope is 6. That green line is the tangent there.",
+      "readout": {
+        "value": "6.00",
+        "label": "slope at x = 3 is 6"
+      },
+      "onCorrect": [
+        {
+          "op": "tangent",
+          "at": [
+            3,
+            9
+          ],
+          "slope": 6,
+          "len": 1.05,
+          "color": "green"
+        }
+      ]
+    },
+    "qa": [
+      {
+        "q": "Explain another way",
+        "match": "another|different|simpler|slow",
+        "a": "Different angle: the curve is a road trip, the derivative is the speedometer. You can't measure speed at one instant by dividing distance by time — so you take a tiny interval and watch what number the average settles on."
+      },
+      {
+        "q": "What is a limit?",
+        "match": "limit|heading|approach",
+        "a": "A limit is 'what value are we heading toward?', not a value we ever land on. As B slides toward A the slope never exactly equals 4 — it just heads there. That destination is the derivative."
+      },
+      {
+        "q": "Why is this useful?",
+        "match": "useful|real|why|use|job",
+        "a": "It turns 'how fast is this changing?' into arithmetic. Speed from position, growth from population, cost from quantity, slope from a curve — same move every time."
+      }
+    ],
+    "fallback": "Good question. In this demo I only know this lesson — try asking about slope, limits, or 'explain another way'. In the real build this goes to the model with the lesson plan as context.",
+    "expr": "x^2",
+    "quizCheck": {
+      "kind": "derivative",
+      "expr": "x^2",
+      "at": 3,
+      "answer": 6
+    }
+  },
+  "pythagoras": {
+    "title": "Why a² + b² = c²",
+    "view": {
+      "x": [
+        -5.2,
+        7.6
+      ],
+      "y": [
+        -3.6,
+        8
+      ],
+      "aspect": "equal",
+      "pad": {
+        "l": 110,
+        "r": 70,
+        "t": 40,
+        "b": 60
+      }
+    },
+    "beats": [
+      {
+        "dur": 2000,
+        "say": "Start with a right triangle. The two short sides are 3 and 4 — and this corner has to be exactly 90 degrees.",
+        "ops": [
+          {
+            "op": "polygon",
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                0,
+                4
+              ]
+            ],
+            "fill": "#eef3ff",
+            "color": "ink"
+          },
+          {
+            "op": "arc",
+            "at": [
+              0,
+              0
+            ],
+            "from": [
+              0.85,
+              0
+            ],
+            "to": [
+              0,
+              0.85
+            ],
+            "r": 0.85,
+            "label": "90°"
+          },
+          {
+            "op": "text",
+            "at": [
+              1.5,
+              0.34
+            ],
+            "text": "3",
+            "size": 26,
+            "anchor": "middle"
+          },
+          {
+            "op": "text",
+            "at": [
+              0.34,
+              2
+            ],
+            "text": "4",
+            "size": 26,
+            "anchor": "middle"
+          }
+        ]
+      },
+      {
+        "dur": 2000,
+        "say": "Build a square on the 3-side. Three by three — area 9.",
+        "ops": [
+          {
+            "op": "polygon",
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                3,
+                -3
+              ],
+              [
+                0,
+                -3
+              ]
+            ],
+            "fill": "#dce8ff",
+            "color": "curve",
+            "label": {
+              "text": "9",
+              "at": [
+                1.5,
+                -1.5
+              ],
+              "size": 46,
+              "color": "curve"
+            }
+          },
+          {
+            "op": "text",
+            "at": [
+              3.15,
+              -3.15
+            ],
+            "text": "3 × 3",
+            "size": 20,
+            "color": "muted"
+          }
+        ]
+      },
+      {
+        "dur": 2000,
+        "say": "Now the 4-side. Four by four — area 16.",
+        "ops": [
+          {
+            "op": "polygon",
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                4
+              ],
+              [
+                -4,
+                4
+              ],
+              [
+                -4,
+                0
+              ]
+            ],
+            "fill": "#ffe6d6",
+            "color": "accent",
+            "label": {
+              "text": "16",
+              "at": [
+                -2,
+                2
+              ],
+              "size": 46,
+              "color": "accent"
+            }
+          },
+          {
+            "op": "text",
+            "at": [
+              -4.15,
+              4.3
+            ],
+            "text": "4 × 4",
+            "size": 20,
+            "color": "muted"
+          }
+        ]
+      },
+      {
+        "dur": 2200,
+        "say": "And on the long side? That side is 5 long, so its square holds 25.",
+        "ops": [
+          {
+            "op": "polygon",
+            "points": [
+              [
+                0,
+                4
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                7,
+                3
+              ],
+              [
+                4,
+                7
+              ]
+            ],
+            "fill": "#d9f2e4",
+            "color": "green",
+            "label": {
+              "text": "25",
+              "at": [
+                3.5,
+                3.5
+              ],
+              "size": 46,
+              "color": "green"
+            }
+          },
+          {
+            "op": "text",
+            "at": [
+              5.2,
+              1.2
+            ],
+            "text": "5 × 5",
+            "size": 20,
+            "color": "muted"
+          }
+        ]
+      },
+      {
+        "dur": 2200,
+        "say": "Nine plus sixteen is twenty five. The two small squares add up to exactly the big one.",
+        "ops": [
+          {
+            "op": "text",
+            "at": [
+              3.3,
+              -3.05
+            ],
+            "text": "9 + 16 = 25",
+            "size": 34,
+            "color": "ink"
+          }
+        ]
+      },
+      {
+        "dur": 2200,
+        "say": "So for any right triangle: a squared plus b squared equals c squared. The squares always fit.",
+        "ops": [
+          {
+            "op": "text",
+            "at": [
+              -4.9,
+              7.35
+            ],
+            "text": "a² + b² = c²",
+            "size": 46,
+            "color": "curve",
+            "hand": true
+          }
+        ]
+      }
+    ],
+    "quiz": {
+      "q": "A right triangle has legs 6 and 8. How long is the hypotenuse?",
+      "options": [
+        10,
+        12,
+        14
+      ],
+      "answer": 10,
+      "hint": "Square both legs, add them, then take the square root.",
+      "good": "Right — 36 + 64 = 100, and √100 = 10.",
+      "onCorrect": [
+        {
+          "op": "text",
+          "at": [
+            0.2,
+            -3.35
+          ],
+          "text": "6² + 8² = 36 + 64 = 100  →  c = 10",
+          "size": 27,
+          "color": "green"
+        }
+      ]
+    },
+    "qa": [
+      {
+        "q": "Why does it work?",
+        "match": "why|work|proof|true",
+        "a": "Each square's area is literally its side times itself. Cut the two small squares into pieces and they tile the big one exactly — that's the proof, and it works for every right triangle, not just 3-4-5."
+      },
+      {
+        "q": "Explain another way",
+        "match": "another|different|simpler",
+        "a": "Walk 3 metres east, then 4 metres north. You covered 7 metres of walking but you're only 5 metres from where you started. The squares measure that shortcut."
+      },
+      {
+        "q": "Where is this used?",
+        "match": "used|use|real|job",
+        "a": "Every screen, every GPS distance, every roof and ramp. Any time you have a right angle and two known sides, this gives you the third."
+      }
+    ],
+    "fallback": "Good question. This demo only knows this lesson — try 'why does it work', 'another way', or 'where is this used'.",
+    "pythagoras": [
+      3,
+      4,
+      5
+    ],
+    "quizCheck": {
+      "kind": "pythagoras",
+      "legs": [
+        6,
+        8
+      ],
+      "answer": 10
+    }
+  },
+  "linear": {
+    "title": "Solving a linear equation — 2x + 3 = 11",
+    "view": {
+      "x": [
+        -1.0,
+        6.2
+      ],
+      "y": [
+        -1.0,
+        13.2
+      ],
+      "pad": {
+        "l": 110,
+        "r": 70,
+        "t": 40,
+        "b": 60
+      }
+    },
+    "axes": {
+      "xticks": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "yticks": [
+        3,
+        6,
+        9,
+        12
+      ]
+    },
+    "expr": "2x+3",
+    "quizCheck": {
+      "kind": "solve",
+      "expr": "3x+2",
+      "rhs": 11,
+      "answer": 3
+    },
+    "beats": [
+      {
+        "dur": 1600,
+        "say": "A linear equation is a balance. Whatever we do to one side, we must do to the other.",
+        "ops": [
+          {
+            "op": "axes"
+          }
+        ]
+      },
+      {
+        "dur": 2100,
+        "say": "The left side is y = 2x + 3. Every x gives a height on this line.",
+        "ops": [
+          {
+            "op": "plot",
+            "fn": "2x+3",
+            "from": -0.4,
+            "to": 5.0,
+            "color": "curve",
+            "label": {
+              "text": "y = 2x + 3",
+              "at": [
+                3.7,
+                12.1
+              ],
+              "size": 28,
+              "color": "curve"
+            }
+          }
+        ]
+      },
+      {
+        "dur": 2100,
+        "say": "We want the height to be 11. Draw y = 11 and find where the line meets it: at x = 4.",
+        "ops": [
+          {
+            "op": "line",
+            "from": [
+              -0.4,
+              11
+            ],
+            "to": [
+              5.2,
+              11
+            ],
+            "dash": true,
+            "color": "accent",
+            "width": 2.2
+          },
+          {
+            "op": "guide",
+            "from": [
+              4,
+              0
+            ],
+            "to": [
+              4,
+              11
+            ]
+          },
+          {
+            "op": "point",
+            "at": [
+              4,
+              11
+            ],
+            "label": "x = 4",
+            "labelAt": [
+              4.15,
+              9.7
+            ],
+            "size": 26,
+            "color": "green"
+          }
+        ]
+      },
+      {
+        "dur": 2600,
+        "say": "Algebra does the same job without the picture. Subtract 3, divide by 2, and x is 4.",
+        "ops": [
+          {
+            "op": "polygon",
+            "points": [
+              [
+                2.55,
+                0.35
+              ],
+              [
+                5.9,
+                0.35
+              ],
+              [
+                5.9,
+                5.4
+              ],
+              [
+                2.55,
+                5.4
+              ]
+            ],
+            "fill": "#eef3ff",
+            "color": "muted",
+            "width": 1.5
+          },
+          {
+            "op": "text",
+            "at": [
+              2.8,
+              4.55
+            ],
+            "text": "2x + 3 = 11",
+            "size": 26,
+            "color": "ink"
+          },
+          {
+            "op": "text",
+            "at": [
+              2.8,
+              3.45
+            ],
+            "text": "2x = 8",
+            "size": 26,
+            "color": "ink"
+          },
+          {
+            "op": "text",
+            "at": [
+              2.8,
+              2.35
+            ],
+            "text": "x = 4",
+            "size": 26,
+            "color": "green"
+          }
+        ]
+      },
+      {
+        "dur": 1900,
+        "say": "Check it: 2 times 4 plus 3 is 11. A solution is just the x that makes the equation true.",
+        "ops": [
+          {
+            "op": "text",
+            "at": [
+              0.05,
+              7.2
+            ],
+            "text": "x = 4",
+            "size": 44,
+            "color": "green",
+            "hand": true
+          },
+          {
+            "op": "text",
+            "at": [
+              0.15,
+              5.95
+            ],
+            "text": "check: 2·4 + 3 = 11",
+            "size": 21,
+            "color": "muted"
+          }
+        ]
+      },
+      {
+        "dur": 900,
+        "say": "Your turn: solve 3x + 2 = 11.",
+        "ops": []
+      }
+    ],
+    "quiz": {
+      "q": "Solve 3x + 2 = 11.",
+      "options": [
+        2,
+        3,
+        4
+      ],
+      "answer": 3,
+      "hint": "Subtract 2 from both sides first, then divide by 3.",
+      "good": "Right — 3x = 9, so x = 3. Check: 3·3 + 2 = 11.",
+      "onCorrect": [
+        {
+          "op": "text",
+          "at": [
+            0.2,
+            -0.25
+          ],
+          "text": "3x = 9  →  x = 3",
+          "size": 26,
+          "color": "green"
+        }
+      ]
+    },
+    "qa": [
+      {
+        "q": "Why subtract from both sides?",
+        "match": "why|both|balance|subtract",
+        "a": "Because the equals sign is a balance. If you take 3 off the left, you must take 3 off the right, or the two sides stop being equal."
+      },
+      {
+        "q": "Explain another way",
+        "match": "another|different|graph|picture",
+        "a": "Read it as a graph: y = 2x + 3. The solution is where that line reaches height 11. Slide across at y = 11 and you hit x = 4."
+      },
+      {
+        "q": "Where is this used?",
+        "match": "used|use|real|job",
+        "a": "Every rate problem: a taxi fare, a phone plan, a recipe scale. A fixed charge plus a rate per unit is a linear equation."
+      }
+    ],
+    "fallback": "Good question. This demo only knows the linear lesson — try asking about balancing, the graph, or 'explain another way'."
+  },
+  "quadratic": {
+    "title": "Roots and vertex of a parabola — x² − 4x + 3",
+    "view": {
+      "x": [
+        -1.2,
+        5.2
+      ],
+      "y": [
+        -2.2,
+        10.2
+      ],
+      "pad": {
+        "l": 110,
+        "r": 70,
+        "t": 40,
+        "b": 60
+      }
+    },
+    "axes": {
+      "xticks": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "yticks": [
+        -1,
+        2,
+        4,
+        6,
+        8
+      ]
+    },
+    "expr": "x^2-4x+3",
+    "quizCheck": {
+      "kind": "roots",
+      "expr": "x^2-4x+3",
+      "answer": [
+        1,
+        3
+      ]
+    },
+    "beats": [
+      {
+        "dur": 1600,
+        "say": "A quadratic is a curve with one bend — a parabola.",
+        "ops": [
+          {
+            "op": "axes"
+          },
+          {
+            "op": "text",
+            "at": [
+              3.15,
+              9.15
+            ],
+            "text": "y = x² − 4x + 3",
+            "size": 34,
+            "color": "ink",
+            "hand": true
+          }
+        ]
+      },
+      {
+        "dur": 2200,
+        "say": "This one opens upward: y equals x squared minus 4x plus 3.",
+        "ops": [
+          {
+            "op": "plot",
+            "fn": "x^2-4x+3",
+            "from": -0.8,
+            "to": 4.8,
+            "color": "curve",
+            "label": {
+              "text": "y = x² − 4x + 3",
+              "at": [
+                3.35,
+                6.25
+              ],
+              "size": 21,
+              "color": "curve"
+            }
+          }
+        ]
+      },
+      {
+        "dur": 1900,
+        "say": "Its lowest point is the vertex: x equals 2, y equals minus 1.",
+        "ops": [
+          {
+            "op": "point",
+            "at": [
+              2,
+              -1
+            ],
+            "label": "vertex (2, −1)",
+            "labelAt": [
+              2.25,
+              -1.75
+            ],
+            "size": 23,
+            "color": "green"
+          }
+        ]
+      },
+      {
+        "dur": 2100,
+        "say": "The curve crosses the x-axis at two places. Those x-values are the roots.",
+        "ops": [
+          {
+            "op": "point",
+            "at": [
+              1,
+              0
+            ],
+            "label": "x = 1",
+            "labelAt": [
+              0.72,
+              0.55
+            ],
+            "size": 23,
+            "color": "green"
+          },
+          {
+            "op": "point",
+            "at": [
+              3,
+              0
+            ],
+            "label": "x = 3",
+            "labelAt": [
+              3.18,
+              0.55
+            ],
+            "size": 23,
+            "color": "green"
+          }
+        ]
+      },
+      {
+        "dur": 2300,
+        "say": "Factor it: x minus 1 times x minus 3 equals zero.",
+        "ops": [
+          {
+            "op": "text",
+            "at": [
+              0.15,
+              8.55
+            ],
+            "text": "(x − 1)(x − 3) = 0",
+            "size": 29,
+            "color": "ink",
+            "hand": true
+          },
+          {
+            "op": "text",
+            "at": [
+              0.15,
+              7.55
+            ],
+            "text": "a product is zero when either factor is zero",
+            "size": 17,
+            "color": "muted"
+          }
+        ]
+      },
+      {
+        "dur": 2000,
+        "say": "The vertex sits on the axis of symmetry, halfway between the roots.",
+        "ops": [
+          {
+            "op": "line",
+            "from": [
+              2,
+              -1
+            ],
+            "to": [
+              2,
+              9.2
+            ],
+            "dash": true,
+            "color": "muted",
+            "width": 1.8
+          },
+          {
+            "op": "text",
+            "at": [
+              2.22,
+              7.8
+            ],
+            "text": "axis of symmetry",
+            "size": 17,
+            "color": "muted"
+          }
+        ]
+      },
+      {
+        "dur": 1800,
+        "say": "Two roots, one vertex — that is the whole story of this parabola.",
+        "ops": [
+          {
+            "op": "text",
+            "at": [
+              0.2,
+              4.75
+            ],
+            "text": "roots: x = 1, 3",
+            "size": 23,
+            "color": "green"
+          },
+          {
+            "op": "text",
+            "at": [
+              0.2,
+              3.65
+            ],
+            "text": "vertex: (2, −1)",
+            "size": 23,
+            "color": "green"
+          }
+        ]
+      },
+      {
+        "dur": 900,
+        "say": "Your turn: what are the roots?",
+        "ops": []
+      }
+    ],
+    "quiz": {
+      "q": "What are the roots of x² − 4x + 3 = 0?",
+      "options": [
+        "x = 1 and x = 3",
+        "x = −1 and x = −3",
+        "x = 2 only"
+      ],
+      "answer": "x = 1 and x = 3",
+      "hint": "Factor the quadratic, or read where the curve crosses y = 0.",
+      "good": "Right — both factors need to be zero, so x = 1 and x = 3. The curve crosses y = 0 there.",
+      "onCorrect": [
+        {
+          "op": "text",
+          "at": [
+            0.2,
+            6.2
+          ],
+          "text": "1 and 3 make y = 0",
+          "size": 24,
+          "color": "green"
+        }
+      ]
+    },
+    "qa": [
+      {
+        "q": "Why does factoring work?",
+        "match": "why|factor|work|zero",
+        "a": "If two numbers multiply to zero, at least one of them must be zero. So (x − 1)(x − 3) = 0 gives x = 1 or x = 3 — the two crossings."
+      },
+      {
+        "q": "Where is the vertex?",
+        "match": "vertex|lowest|middle|symmetry",
+        "a": "The roots are 1 and 3, so the middle is x = 2. Put x = 2 into the expression: 4 − 8 + 3 = −1. Vertex: (2, −1)."
+      },
+      {
+        "q": "Explain another way",
+        "match": "another|different|graph|picture",
+        "a": "Read the picture: the curve touches the x-axis at 1 and 3, and its lowest point is at (2, −1). Algebra and graph tell the same story."
+      }
+    ],
+    "fallback": "Good question. This demo only knows the quadratic lesson — try asking about roots, the vertex, or factoring."
+  },
+  "area": {
+    "title": "Area of a triangle — ½ × base × height",
+    "view": {
+      "x": [
+        -1.0,
+        10.0
+      ],
+      "y": [
+        -1.2,
+        8.2
+      ],
+      "pad": {
+        "l": 110,
+        "r": 70,
+        "t": 40,
+        "b": 60
+      }
+    },
+    "axes": {
+      "xticks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "yticks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "quizCheck": {
+      "kind": "area",
+      "shape": "triangle",
+      "dims": [
+        8,
+        6
+      ],
+      "answer": 24
+    },
+    "beats": [
+      {
+        "dur": 1500,
+        "say": "Area is the amount of flat space inside a shape.",
+        "ops": [
+          {
+            "op": "axes"
+          },
+          {
+            "op": "text",
+            "at": [
+              0.2,
+              8.0
+            ],
+            "text": "Area of a triangle",
+            "size": 33,
+            "color": "ink",
+            "hand": true
+          }
+        ]
+      },
+      {
+        "dur": 2200,
+        "say": "Take a triangle with base 8 and height 5.",
+        "ops": [
+          {
+            "op": "polygon",
+            "points": [
+              [
+                1,
+                1
+              ],
+              [
+                9,
+                1
+              ],
+              [
+                3,
+                6
+              ]
+            ],
+            "fill": "#eef3ff",
+            "color": "ink",
+            "width": 2.4
+          },
+          {
+            "op": "arc",
+            "at": [
+              3,
+              1
+            ],
+            "from": [
+              3.85,
+              1
+            ],
+            "to": [
+              3,
+              1.85
+            ],
+            "r": 0.85,
+            "label": "90°"
+          },
+          {
+            "op": "text",
+            "at": [
+              4.9,
+              0.45
+            ],
+            "text": "base = 8",
+            "size": 23,
+            "color": "curve",
+            "anchor": "middle"
+          }
+        ]
+      },
+      {
+        "dur": 2100,
+        "say": "The height is measured straight up from the base: 5.",
+        "ops": [
+          {
+            "op": "guide",
+            "from": [
+              3,
+              1
+            ],
+            "to": [
+              3,
+              6
+            ]
+          },
+          {
+            "op": "text",
+            "at": [
+              3.18,
+              3.45
+            ],
+            "text": "height = 5",
+            "size": 22,
+            "color": "muted"
+          }
+        ]
+      },
+      {
+        "dur": 2300,
+        "say": "A triangle is half of a rectangle with the same base and height, so the area is one half times base times height.",
+        "ops": [
+          {
+            "op": "text",
+            "at": [
+              0.2,
+              7.15
+            ],
+            "text": "Area = ½ × base × height",
+            "size": 27,
+            "color": "ink"
+          },
+          {
+            "op": "text",
+            "at": [
+              0.2,
+              6.3
+            ],
+            "text": "= ½ × 8 × 5 = 20",
+            "size": 29,
+            "color": "green",
+            "hand": true
+          },
+          {
+            "op": "text",
+            "at": [
+              0.2,
+              -0.55
+            ],
+            "text": "same base and height as a rectangle, but half the area",
+            "size": 16,
+            "color": "muted"
+          }
+        ]
+      },
+      {
+        "dur": 900,
+        "say": "Your turn: find the area of a triangle with base 8 and height 6.",
+        "ops": []
+      }
+    ],
+    "quiz": {
+      "q": "A triangle has base 8 and height 6. What is its area?",
+      "options": [
+        20,
+        24,
+        48
+      ],
+      "answer": 24,
+      "hint": "Use ½ × base × height.",
+      "good": "Right — ½ × 8 × 6 = 24. The 48 would be the full rectangle; the triangle is half of it.",
+      "onCorrect": [
+        {
+          "op": "text",
+          "at": [
+            5.2,
+            -0.55
+          ],
+          "text": "½ × 8 × 6 = 24",
+          "size": 27,
+          "color": "green",
+          "hand": true
+        }
+      ]
+    },
+    "qa": [
+      {
+        "q": "Why half?",
+        "match": "why|half|divide|2",
+        "a": "Two matching triangles fit together into a rectangle with the same base and height. The rectangle is base × height, so one triangle is half of that."
+      },
+      {
+        "q": "Does the shape matter?",
+        "match": "shape|slant|tilt|look",
+        "a": "No. As long as the base and the perpendicular height are the same, every triangle has the same area — sliding the top corner sideways does not change it."
+      },
+      {
+        "q": "Where is this used?",
+        "match": "used|use|real|job",
+        "a": "Roofs, sails, ramps, land plots, and any time you need the space inside a triangular face."
+      }
+    ],
+    "fallback": "Good question. This demo only knows the triangle-area lesson — try asking about the half, the height, or a real use."
+  },
+  "percent": {
+    "title": "What a percentage really means — 20% of 150",
+    "view": {
+      "x": [
+        0.2,
+        12.0
+      ],
+      "y": [
+        -2.2,
+        13.4
+      ],
+      "pad": {
+        "l": 70,
+        "r": 70,
+        "t": 40,
+        "b": 55
+      }
+    },
+    "quizCheck": {
+      "kind": "percent",
+      "percent": 25,
+      "of": 80,
+      "answer": 20
+    },
+    "beats": [
+      {
+        "dur": 1500,
+        "say": "Percent means per hundred. The whole is split into one hundred equal parts.",
+        "ops": [
+          {
+            "op": "text",
+            "at": [
+              1.0,
+              12.8
+            ],
+            "text": "Percent means per 100",
+            "size": 31,
+            "color": "ink",
+            "hand": true
+          }
+        ]
+      },
+      {
+        "dur": 2600,
+        "say": "Here is a hundred-square grid. Each small square is one percent.",
+        "ops": [
+          {
+            "op": "polygon",
+            "points": [
+              [
+                1,
+                10
+              ],
+              [
+                11,
+                10
+              ],
+              [
+                11,
+                12
+              ],
+              [
+                1,
+                12
+              ]
+            ],
+            "fill": "#dce8ff",
+            "color": "curve",
+            "width": 2.4
+          },
+          {
+            "op": "line",
+            "from": [
+              1,
+              2
+            ],
+            "to": [
+              1,
+              12
+            ],
+            "color": "grid",
+            "width": 1.0
+          },
+          {
+            "op": "line",
+            "from": [
+              2,
+              2
+            ],
+            "to": [
+              2,
+              12
+            ],
+            "color": "grid",
+            "width": 1.0
+          },
+          {
+            "op": "line",
+            "from": [
+              3,
+              2
+            ],
+            "to": [
+              3,
+              12
+            ],
+            "color": "grid",
+            "width": 1.0
+          },
+          {
+            "op": "line",
+            "from": [
+              4,
+              2
+            ],
+            "to": [
+              4,
+              12
+            ],
+            "color": "grid",
+            "width": 1.0
+          },
+          {
+            "op": "line",
+            "from": [
+              5,
+              2
+            ],
+            "to": [
+              5,
+              12
+            ],
+            "color": "grid",
+            "width": 1.0
+          },
+          {
+            "op": "line",
+            "from": [
+              6,
+              2
+            ],
+            "to": [
+              6,
+              12
+            ],
+            "color": "grid",
+            "width": 1.0
+          },
+          {
+            "op": "line",
+            "from": [
+              7,
+              2
+            ],
+            "to": [
+              7,
+              12
+            ],
+            "color": "grid",
+            "width": 1.0
+          },
+          {
+            "op": "line",
+            "from": [
+              8,
+              2
+            ],
+            "to": [
+              8,
+              12
+            ],
+            "color": "grid",
+            "width": 1.0
+          },
+          {
+            "op": "line",
+            "from": [
+              9,
+              2
+            ],
+            "to": [
+              9,
+              12
+            ],
+            "color": "grid",
+            "width": 1.0
+          },
+          {
+            "op": "line",
+            "from": [
+              10,
+              2
+            ],
+            "to": [
+              10,
+              12
+            ],
+            "color": "grid",
+            "width": 1.0
+          },
+          {
+            "op": "line",
+            "from": [
+              11,
+              2
+            ],
+            "to": [
+              11,
+              12
+            ],
+            "color": "grid",
+            "width": 1.0
+          },
+          {
+            "op": "line",
+            "from": [
+              1,
+              2
+            ],
+            "to": [
+              11,
+              2
+            ],
+            "color": "grid",
+            "width": 1.0
+          },
+          {
+            "op": "line",
+            "from": [
+              1,
+              3
+            ],
+            "to": [
+              11,
+              3
+            ],
+            "color": "grid",
+            "width": 1.0
+          },
+          {
+            "op": "line",
+            "from": [
+              1,
+              4
+            ],
+            "to": [
+              11,
+              4
+            ],
+            "color": "grid",
+            "width": 1.0
+          },
+          {
+            "op": "line",
+            "from": [
+              1,
+              5
+            ],
+            "to": [
+              11,
+              5
+            ],
+            "color": "grid",
+            "width": 1.0
+          },
+          {
+            "op": "line",
+            "from": [
+              1,
+              6
+            ],
+            "to": [
+              11,
+              6
+            ],
+            "color": "grid",
+            "width": 1.0
+          },
+          {
+            "op": "line",
+            "from": [
+              1,
+              7
+            ],
+            "to": [
+              11,
+              7
+            ],
+            "color": "grid",
+            "width": 1.0
+          },
+          {
+            "op": "line",
+            "from": [
+              1,
+              8
+            ],
+            "to": [
+              11,
+              8
+            ],
+            "color": "grid",
+            "width": 1.0
+          },
+          {
+            "op": "line",
+            "from": [
+              1,
+              9
+            ],
+            "to": [
+              11,
+              9
+            ],
+            "color": "grid",
+            "width": 1.0
+          },
+          {
+            "op": "line",
+            "from": [
+              1,
+              10
+            ],
+            "to": [
+              11,
+              10
+            ],
+            "color": "grid",
+            "width": 1.0
+          },
+          {
+            "op": "line",
+            "from": [
+              1,
+              11
+            ],
+            "to": [
+              11,
+              11
+            ],
+            "color": "grid",
+            "width": 1.0
+          },
+          {
+            "op": "line",
+            "from": [
+              1,
+              12
+            ],
+            "to": [
+              11,
+              12
+            ],
+            "color": "grid",
+            "width": 1.0
+          },
+          {
+            "op": "text",
+            "at": [
+              1.0,
+              1.35
+            ],
+            "text": "100 small squares",
+            "size": 18,
+            "color": "muted"
+          }
+        ]
+      },
+      {
+        "dur": 2100,
+        "say": "Twenty shaded squares means 20 out of 100 — that is 20 percent.",
+        "ops": [
+          {
+            "op": "text",
+            "at": [
+              1.0,
+              0.55
+            ],
+            "text": "20 shaded squares = 20 out of 100 = 20%",
+            "size": 22,
+            "color": "green"
+          }
+        ]
+      },
+      {
+        "dur": 2400,
+        "say": "To take 20 percent of 150, turn the percent into a decimal and multiply: 0.20 times 150 is 30.",
+        "ops": [
+          {
+            "op": "text",
+            "at": [
+              1.0,
+              -0.65
+            ],
+            "text": "20% of 150 = 0.20 × 150 = 30",
+            "size": 25,
+            "color": "ink",
+            "hand": true
+          },
+          {
+            "op": "text",
+            "at": [
+              1.0,
+              -1.65
+            ],
+            "text": "20% is one fifth, so 150 ÷ 5 = 30",
+            "size": 17,
+            "color": "muted"
+          }
+        ]
+      },
+      {
+        "dur": 900,
+        "say": "Your turn: what is 25 percent of 80?",
+        "ops": []
+      }
+    ],
+    "quiz": {
+      "q": "What is 25% of 80?",
+      "options": [
+        15,
+        20,
+        25
+      ],
+      "answer": 20,
+      "hint": "25% is one quarter. Divide 80 by 4.",
+      "good": "Right — 25% is 0.25, and 0.25 × 80 = 20.",
+      "onCorrect": [
+        {
+          "op": "text",
+          "at": [
+            5.5,
+            1.35
+          ],
+          "text": "25% of 80 = 80 ÷ 4 = 20",
+          "size": 25,
+          "color": "green",
+          "hand": true
+        }
+      ]
+    },
+    "qa": [
+      {
+        "q": "Why divide by 100?",
+        "match": "why|100|hundred|divide",
+        "a": "Percent literally means “per hundred”. 20% is 20 per 100, which is 20/100 = 0.20. Once it is a decimal, “of” means multiply."
+      },
+      {
+        "q": "Is 20% the same as one fifth?",
+        "match": "fifth|fraction|same|simplify",
+        "a": "Yes. 20/100 simplifies to 1/5. That is why 20% of 150 is the same as 150 ÷ 5 = 30."
+      },
+      {
+        "q": "Where is this used?",
+        "match": "used|use|real|discount|interest",
+        "a": "Discounts, tax, interest, tips, exam scores, battery levels — any “out of 100” comparison is a percentage."
+      }
+    ],
+    "fallback": "Good question. This demo only knows the percentage lesson — try asking about per hundred, fractions, or a real use."
+  },
+  "fractions": {
+    "title": "Fractions made visual — 1/2 + 1/4",
+    "view": {
+      "x": [
+        -0.5,
+        10.5
+      ],
+      "y": [
+        -1.2,
+        7.2
+      ],
+      "pad": {
+        "l": 70,
+        "r": 70,
+        "t": 40,
+        "b": 50
+      }
+    },
+    "quizCheck": {
+      "kind": "fraction",
+      "num": 3,
+      "den": 4,
+      "answer": "3/4"
+    },
+    "beats": [
+      {
+        "dur": 1500,
+        "say": "A fraction is a part of a whole. The bottom number tells how many equal parts the whole is cut into.",
+        "ops": [
+          {
+            "op": "text",
+            "at": [
+              0.2,
+              6.6
+            ],
+            "text": "Fractions = equal parts of a whole",
+            "size": 30,
+            "color": "ink",
+            "hand": true
+          }
+        ]
+      },
+      {
+        "dur": 2200,
+        "say": "Take one whole bar. Shade one half — that is 1 out of 2 equal parts.",
+        "ops": [
+          {
+            "op": "polygon",
+            "points": [
+              [
+                0.5,
+                4.2
+              ],
+              [
+                8.5,
+                4.2
+              ],
+              [
+                8.5,
+                5.4
+              ],
+              [
+                0.5,
+                5.4
+              ]
+            ],
+            "fill": "#f6f1e7",
+            "color": "ink",
+            "width": 2
+          },
+          {
+            "op": "polygon",
+            "points": [
+              [
+                0.5,
+                4.2
+              ],
+              [
+                4.5,
+                4.2
+              ],
+              [
+                4.5,
+                5.4
+              ],
+              [
+                0.5,
+                5.4
+              ]
+            ],
+            "fill": "#dce8ff",
+            "color": "curve",
+            "width": 2
+          },
+          {
+            "op": "line",
+            "from": [
+              4.5,
+              4.2
+            ],
+            "to": [
+              4.5,
+              5.4
+            ],
+            "color": "ink",
+            "width": 2
+          },
+          {
+            "op": "text",
+            "at": [
+              2.1,
+              4.65
+            ],
+            "text": "1/2",
+            "size": 24,
+            "color": "curve",
+            "anchor": "middle"
+          },
+          {
+            "op": "text",
+            "at": [
+              6.5,
+              4.65
+            ],
+            "text": "1/2",
+            "size": 22,
+            "color": "muted",
+            "anchor": "middle"
+          }
+        ]
+      },
+      {
+        "dur": 2200,
+        "say": "Now cut the same whole into four equal parts. One quarter is 1 out of 4.",
+        "ops": [
+          {
+            "op": "polygon",
+            "points": [
+              [
+                0.5,
+                2.4
+              ],
+              [
+                8.5,
+                2.4
+              ],
+              [
+                8.5,
+                3.6
+              ],
+              [
+                0.5,
+                3.6
+              ]
+            ],
+            "fill": "#f6f1e7",
+            "color": "ink",
+            "width": 2
+          },
+          {
+            "op": "polygon",
+            "points": [
+              [
+                0.5,
+                2.4
+              ],
+              [
+                2.5,
+                2.4
+              ],
+              [
+                2.5,
+                3.6
+              ],
+              [
+                0.5,
+                3.6
+              ]
+            ],
+            "fill": "#ffe6d6",
+            "color": "accent",
+            "width": 2
+          },
+          {
+            "op": "line",
+            "from": [
+              2.5,
+              2.4
+            ],
+            "to": [
+              2.5,
+              3.6
+            ],
+            "color": "ink",
+            "width": 1.8
+          },
+          {
+            "op": "line",
+            "from": [
+              4.5,
+              2.4
+            ],
+            "to": [
+              4.5,
+              3.6
+            ],
+            "color": "ink",
+            "width": 1.8
+          },
+          {
+            "op": "line",
+            "from": [
+              6.5,
+              2.4
+            ],
+            "to": [
+              6.5,
+              3.6
+            ],
+            "color": "ink",
+            "width": 1.8
+          },
+          {
+            "op": "text",
+            "at": [
+              1.35,
+              2.85
+            ],
+            "text": "1/4",
+            "size": 20,
+            "color": "accent",
+            "anchor": "middle"
+          },
+          {
+            "op": "text",
+            "at": [
+              3.5,
+              2.85
+            ],
+            "text": "1/4",
+            "size": 18,
+            "color": "muted",
+            "anchor": "middle"
+          },
+          {
+            "op": "text",
+            "at": [
+              5.5,
+              2.85
+            ],
+            "text": "1/4",
+            "size": 18,
+            "color": "muted",
+            "anchor": "middle"
+          },
+          {
+            "op": "text",
+            "at": [
+              7.5,
+              2.85
+            ],
+            "text": "1/4",
+            "size": 18,
+            "color": "muted",
+            "anchor": "middle"
+          }
+        ]
+      },
+      {
+        "dur": 2400,
+        "say": "To add them, use the same size pieces. One half is the same as two quarters.",
+        "ops": [
+          {
+            "op": "text",
+            "at": [
+              0.5,
+              1.45
+            ],
+            "text": "1/2 = 2/4",
+            "size": 30,
+            "color": "curve",
+            "hand": true
+          },
+          {
+            "op": "text",
+            "at": [
+              3.7,
+              1.45
+            ],
+            "text": "(same amount, smaller pieces)",
+            "size": 18,
+            "color": "muted"
+          }
+        ]
+      },
+      {
+        "dur": 2200,
+        "say": "So 2 quarters plus 1 quarter makes 3 quarters.",
+        "ops": [
+          {
+            "op": "text",
+            "at": [
+              0.5,
+              0.45
+            ],
+            "text": "2/4 + 1/4 = 3/4",
+            "size": 34,
+            "color": "green",
+            "hand": true
+          }
+        ]
+      },
+      {
+        "dur": 900,
+        "say": "Your turn: what is 1/2 plus 1/4?",
+        "ops": []
+      }
+    ],
+    "quiz": {
+      "q": "What is 1/2 + 1/4?",
+      "options": [
+        "2/6",
+        "3/4",
+        "1/6"
+      ],
+      "answer": "3/4",
+      "hint": "Change 1/2 into quarters first.",
+      "good": "Right — 1/2 = 2/4, and 2/4 + 1/4 = 3/4.",
+      "onCorrect": [
+        {
+          "op": "text",
+          "at": [
+            5.1,
+            0.45
+          ],
+          "text": "✓",
+          "size": 34,
+          "color": "green"
+        }
+      ]
+    },
+    "qa": [
+      {
+        "q": "Why not add top and bottom?",
+        "match": "why|add|top|bottom|denom",
+        "a": "Because the bottom tells the piece size. Adding denominators would change the size of the pieces. Make the piece size the same first, then add how many pieces you have."
+      },
+      {
+        "q": "Explain another way",
+        "match": "another|different|pizza|visual",
+        "a": "Think of a pizza cut into 4 slices. Half the pizza is 2 slices. Add 1 more slice and you have 3 slices out of 4: 3/4."
+      }
+    ],
+    "fallback": "Good question. This demo only knows the fractions lesson — try asking about common denominators or another way."
+  },
+  "circle": {
+    "title": "Area of a circle — why πr²",
+    "view": {
+      "x": [
+        -4.8,
+        5.2
+      ],
+      "y": [
+        -4.2,
+        4.8
+      ],
+      "aspect": "equal",
+      "pad": {
+        "l": 70,
+        "r": 70,
+        "t": 40,
+        "b": 50
+      }
+    },
+    "quizCheck": {
+      "kind": "circle_area",
+      "r": 3,
+      "answer": 28.26
+    },
+    "beats": [
+      {
+        "dur": 1500,
+        "say": "A circle is every point the same distance from the center. That distance is the radius.",
+        "ops": [
+          {
+            "op": "text",
+            "at": [
+              -4.2,
+              4.3
+            ],
+            "text": "Circle area",
+            "size": 34,
+            "color": "ink",
+            "hand": true
+          }
+        ]
+      },
+      {
+        "dur": 2200,
+        "say": "Draw a circle with radius r. Here r is 2.",
+        "ops": [
+          {
+            "op": "arc",
+            "at": [
+              0,
+              0
+            ],
+            "from": [
+              2,
+              0
+            ],
+            "to": [
+              1.999,
+              -0.06
+            ],
+            "r": 2,
+            "color": "ink"
+          },
+          {
+            "op": "line",
+            "from": [
+              0,
+              0
+            ],
+            "to": [
+              2,
+              0
+            ],
+            "color": "accent",
+            "width": 2.6
+          },
+          {
+            "op": "point",
+            "at": [
+              0,
+              0
+            ],
+            "label": "center",
+            "labelAt": [
+              -0.2,
+              -0.55
+            ],
+            "size": 18,
+            "color": "ink"
+          },
+          {
+            "op": "text",
+            "at": [
+              0.75,
+              0.25
+            ],
+            "text": "r = 2",
+            "size": 24,
+            "color": "accent"
+          }
+        ]
+      },
+      {
+        "dur": 2300,
+        "say": "The distance around the circle is the circumference: 2 pi r.",
+        "ops": [
+          {
+            "op": "text",
+            "at": [
+              -4.2,
+              -3.2
+            ],
+            "text": "circumference = 2πr",
+            "size": 24,
+            "color": "muted"
+          }
+        ]
+      },
+      {
+        "dur": 2600,
+        "say": "Slice the circle into thin wedges and rearrange them. They form an almost-rectangle: height r, width pi r.",
+        "ops": [
+          {
+            "op": "polygon",
+            "points": [
+              [
+                -3.8,
+                -1.2
+              ],
+              [
+                2.5,
+                -1.2
+              ],
+              [
+                2.9,
+                -2.7
+              ],
+              [
+                -3.4,
+                -2.7
+              ]
+            ],
+            "fill": "#eef3ff",
+            "color": "curve",
+            "width": 2
+          },
+          {
+            "op": "text",
+            "at": [
+              -0.55,
+              -1.85
+            ],
+            "text": "area ≈ πr × r",
+            "size": 24,
+            "color": "curve",
+            "anchor": "middle"
+          },
+          {
+            "op": "text",
+            "at": [
+              -0.55,
+              -3.45
+            ],
+            "text": "width ≈ πr   height = r",
+            "size": 18,
+            "color": "muted",
+            "anchor": "middle"
+          }
+        ]
+      },
+      {
+        "dur": 2200,
+        "say": "So the area is pi r squared. For r equals 2, that is 4 pi, about 12.57.",
+        "ops": [
+          {
+            "op": "text",
+            "at": [
+              -4.2,
+              3.2
+            ],
+            "text": "A = πr² = π × 2² = 4π ≈ 12.57",
+            "size": 25,
+            "color": "green",
+            "hand": true
+          }
+        ]
+      },
+      {
+        "dur": 900,
+        "say": "Your turn: what is the area when r is 3? Use pi as 3.14.",
+        "ops": []
+      }
+    ],
+    "quiz": {
+      "q": "A circle has radius 3. What is its area? (use π ≈ 3.14)",
+      "options": [
+        18.84,
+        28.26,
+        9.42
+      ],
+      "answer": 28.26,
+      "hint": "Use A = πr². Square the radius first.",
+      "good": "Right — r² = 9, so area = 3.14 × 9 = 28.26.",
+      "onCorrect": [
+        {
+          "op": "text",
+          "at": [
+            -4.2,
+            2.4
+          ],
+          "text": "π × 3² = 28.26",
+          "size": 26,
+          "color": "green",
+          "hand": true
+        }
+      ]
+    },
+    "qa": [
+      {
+        "q": "Why r squared?",
+        "match": "why|square|r2|squared",
+        "a": "Area grows in two directions. Doubling the radius makes the circle four times as big, not two times — so radius gets squared."
+      },
+      {
+        "q": "What is pi?",
+        "match": "pi|what",
+        "a": "Pi is the ratio of a circle’s circumference to its diameter. It is the same for every circle: about 3.14159."
+      }
+    ],
+    "fallback": "Good question. This demo only knows the circle-area lesson — try asking about pi or why radius is squared."
+  },
+  "exponents": {
+    "title": "Exponents — why 2³ means multiply 2 three times",
+    "view": {
+      "x": [
+        -0.5,
+        10.5
+      ],
+      "y": [
+        -1.0,
+        7.0
+      ],
+      "pad": {
+        "l": 70,
+        "r": 70,
+        "t": 40,
+        "b": 50
+      }
+    },
+    "quizCheck": {
+      "kind": "exponent",
+      "base": 2,
+      "exp": 4,
+      "answer": 16
+    },
+    "beats": [
+      {
+        "dur": 1500,
+        "say": "An exponent tells you how many times to multiply the same number.",
+        "ops": [
+          {
+            "op": "text",
+            "at": [
+              0.3,
+              6.3
+            ],
+            "text": "Exponents = repeated multiplication",
+            "size": 30,
+            "color": "ink",
+            "hand": true
+          }
+        ]
+      },
+      {
+        "dur": 2100,
+        "say": "Two to the power of three means 2 times 2 times 2.",
+        "ops": [
+          {
+            "op": "text",
+            "at": [
+              0.5,
+              4.9
+            ],
+            "text": "2³ = 2 × 2 × 2",
+            "size": 42,
+            "color": "curve",
+            "hand": true
+          },
+          {
+            "op": "text",
+            "at": [
+              0.5,
+              4.0
+            ],
+            "text": "base 2, exponent 3",
+            "size": 20,
+            "color": "muted"
+          }
+        ]
+      },
+      {
+        "dur": 2000,
+        "say": "Multiply step by step: 2 times 2 is 4, and 4 times 2 is 8.",
+        "ops": [
+          {
+            "op": "text",
+            "at": [
+              0.5,
+              2.9
+            ],
+            "text": "2 × 2 = 4",
+            "size": 28,
+            "color": "ink"
+          },
+          {
+            "op": "text",
+            "at": [
+              0.5,
+              2.0
+            ],
+            "text": "4 × 2 = 8",
+            "size": 28,
+            "color": "green"
+          }
+        ]
+      },
+      {
+        "dur": 2200,
+        "say": "So 2 cubed is 8, not 6. The exponent means repeated multiplication, not multiplying by 3.",
+        "ops": [
+          {
+            "op": "text",
+            "at": [
+              4.0,
+              2.0
+            ],
+            "text": "← not 2 × 3",
+            "size": 22,
+            "color": "accent"
+          },
+          {
+            "op": "text",
+            "at": [
+              0.5,
+              0.9
+            ],
+            "text": "2³ = 8",
+            "size": 40,
+            "color": "green",
+            "hand": true
+          }
+        ]
+      },
+      {
+        "dur": 900,
+        "say": "Your turn: what is 2 to the power of 4?",
+        "ops": []
+      }
+    ],
+    "quiz": {
+      "q": "What is 2⁴?",
+      "options": [
+        8,
+        16,
+        6
+      ],
+      "answer": 16,
+      "hint": "Multiply 2 by itself 4 times: 2×2×2×2.",
+      "good": "Right — 2×2×2×2 = 16. Each step doubles the result.",
+      "onCorrect": [
+        {
+          "op": "text",
+          "at": [
+            0.5,
+            0.0
+          ],
+          "text": "2⁴ = 2×2×2×2 = 16",
+          "size": 30,
+          "color": "green",
+          "hand": true
+        }
+      ]
+    },
+    "qa": [
+      {
+        "q": "Why not 2 times 4?",
+        "match": "why|times|multiply|8",
+        "a": "The exponent counts how many 2s are multiplied together. 2×4 would mean two 4s added/multiplied differently — exponent means 2 used as a factor 4 times."
+      },
+      {
+        "q": "What about power of 1 or 0?",
+        "match": "zero|one|0|1",
+        "a": "Any number to the power 1 is itself. A nonzero number to the power 0 is 1 — that keeps the exponent pattern consistent."
+      }
+    ],
+    "fallback": "Good question. This demo only knows the exponents lesson — try asking why exponent is not normal multiplication."
+  },
+  "brainstorm": {
+    "title": "Brainstorm board — turn an idea into a plan",
+    "view": {
+      "x": [
+        0,
+        12
+      ],
+      "y": [
+        0,
+        8
+      ],
+      "pad": {
+        "l": 40,
+        "r": 40,
+        "t": 30,
+        "b": 30
+      }
+    },
+    "quizCheck": {
+      "kind": "idea",
+      "answer": "smallest useful version"
+    },
+    "beats": [
+      {
+        "dur": 1500,
+        "say": "Brainstorming starts messy. The board makes it visible so you can shape it.",
+        "ops": [
+          {
+            "op": "text",
+            "at": [
+              0.6,
+              7.3
+            ],
+            "text": "Idea → Plan → First step",
+            "size": 34,
+            "color": "ink",
+            "hand": true
+          }
+        ]
+      },
+      {
+        "dur": 2200,
+        "say": "Put the core idea in the center. Everything else connects to it.",
+        "ops": [
+          {
+            "op": "polygon",
+            "points": [
+              [
+                4.2,
+                3.2
+              ],
+              [
+                7.8,
+                3.2
+              ],
+              [
+                7.8,
+                4.8
+              ],
+              [
+                4.2,
+                4.8
+              ]
+            ],
+            "fill": "#eef3ff",
+            "color": "curve",
+            "width": 2.2
+          },
+          {
+            "op": "text",
+            "at": [
+              6.0,
+              4.0
+            ],
+            "text": "CORE IDEA",
+            "size": 28,
+            "color": "curve",
+            "anchor": "middle"
+          }
+        ]
+      },
+      {
+        "dur": 2200,
+        "say": "Ask three questions: who is it for, what problem hurts, and what is the smallest useful version?",
+        "ops": [
+          {
+            "op": "line",
+            "from": [
+              4.2,
+              4.3
+            ],
+            "to": [
+              2.2,
+              5.8
+            ],
+            "color": "muted",
+            "width": 2
+          },
+          {
+            "op": "line",
+            "from": [
+              6.0,
+              4.8
+            ],
+            "to": [
+              6.0,
+              6.2
+            ],
+            "color": "muted",
+            "width": 2
+          },
+          {
+            "op": "line",
+            "from": [
+              7.8,
+              4.3
+            ],
+            "to": [
+              9.8,
+              5.8
+            ],
+            "color": "muted",
+            "width": 2
+          },
+          {
+            "op": "polygon",
+            "points": [
+              [
+                0.6,
+                5.8
+              ],
+              [
+                3.8,
+                5.8
+              ],
+              [
+                3.8,
+                6.9
+              ],
+              [
+                0.6,
+                6.9
+              ]
+            ],
+            "fill": "#fff7e8",
+            "color": "accent",
+            "width": 1.8
+          },
+          {
+            "op": "text",
+            "at": [
+              2.2,
+              6.35
+            ],
+            "text": "Who is it for?",
+            "size": 20,
+            "color": "accent",
+            "anchor": "middle"
+          },
+          {
+            "op": "polygon",
+            "points": [
+              [
+                4.4,
+                6.2
+              ],
+              [
+                7.6,
+                6.2
+              ],
+              [
+                7.6,
+                7.3
+              ],
+              [
+                4.4,
+                7.3
+              ]
+            ],
+            "fill": "#fff7e8",
+            "color": "accent",
+            "width": 1.8
+          },
+          {
+            "op": "text",
+            "at": [
+              6.0,
+              6.75
+            ],
+            "text": "What problem?",
+            "size": 20,
+            "color": "accent",
+            "anchor": "middle"
+          },
+          {
+            "op": "polygon",
+            "points": [
+              [
+                8.2,
+                5.8
+              ],
+              [
+                11.4,
+                5.8
+              ],
+              [
+                11.4,
+                6.9
+              ],
+              [
+                8.2,
+                6.9
+              ]
+            ],
+            "fill": "#fff7e8",
+            "color": "accent",
+            "width": 1.8
+          },
+          {
+            "op": "text",
+            "at": [
+              9.8,
+              6.35
+            ],
+            "text": "Smallest version?",
+            "size": 19,
+            "color": "accent",
+            "anchor": "middle"
+          }
+        ]
+      },
+      {
+        "dur": 2200,
+        "say": "Then turn it into actions: one thing to build, one thing to test, one thing to measure.",
+        "ops": [
+          {
+            "op": "line",
+            "from": [
+              4.2,
+              3.7
+            ],
+            "to": [
+              2.2,
+              2.0
+            ],
+            "color": "muted",
+            "width": 2
+          },
+          {
+            "op": "line",
+            "from": [
+              6.0,
+              3.2
+            ],
+            "to": [
+              6.0,
+              1.5
+            ],
+            "color": "muted",
+            "width": 2
+          },
+          {
+            "op": "line",
+            "from": [
+              7.8,
+              3.7
+            ],
+            "to": [
+              9.8,
+              2.0
+            ],
+            "color": "muted",
+            "width": 2
+          },
+          {
+            "op": "polygon",
+            "points": [
+              [
+                0.6,
+                1.0
+              ],
+              [
+                3.8,
+                1.0
+              ],
+              [
+                3.8,
+                2.1
+              ],
+              [
+                0.6,
+                2.1
+              ]
+            ],
+            "fill": "#eaf7ef",
+            "color": "green",
+            "width": 1.8
+          },
+          {
+            "op": "text",
+            "at": [
+              2.2,
+              1.55
+            ],
+            "text": "Build",
+            "size": 22,
+            "color": "green",
+            "anchor": "middle"
+          },
+          {
+            "op": "polygon",
+            "points": [
+              [
+                4.4,
+                0.4
+              ],
+              [
+                7.6,
+                0.4
+              ],
+              [
+                7.6,
+                1.5
+              ],
+              [
+                4.4,
+                1.5
+              ]
+            ],
+            "fill": "#eaf7ef",
+            "color": "green",
+            "width": 1.8
+          },
+          {
+            "op": "text",
+            "at": [
+              6.0,
+              0.95
+            ],
+            "text": "Test",
+            "size": 22,
+            "color": "green",
+            "anchor": "middle"
+          },
+          {
+            "op": "polygon",
+            "points": [
+              [
+                8.2,
+                1.0
+              ],
+              [
+                11.4,
+                1.0
+              ],
+              [
+                11.4,
+                2.1
+              ],
+              [
+                8.2,
+                2.1
+              ]
+            ],
+            "fill": "#eaf7ef",
+            "color": "green",
+            "width": 1.8
+          },
+          {
+            "op": "text",
+            "at": [
+              9.8,
+              1.55
+            ],
+            "text": "Measure",
+            "size": 22,
+            "color": "green",
+            "anchor": "middle"
+          }
+        ]
+      },
+      {
+        "dur": 2000,
+        "say": "A good brainstorm ends with one next step you can do today.",
+        "ops": [
+          {
+            "op": "text",
+            "at": [
+              6.0,
+              2.5
+            ],
+            "text": "Next step: ship one tiny test today",
+            "size": 22,
+            "color": "ink",
+            "anchor": "middle",
+            "hand": true
+          }
+        ]
+      },
+      {
+        "dur": 900,
+        "say": "Your turn: what matters most before building big?",
+        "ops": []
+      }
+    ],
+    "quiz": {
+      "q": "Before building big, what should you define first?",
+      "options": [
+        "the smallest useful version",
+        "a perfect logo",
+        "100 features"
+      ],
+      "answer": "the smallest useful version",
+      "hint": "Brainstorming should reduce risk, not increase it.",
+      "good": "Yes. The smallest useful version lets you test the idea before spending big effort.",
+      "onCorrect": [
+        {
+          "op": "text",
+          "at": [
+            6.0,
+            2.0
+          ],
+          "text": "start small → learn fast",
+          "size": 22,
+          "color": "green",
+          "anchor": "middle"
+        }
+      ]
+    },
+    "qa": [
+      {
+        "q": "How do I brainstorm app ideas?",
+        "match": "app|idea|brainstorm|how",
+        "a": "Start with a person and a painful problem. Write the core idea, then list who it helps, the pain, the smallest version, and one test you can run today."
+      },
+      {
+        "q": "Give me a template",
+        "match": "template|format|steps",
+        "a": "Use this: Idea / User / Problem / Smallest version / Build / Test / Measure / Next step. Keep each box to one short line."
+      }
+    ],
+    "fallback": "I can help brainstorm on the board. Try: “brainstorm an app for students”, “plan a study routine”, or ask a math question."
+  }
+}
+;
+</script>
+<script>
+/* Generic whiteboard-tutor player. Reads a lesson object, builds SVG primitives,
+   animates them beat by beat, narrates, and runs the quiz / cut-in panel. */
+(function(){
+'use strict';
+
+var NS='http://www.w3.org/2000/svg';
+var C={ink:'#22355c',curve:'#2a4f9c',accent:'#e0642c',green:'#1f8a63',
+       muted:'#8a93a4',grid:'#c9c2b1',paper:'#fbf8f1'};
+
+function col(c){ return (c && C[c]) || c || C.ink; }
+function clamp(v){ return v<0?0:v>1?1:v; }
+function easeOut(t){ return 1-Math.pow(1-t,3); }
+function easeInOut(t){ return t<.5 ? 2*t*t : 1-Math.pow(-2*t+2,2)/2; }
+function lerp(a,b,t){ return a+(b-a)*t; }
+
+function el(tag, attrs, parent){
+  var n=document.createElementNS(NS,tag);
+  if(attrs) for(var k in attrs) if(attrs[k]!==undefined && attrs[k]!==null) n.setAttribute(k,attrs[k]);
+  if(parent) parent.appendChild(n);
+  return n;
+}
+function txt(parent,x,y,s,o){
+  o=o||{};
+  var t=el('text',{x:x.toFixed(1),y:y.toFixed(1),'font-size':o.size||22,
+    fill:o.color||C.ink,'text-anchor':o.anchor||'start','font-weight':o.weight||400,
+    'dominant-baseline':o.base||'auto'},parent);
+  if(o.hand!==false) t.setAttribute('class','hand');
+  t.textContent=s;
+  return t;
+}
+
+/* ---------- tiny safe expression compiler:  x^2, 3x+1, sqrt(x) ---------- */
+var PREC={'+':1,'-':1,'*':2,'/':2,'^':4,'u-':3};
+var FN={sqrt:Math.sqrt,abs:Math.abs,sin:Math.sin,cos:Math.cos,tan:Math.tan,exp:Math.exp,log:Math.log,ln:Math.log};
+
+function compile(src){
+  var toks=[], re=/\s*([0-9]+(?:\.[0-9]+)?|\.[0-9]+|[A-Za-z_][A-Za-z0-9_]*|[-+*/^(),])/g, m, prev=null;
+  while((m=re.exec(src))){
+    var raw=m[1];
+    if(/^[0-9.]/.test(raw)){ toks.push({t:'num',v:parseFloat(raw)}); prev=toks[toks.length-1]; }
+    else if(/^[A-Za-z_]/.test(raw)){ toks.push({t:'id',v:raw}); prev=toks[toks.length-1]; }
+    else if((raw==='-'||raw==='+') && (!prev || (prev.t==='op' && prev.v!==')'))){
+      if(raw==='-'){ toks.push({t:'op',v:'u-'}); prev={t:'op',v:'u-'}; }
+      /* unary plus is a no-op */
+    }
+    else { toks.push({t:'op',v:raw}); prev=toks[toks.length-1]; }
+    if(!m[1]) break;
+  }
+  var out=[], st=[];
+  for(var i=0;i<toks.length;i++){
+    var tk=toks[i];
+    if(tk.t==='num') out.push(tk);
+    else if(tk.t==='id'){
+      var nxt=toks[i+1];
+      if(tk.v==='x' && !(nxt && nxt.t==='op' && nxt.v==='(')) out.push({t:'x'});
+      else st.push({t:'fn',v:tk.v});
+    }
+    else if(tk.v==='(') st.push(tk);
+    else if(tk.v===')'){
+      while(st.length && !(st[st.length-1].t==='op' && st[st.length-1].v==='(')) out.push(st.pop());
+      st.pop();
+      if(st.length && st[st.length-1].t==='fn') out.push(st.pop());
+    }
+    else {
+      while(st.length){
+        var top=st[st.length-1];
+        if(top.t!=='op' || top.v==='(') break;
+        var p1=PREC[top.v], p2=PREC[tk.v];
+        var right=(tk.v==='^'||tk.v==='u-');
+        if(p1>p2 || (p1===p2 && !right)) out.push(st.pop()); else break;
+      }
+      st.push(tk);
+    }
+  }
+  while(st.length) out.push(st.pop());
+
+  return function(x){
+    var s=[], j, o;
+    for(j=0;j<out.length;j++){
+      o=out[j];
+      if(o.t==='num') s.push(o.v);
+      else if(o.t==='x') s.push(x);
+      else if(o.t==='fn'){ var a=s.pop(); var f=FN[o.v]; s.push(f?a(a):NaN); }
+      else if(o.v==='u-') s.push(-s.pop());
+      else {
+        var b=s.pop(), a2=s.pop();
+        if(o.v==='+') s.push(a2+b);
+        else if(o.v==='-') s.push(a2-b);
+        else if(o.v==='*') s.push(a2*b);
+        else if(o.v==='/') s.push(a2/b);
+        else if(o.v==='^') s.push(Math.pow(a2,b));
+        else s.push(NaN);
+      }
+    }
+    return s.length?s[0]:NaN;
+  };
+}
+
+/* ---------- view mapping ---------- */
+function makeBoard(lesson){
+  var W=1000,H=640;
+  var v=lesson.view, pad=v.pad||{l:110,r:70,t:40,b:60};
+  var x0=v.x[0], x1=v.x[1], y0=v.y[0], y1=v.y[1];
+  var pw=W-pad.l-pad.r, ph=H-pad.t-pad.b, X, Y;
+  if(v.aspect==='equal'){
+    var s=Math.min(pw/(x1-x0), ph/(y1-y0));
+    var cx=pad.l+(pw-(x1-x0)*s)/2;
+    var cy=H-pad.b-(ph-(y1-y0)*s)/2;
+    X=function(x){ return cx+(x-x0)*s; };
+    Y=function(y){ return cy-(y-y0)*s; };
+  } else {
+    var sx=pw/(x1-x0), sy=ph/(y1-y0);
+    X=function(x){ return pad.l+(x-x0)*sx; };
+    Y=function(y){ return H-pad.b-(y-y0)*sy; };
+  }
+  return {W:W,H:H,X:X,Y:Y,x0:x0,x1:x1,y0:y0,y1:y1,pad:pad};
+}
+
+/* ---------- drawing primitives helpers ---------- */
+function reveal(node,p,pen){
+  if(!node) return;
+  var L=node.__len;
+  if(L===undefined){ try{ L=node.getTotalLength(); }catch(e){ L=0; } node.__len=L; }
+  node.style.visibility='visible';
+  node.style.opacity=1;
+  if(p>=1){ node.style.strokeDasharray='none'; node.style.strokeDashoffset=0; return; }
+  node.style.strokeDasharray=L+' '+L;
+  node.style.strokeDashoffset=(1-p)*L;
+  if(pen && p>0){
+    try{ var pt=node.getPointAtLength(L*p); pen(pt.x,pt.y); }catch(e){}
+  }
+}
+function fade(n,p){
+  if(!n) return;
+  p=clamp(p);
+  n.style.visibility=p>0?'visible':'hidden';
+  n.style.opacity=p;
+}
+
+/* ---------- ops: one function per drawing primitive ---------- */
+var OPS={};
+
+OPS.axes=function(op,ctx,g){
+  var a=ctx.axes;
+  if(!a) return {draw:function(){}};
+  return { node:a.g, draw:function(p){
+    reveal(a.x, easeOut(clamp(p/0.55)), ctx.pen);
+    reveal(a.y, easeOut(clamp((p-0.3)/0.6)), ctx.pen);
+    fade(a.ticks, clamp((p-0.6)/0.4));
+    fade(a.labels, clamp((p-0.55)/0.45));
+  }};
+};
+
+OPS.plot=function(op,ctx,g){
+  var fn=compile(op.fn), a=op.from, b=op.to, n=280, d='', started=false, i;
+  for(i=0;i<=n;i++){
+    var x=a+(b-a)*i/n, y=fn(x);
+    if(!isFinite(y)) continue;
+    d+=(started?' L ':'M ')+ctx.board.X(x).toFixed(1)+','+ctx.board.Y(y).toFixed(1);
+    started=true;
+  }
+  var path=el('path',{d:d,'fill':'none',stroke:'none'},g);
+  path.setAttribute('class','curve');
+  path.style.stroke=col(op.color)||C.curve;
+  path.style.strokeWidth=(op.width||4.2)+'px';
+  var lab=null;
+  if(op.label){
+    lab=txt(g, ctx.board.X(op.label.at[0]), ctx.board.Y(op.label.at[1]), op.label.text,
+      {size:op.label.size||38, color:col(op.label.color)});
+  }
+  return { draw:function(p){
+    reveal(path, easeInOut(p), ctx.pen);
+    if(lab) fade(lab, clamp((p-0.6)/0.4));
+  }};
+};
+
+OPS.guide=function(op,ctx,g){
+  var path=el('path',{d:'M '+ctx.board.X(op.from[0])+' '+ctx.board.Y(op.from[1])+
+    ' L '+ctx.board.X(op.to[0])+' '+ctx.board.Y(op.to[1]),'fill':'none','class':'guide'},g);
+  return { draw:function(p){ reveal(path, easeInOut(p), ctx.pen); }};
+};
+
+OPS.point=function(op,ctx,g){
+  var x=ctx.board.X(op.at[0]), y=ctx.board.Y(op.at[1]);
+  var dot=el('circle',{cx:x,cy:y,r:0,fill:'#fffdf8',stroke:col(op.color),'stroke-width':3},g);
+  var lab=null;
+  if(op.label){
+    var la=op.labelAt||[op.at[0],op.at[1]];
+    lab=txt(g, ctx.board.X(la[0]), ctx.board.Y(la[1]), op.label, {size:op.size||28,color:col(op.color)});
+  }
+  return { draw:function(p){
+    var q=easeOut(clamp(p/0.5));
+    dot.setAttribute('r',(7.4*q).toFixed(2));
+    dot.style.opacity=q;
+    if(lab) fade(lab, clamp((p-0.45)/0.55));
+  }};
+};
+
+OPS.secant=function(op,ctx,g){
+  var c=col(op.color)||C.accent;
+  var line=el('path',{d:'M 0 0',fill:'none',stroke:c,'stroke-width':3.2,
+    'stroke-dasharray':'9 8','stroke-linecap':'round'},g);
+  var dot=el('circle',{r:7,fill:'#fffdf8',stroke:c,'stroke-width':3,cx:0,cy:0},g);
+  var bl=op.bLabel?txt(g,0,0,op.bLabel,{size:26,color:c}):null;
+  var ax=op.a[0], ay=op.a[1], bx=op.b[0], by=op.b[1];
+  var tx=op.slide?op.slide[0]:bx, ty=op.slide?op.slide[1]:by;
+  return { draw:function(p){
+    var e=op.slide?easeInOut(p):easeOut(clamp(p/0.55));
+    var cx2=lerp(bx,tx,e), cy2=lerp(by,ty,e);
+    if(!op.slide && e<1){ cx2=lerp(ax,bx,e); cy2=lerp(ay,by,e); }
+    var x1=ctx.board.X(ax), y1=ctx.board.Y(ay), x2=ctx.board.X(cx2), y2=ctx.board.Y(cy2);
+    line.setAttribute('d','M '+x1.toFixed(1)+' '+y1.toFixed(1)+' L '+x2.toFixed(1)+' '+y2.toFixed(1));
+    line.style.opacity=1;
+    var show=op.slide?1:clamp((p-0.3)/0.3);
+    dot.style.opacity=show;
+    dot.setAttribute('cx',x2.toFixed(1)); dot.setAttribute('cy',y2.toFixed(1));
+    if(bl){ bl.setAttribute('x',(x2+14).toFixed(1)); bl.setAttribute('y',(y2-9).toFixed(1)); bl.style.opacity=show; }
+    if(show>0.05) ctx.pen(x2,y2);
+    if(op.readout && (op.slide || p>0.6)){
+      var m=(cy2-ay)/((cx2-ax)||1e-9);
+      ctx.setReadout(m.toFixed(2), op.readout.label||'slope');
+    }
+  }};
+};
+
+OPS.tangent=function(op,ctx,g){
+  var c=col(op.color)||C.green;
+  var line=el('path',{d:'M 0 0',fill:'none',stroke:c,'stroke-width':op.width||3.8,'stroke-linecap':'round'},g);
+  var lab=null;
+  if(op.label) lab=txt(g, ctx.board.X(op.label.at[0]), ctx.board.Y(op.label.at[1]),
+    op.label.text,{size:op.label.size||22,color:col(op.label.color)||c});
+  var ax=op.at[0], ay=op.at[1], m=op.slope, len=op.len||1.2;
+  return { draw:function(p){
+    var t=easeOut(clamp((p-0.08)/0.6));
+    var x1=ax-len*t, y1=ay-m*len*t, x2=ax+len*t, y2=ay+m*len*t;
+    line.setAttribute('d','M '+ctx.board.X(x1).toFixed(1)+' '+ctx.board.Y(y1).toFixed(1)+
+      ' L '+ctx.board.X(x2).toFixed(1)+' '+ctx.board.Y(y2).toFixed(1));
+    line.style.opacity=1;
+    if(t>0&&t<1) ctx.pen(ctx.board.X(x2),ctx.board.Y(y2));
+    if(lab) fade(lab, clamp((p-0.6)/0.4));
+  }};
+};
+
+OPS.line=function(op,ctx,g){
+  var path=el('path',{d:'M '+ctx.board.X(op.from[0]).toFixed(1)+' '+ctx.board.Y(op.from[1]).toFixed(1)+
+    ' L '+ctx.board.X(op.to[0]).toFixed(1)+' '+ctx.board.Y(op.to[1]).toFixed(1),
+    fill:'none',stroke:col(op.color),'stroke-width':op.width||2.6,
+    'stroke-dasharray':op.dash?'7 6':null,'stroke-linecap':'round'},g);
+  return { draw:function(p){ reveal(path,easeOut(p),ctx.pen); }};
+};
+
+OPS.polygon=function(op,ctx,g){
+  var d='M '+op.points.map(function(q){
+    return ctx.board.X(q[0]).toFixed(1)+' '+ctx.board.Y(q[1]).toFixed(1);
+  }).join(' L ')+' Z';
+  var path=el('path',{d:d,fill:op.fill||'none','fill-opacity':0,stroke:col(op.color),
+    'stroke-width':op.width||2.6,'stroke-linejoin':'round'},g);
+  var lab=null;
+  if(op.label) lab=txt(g, ctx.board.X(op.label.at[0]), ctx.board.Y(op.label.at[1]),
+    op.label.text,{size:op.label.size||42,color:col(op.label.color),anchor:'middle'});
+  return { draw:function(p){
+    reveal(path, easeInOut(clamp(p/0.7)), ctx.pen);
+    if(op.fill) path.style.fillOpacity=String(clamp((p-0.45)/0.4)*0.9);
+    if(lab) fade(lab, clamp((p-0.6)/0.4));
+  }};
+};
+
+OPS.arc=function(op,ctx,g){
+  var ax=ctx.board.X(op.at[0]), ay=ctx.board.Y(op.at[1]);
+  var p1={x:ctx.board.X(op.from[0]),y:ctx.board.Y(op.from[1])};
+  var p2={x:ctx.board.X(op.to[0]),y:ctx.board.Y(op.to[1])};
+  var r=Math.hypot(p1.x-ax,p1.y-ay)||30;
+  var a1=Math.atan2(p1.y-ay,p1.x-ax), a2=Math.atan2(p2.y-ay,p2.x-ax);
+  var dd=a2-a1;
+  while(dd>Math.PI) dd-=2*Math.PI;
+  while(dd<-Math.PI) dd+=2*Math.PI;
+  var sweep=dd>0?1:0;
+  var path=el('path',{d:'M '+(ax+r*Math.cos(a1)).toFixed(1)+' '+(ay+r*Math.sin(a1)).toFixed(1)+
+    ' A '+r.toFixed(1)+' '+r.toFixed(1)+' 0 0 '+sweep+' '+
+    (ax+r*Math.cos(a2)).toFixed(1)+' '+(ay+r*Math.sin(a2)).toFixed(1),
+    fill:'none',stroke:col(op.color)||C.muted,'stroke-width':2},g);
+  var lab=null;
+  if(op.label){
+    var am=a1+dd/2;
+    lab=txt(g, ax+r*1.55*Math.cos(am), ay+r*1.55*Math.sin(am)+6, op.label,
+      {size:18,color:col(op.color)||C.muted,anchor:'middle'});
+  }
+  return { draw:function(p){ reveal(path,easeOut(p),ctx.pen); if(lab) fade(lab,clamp((p-0.5)/0.5)); }};
+};
+
+OPS.text=function(op,ctx,g){
+  var t=txt(g, ctx.board.X(op.at[0]), ctx.board.Y(op.at[1]), op.text,
+    {size:op.size||26,color:col(op.color),anchor:op.anchor,weight:op.weight,hand:op.hand});
+  return { draw:function(p){ fade(t, easeOut(clamp(p/0.6))); }};
+};
+
+OPS.readout=function(op,ctx,g){
+  return { draw:function(p){ if(p>0.15) ctx.setReadout(op.value,op.label); }};
+};
+
+/* ---------- board builder ---------- */
+function buildAxes(ctx){
+  var b=ctx.board, g=el('g',{class:'axes-layer'},ctx.scene);
+  var xPath='M '+b.X(b.x0)+' '+b.Y(0)+' L '+b.X(b.x1)+' '+b.Y(0);
+  var yPath='M '+b.X(0)+' '+b.Y(b.y0)+' L '+b.X(0)+' '+b.Y(b.y1);
+  var x=el('path',{d:xPath,fill:'none',stroke:C.ink,'stroke-width':2.2,'stroke-linecap':'round'},g);
+  var y=el('path',{d:yPath,fill:'none',stroke:C.ink,'stroke-width':2.2,'stroke-linecap':'round'},g);
+  // arrowheads
+  el('path',{d:'M '+(b.X(b.x1)-14)+' '+(b.Y(0)-7)+' L '+b.X(b.x1)+' '+b.Y(0)+' L '+(b.X(b.x1)-14)+' '+(b.Y(0)+7),fill:'none',stroke:C.ink,'stroke-width':2.2},g);
+  el('path',{d:'M '+(b.X(0)-7)+' '+(b.Y(b.y1)+14)+' L '+b.X(0)+' '+b.Y(b.y1)+' L '+(b.X(0)+7)+' '+(b.Y(b.y1)+14),fill:'none',stroke:C.ink,'stroke-width':2.2},g);
+  var ticks=el('g',{},g), labels=el('g',{},g);
+  var ax=(ctx.lesson.axes||{});
+  (ax.xticks||[]).forEach(function(v){
+    if(Math.abs(v)<1e-9) return;
+    var X=b.X(v), Y=b.Y(0);
+    el('line',{x1:X,y1:Y-7,x2:X,y2:Y+7,stroke:C.ink,'stroke-width':1.6},ticks);
+    txt(labels,X,Y+32,String(v),{size:18,color:C.muted,anchor:'middle'});
+  });
+  (ax.yticks||[]).forEach(function(v){
+    if(Math.abs(v)<1e-9) return;
+    var X=b.X(0), Y=b.Y(v);
+    el('line',{x1:X-7,y1:Y,x2:X+7,y2:Y,stroke:C.ink,'stroke-width':1.6},ticks);
+    txt(labels,X-16,Y+6,String(v),{size:18,color:C.muted,anchor:'end'});
+  });
+  txt(labels,b.X(b.x1)-4,b.Y(0)+34,(ax.xlabel||'x'),{size:22,color:C.ink,anchor:'end'});
+  txt(labels,b.X(0)+14,b.Y(b.y1)+10,(ax.ylabel||'y'),{size:22,color:C.ink,anchor:'start'});
+  [x,y,ticks,labels].forEach(function(n){ n.style.visibility='hidden'; n.style.opacity=0; });
+  return {g:g,x:x,y:y,ticks:ticks,labels:labels};
+}
+
+function setReadoutUI(value,label){
+  var rv=document.getElementById('roVal'), rl=document.getElementById('roLab');
+  if(!rv||!rl) return;
+  rv.textContent=value;
+  rl.textContent=label||'';
+}
+
+/* ---------- beat/ops runner ---------- */
+function makeOp(op,ctx){
+  var fn=OPS[op.op];
+  if(!fn){ console.warn('unknown op',op.op); return {draw:function(){}}; }
+  if(op.replace){
+    [ctx.doneLayer,ctx.liveLayer].forEach(function(layer){
+      if(!layer) return;
+      var olds=layer.querySelectorAll('.op-'+op.op);
+      for(var i=0;i<olds.length;i++){ try{ layer.removeChild(olds[i]); }catch(e){} }
+    });
+  }
+  var g=el('g',{class:'anim op-'+op.op},ctx.layer);
+  return fn(op,ctx,g);
+}
+
+function drawBeat(beat,ctx,p){
+  // draw all ops; each gets a slice of [0,1] so they feel sequential
+  var ops=beat.ops||[];
+  var n=ops.length;
+  if(n===0) return;
+  // special case: single op gets full p
+  for(var i=0;i<n;i++){
+    var start=i/n, end=(i+1)/n;
+    var local=clamp((p-start)/(end-start||1));
+    // but give a bit of overlap for smoothness
+    if(n===1) local=p;
+    var inst=ctx._inst[i];
+    if(inst && inst.draw) inst.draw(local);
+  }
+}
+
+function buildBeatInst(beat,ctx){
+  ctx._inst=[];
+  (beat.ops||[]).forEach(function(op){ ctx._inst.push(makeOp(op,ctx)); });
+}
+
+/* ---------- caption / voice ---------- */
+var voice={on:false,supported:false,blocked:false,started:false,v:null,busy:false,queue:[],utt:null,startedAt:0,fails:0};
+var capWords=[], capTarget='', capChars=0;
+try{ voice.supported=!!(window.speechSynthesis && window.SpeechSynthesisUtterance); }catch(e){}
+
+function pickVoice(){
+  if(!voice.supported) return;
+  var vs=[]; try{ vs=speechSynthesis.getVoices()||[]; }catch(e){ return; }
+  if(!vs.length) return;
+  /* Urdu awaz sab se pehle, female prefer; na mile to en-IN fallback
+     aur screen par saaf note (jhoota dawa nahi). */
+  function score(v){
+    var L=(v.lang||'').replace('_','-').toLowerCase();
+    var name=(v.name||'').toLowerCase(), sc=0;
+    if(L==='ur-pk') sc+=100; else if(L.indexOf('ur')===0) sc+=90;
+    else if(L==='en-in') sc+=40; else if(L.indexOf('en')===0) sc+=30;
+    if(/female|woman|uzma|zira|heera|priya|veena/.test(name)) sc+=10;
+    if(/male|ravi|hemant/.test(name)) sc-=5;
+    return sc;
+  }
+  var best=null,bestSc=-1;
+  vs.forEach(function(v){ var sc=score(v); if(sc>bestSc){bestSc=sc;best=v;} });
+  if(best&&bestSc>0){ voice.v=best;
+    voice.urdu=/^ur/i.test((best.lang||'').replace('_','-')); }
+  voiceNote();
+}
+function voiceNote(){
+  var note=document.getElementById('voiceNote');
+  if(!note){
+    var top=document.querySelector('.top'); if(!top) return;
+    note=document.createElement('div');
+    note.id='voiceNote';
+    note.style.cssText='width:100%;font-size:12.5px;color:#f0c674';
+    top.appendChild(note);
+  }
+  note.textContent=(voice.on&&voice.supported&&!voice.urdu)
+    ? 'Is phone mein Urdu awaz nahi hai, jawab board par Urdu mein hai.'
+    : '';
+}
+/* Roman Urdu -> Urdu script (aam alfaaz), taake ur-PK awaz sahi parhe */
+var URDU_WORDS={hai:'ہے',hain:'ہیں',karo:'کرو',kar:'کر',ke:'کے',ka:'کا',ki:'کی',ko:'کو',
+ mein:'میں',par:'پر',se:'سے',aur:'اور',ya:'یا',nahi:'نہیں',ab:'اب',pehle:'پہلے',
+ phir:'پھر',dekho:'دیکھو',likho:'لکھو',samjho:'سمجھو',barabar:'برابر',dono:'دونوں',
+ taraf:'طرف',har:'ہر',jawab:'جواب',sawal:'سوال',board:'بورڈ',ginti:'گنتی',
+ lagao:'لگاؤ',aage:'آگے',rakho:'رکھو',yaad:'یاد',order:'ترتیب',sab:'سب',
+ aakhir:'آخر',hamesha:'ہمیشہ',kyunke:'کیونکہ',is:'اس',ye:'یہ',wo:'وہ',ek:'ایک',
+ do:'دو',teen:'تین',chaar:'چار',paanch:'پانچ',chhe:'چھ',saat:'سات',aath:'آٹھ',
+ nau:'نو',das:'دس',formula:'فارمولا',values:'ویلیوز',diya:'دیا',gaya:'گیا',
+ gayaa:'گیا',ho:'ہو',hoga:'ہوگا',hogi:'ہوگی',karte:'کرتے',karna:'کرنا',
+ matlab:'مطلب',sahi:'صحیح',galat:'غلط',step:'قدم',by:'بائی',tayyar:'تیار',
+ aaya:'آیا',aayega:'آئے گا',milega:'ملے گا',rakh:'رکھ',hisaab:'حساب',
+ nikalo:'نکالو',nikalna:'نکالنا',chahiye:'چاہیے',zaroorat:'ضرورت',kabhi:'کبھی',
+ badalna:'بدلنا',sirf:'صرف',number:'نمبر',yani:'یعنی',gayaa:'گیا',check:'چیک',
+ aakhirr:'آخر',phirr:'پھر',samajh:'سمجھ',aayi:'آئی',aayaa:'آیا',likh:'لکھ',
+ try:'ٹرائی',tarah:'طرح',darmiyan:'درمیان',arrow:'ایرو',mujhe:'مجھے',
+ sorry:'معذرت',purana:'پرانا',lesson:'سبق',chalaunga:'چلاؤں گا',saath:'ساتھ',
+ masalan:'مثلاً',pooch:'پوچھ',sakta:'سکتا',sakte:'سکتے',hoon:'ہوں',main:'میں',
+ tum:'تم',aap:'آپ',apna:'اپنا',apni:'اپنی',kya:'کیا',kitna:'کتنا',kitni:'کتنی',
+ kitne:'کتنے',konsa:'کون سا',kahan:'کہاں',jab:'جب',tab:'تب',agar:'اگر',
+ to:'تو',bhi:'بھی',hi:'ہی',na:'نہ',mat:'مت',chhota:'چھوٹا',bara:'بڑا',
+ neeche:'نیچے',upar:'اوپر',andar:'اندر',bahar:'باہر',saamne:'سامنے'};
+function toUrduScript(text){
+  if(!voice.urdu) return text;
+  return String(text).replace(/[A-Za-z]+/g,function(w){
+    var u=URDU_WORDS[w.toLowerCase()];
+    return u||w;
+  });
+}
+if(voice.supported){ pickVoice(); try{ speechSynthesis.onvoiceschanged=pickVoice; }catch(e){} }
+
+function buildCaption(t){
+  var cap=document.getElementById('cap'), re=/\S+/g, m, last=0;
+  cap.textContent=''; capWords=[];
+  while((m=re.exec(t))){
+    if(m.index>last) cap.appendChild(document.createTextNode(t.slice(last,m.index)));
+    var w=document.createElement('span');
+    w.className='w'; w.textContent=m[0];
+    w.__s=m.index; w.__e=m.index+m[0].length;
+    cap.appendChild(w); capWords.push(w);
+    last=m.index+m[0].length;
+  }
+  if(last<t.length) cap.appendChild(document.createTextNode(t.slice(last)));
+}
+function applyChars(n){
+  for(var i=0;i<capWords.length;i++) capWords[i].style.opacity = capWords[i].__s<n?1:0;
+}
+function clearHL(){ for(var i=0;i<capWords.length;i++) capWords[i].classList.remove('hl'); }
+function highlightAt(idx){
+  for(var i=0;i<capWords.length;i++){
+    var w=capWords[i];
+    w.classList.toggle('hl', w.__s<=idx && idx<w.__e);
+  }
+}
+function nextChunk(){
+  if(!voice.queue.length){ voice.busy=false; voice.utt=null; clearHL(); return; }
+  var c=voice.queue.shift();
+  var u=new SpeechSynthesisUtterance(toUrduScript(c.t));
+  if(voice.v) u.voice=voice.v;
+  u.onstart=function(){ voice.started=true; if(voice.blocked){ voice.blocked=false; voiceUI(); } };
+  u.lang=(voice.v&&voice.v.lang)||'ur-PK';
+  u.rate=1.0; u.pitch=1.02; u.volume=1;
+  u.onboundary=function(ev){ if(typeof ev.charIndex==='number') highlightAt(c.start+ev.charIndex); };
+  u.onend=function(){ if(voice.utt===u) nextChunk(); };
+  u.onerror=function(){
+    voice.fails++;
+    if(voice.utt!==u) return;
+    if(voice.fails>3){ voice.busy=false; voice.queue=[]; }
+    else nextChunk();
+  };
+  voice.utt=u;
+  try{ speechSynthesis.speak(u); }catch(e){ voice.busy=false; voice.queue=[]; }
+}
+function stopSpeech(){
+  voice.queue=[]; voice.utt=null; voice.busy=false;
+  if(voice.supported){ try{ speechSynthesis.cancel(); }catch(e){} }
+  clearHL();
+}
+function speak(text){
+  if(!voice.on || !voice.supported) return;
+  stopSpeech();
+  var q=[], re=/[^.!?]+[.!?]*/g, m;
+  while((m=re.exec(text))){ var t=m[0]; if(t.trim()) q.push({t:t.trim(), start:m.index}); }
+  if(!q.length) return;
+  voice.queue=q; voice.fails=0; voice.busy=true; voice.started=false; voice.startedAt=Date.now();
+  highlightAt(q[0].start);
+  try{ speechSynthesis.resume(); }catch(e){}
+  nextChunk(); /* foran, tap ke andar — der karne se browser awaz block kar deta tha */
+  var myUtt=voice.utt;
+  setTimeout(function(){
+    if(voice.busy && !voice.started && voice.utt && voice.utt===myUtt){
+      /* awaz nahi chali: button band NAHI hoga, dobara tap par phir koshish hogi */
+      voice.blocked=true; voice.on=false; voice.busy=false; voice.queue=[];
+      try{ speechSynthesis.cancel(); }catch(e){}
+      voiceUI();
+      capChars=capTarget.length; applyChars(capChars);
+    }
+  },4000);
+}
+function setCaption(t){
+  capTarget=t; capChars=voice.on?t.length:0; buildCaption(t); applyChars(capChars);
+  if(voice.on) speak(t); else clearHL();
+}
+
+function voiceUI(){
+  var vbtn=document.getElementById('voice'), vtxt=document.getElementById('vtxt');
+  if(!vbtn) return;
+  if(voice.blocked){ vbtn.classList.remove('on'); vbtn.classList.add('plead'); vbtn.disabled=false;
+    vbtn.innerHTML='🔇 <span id="vtxt">Tap for voice</span>'; return; }
+  if(!voice.supported){ vbtn.classList.remove('plead'); vbtn.textContent='🔇 voice unavailable'; vbtn.disabled=true; return; }
+  vbtn.disabled=false;
+  vbtn.classList.toggle('on',voice.on);
+  vbtn.classList.toggle('plead',!voice.on);
+  if(!document.getElementById('vtxt')) vbtn.innerHTML='🔇 <span id="vtxt">Voice off</span>';
+  document.getElementById('vtxt').textContent=voice.on?(voice.urdu?'Urdu awaz on':'Voice on'):'Voice off';
+  voiceNote();
+  vbtn.firstChild.nodeValue = voice.on?'🔊 ':'🔇 ';
+}
+function enableVoice(){
+  if(!voice.supported || voice.on) return;
+  voice.blocked=false;
+  voice.on=true; if(!voice.v) pickVoice();
+  capChars=capTarget.length; applyChars(capChars);
+  voiceUI();
+  speak(capTarget && capTarget.trim() ? capTarget : 'Awaz on hai. Sawal likho, board par samjho.');
+}
+
+/* ---------- player state ---------- */
+var state={lesson:null,beat:0,p:0,playing:true,speed:1,hold:false,raf:0,prevT:0};
+var ctx=null;
+
+function E(id){ return document.getElementById(id); }
+
+function clearLayer(layer){ while(layer && layer.firstChild) layer.removeChild(layer.firstChild); }
+
+function buildScene(lesson){
+  var scene=E('scene');
+  clearLayer(scene);
+  var board=makeBoard(lesson);
+  var doneLayer=el('g',{id:'done'},scene);
+  var liveLayer=el('g',{id:'live'},scene);
+  var pen=el('g',{id:'pen',style:'opacity:0'},scene);
+  // pen shape
+  el('circle',{cx:0,cy:0,r:7,fill:'#fffdf8',stroke:'#e0642c','stroke-width':2.2},pen);
+  el('path',{d:'M 4 -4 L 20 -16 L 14 -2 Z',fill:'#e8c48a',stroke:'#7a4b1a','stroke-width':1.2},pen);
+
+  // readout card
+  var card=el('g',{id:'roCard',style:'opacity:0'},scene);
+  var cardX=board.W-280, cardY=board.pad.t+10;
+  el('rect',{x:cardX,y:cardY,width:250,height:84,rx:14,fill:'#fffdf8',stroke:'#c9c2b1','stroke-width':1.5},card);
+  txt(card,cardX+18,cardY+34,'0.00',{size:48,weight:600,color:C.accent,hand:true}).setAttribute('id','roVal');
+  txt(card,cardX+18,cardY+64,'slope',{size:16,color:C.muted,anchor:'start',hand:false}).setAttribute('id','roLab');
+
+  var c={lesson:lesson,board:board,scene:scene,doneLayer:doneLayer,liveLayer:liveLayer,
+         layer:liveLayer,axes:null,_inst:[],penPos:{x:0,y:0},renderKey:null};
+  c.pen=function(x,y){
+    c.penPos.x=x; c.penPos.y=y;
+    pen.setAttribute('transform','translate('+x.toFixed(1)+','+y.toFixed(1)+')');
+  };
+  c.setReadout=function(value,label){
+    var rv=E('roVal'), rl=E('roLab'), rc=E('roCard');
+    if(rv) rv.textContent=value;
+    if(rl) rl.textContent=label||'';
+    if(rc){ rc.style.opacity=1; rc.style.visibility='visible'; }
+  };
+  // axes if lesson declares them
+  var hasAxes=!!lesson.axes || (lesson.beats||[]).some(function(b){ return (b.ops||[]).some(function(o){ return o.op==='axes'; }); });
+  if(hasAxes) c.axes=buildAxes(c);
+  ctx=c;
+  return c;
+}
+
+function resetReadout(){
+  var rc=E('roCard'); if(rc){ rc.style.opacity=0; rc.style.visibility='hidden'; }
+  var rv=E('roVal'); if(rv) rv.textContent='0.00';
+}
+
+function render(beatIndex,p){
+  if(!ctx || !state.lesson || !state.lesson.beats.length) return;
+  var lesson=state.lesson;
+  var total=lesson.beats.length;
+  var done = beatIndex>=total;
+  var bi = done ? total-1 : beatIndex;
+  var prog = done ? 1 : clamp(p);
+  var key=bi+'|'+(done?'done':'live');
+
+  if(ctx.renderKey!==key){
+    ctx.renderKey=key;
+    // completed beats are drawn once and cached; only the live beat updates per frame
+    clearLayer(ctx.doneLayer);
+    ctx.layer=ctx.doneLayer;
+    for(var i=0;i<bi;i++){
+      buildBeatInst(lesson.beats[i],ctx);
+      drawBeat(lesson.beats[i],ctx,1);
+    }
+    clearLayer(ctx.liveLayer);
+    ctx.layer=ctx.liveLayer;
+    buildBeatInst(lesson.beats[bi],ctx);
+    // readout state follows the beat we are on
+    var latest=null;
+    for(var j=0;j<=bi;j++){
+      (lesson.beats[j].ops||[]).forEach(function(o){ if(o.op==='readout') latest=o; });
+    }
+    if(latest) ctx.setReadout(latest.value,latest.label); else resetReadout();
+  }
+
+  ctx.layer=ctx.liveLayer;
+  drawBeat(lesson.beats[bi],ctx,prog);
+  syncUI();
+}
+
+var _lastCapBeat=-1;
+function ensureCaptionFor(beatIndex){
+  if(beatIndex===_lastCapBeat) return;
+  _lastCapBeat=beatIndex;
+  var lesson=state.lesson; if(!lesson) return;
+  var b=lesson.beats[beatIndex];
+  if(b) setCaption(b.say||'');
+}
+
+function goTo(beatIndex,play){
+  if(!state.lesson || !state.lesson.beats.length) return;
+  var total=state.lesson.beats.length;
+  var i=Math.max(0,Math.min(total,beatIndex));
+  state.beat=i; state.p=0; state.playing=!!play; state.hold=false;
+  stopSpeech();
+  _lastCapBeat=-1;
+  if(i>=total){
+    render(total,1);
+    ensureCaptionFor(total-1);
+  } else {
+    render(i,0);
+    ensureCaptionFor(i);
+  }
+  syncUI();
+  showQuiz(i>=total);
+}
+
+/* ---------- quiz + ask ---------- */
+function buildQuiz(lesson){
+  var opts=E('opts'), qtitle=E('qtitle'), log=E('log'), chips=E('chips');
+  if(!opts||!qtitle) return;
+  qtitle.textContent=(lesson.quiz&&lesson.quiz.q)||'';
+  opts.innerHTML='';
+  ((lesson.quiz&&lesson.quiz.options)||[]).forEach(function(o){
+    var b=document.createElement('button');
+    b.className='opt'; b.type='button'; b.textContent=String(o);
+    b.onclick=function(){ answerQuiz(o,b); };
+    opts.appendChild(b);
+  });
+  var msg=E('qmsg'); if(msg) msg.textContent='';
+  chips.innerHTML='';
+  (lesson.qa||[]).forEach(function(item){
+    var b=document.createElement('button');
+    b.className='chip'; b.type='button'; b.textContent=item.q;
+    b.onclick=function(){ ask(item.q); };
+    chips.appendChild(b);
+  });
+}
+function showQuiz(show){ var q=E('quiz'); if(q) q.style.display=(show && state.lesson && state.lesson.quiz)?'block':'none'; }
+
+function answerQuiz(choice,btn){
+  var lesson=state.lesson, qz=lesson.quiz;
+  if(!qz) return;
+  var msg=E('qmsg');
+  var btns=E('opts').querySelectorAll('.opt');
+  for(var i=0;i<btns.length;i++) btns[i].classList.remove('good','bad');
+  if(choice===qz.answer){
+    btn.classList.add('good');
+    if(msg) msg.textContent=qz.good||'Correct!';
+    var g=el('g',{class:'anim'},ctx.layer);
+    (qz.onCorrect||[]).forEach(function(op){
+      var inst=OPS[op.op](op,ctx,g);
+      inst.draw(1);
+    });
+    if(qz.readout && ctx.setReadout) ctx.setReadout(qz.readout.value,qz.readout.label);
+    if(voice.on && qz.good) speak(qz.good);
+  } else {
+    btn.classList.add('bad');
+    if(msg) msg.textContent=(qz.hint||'Not quite — try again.') + ' Tap another answer.';
+  }
+}
+
+function ask(text){
+  var lesson=state.lesson;
+  if(!lesson) return;
+  var q=String(text||'').toLowerCase();
+  var found=null;
+  (lesson.qa||[]).forEach(function(item){
+    if(found) return;
+    if(item.match && new RegExp(item.match,'i').test(q)) found=item;
+    else if(item.q.toLowerCase()===q) found=item;
+  });
+  var a=found ? found.a : (lesson.fallback||"I only know this lesson in the demo.");
+  appendLog('you',text);
+  appendLog('aha',a);
+  if(voice.on && a) speak(a);
+}
+function appendLog(who,t){
+  var log=E('log'); if(!log) return;
+  var d=document.createElement('div');
+  d.className='msg '+(who==='you'?'me':'ai');
+  d.textContent=(who==='you'?'You: ':'Buddy: ')+t;
+  log.appendChild(d);
+  log.scrollTop=log.scrollHeight;
+}
+
+/* ---------- controls / tick ---------- */
+function syncUI(){
+  var play=E('play');
+  if(play) play.textContent=state.playing?'❚❚':'▶';
+  var dots=E('dots');
+  if(dots && state.lesson){
+    if(dots.childElementCount!==state.lesson.beats.length){
+      dots.innerHTML='';
+      state.lesson.beats.forEach(function(_,i){
+        var d=document.createElement('button');
+        d.className='dot'; d.type='button'; d.setAttribute('aria-label','Step '+(i+1));
+        d.onclick=function(){ goTo(i,state.playing); };
+        dots.appendChild(d);
+      });
+    }
+    var active=Math.min(state.beat,state.lesson.beats.length-1);
+    for(var i=0;i<dots.children.length;i++) dots.children[i].classList.toggle('on',i===active);
+  }
+  var sp=E('speed'); if(sp) sp.value=String(state.speed);
+}
+
+function tick(now){
+  if(!state.lesson) return;
+  var dt=Math.min(64, now-(state.prevT||now));
+  state.prevT=now;
+  if(state.playing){
+    var beats=state.lesson.beats;
+    if(state.beat<beats.length){
+      var st=beats[state.beat];
+      var dur=st.dur||1800;
+      state.p += (dt*state.speed)/dur;
+      if(state.p<1){
+        render(state.beat,state.p);
+      } else {
+        if(!state.hold){ state.hold=true; state.p=1; render(state.beat,1); }
+        var talking = voice.on && voice.busy && (Date.now()-voice.startedAt<14000);
+        var typing = capChars < capTarget.length - 0.5;
+        if(!talking && !typing){
+          state.hold=false;
+          if(state.beat<beats.length-1){
+            state.beat++; state.p=0; _lastCapBeat=-1;
+            render(state.beat,0); ensureCaptionFor(state.beat);
+          } else {
+            state.beat=beats.length; state.playing=false;
+            render(state.beat,1); showQuiz(true);
+          }
+          syncUI();
+        }
+      }
+    } else state.playing=false;
+  }
+  var pen=E('pen'); if(pen) pen.style.opacity=state.playing?'1':'0';
+  if(capChars<capTarget.length){
+    capChars += dt*0.001*46*state.speed;
+    applyChars(capChars);
+  } else if(capChars!==capTarget.length){ capChars=capTarget.length; applyChars(capChars); }
+  state.raf=requestAnimationFrame(tick);
+}
+
+/* ---------- bootstrap ---------- */
+function bindUI(){
+  var play=E('play'), prev=E('prev'), next=E('next'), replay=E('replay');
+  var voiceBtn=E('voice'), askIn=E('askIn'), askGo=E('askGo');
+
+  if(play) play.onclick=function(){
+    if(!state.lesson) return;
+    if(state.beat>=state.lesson.beats.length){ goTo(0,true); return; }
+    state.playing=!state.playing;
+    if(voice.on && voice.supported){
+      try{ state.playing ? speechSynthesis.resume() : speechSynthesis.pause(); }catch(e){}
+    }
+    syncUI();
+  };
+
+  if(prev) prev.onclick=function(){
+    if(!state.lesson) return;
+    var target=state.beat-1;
+    if(target<0) target=0;
+    goTo(target,state.playing);
+  };
+
+  if(next) next.onclick=function(){
+    if(!state.lesson) return;
+    var total=state.lesson.beats.length;
+    var target=state.beat+1;
+    if(target>=total){ goTo(total,false); return; }
+    goTo(target,state.playing);
+  };
+
+  if(replay) replay.onclick=function(){ goTo(0,true); };
+
+  var speed=E('speed');
+  if(speed) speed.onchange=function(){ state.speed=parseFloat(speed.value)||1; };
+
+  if(voiceBtn) voiceBtn.onclick=function(){
+    if(!voice.supported) return;
+    if(voice.on){
+      voice.on=false; stopSpeech(); voiceUI();
+      capChars=capTarget.length; applyChars(capChars);
+    } else enableVoice();
+  };
+
+  if(askGo) askGo.onclick=function(){
+    var v=askIn.value.trim(); if(!v) return;
+    askIn.value='';
+    ask(v);
+  };
+  if(askIn) askIn.onkeydown=function(e){ if(e.key==='Enter'){ e.preventDefault(); askGo.click(); } };
+
+  document.addEventListener('pointerdown',function(e){
+    if(!voice.supported || voice.on) return;
+    if(e.target && e.target.closest && e.target.closest('#voice')) return;
+    enableVoice();
+  },{once:true});
+}
+
+function beginLesson(lesson, lessonId, autoplay){
+  if(!lesson) return;
+  stopSpeech();
+  state.lesson=lesson; state.speed=1; state.prevT=0;
+  state.beat=0; state.p=0; state.playing=!!autoplay; state.hold=false;
+  _lastCapBeat=-1;
+  var tag=E('lessonTag'); if(tag) tag.textContent='lesson: '+lesson.title;
+  var sel=E('lessonSel'); if(sel && lessonId) sel.value=lessonId;
+  buildQuiz(lesson);
+  buildScene(lesson);
+  showQuiz(false);
+  if(lesson.beats && lesson.beats.length){ render(0,0); ensureCaptionFor(0); }
+  voiceUI();
+  if(state.raf) cancelAnimationFrame(state.raf);
+  state.raf=requestAnimationFrame(tick);
+}
+
+function start(lessonId){
+  var lesson=window.LESSONS[lessonId];
+  if(!lesson){
+    var keys=Object.keys(window.LESSONS||{});
+    lesson=window.LESSONS[keys[0]];
+    lessonId=keys[0];
+  }
+  beginLesson(lesson,lessonId,true);
+}
+
+/* streaming: start empty, then append beats as the planner emits them */
+function startStream(meta){
+  var lesson={};
+  for(var k in meta) lesson[k]=meta[k];
+  lesson.beats=[];
+  if(meta.quiz) lesson.quiz=meta.quiz;
+  beginLesson(lesson, meta.id||'stream',false);
+}
+
+function addBeat(beat){
+  if(!state.lesson) return;
+  var old=state.lesson.beats.length;
+  state.lesson.beats.push(beat);
+  if(old===0){
+    state.beat=0; state.p=0; state.playing=true; state.hold=false; _lastCapBeat=-1;
+    render(0,0); ensureCaptionFor(0);
+  } else {
+    syncUI();
+    if(state.beat>=old && !state.playing){
+      state.beat=old; state.p=0; state.playing=true; state.hold=false; _lastCapBeat=-1;
+      render(state.beat,0); ensureCaptionFor(state.beat);
+    }
+  }
+  showQuiz(false);
+}
+
+function finishStream(quiz){
+  if(!state.lesson) return;
+  if(quiz){ state.lesson.quiz=quiz; buildQuiz(state.lesson); }
+  if(state.lesson.beats.length && state.beat>=state.lesson.beats.length && !state.playing){
+    showQuiz(true);
+  }
+}
+
+window.TutorApp={
+  start:start,
+  startStream:startStream,
+  addBeat:addBeat,
+  finishStream:finishStream,
+  goTo:goTo,
+  state:state,
+  debug:function(){ return {beat:state.beat,p:state.p,playing:state.playing,hold:state.hold,
+    capChars:capChars,capLen:capTarget.length,voiceOn:voice.on,busy:voice.busy}; }
+};
+
+document.addEventListener('DOMContentLoaded',bindUI);
+
+})();
+
+</script>
+<script>
+/* Studio: question -> SSE planner -> board. Falls back to a local lesson when
+   the page is opened as a file or the Python server is not running. */
+(function(){
+'use strict';
+
+var E=function(id){ return document.getElementById(id); };
+var qIn=E('q'), go=E('go'), examples=E('examples'), checks=E('checks');
+var statusEl=E('status'), dot=E('dot'), sourceEl=E('source'), hint=E('boardHint');
+var fileIn=E('file'), fileInfo=E('fileInfo'), clearFile=E('clearFile');
+var extractWrap=E('extractWrap'), extracted=E('extracted'), useText=E('useText');
+
+var EXAMPLES=[
+  'Why is the derivative of x² equal to 2x?',
+  'Find the roots of x² − 4x + 3',
+  'Explain Pythagoras',
+  'Area of a triangle with base 8 and height 6',
+  'What is 25% of 80?',
+  'Add 1/2 and 1/4',
+  'Area of a circle with radius 3',
+  'What is 2 to the power of 4?',
+  'Balance CH4 + O2 -> CO2 + H2O',
+  'Force: mass 5 kg, acceleration 2',
+  'Brainstorm an app idea for students'
+];
+
+var es=null, timer=null, seq=0, gotMeta=false;
+/* The planner server only exists in local dev (server.py on localhost).
+   On the static preview/website there is no /api/lesson — trying it first
+   left phones staring at "Brainstorming…" for up to 5s before the local
+   lesson opened. Static hosts go straight to the local lessons. */
+var LOCAL_SERVER=/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+var serverDown=false;
+
+function stage(text, cls){
+  statusEl.textContent=text;
+  dot.className='sdot '+(cls||'');
+}
+function closeES(){
+  if(es){ try{ es.close(); }catch(e){} es=null; }
+  if(timer){ clearTimeout(timer); timer=null; }
+}
+function newRun(){
+  closeES();
+  seq++;
+  gotMeta=false;
+  return seq;
+}
+function setChecks(report){
+  checks.innerHTML='';
+  var list=(report && report.checks) || [];
+  var fails=list.filter(function(c){ return !c.ok; });
+  var important=list.filter(function(c){
+    return /expression|tangent|quiz|plot|pythagoras|secant|view|structure/.test(c.name);
+  });
+  var show=(fails.length?fails:important).slice(0,7);
+  var title=document.createElement('div');
+  title.className='checktitle'+(report && report.ok?'':' bad');
+  title.textContent=report && report.ok
+    ? 'SymPy validation passed · '+list.length+' checks'
+    : 'Validation failed · '+fails.length+' issue(s)';
+  checks.appendChild(title);
+  show.forEach(function(c){
+    var d=document.createElement('div');
+    d.className='check';
+    d.innerHTML='<span class="'+(c.ok?'v':'x')+'">'+(c.ok?'✓':'✗')+'</span> '+
+      '<span class="n">'+escapeHtml(c.name)+'</span> — '+escapeHtml(c.detail);
+    checks.appendChild(d);
+  });
+  if(report && report.notice){
+    var n=document.createElement('div');
+    n.className='check';
+    n.textContent='⚠ '+report.notice;
+    checks.appendChild(n);
+  }
+  checks.classList.toggle('show', list.length>0);
+}
+function exportLesson(){
+  var lesson = (window.TutorApp && TutorApp.state && TutorApp.state.lesson) || null;
+  if(!lesson){ stage('nothing to export yet','warn'); return; }
+  var blob = JSON.stringify(lesson, null, 2);
+  try{
+    if(typeof Blob!=='undefined' && typeof URL!=='undefined' && URL.createObjectURL){
+      var a=document.createElement('a');
+      a.href=URL.createObjectURL(new Blob([blob],{type:'application/json'}));
+      a.download=(lesson.id||'lesson')+'.json';
+      document.body.appendChild(a); a.click(); a.remove();
+      stage('exported JSON','ok'); return;
+    }
+  }catch(e){}
+  // fallback: show in extract box
+  showExtract(blob);
+  stage('JSON shown below (copy it)','ok');
+}
+
+function escapeHtml(s){
+  return String(s).replace(/[&<>"]/g,function(ch){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch];
+  });
+}
+
+/* ---------- free-first file ingestion ---------- */
+function fileMsg(text, cls){
+  if(!fileInfo) return;
+  fileInfo.textContent=text;
+  fileInfo.className='fileinfo'+(cls?' '+cls:'');
+}
+function showExtract(text){
+  if(!extractWrap || !extracted) return;
+  extracted.value=text||'';
+  extractWrap.classList.add('show');
+}
+function hideExtract(){
+  if(extractWrap) extractWrap.classList.remove('show');
+  if(extracted) extracted.value='';
+}
+function useExtracted(){
+  if(!qIn || !extracted) return;
+  var t=extracted.value.replace(/\s+/g,' ').trim();
+  if(!t) return;
+  qIn.value=t.slice(0,900);
+  stage('text ready — press Teach me','ok');
+}
+function finishIngest(data, name){
+  if(!data || !data.ok){
+    fileMsg((data && data.warning) || 'could not read that file','bad');
+    stage('could not read file','warn');
+    if(data && data.text) showExtract(data.text);
+    return;
+  }
+  fileMsg(name+' · '+data.chars+' chars'+(data.kind?(' · '+data.kind):''),'ok');
+  showExtract(data.text);
+  if(qIn && data.question) qIn.value=data.question;
+  if(clearFile) clearFile.hidden=false;
+  if(data.warning){
+    stage('text ready — '+data.warning,'warn');
+  } else {
+    stage('text ready — press Teach me','ok');
+  }
+}
+function readTextFile(file){
+  if(typeof FileReader==='undefined'){
+    fileMsg('this browser cannot read files','bad');
+    stage('file reading unavailable','warn');
+    return;
+  }
+  var reader=new FileReader();
+  reader.onload=function(){
+    var text=String(reader.result||'');
+    finishIngest({ok:!!text.trim(),kind:'text',chars:text.length,text:text,
+      question:text.replace(/\s+/g,' ').trim().slice(0,900)},file.name);
+  };
+  reader.onerror=function(){ fileMsg('could not read text file','bad'); stage('file read failed','warn'); };
+  reader.readAsText(file);
+}
+function ingestFile(file){
+  if(!file) return;
+  if(file.size>(16*1024*1024)){
+    fileMsg('file is larger than 16 MB','bad');
+    stage('file too large','warn');
+    return;
+  }
+  fileMsg(file.name+' · '+Math.round(file.size/1024)+' KB','');
+  stage('reading '+file.name+'…','work');
+  if(/^text\//.test(file.type||'') || /\.(txt|md|markdown|csv)$/i.test(file.name||'')){
+    return readTextFile(file);
+  }
+  if(location.protocol==='file:' || !LOCAL_SERVER){
+    fileMsg('PDF/photo needs the local server — paste the text instead','bad');
+    stage('paste text for PDF/photo','warn');
+    return;
+  }
+  if(typeof fetch!=='function'){
+    fileMsg('this browser cannot upload files','bad');
+    stage('upload unavailable','warn');
+    return;
+  }
+  fetch('/api/ingest',{
+    method:'POST',
+    headers:{'Content-Type':file.type||'application/octet-stream','X-Filename':encodeURIComponent(file.name||'upload.bin')},
+    body:file
+  }).then(function(res){
+    return res.json().then(function(data){ return {ok:res.ok,data:data}; });
+  }).then(function(x){
+    finishIngest(x.data,file.name||'file');
+  }).catch(function(){
+    fileMsg('upload failed — is server.py running?','bad');
+    stage('file upload failed','warn');
+  });
+}
+if(fileIn) fileIn.onchange=function(){
+  var f=fileIn.files && fileIn.files[0];
+  if(f) ingestFile(f);
+};
+if(clearFile) clearFile.onclick=function(){
+  if(fileIn) fileIn.value='';
+  hideExtract();
+  fileMsg('text-layer PDFs are free; images use local OCR if installed','');
+  if(clearFile) clearFile.hidden=true;
+  if(qIn) qIn.focus();
+};
+if(useText) useText.onclick=useExtracted;
+var exportJson=E('exportJson'); if(exportJson) exportJson.onclick=exportLesson;
+/* ---------- local solver: typed question -> its own board lesson ----------
+   Pehle pick() sirf keyword dekh kar preset lesson utha leta tha ("square
+   ROOT of 64" -> quadratic wali purani list). Ab sawal ke numbers parh kar
+   usi sawal ka step-by-step lesson banta hai. Jo sawal samajh na aaye, us
+   par saaf message aata hai — purani list kabhi nahi ghumti. */
+var NUMWORDS={zero:0,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,
+ eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,
+ nineteen:19,twenty:20,thirty:30,forty:40,fifty:50,sixty:60,seventy:70,eighty:80,ninety:90};
+function normQ(q){
+  var s=' '+String(q||'').toLowerCase().replace(/[−–]/g,'-').replace(/×/g,' x ').replace(/÷/g,' / ')
+    .replace(/²/g,'^2').replace(/³/g,'^3').replace(/⁴/g,'^4').replace(/π/g,' pi ').replace(/√/g,' sqrt ')
+    .replace(/,/g,'')+' ';
+  /* number words -> digits ("sixty four" -> 64) */
+  s=s.replace(/\b(twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)[ -](one|two|three|four|five|six|seven|eight|nine)\b/g,
+    function(m,a,b){ return ' '+(NUMWORDS[a]+NUMWORDS[b])+' '; });
+  s=s.replace(/\b(zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)\b/g,
+    function(m,w){ return ' '+NUMWORDS[w]+' '; });
+  return s.replace(/\s+/g,' ').trim();
+}
+function fmt(n){
+  if(!isFinite(n)) return String(n);
+  var r=Math.round(n*10000)/10000;
+  return String(r);
+}
+function nums(s){ return (s.match(/-?\d+(?:\.\d+)?/g)||[]).map(Number); }
+function gcd(a,b){ a=Math.abs(a); b=Math.abs(b); while(b){ var t=a%b; a=b; b=t; } return a||1; }
+function makeLesson(title,steps,answer,quizQ){
+  var beats=[], y=7.05;
+  steps.forEach(function(st,i){
+    var ops=[{op:'text',at:[0.8,y],text:st.line,size:st.line.length>40?27:(st.line.length>32?32:(i===0?42:38)),color:i===0?'ink':'curve',hand:true}];
+    beats.push({dur:Math.max(1700,st.say.length*55),say:st.say,ops:ops});
+    y-=0.98;
+  });
+  beats.push({dur:2400,say:'To jawab hai '+answer+'.',
+    ops:[{op:'polygon',points:[[0.5,y-0.25],[7.6,y-0.25],[7.6,y+0.72],[0.5,y+0.72]],fill:'#eaf7ef',color:'green',width:2.4},
+         {op:'text',at:[0.95,y+0.18],text:'Jawab: '+answer,size:44,color:'green',hand:true}]});
+  var am=String(answer).match(/(-?\d+(?:\.\d+)?)(.*)$/);
+  var wrong1=am?fmt(parseFloat(am[1])+2)+am[2]:'2', wrong2=am?fmt(parseFloat(am[1])-1)+am[2]:'1';
+  return {id:'solved',title:title,view:{x:[0,12],y:[0,8],pad:{l:40,r:40,t:30,b:30}},
+    beats:beats,
+    quiz:{q:quizQ||('What is the answer to: '+title+'?'),
+      options:[String(answer),wrong1,wrong2],answer:String(answer),
+      hint:'Board par steps dobara dekho.',good:'Bilkul sahi! '+answer,
+      onCorrect:[{op:'text',at:[6.0,1.1],text:'✓ '+answer,size:30,color:'green',anchor:'middle'}]},
+    qa:[],fallback:'Sawal likho, main board par step by step samjha dunga.'};
+}
+/* ---------- chemistry: balancing equations + physics numericals ----------
+   Bacha equation likhe ("CH4 + O2 -> CO2 + H2O", "balance H2 + O2 = H2O",
+   "CH4 jama O2 banta hai CO2 jama H2O") to board par CHO order se
+   step-by-step balance hoti hai. General balancer hai, hardcode nahi. */
+var ELEMENTS={};
+('H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe Cs Ba La Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu Hf Ta W Re Os Ir Pt Au Hg Tl Pb Bi Po At Rn Fr Ra Ac Th Pa U')
+ .split(' ').forEach(function(e){ ELEMENTS[e]=1; });
+var ELNAME={H:'Hydrogen',C:'Carbon',O:'Oxygen',N:'Nitrogen',Cl:'Chlorine',Na:'Sodium',
+ Ca:'Calcium',Fe:'Iron',Zn:'Zinc',S:'Sulfur',K:'Potassium',Mg:'Magnesium',Al:'Aluminium',
+ P:'Phosphorus',Cu:'Copper',Ag:'Silver',Ba:'Barium',Pb:'Lead',Br:'Bromine',I:'Iodine'};
+var SUBD={'0':'₀','1':'₁','2':'₂','3':'₃','4':'₄','5':'₅','6':'₆','7':'₇','8':'₈','9':'₉'};
+function subFormula(f){
+  return f.replace(/([A-Za-z\)])(\d+)/g,function(m,a,d){
+    return a+d.split('').map(function(x){return SUBD[x];}).join('');
+  });
+}
+function parseFormula(f){
+  var i=0;
+  function readNum(){ var s=''; while(i<f.length&&/\d/.test(f[i])) s+=f[i++];
+    return s?parseInt(s,10):1; }
+  function group(end){
+    var counts={};
+    while(i<f.length&&f[i]!==end){
+      if(f[i]==='('){
+        i++; var inner=group(')');
+        if(!inner||f[i]!==')') return null;
+        i++; var n=readNum();
+        for(var k in inner) counts[k]=(counts[k]||0)+inner[k]*n;
+      } else if(/[A-Z]/.test(f[i])){
+        var el=f[i++];
+        if(i<f.length&&/[a-z]/.test(f[i])) el+=f[i++];
+        if(!ELEMENTS[el]) return null;
+        counts[el]=(counts[el]||0)+readNum();
+      } else return null;
+    }
+    return counts;
+  }
+  var c=group(null);
+  if(!c||i!==f.length||!Object.keys(c).length) return null;
+  return c;
+}
+function parseSpecies(tok){
+  tok=tok.trim().replace(/\s+/g,'');
+  var m=tok.match(/^(\d*)([A-Z][A-Za-z0-9()]*)$/);
+  if(!m) return null;
+  var counts=parseFormula(m[2]);
+  if(!counts) return null;
+  return {f:m[2],counts:counts};
+}
+function parseEquation(raw){
+  var t=' '+String(raw||'')+' ';
+  t=t.replace(/[₀-₉]/g,function(d){ return '0123456789'['₀₁₂₃₄₅₆₇₈₉'.indexOf(d)]; });
+  t=t.replace(/⟶|→|=>/g,' -> ');
+  t=t.replace(/\b(jama|plus)\b/gi,' + ');
+  t=t.replace(/\b(banta hai|ban jata hai|ban jati hai|banti hai|deta hai|deti hai|gives|produces|forms)\b/gi,' -> ');
+  t=t.replace(/\b(balance|karo|kar do|equation|solve|please|isko|is|ko|ki|ka|ke|mein|the|following|chemical)\b/gi,' ');
+  var parts=t.split(/->|=/);
+  if(parts.length!==2) return null;
+  var species=[], ok=true;
+  parts.forEach(function(side,si){
+    side.split('+').forEach(function(tok){
+      if(!tok.trim()){ ok=false; return; }
+      var sp=parseSpecies(tok);
+      if(!sp){ ok=false; return; }
+      sp.side=si; species.push(sp);
+    });
+  });
+  if(!ok||species.length<2||species.length>8) return null;
+  if(!species.some(function(sp){ return sp.side===0; })||
+     !species.some(function(sp){ return sp.side===1; })) return null;
+  /* maths equation se bachao: kam az kam ek formula mein digit/bracket ho */
+  if(!species.some(function(sp){ return /[0-9()]/.test(sp.f); })) return null;
+  return species;
+}
+function tallyOf(species,coeffs,el){
+  var L=0,R=0;
+  species.forEach(function(sp,i){
+    var n=(sp.counts[el]||0)*coeffs[i];
+    if(sp.side===0) L+=n; else R+=n;
+  });
+  return [L,R];
+}
+function fracOf(x){
+  var best=[Math.round(x),1],err=Math.abs(x-best[0]);
+  for(var d=2;d<=12;d++){ var n=Math.round(x*d),e=Math.abs(x-n/d);
+    if(e<err){ err=e; best=[n,d]; } }
+  var g=gcd(best[0],best[1]); return [best[0]/g,best[1]/g];
+}
+function fmtCoeff(x){
+  if(Math.abs(x-1)<1e-9) return '';
+  var f=fracOf(x);
+  return (f[1]===1?String(f[0]):f[0]+'/'+f[1]);
+}
+function eqString(species,coeffs){
+  function side(s){
+    return species.map(function(sp,i){
+      return sp.side===s?fmtCoeff(coeffs[i])+subFormula(sp.f):null;
+    }).filter(Boolean).join(' + ');
+  }
+  return side(0)+' → '+side(1);
+}
+function balanceGreedy(species,elements,order){
+  var coeffs=species.map(function(){return 1;}), steps=[];
+  function balanced(el){ var t=tallyOf(species,coeffs,el);
+    return Math.abs(t[0]-t[1])<1e-9; }
+  for(var pass=0;pass<14;pass++){
+    if(elements.every(balanced)) break;
+    for(var oi=0;oi<order.length;oi++){
+      var el=order[oi], t=tallyOf(species,coeffs,el);
+      if(Math.abs(t[0]-t[1])<1e-9) continue;
+      var side=t[0]<t[1]?0:1, diff=Math.abs(t[0]-t[1]);
+      var cand=-1,bestPen=1e9;
+      species.forEach(function(sp,i){
+        if(sp.side!==side||!sp.counts[el]) return;
+        var pen=0;
+        Object.keys(sp.counts).forEach(function(e2){
+          if(e2!==el&&balanced(e2)) pen++;
+        });
+        if(pen<bestPen){ bestPen=pen; cand=i; }
+      });
+      if(cand<0) return null;
+      var before=[t[0],t[1]];
+      coeffs[cand]+=diff/species[cand].counts[el];
+      if(coeffs[cand]<=0||coeffs[cand]>50) return null;
+      steps.push({el:el,idx:cand,before:before,
+        after:tallyOf(species,coeffs,el),coeffs:coeffs.slice()});
+    }
+  }
+  if(!elements.every(balanced)) return null;
+  return {coeffs:coeffs,steps:steps};
+}
+function balanceNullspace(species,elements){
+  /* greedy fail ho to linear algebra se coefficients nikalo */
+  var n=species.length, rows=elements.map(function(el){
+    return species.map(function(sp){
+      return (sp.counts[el]||0)*(sp.side===0?1:-1);
+    });
+  });
+  var piv=[], r=0;
+  for(var c=0;c<n&&r<rows.length;c++){
+    var sel=-1;
+    for(var i=r;i<rows.length;i++)
+      if(Math.abs(rows[i][c])>1e-9){ sel=i; break; }
+    if(sel<0) continue;
+    var tmp=rows[r]; rows[r]=rows[sel]; rows[sel]=tmp;
+    var d=rows[r][c];
+    rows[r]=rows[r].map(function(v){return v/d;});
+    for(i=0;i<rows.length;i++){
+      if(i!==r&&Math.abs(rows[i][c])>1e-9){
+        var f=rows[i][c];
+        rows[i]=rows[i].map(function(v,j){return v-f*rows[r][j];});
+      }
+    }
+    piv.push(c); r++;
+  }
+  var free=[];
+  for(c=0;c<n;c++) if(piv.indexOf(c)<0) free.push(c);
+  if(free.length!==1) return null;
+  var x=species.map(function(){return 0;});
+  x[free[0]]=1;
+  piv.forEach(function(pc,i){ x[pc]=-rows[i][free[0]]; });
+  if(x.some(function(v){return v<=1e-9;})) return null;
+  return x;
+}
+function chemUnknown(){
+  return {id:'unknown',title:'Equation samajh nahi aayi',
+    view:{x:[0,12],y:[0,8],pad:{l:40,r:40,t:30,b:30}},
+    beats:[
+      {dur:2800,say:'Ye equation mujhe samajh nahi aayi. Formula sahi likho, darmiyan mein arrow lagao.',
+       ops:[{op:'text',at:[0.6,7.0],text:'Equation samajh nahi aayi',size:34,color:'ink',hand:true}]},
+      {dur:3600,say:'Is tarah likho: C H 4 plus O 2 arrow C O 2 plus H 2 O. Main board par step by step balance kar dunga.',
+       ops:[{op:'text',at:[0.6,5.9],text:'Aise likho:',size:27,color:'curve',hand:true},
+            {op:'text',at:[0.6,4.9],text:'CH₄ + O₂ -> CO₂ + H₂O',size:30,color:'ink',hand:true},
+            {op:'text',at:[0.6,3.9],text:'ya: balance H2 + O2 = H2O',size:27,color:'ink',hand:true}]}],
+    quiz:null,qa:[],fallback:'Equation aise likho: CH4 + O2 -> CO2 + H2O'};
+}
+function solveChemistry(rawQ){
+  var species=parseEquation(rawQ);
+  if(!species){
+    if(/\bbalance\b/i.test(rawQ)&&/[A-Z][a-z]?\d/.test(rawQ)) return chemUnknown();
+    return null;
+  }
+  var elements=[];
+  species.forEach(function(sp){
+    Object.keys(sp.counts).forEach(function(el){
+      if(elements.indexOf(el)<0) elements.push(el);
+    });
+  });
+  /* CHO order: Carbon, Hydrogen, baaki, Oxygen sab se aakhir mein */
+  var order=[];
+  if(elements.indexOf('C')>=0) order.push('C');
+  if(elements.indexOf('H')>=0) order.push('H');
+  elements.filter(function(e){return e!=='C'&&e!=='H'&&e!=='O';})
+    .sort().forEach(function(e){order.push(e);});
+  if(elements.indexOf('O')>=0) order.push('O');
+
+  var ones=species.map(function(){return 1;});
+  var res=balanceGreedy(species,elements,order);
+  var steps=res?res.steps:[];
+  var coeffs=res?res.coeffs:balanceNullspace(species,elements);
+  if(!coeffs) return chemUnknown();
+  if(!res){ /* nullspace: coefficients ek ek karke lagao */
+    var cur=ones.slice();
+    species.forEach(function(sp,i){
+      if(Math.abs(coeffs[i]-1)>1e-9){
+        cur[i]=coeffs[i];
+        steps.push({el:order[0],idx:i,before:null,after:null,coeffs:cur.slice()});
+      }
+    });
+  }
+  /* fractions khatam karo: sab ko LCM se multiply, phir GCD se divide */
+  var lcm=1;
+  coeffs.forEach(function(x){ var d=fracOf(x)[1]; lcm=lcm*d/gcd(lcm,d); });
+  var scaled=coeffs.map(function(x){return Math.round(x*lcm);});
+  var gAll=scaled.reduce(function(a,b){return gcd(a,b);});
+  var final=scaled.map(function(x){return x/gAll;});
+  var needScale=lcm>1||gAll>1;
+  var alreadyBalanced=steps.length===0&&!needScale;
+
+  function eqSize(str){ return str.length>30?30:(str.length>24?34:40); }
+  function eqBeat(coeffsNow,say,extra){
+    var eq=eqString(species,coeffsNow);
+    var ops=[{op:'text',at:[6,6.55],text:eq,size:eqSize(eq),color:'ink',anchor:'middle',hand:true}];
+    (extra||[]).forEach(function(o){ops.push(o);});
+    return {dur:Math.max(2200,say.length*58),say:say,ops:ops};
+  }
+  var beats=[];
+  beats.push(eqBeat(ones,
+    'Equation balance karni hai. Balance ka matlab hai: dono taraf har element ke atoms barabar hon. Formula kabhi nahi badalna, sirf aage number, yani coefficient, lagana hai.',
+    [{op:'text',at:[6,5.55],text:'Dono taraf har atom barabar!',size:27,color:'curve',anchor:'middle',hand:true}]));
+  /* atom tally */
+  var tallyOps=[{op:'text',at:[1.1,7.15],text:'Atom tally (ginti):',size:29,color:'curve',hand:true}];
+  var tallySay=[];
+  order.forEach(function(el,i){
+    var t=tallyOf(species,ones,el), eq2=Math.abs(t[0]-t[1])<1e-9;
+    tallyOps.push({op:'text',at:[1.4,6.25-i*0.82],
+      text:(ELNAME[el]||el)+' ('+el+') :   left '+fmt(t[0])+'    right '+fmt(t[1])+'   '+(eq2?'✓':'✗'),
+      size:28,color:eq2?'green':'accent',hand:true});
+    tallySay.push((ELNAME[el]||el)+' left par '+fmt(t[0])+', right par '+fmt(t[1])+(eq2?', barabar hai':', barabar nahi'));
+  });
+  beats.push({dur:Math.max(3000,tallySay.join('. ').length*52),
+    say:'Pehle ginti karo. '+tallySay.join('. ')+'.',ops:tallyOps});
+  if(alreadyBalanced){
+    beats.push(eqBeat(final,'Ye equation pehle se balanced hai. Har atom dono taraf barabar hai. Kuch lagane ki zaroorat nahi.'));
+  } else {
+    var hasCHO=elements.indexOf('C')>=0||elements.indexOf('H')>=0;
+    beats.push({dur:3200,
+      say:hasCHO?'Order yaad rakho: pehle Carbon, phir Hydrogen, aur Oxygen sab se aakhir mein. Yehi CHO order hai.'
+               :'Ek ek element ko barabar karo. Oxygen hamesha sab se aakhir mein rakho, kyunke wo aksar do jagah hota hai.',
+      ops:[{op:'text',at:[6,6.3],text:hasCHO?'Order:  C  →  H  →  O':'Oxygen sab se aakhir mein!',
+            size:38,color:'curve',anchor:'middle',hand:true},
+           {op:'text',at:[6,5.35],text:'(Oxygen sab se aakhir mein)',size:25,color:'muted',anchor:'middle',hand:true}]});
+    steps.forEach(function(st){
+      var sp=species[st.idx], name=ELNAME[st.el]||st.el;
+      var cf=fmtCoeff(st.coeffs[st.idx])||'1';
+      var say,line;
+      if(st.before){
+        say=name+' dekho: left par '+fmt(st.before[0])+', right par '+fmt(st.before[1])+
+          '. '+sp.f+' ke aage '+cf+' lagao. Ab '+name+' '+fmt(st.after[0])+' barabar '+fmt(st.after[1])+' ho gaya.';
+        line=name+': '+fmt(st.before[0])+' ≠ '+fmt(st.before[1])+
+          '  →  '+subFormula(sp.f)+' ke aage '+cf+' lagao  →  '+fmt(st.after[0])+' = '+fmt(st.after[1])+' ✓';
+      } else {
+        say=sp.f+' ke aage '+cf+' lagao.';
+        line=subFormula(sp.f)+' ke aage '+cf+' lagao';
+      }
+      beats.push(eqBeat(st.coeffs,say,
+        [{op:'text',at:[6,5.3],text:line,size:line.length>44?24:27,
+          color:'green',anchor:'middle',hand:true}]));
+    });
+    if(needScale){
+      var mult=lcm/gAll;
+      beats.push(eqBeat(final,
+        'Fraction aa gaya hai. Sab coefficients ko '+fmt(mult)+' se multiply kar do, fraction khatam ho jayega. Equation ab bhi balanced rahegi.',
+        [{op:'text',at:[6,5.3],text:'Sab ko × '+fmt(mult)+'  (fraction khatam)',size:28,
+          color:'curve',anchor:'middle',hand:true}]));
+    }
+  }
+  /* final balanced + poori tally check */
+  var finalEq=eqString(species,final);
+  var checkLine=order.map(function(el){
+    var t=tallyOf(species,final,el);
+    return el+' '+fmt(t[0])+'='+fmt(t[1])+' ✓';
+  }).join('    ');
+  beats.push({dur:3600,
+    say:'Balanced equation tayyar hai: '+finalEq.replace(/→/g,'banta hai')+
+      '. Aakhir mein ginti check karo, har atom dono taraf barabar hai.',
+    ops:[{op:'polygon',points:[[0.5,5.55],[11.5,5.55],[11.5,7.15],[0.5,7.15]],
+          fill:'#eaf7ef',color:'green',width:2.4},
+         {op:'text',at:[6,6.45],text:finalEq,size:eqSize(finalEq),color:'green',anchor:'middle',hand:true},
+         {op:'text',at:[6,4.7],text:checkLine,size:checkLine.length>40?24:28,
+          color:'ink',anchor:'middle',hand:true}]});
+  /* har step saaf board par: pichla text hata kar naya step */
+  beats.forEach(function(b,i){ if(i===0) return;
+    for(var k=0;k<b.ops.length;k++) if(b.ops[k].op==='text'){ b.ops[k].replace=true; break; } });
+  var quizIdx=0;
+  species.forEach(function(sp,i){ if(final[i]>1&&quizIdx===0) quizIdx=i; });
+  var qAns=String(final[quizIdx]);
+  var qOpts=[qAns,String(final[quizIdx]+1),String(final[quizIdx]+2)];
+  return {id:'chemistry',title:'Balance: '+finalEq,
+    view:{x:[0,12],y:[0,8],pad:{l:40,r:40,t:30,b:30}},
+    beats:beats,
+    quiz:{q:'Balanced equation mein '+subFormula(species[quizIdx].f)+' ka coefficient kya hai?',
+      options:qOpts,answer:qAns,
+      hint:'Board par aakhri equation dekho.',
+      good:'Bilkul sahi! Coefficient '+qAns+' hai.',
+      onCorrect:[{op:'text',at:[6,3.4],text:'✓ '+finalEq,size:26,color:'green',anchor:'middle'}]},
+    qa:[],fallback:'Equation aise likho: CH4 + O2 -> CO2 + H2O'};
+}
+function solvePhysics(rawQ){
+  var s=normQ(rawQ);
+  function grab(re){ var mm=s.match(re); return mm?parseFloat(mm[1]):null; }
+  var G=10; /* school numericals mein g = 10 m/s² */
+  /* har formula: inputs (label regex se values), output, solve + inverse */
+  var F=[
+   {name:'Kinetic Energy',key:/kinetic energy|\bke\b/,formula:'KE = ½ × m × v²',
+    vars:[['m','Mass','kg',/mass\s*(?:is|=)?\s*(-?\d+(?:\.\d+)?)/],
+          ['v','Velocity','m/s',/(?:velocity|speed)\s*(?:is|=)?\s*(-?\d+(?:\.\d+)?)/]],
+    out:['KE','Kinetic Energy','J'],
+    solve:function(v){return 0.5*v.m*v.v*v.v;},
+    inv:{m:function(v){return 2*v.KE/(v.v*v.v);},
+         v:function(v){return Math.sqrt(2*v.KE/v.m);}},
+    outRe:/(?:kinetic energy|ke)\s*(?:is|=)?\s*(-?\d+(?:\.\d+)?)/},
+   {name:'Potential Energy',key:/potential energy|\bpe\b/,formula:'PE = m × g × h  (g = 10)',
+    vars:[['m','Mass','kg',/mass\s*(?:is|=)?\s*(-?\d+(?:\.\d+)?)/],
+          ['h','Height','m',/height\s*(?:is|=)?\s*(-?\d+(?:\.\d+)?)/]],
+    out:['PE','Potential Energy','J'],
+    solve:function(v){return v.m*G*v.h;},
+    inv:{m:function(v){return v.PE/(G*v.h);},h:function(v){return v.PE/(v.m*G);}},
+    outRe:/(?:potential energy|pe)\s*(?:is|=)?\s*(-?\d+(?:\.\d+)?)/},
+   {name:'Weight',key:/\bweight\b/,formula:'W = m × g  (g = 10 m/s²)',
+    vars:[['m','Mass','kg',/mass\s*(?:is|=)?\s*(-?\d+(?:\.\d+)?)/]],
+    out:['W','Weight','N'],
+    solve:function(v){return v.m*G;},
+    inv:{m:function(v){return v.W/G;}},
+    outRe:/weight\s*(?:is|=)?\s*(-?\d+(?:\.\d+)?)/},
+   {name:'Power',key:/\bpower\b/,formula:'P = Work ÷ Time',
+    vars:[['W','Work','J',/work\s*(?:is|=)?\s*(-?\d+(?:\.\d+)?)/],
+          ['t','Time','s',/time\s*(?:is|=)?\s*(-?\d+(?:\.\d+)?)/]],
+    out:['P','Power','W'],
+    solve:function(v){return v.W/v.t;},
+    inv:{W:function(v){return v.P*v.t;},t:function(v){return v.W/v.P;}},
+    outRe:/power\s*(?:is|=)?\s*(-?\d+(?:\.\d+)?)/},
+   {name:'Electric Power',key:/\bpower\b/,formula:'P = V × I',
+    vars:[['V','Voltage','V',/(?:voltage|potential difference)\s*(?:is|=)?\s*(-?\d+(?:\.\d+)?)/],
+          ['I','Current','A',/current\s*(?:is|=)?\s*(-?\d+(?:\.\d+)?)/]],
+    out:['P','Power','W'],
+    solve:function(v){return v.V*v.I;},
+    inv:{V:function(v){return v.P/v.I;},I:function(v){return v.P/v.V;}},
+    outRe:/power\s*(?:is|=)?\s*(-?\d+(?:\.\d+)?)/},
+   {name:'Work',key:/\bwork\b/,formula:'Work = Force × Distance',
+    vars:[['F','Force','N',/force\s*(?:is|=)?\s*(-?\d+(?:\.\d+)?)/],
+          ['d','Distance','m',/distance\s*(?:is|=)?\s*(-?\d+(?:\.\d+)?)/]],
+    out:['W','Work','J'],
+    solve:function(v){return v.F*v.d;},
+    inv:{F:function(v){return v.W/v.d;},d:function(v){return v.W/v.F;}},
+    outRe:/work\s*(?:is|=)?\s*(-?\d+(?:\.\d+)?)/},
+   {name:"Ohm's Law",key:/ohm|voltage|current|resistance/,formula:'V = I × R',
+    vars:[['I','Current','A',/current\s*(?:is|=)?\s*(-?\d+(?:\.\d+)?)/],
+          ['R','Resistance','Ω',/resistance\s*(?:is|=)?\s*(-?\d+(?:\.\d+)?)/]],
+    out:['V','Voltage','V'],
+    solve:function(v){return v.I*v.R;},
+    inv:{I:function(v){return v.V/v.R;},R:function(v){return v.V/v.I;}},
+    outRe:/(?:voltage|potential difference)\s*(?:is|=)?\s*(-?\d+(?:\.\d+)?)/},
+   {name:'Pressure',key:/pressure/,formula:'Pressure = Force ÷ Area',
+    vars:[['F','Force','N',/force\s*(?:is|=)?\s*(-?\d+(?:\.\d+)?)/],
+          ['A','Area','m²',/area\s*(?:is|=)?\s*(-?\d+(?:\.\d+)?)/]],
+    out:['P','Pressure','Pa'],
+    solve:function(v){return v.F/v.A;},
+    inv:{F:function(v){return v.P*v.A;},A:function(v){return v.F/v.P;}},
+    outRe:/pressure\s*(?:is|=)?\s*(-?\d+(?:\.\d+)?)/},
+   {name:'Force',key:/\bforce\b/,formula:'F = m × a',
+    vars:[['m','Mass','kg',/mass\s*(?:is|=)?\s*(-?\d+(?:\.\d+)?)/],
+          ['a','Acceleration','m/s²',/acceleration\s*(?:is|=)?\s*(-?\d+(?:\.\d+)?)/]],
+    out:['F','Force','N'],
+    solve:function(v){return v.m*v.a;},
+    inv:{m:function(v){return v.F/v.a;},a:function(v){return v.F/v.m;}},
+    outRe:/force\s*(?:is|=)?\s*(-?\d+(?:\.\d+)?)/},
+   {name:'Momentum',key:/momentum/,formula:'p = m × v',
+    vars:[['m','Mass','kg',/mass\s*(?:is|=)?\s*(-?\d+(?:\.\d+)?)/],
+          ['v','Velocity','m/s',/(?:velocity|speed)\s*(?:is|=)?\s*(-?\d+(?:\.\d+)?)/]],
+    out:['p','Momentum','kg m/s'],
+    solve:function(v){return v.m*v.v;},
+    inv:{m:function(v){return v.p/v.v;},v:function(v){return v.p/v.m;}},
+    outRe:/momentum\s*(?:is|=)?\s*(-?\d+(?:\.\d+)?)/},
+   {name:'Density',key:/density/,formula:'Density = Mass ÷ Volume',
+    vars:[['m','Mass','g',/mass\s*(?:is|=)?\s*(-?\d+(?:\.\d+)?)/],
+          ['V','Volume','cm³',/volume\s*(?:is|=)?\s*(-?\d+(?:\.\d+)?)/]],
+    out:['d','Density',' g/cm³'],
+    solve:function(v){return v.m/v.V;},
+    inv:{m:function(v){return v.d*v.V;},V:function(v){return v.m/v.d;}},
+    outRe:/density\s*(?:is|=)?\s*(-?\d+(?:\.\d+)?)/},
+   {name:'Frequency',key:/frequency/,formula:'f = v ÷ λ',
+    vars:[['v','Wave speed','m/s',/(?:wave speed|speed of sound|speed)\s*(?:is|=)?\s*(-?\d+(?:\.\d+)?)/],
+          ['l','Wavelength','m',/wavelength\s*(?:is|=)?\s*(-?\d+(?:\.\d+)?)/]],
+    out:['f','Frequency','Hz'],
+    solve:function(v){return v.v/v.l;},
+    inv:{v:function(v){return v.f*v.l;},l:function(v){return v.v/v.f;}},
+    outRe:/frequency\s*(?:is|=)?\s*(-?\d+(?:\.\d+)?)/},
+   {name:'Wavelength',key:/wavelength/,formula:'λ = v ÷ f',
+    vars:[['v','Wave speed','m/s',/(?:wave speed|speed of sound|speed)\s*(?:is|=)?\s*(-?\d+(?:\.\d+)?)/],
+          ['f','Frequency','Hz',/frequency\s*(?:is|=)?\s*(-?\d+(?:\.\d+)?)/]],
+    out:['l','Wavelength','m'],
+    solve:function(v){return v.v/v.f;},
+    inv:{v:function(v){return v.l*v.f;},f:function(v){return v.v/v.l;}},
+    outRe:/wavelength\s*(?:is|=)?\s*(-?\d+(?:\.\d+)?)/},
+   {name:'Acceleration',key:/acceleration/,formula:'a = (v − u) ÷ t',
+    vars:[['u','Initial velocity','m/s',/(?:initial velocity|u)\s*(?:is|=)?\s*(-?\d+(?:\.\d+)?)/],
+          ['v','Final velocity','m/s',/(?:final velocity|v)\s*(?:is|=)?\s*(-?\d+(?:\.\d+)?)/],
+          ['t','Time','s',/time\s*(?:is|=)?\s*(-?\d+(?:\.\d+)?)/]],
+    out:['a','Acceleration','m/s²'],
+    solve:function(v){return (v.v-v.u)/v.t;},
+    inv:{},outRe:/acceleration\s*(?:is|=)?\s*(-?\d+(?:\.\d+)?)/},
+   {name:'Speed',key:/\b(speed|velocity)\b/,formula:'Speed = Distance ÷ Time',
+    vars:[['d','Distance','m',/distance\s*(?:is|=)?\s*(-?\d+(?:\.\d+)?)/],
+          ['t','Time','s',/time\s*(?:is|=)?\s*(-?\d+(?:\.\d+)?)/]],
+    out:['v','Speed','m/s'],
+    solve:function(v){return v.d/v.t;},
+    inv:{d:function(v){return v.v*v.t;},t:function(v){return v.d/v.v;}},
+    outRe:/(?:speed|velocity)\s*(?:is|=)?\s*(-?\d+(?:\.\d+)?)/}
+  ];
+  /* lens / mirror: 1/f = 1/p + 1/q, Sindh Board real-is-positive */
+  if(/\b(lens|mirror|focal|image distance|object distance)\b/.test(s)){
+    var f=grab(/(?:focal length|f)\s*(?:is|=)?\s*(-?\d+(?:\.\d+)?)/);
+    var p=grab(/(?:object distance|p)\s*(?:is|=)?\s*(-?\d+(?:\.\d+)?)/);
+    var q=grab(/(?:image distance|q)\s*(?:is|=)?\s*(-?\d+(?:\.\d+)?)/);
+    var known=[f,p,q].filter(function(x){return x!==null;}).length;
+    if(known===2){
+      var ans,ansName,sub;
+      if(q===null){ ans=1/(1/f-1/p); ansName='Image distance q'; sub='1/q = 1/'+fmt(f)+' − 1/'+fmt(p); }
+      else if(p===null){ ans=1/(1/f-1/q); ansName='Object distance p'; sub='1/p = 1/'+fmt(f)+' − 1/'+fmt(q); }
+      else { ans=1/(1/p+1/q); ansName='Focal length f'; sub='1/f = 1/'+fmt(p)+' + 1/'+fmt(q); }
+      if(isFinite(ans)) return makeLesson('Lens/Mirror formula',[
+        {line:'1/f = 1/p + 1/q',say:'Lens aur mirror ka formula hai: one over f barabar one over p jama one over q.'},
+        {line:'Sindh Board: real-is-positive',say:'Yaad rakho, Sindh Board mein real is positive convention hai. Concave mirror ka f positive, convex lens ka f positive.'},
+        {line:'Diya gaya hai: '+(f!==null?'f = '+fmt(f)+' cm  ':'')+(p!==null?'p = '+fmt(p)+' cm  ':'')+(q!==null?'q = '+fmt(q)+' cm':''),
+         say:'Di gayi values formula mein rakho.'},
+        {line:sub,say:'Values rakh kar hisaab karo.'}],
+        ansName+' = '+fmt(ans)+' cm');
+    }
+  }
+  for(var i=0;i<F.length;i++){
+    var j=F[i];
+    if(!j.key.test(s)) continue;
+    var vals={},missing=[];
+    j.vars.forEach(function(vr){
+      var val=grab(vr[3]);
+      if(val===null) missing.push(vr); else vals[vr[0]]=val;
+    });
+    var outVal=grab(j.outRe);
+    /* bina label ke numbers: tartib se inputs mein daal do */
+    if(missing.length===j.vars.length){
+      var ns=nums(s);
+      if(ns.length>=j.vars.length){
+        j.vars.forEach(function(vr,k){ vals[vr[0]]=ns[k]; });
+        missing=[]; outVal=null;
+      }
+    }
+    var target=null,answer=null;
+    if(missing.length===0){
+      target=j.out; answer=j.solve(vals);
+    } else if(missing.length===1&&outVal!==null&&j.inv[missing[0][0]]){
+      vals[j.out[0]]=outVal;
+      target=[missing[0][0],missing[0][1],missing[0][2]];
+      answer=j.inv[missing[0][0]](vals);
+    } else continue;
+    if(!isFinite(answer)) continue;
+    var given=j.vars.filter(function(vr){return vals[vr[0]]!==undefined;})
+      .map(function(vr){return vr[1]+' = '+fmt(vals[vr[0]])+' '+vr[2];}).join(' ,  ');
+    if(outVal!==null&&missing.length===1)
+      given+=',  '+j.out[1]+' = '+fmt(outVal)+' '+j.out[2];
+    var subst=j.vars.map(function(vr){
+      return vals[vr[0]]!==undefined?fmt(vals[vr[0]]):vr[0];
+    }).join(' , ');
+    return makeLesson(j.name+' numerical',[
+      {line:'Diya gaya hai: '+given,say:'Pehle di gayi values likho: '+given+'.'},
+      {line:'Formula: '+j.formula,say:'Formula hai: '+j.formula+'.'},
+      {line:'Values rakho: '+subst,say:'Ab values formula mein rakho aur hisaab karo.'}],
+      target[1]+' = '+fmt(answer)+' '+target[2].trim());
+  }
+  return null;
+}
+function solveLocal(rawQ){
+  var chem=solveChemistry(rawQ); if(chem) return chem;
+  var phys=solvePhysics(rawQ); if(phys) return phys;
+  var s=normQ(rawQ), m, a, b, c;
+  /* square root */
+  m=s.match(/(?:square root of|sqrt)\s*(-?\d+(?:\.\d+)?)/) || s.match(/(-?\d+(?:\.\d+)?)\s+ka square root/);
+  if(m){ a=parseFloat(m[1]);
+    if(a<0) return makeLesson('Square root nikalo '+fmt(a),[
+      {line:'√'+fmt(a)+' = ?',say:'Square root nikalo '+fmt(a)+'.'},
+      {line:'Negative number ka real square root nahi hota',say:'Negative number ka real square root nahi hota, kyunke koi bhi number apne aap se multiply ho kar positive banta hai.'}],'no real answer');
+    b=Math.sqrt(a); c=Math.floor(b);
+    if(Math.abs(b-c)<1e-9) return makeLesson('Square root nikalo '+fmt(a),[
+      {line:'√'+fmt(a)+' = ?',say:'Square root nikalo '+fmt(a)+' ka matlab hai: konsa number apne aap se multiply ho kar '+fmt(a)+'?'},
+      {line:'? × ? = '+fmt(a),say:'Humein wo number chahiye jo apne aap se multiply ho kar '+fmt(a)+'.'},
+      {line:fmt(c)+' × '+fmt(c)+' = '+fmt(a)+'  ✓',say:fmt(c)+' multiply '+fmt(c)+' barabar '+fmt(a)+'. Yehi hai!'}],fmt(c));
+    return makeLesson('Square root nikalo '+fmt(a),[
+      {line:'√'+fmt(a)+' = ?',say:'Square root nikalo '+fmt(a)+' ka matlab hai: konsa number apne aap se multiply ho kar '+fmt(a)+'?'},
+      {line:fmt(c)+'² = '+fmt(c*c)+'   aur   '+fmt(c+1)+'² = '+fmt((c+1)*(c+1)),say:fmt(a)+' in ke darmiyan hai: '+fmt(c*c)+' aur '+fmt((c+1)*(c+1))+', to root in ke darmiyan hoga: '+fmt(c)+' aur '+fmt(c+1)+'.'},
+      {line:'√'+fmt(a)+' ≈ '+fmt(b),say:'Calculator se square root nikalo to jawab takreeban '+fmt(a)+' aata hai: '+fmt(b)+'.'}],'≈ '+fmt(b));
+  }
+  /* percentage */
+  m=s.match(/(-?\d+(?:\.\d+)?)\s*(?:%|percent|percentage)\s+of\s+(-?\d+(?:\.\d+)?)/);
+  if(m){ a=parseFloat(m[1]); b=parseFloat(m[2]); c=a/100*b;
+    return makeLesson(fmt(a)+'% of '+fmt(b),[
+      {line:fmt(a)+'% of '+fmt(b)+' = ?',say:'Nikalo: '+fmt(a)+' percent of '+fmt(b)+'?'},
+      {line:'Percent = per 100  →  '+fmt(a)+'/100',say:'Percent ka matlab hai per hundred, to is ko aise likho: '+fmt(a)+' divide 100.'},
+      {line:fmt(a)+'/100 × '+fmt(b)+' = '+fmt(a*b)+'/100',say:'Multiply karo: '+fmt(a)+' divide 100 ko '+fmt(b)+'.'},
+      {line:fmt(a*b)+' ÷ 100 = '+fmt(c),say:'100 se divide karo, jawab '+fmt(c)+'.'}],fmt(c));
+  }
+  /* area / perimeter */
+  if(/area/.test(s)&&/circle/.test(s)){ m=s.match(/radius\s*(?:is|=)?\s*(-?\d+(?:\.\d+)?)/)||s.match(/(-?\d+(?:\.\d+)?)/);
+    if(m){ a=parseFloat(m[1]); c=Math.PI*a*a;
+      return makeLesson('Area of circle, radius '+fmt(a),[
+        {line:'Area = π × r²',say:'Circle ka area hota hai pi multiply radius ka square.'},
+        {line:'r = '+fmt(a)+'  →  r² = '+fmt(a*a),say:'Radius hai '+fmt(a)+', to radius ka square hua '+fmt(a*a)+'.'},
+        {line:'Area = π × '+fmt(a*a)+' ≈ '+fmt(c),say:'Pi multiply '+fmt(a*a)+' aata hai: '+fmt(c)+'.'}],'≈ '+fmt(c)); } }
+  if(/circumference/.test(s)){ m=s.match(/radius\s*(?:is|=)?\s*(-?\d+(?:\.\d+)?)/)||s.match(/(-?\d+(?:\.\d+)?)/);
+    if(m){ a=parseFloat(m[1]); c=2*Math.PI*a;
+      return makeLesson('Circumference, radius '+fmt(a),[
+        {line:'Circumference = 2 × π × r',say:'Circumference hota hai do multiply pi multiply radius.'},
+        {line:'= 2 × π × '+fmt(a)+' ≈ '+fmt(c),say:'Do pi multiply '+fmt(a)+' aata hai: '+fmt(c)+'.'}],'≈ '+fmt(c)); } }
+  if(/area/.test(s)&&/triangle/.test(s)){ var ns=nums(s);
+    if(ns.length>=2){ a=ns[0]; b=ns[1]; c=a*b/2;
+      return makeLesson('Area of triangle '+fmt(a)+' × '+fmt(b),[
+        {line:'Area = ½ × base × height',say:'Triangle ka area hota hai aadha multiply base multiply height.'},
+        {line:'= ½ × '+fmt(a)+' × '+fmt(b),say:'Base '+fmt(a)+', height '+fmt(b)+'.'},
+        {line:'= '+fmt(a*b)+' ÷ 2 = '+fmt(c),say:'Is ka aadha hua '+fmt(a*b)+' is '+fmt(c)+'.'}],fmt(c)); } }
+  if(/(area|perimeter)/.test(s)&&/(rectangle|square)/.test(s)){ var ns2=nums(s);
+    if(ns2.length>=1){ a=ns2[0]; b=ns2.length>1?ns2[1]:a;
+      if(/perimeter/.test(s)){ c=2*(a+b);
+        return makeLesson('Perimeter '+fmt(a)+' × '+fmt(b),[
+          {line:'Perimeter = 2 × (length + width)',say:'Perimeter hota hai do multiply, length jama width.'},
+          {line:'= 2 × ('+fmt(a)+' + '+fmt(b)+') = 2 × '+fmt(a+b),say:'Pehle dono sides jama karo: '+fmt(a+b)+'.'},
+          {line:'= '+fmt(c),say:'Ab do se multiply karo: '+fmt(c)+'.'}],fmt(c)); }
+      c=a*b;
+      return makeLesson('Area '+fmt(a)+' × '+fmt(b),[
+        {line:'Area = length × width',say:'Rectangle ka area hota hai length multiply width.'},
+        {line:'= '+fmt(a)+' × '+fmt(b)+' = '+fmt(c),say:fmt(a)+' multiply '+fmt(b)+' barabar '+fmt(c)+'.'}],fmt(c)); } }
+  /* fractions */
+  m=s.match(/(-?\d+)\s*\/\s*(\d+)\s*(?:\+|add|plus|and|-|minus|\*|x|multiply|times|\/|divide|divided by)\s*(-?\d+)\s*\/\s*(\d+)/);
+  if(m){ var n1=+m[1],d1=+m[2],n2=+m[3],d2=+m[4];
+    var op=/divide|\//.test(s.split(m[1]+'/'+m[2])[1]||'')&&/\//.test(m[0].slice(m[0].indexOf(m[2])+String(m[2]).length,m[0].lastIndexOf(m[3]))) ? '/' :
+      (/multiply|times|\*| x /.test(m[0])?'×':(/-|minus/.test(m[0].slice(m[0].indexOf(m[2])))?'-':'+'));
+    var rn,rd,steps=[{line:n1+'/'+d1+' '+op+' '+n2+'/'+d2+' = ?',say:'Chalo hal karte hain: '+n1+' divide '+d1+' '+op+' '+n2+' divide '+d2+'.'}];
+    if(op==='+'||op==='-'){ var L=d1*d2/gcd(d1,d2);
+      steps.push({line:'Common denominator = '+L,say:'Pehle denominators barabar karo. Common denominator hai '+L+'.'});
+      steps.push({line:'= '+(n1*L/d1)+'/'+L+' '+op+' '+(n2*L/d2)+'/'+L,say:'Dono fractions ko is denominator ke saath dobara likho: '+L+'.'});
+      rn=op==='+'?n1*L/d1+n2*L/d2:n1*L/d1-n2*L/d2; rd=L;
+    } else if(op==='×'){ rn=n1*n2; rd=d1*d2;
+      steps.push({line:'= ('+n1+'×'+n2+') / ('+d1+'×'+d2+')',say:'Upar walon ko multiply karo, neeche walon ko bhi multiply karo.'});
+    } else { rn=n1*d2; rd=d1*n2;
+      steps.push({line:'= '+n1+'/'+d1+' × '+d2+'/'+n2,say:'Fraction se divide karna matlab hai us ko ulta karke multiply karna.'});
+    }
+    var g=gcd(rn,rd); if(rd<0){rn=-rn;rd=-rd;}
+    var ans=(rd/g===1)?fmt(rn/g):(rn/g)+'/'+(rd/g);
+    if(g>1) steps.push({line:'= '+rn+'/'+rd+' = '+ans,say:'Upar neeche dono ko is se divide karke chhota karo: '+g+'.'});
+    return makeLesson(n1+'/'+d1+' '+op+' '+n2+'/'+d2,steps,ans);
+  }
+  /* derivative of a polynomial */
+  if(/deriv/.test(s)){
+    var expr=s.replace(/.*deriv\w*\s*(?:of)?/,'').replace(/equal.*$/,'').replace(/=.*$/,'').trim();
+    var terms=expr.replace(/-/g,'+-').split('+').map(function(t){return t.trim();}).filter(Boolean);
+    var out=[],dsteps=[{line:'d/dx ('+(expr||'x^2')+') = ?',say:'Derivative nikalo. Rule ye hai: power ko neeche le aao, phir power mein se ek kam kar do.'}];
+    var ok=terms.length>0;
+    terms.forEach(function(t){
+      var tm=t.match(/^(-?\d*(?:\.\d+)?)\s*x(?:\s*\^\s*(\d+))?$/);
+      var cm=t.match(/^-?\d+(?:\.\d+)?$/);
+      if(tm){ var coef=tm[1]===''?1:(tm[1]==='-'?-1:parseFloat(tm[1]));
+        var pw=tm[2]?parseInt(tm[2],10):1;
+        var nc=coef*pw, np=pw-1;
+        dsteps.push({line:t+'  →  '+fmt(coef)+'×'+pw+' x^'+np,say:'Is hisse ke liye: '+t+': power se multiply karo, power hai '+pw+', nayi power hogi '+np+'.'});
+        out.push(np===0?fmt(nc):(np===1?fmt(nc)+'x':fmt(nc)+'x^'+np));
+      } else if(cm){ dsteps.push({line:t+'  →  0',say:'Constant number badalta nahi, is liye us ka derivative zero hota hai.'}); }
+      else ok=false;
+    });
+    if(ok&&out.length){
+      var dans=out.join(' + ').replace(/\+ -/g,'- ');
+      return makeLesson('Derivative of '+(expr||'x^2'),dsteps,dans,'Derivative kya hoga?');
+    }
+  }
+  /* quadratic roots */
+  m=s.match(/(-?\d*(?:\.\d+)?)\s*x\^2\s*([+-])\s*(\d+(?:\.\d+)?)\s*x\s*([+-])\s*(\d+(?:\.\d+)?)/);
+  if(m&&(/root|factor|solve|quadratic|=/.test(s))){
+    a=m[1]===''?1:(m[1]==='-'?-1:parseFloat(m[1]));
+    b=parseFloat(m[3])*(m[2]==='-'?-1:1); c=parseFloat(m[5])*(m[4]==='-'?-1:1);
+    var disc=b*b-4*a*c, eq=fmt(a)+'x² '+(b<0?'- '+fmt(-b):'+ '+fmt(b))+'x '+(c<0?'- '+fmt(-c):'+ '+fmt(c))+' = 0';
+    if(disc<0) return makeLesson('Roots of '+eq,[
+      {line:eq,say:'Roots nikalo: '+eq+'.'},
+      {line:'b² - 4ac = '+fmt(disc)+'  (negative)',say:'Discriminant negative hai, is liye real roots nahi hain.'}],'no real roots');
+    var r1=(-b+Math.sqrt(disc))/(2*a), r2=(-b-Math.sqrt(disc))/(2*a);
+    return makeLesson('Roots of '+eq,[
+      {line:eq,say:'Roots nikalo. Quadratic formula use karo.'},
+      {line:'x = [-b ± √(b²-4ac)] / 2a',say:'x barabar minus b, jama ya minus square root of b square minus chaar a c, poora divide do a.'},
+      {line:'b²-4ac = '+fmt(b*b)+' - '+fmt(4*a*c)+' = '+fmt(disc),say:'Pehle discriminant nikalo: '+fmt(disc)+'.'},
+      {line:'x = ('+fmt(-b)+' ± '+fmt(Math.sqrt(disc))+') / '+fmt(2*a),say:'Ab numbers formula mein rakho.'}],
+      'x = '+fmt(r1)+'  ya  x = '+fmt(r2),'Roots kya hain?');
+  }
+  /* linear equation ax + b = c */
+  m=s.match(/(-?\d*(?:\.\d+)?)\s*x\s*([+-])\s*(\d+(?:\.\d+)?)\s*=\s*(-?\d+(?:\.\d+)?)/);
+  if(m){ a=m[1]===''?1:(m[1]==='-'?-1:parseFloat(m[1]));
+    b=parseFloat(m[3])*(m[2]==='-'?-1:1); c=parseFloat(m[4]);
+    return makeLesson('Solve '+fmt(a)+'x '+(b<0?'- '+fmt(-b):'+ '+fmt(b))+' = '+fmt(c),[
+      {line:fmt(a)+'x '+(b<0?'- '+fmt(-b):'+ '+fmt(b))+' = '+fmt(c),say:'x ki value nikalo. Equation ko dono taraf barabar rakho.'},
+      {line:fmt(a)+'x = '+fmt(c)+' '+(b<0?'+ '+fmt(-b):'- '+fmt(b))+' = '+fmt(c-b),say:'Number ko doosri taraf le jao, sign ulta ho jayega.'},
+      {line:'x = '+fmt(c-b)+' ÷ '+fmt(a),say:'Ab dono taraf is se divide karo: '+fmt(a)+'.'}],'x = '+fmt((c-b)/a));
+  }
+  /* power / square / cube */
+  m=s.match(/(-?\d+(?:\.\d+)?)\s*(?:to the power of|\^)\s*(-?\d+(?:\.\d+)?)/) ||
+    s.match(/(?:square of)\s*(-?\d+(?:\.\d+)?)/) && [null,s.match(/(?:square of)\s*(-?\d+(?:\.\d+)?)/)[1],'2'] ||
+    s.match(/(?:cube of)\s*(-?\d+(?:\.\d+)?)/) && [null,s.match(/(?:cube of)\s*(-?\d+(?:\.\d+)?)/)[1],'3'] ||
+    s.match(/(-?\d+(?:\.\d+)?)\s+squared/) && [null,s.match(/(-?\d+(?:\.\d+)?)\s+squared/)[1],'2'] ||
+    s.match(/(-?\d+(?:\.\d+)?)\s+cubed/) && [null,s.match(/(-?\d+(?:\.\d+)?)\s+cubed/)[1],'3'] ||
+    s.match(/(-?\d+(?:\.\d+)?)\s+ka square\b/) && [null,s.match(/(-?\d+(?:\.\d+)?)\s+ka square\b/)[1],'2'] ||
+    s.match(/(-?\d+(?:\.\d+)?)\s+ka cube\b/) && [null,s.match(/(-?\d+(?:\.\d+)?)\s+ka cube\b/)[1],'3'];
+  if(m){ a=parseFloat(m[1]); b=parseFloat(m[2]); c=Math.pow(a,b);
+    var rep=[]; for(var i=0;i<Math.min(b,6);i++) rep.push(fmt(a));
+    return makeLesson(fmt(a)+' ki power '+fmt(b),[
+      {line:fmt(a)+' ^ '+fmt(b)+' = ?',say:fmt(a)+' ki power '+fmt(b)+' ka matlab hai '+fmt(a)+' ko apne aap se '+fmt(b)+' dafa multiply karo.'},
+      {line:'= '+rep.join(' × ')+(b>6?' × …':''),say:'Is ko khol kar likho, bar bar multiply ki soorat mein.'}],fmt(c));
+  }
+  /* pythagoras with numbers */
+  if(/pythag|hypotenuse/.test(s)){ var pn=nums(s);
+    if(pn.length>=2){ a=pn[0]; b=pn[1]; c=Math.sqrt(a*a+b*b);
+      return makeLesson('Hypotenuse '+fmt(a)+', '+fmt(b),[
+        {line:'c² = a² + b²',say:'Pythagoras ka rule: hypotenuse ka square barabar a ka square jama b ka square.'},
+        {line:'c² = '+fmt(a*a)+' + '+fmt(b*b)+' = '+fmt(a*a+b*b),say:'Dono chhoti sides ka square karke jama karo.'},
+        {line:'c = √'+fmt(a*a+b*b),say:'Ab square root nikalo.'}],fmt(c)); } }
+  /* simple arithmetic */
+  var arith=s.replace(/what is|calculate|find|equals?|\?/g,' ')
+    .replace(/\bplus\b/g,'+').replace(/\bminus\b/g,'-')
+    .replace(/\b(multiply|times|multiplied by)\b/g,'*')
+    .replace(/\b(divide|divided by)\b/g,'/').trim();
+  if(/^[-+*/().\d\s]+$/.test(arith)&&/\d/.test(arith)&&/[-+*/]/.test(arith.replace(/^-/,''))){
+    try{
+      var toks=arith.match(/\d+(?:\.\d+)?|[-+*/()]/g), pos=0;
+      var parseE=function(){ var v=parseT(); while(toks[pos]==='+'||toks[pos]==='-'){ var o=toks[pos++]; var r=parseT(); v=o==='+'?v+r:v-r; } return v; };
+      var parseT=function(){ var v=parseF(); while(toks[pos]==='*'||toks[pos]==='/'){ var o=toks[pos++]; var r=parseF(); v=o==='*'?v*r:v/r; } return v; };
+      var parseF=function(){ if(toks[pos]==='('){pos++;var v=parseE();pos++;return v;}
+        if(toks[pos]==='-'){pos++;return -parseF();} return parseFloat(toks[pos++]); };
+      var val=parseE();
+      if(isFinite(val)) return makeLesson(arith.replace(/\*/g,'×').replace(/\//g,'÷'),[
+        {line:arith.replace(/\*/g,' × ').replace(/\//g,' ÷ ')+' = ?',say:'Chalo step by step hisaab karte hain. Pehle multiply aur divide, phir jama aur minus.'}],fmt(val));
+    }catch(e){}
+  }
+  return null;
+}
+function unknownLesson(q){
+  return {id:'unknown',title:'Ye sawal samajh nahi aaya',
+    view:{x:[0,12],y:[0,8],pad:{l:40,r:40,t:30,b:30}},
+    beats:[
+      {dur:2600,say:'Sorry, ye sawal mujhe samajh nahi aaya. Main purana lesson nahi chalaunga.',
+       ops:[{op:'text',at:[0.6,7.0],text:'Ye sawal samajh nahi aaya',size:34,color:'ink',hand:true}]},
+      {dur:3400,say:'Is tarah likh kar try karo: square root of 64. Ya 25 percent of 80. Ya area of a circle with radius 3.',
+       ops:[{op:'text',at:[0.6,5.9],text:'Aise likho:',size:27,color:'curve',hand:true},
+            {op:'text',at:[0.6,5.0],text:'• square root of 64',size:27,color:'ink',hand:true},
+            {op:'text',at:[0.6,4.15],text:'• 25% of 80',size:27,color:'ink',hand:true},
+            {op:'text',at:[0.6,3.3],text:'• roots of x² - 4x + 3',size:27,color:'ink',hand:true},
+            {op:'text',at:[0.6,2.45],text:'• balance CH4 + O2 -> CO2 + H2O',size:27,color:'ink',hand:true}]}],
+    quiz:null,qa:[],fallback:'Sawal numbers ke saath likho, masalan: square root of 64'};
+}
+function pickConcept(q){
+  var s=q.toLowerCase();
+  if(/pythag|right triangle|hypotenuse/.test(s)) return 'pythagoras';
+  if(/brainstorm|idea|plan|startup|app idea|project|roadmap|strategy/.test(s)) return 'brainstorm';
+  return null;
+}
+function clip(s,n){ s=String(s||'').replace(/\s+/g,' ').trim(); return s.length<=n?s:s.slice(0,n-1).trim()+'…'; }
+function buildBrainstorm(q){
+  var idea=clip(String(q||'').replace(/^(brainstorm|plan|design|build|make|help me|how to|idea for|an? app for|a)\s*[:\-]*\s*/i,'').trim(),54) || clip(q,54) || 'a new idea';
+  return {
+    id:'brainstorm', title:'Brainstorm: '+clip(idea,42),
+    view:{x:[0,12],y:[0,8],pad:{l:40,r:40,t:30,b:30}},
+    quizCheck:{kind:'idea',answer:'smallest useful version'},
+    beats:[
+      {dur:1500,say:"Let's turn this idea into a clear plan on the board.",
+       ops:[{op:'text',at:[0.6,7.4],text:'Idea → Plan → First test',size:32,color:'ink',hand:true}]},
+      {dur:2200,say:'Put the core idea in the center so every decision connects to it.',
+       ops:[{op:'polygon',points:[[3.8,3.1],[8.2,3.1],[8.2,4.9],[3.8,4.9]],fill:'#eef3ff',color:'curve',width:2.2},
+            {op:'text',at:[6.0,4.2],text:clip(idea,28),size:22,color:'curve',anchor:'middle'},
+            {op:'text',at:[6.0,3.6],text:'core idea',size:14,color:'muted',anchor:'middle'}]},
+      {dur:2400,say:'Define who it is for, what problem hurts, and the smallest useful version.',
+       ops:[{op:'line',from:[4.2,4.7],to:[2.2,5.8],color:'muted',width:2},{op:'line',from:[6.0,4.9],to:[6.0,6.2],color:'muted',width:2},{op:'line',from:[7.8,4.7],to:[9.8,5.8],color:'muted',width:2},
+            {op:'polygon',points:[[0.5,5.8],[3.9,5.8],[3.9,7.0],[0.5,7.0]],fill:'#fff7e8',color:'accent',width:1.8},{op:'text',at:[2.2,6.55],text:'Who is it for?',size:19,color:'accent',anchor:'middle'},{op:'text',at:[2.2,6.1],text:'specific user',size:14,color:'muted',anchor:'middle'},
+            {op:'polygon',points:[[4.3,6.2],[7.7,6.2],[7.7,7.4],[4.3,7.4]],fill:'#fff7e8',color:'accent',width:1.8},{op:'text',at:[6.0,6.95],text:'What problem hurts?',size:18,color:'accent',anchor:'middle'},{op:'text',at:[6.0,6.5],text:'real pain',size:14,color:'muted',anchor:'middle'},
+            {op:'polygon',points:[[8.1,5.8],[11.5,5.8],[11.5,7.0],[8.1,7.0]],fill:'#fff7e8',color:'accent',width:1.8},{op:'text',at:[9.8,6.55],text:'Smallest useful version',size:17,color:'accent',anchor:'middle'},{op:'text',at:[9.8,6.1],text:'one-day test',size:14,color:'muted',anchor:'middle'}]},
+      {dur:2400,say:'Now make it real: build one thing, test with one person, measure one signal.',
+       ops:[{op:'line',from:[4.2,3.5],to:[2.2,2.0],color:'muted',width:2},{op:'line',from:[6.0,3.1],to:[6.0,1.5],color:'muted',width:2},{op:'line',from:[7.8,3.5],to:[9.8,2.0],color:'muted',width:2},
+            {op:'polygon',points:[[0.6,1.0],[3.8,1.0],[3.8,2.1],[0.6,2.1]],fill:'#eaf7ef',color:'green',width:1.8},{op:'text',at:[2.2,1.7],text:'Build',size:22,color:'green',anchor:'middle'},{op:'text',at:[2.2,1.25],text:'one feature',size:14,color:'muted',anchor:'middle'},
+            {op:'polygon',points:[[4.4,0.4],[7.6,0.4],[7.6,1.5],[4.4,1.5]],fill:'#eaf7ef',color:'green',width:1.8},{op:'text',at:[6.0,1.1],text:'Test',size:22,color:'green',anchor:'middle'},{op:'text',at:[6.0,0.65],text:'one real user',size:14,color:'muted',anchor:'middle'},
+            {op:'polygon',points:[[8.2,1.0],[11.4,1.0],[11.4,2.1],[8.2,2.1]],fill:'#eaf7ef',color:'green',width:1.8},{op:'text',at:[9.8,1.7],text:'Measure',size:22,color:'green',anchor:'middle'},{op:'text',at:[9.8,1.25],text:'one signal',size:14,color:'muted',anchor:'middle'}]},
+      {dur:2000,say:'A good brainstorm ends with a next step you can do today.',
+       ops:[{op:'text',at:[6.0,2.5],text:'Next step: ship one tiny test today',size:21,color:'ink',anchor:'middle',hand:true}]},
+      {dur:900,say:'Your turn: what is the smallest useful version of this idea?',ops:[]}
+    ],
+    quiz:{q:'For this idea, what should you define first?',options:['the smallest useful version','a perfect logo','100 features'],answer:'the smallest useful version',hint:'Reduce risk before building big.',good:'Yes. The smallest useful version lets you test the idea fast.',onCorrect:[{op:'text',at:[6.0,2.0],text:'start small → learn fast',size:22,color:'green',anchor:'middle'}]},
+    qa:[{q:'How do I pick the user?',match:'user|who|audience',a:"Pick one specific person with the pain right now. 'Everyone' is too vague to test."},{q:'What should I measure?',match:'measure|metric|signal',a:'Measure one behavior: did they try it, finish it, come back, or pay? Pick the signal closest to the problem.'},{q:'Give next steps',match:'next|step|build|how',a:'Write the problem in one line, mock one screen, show it to one real user, and watch where they get stuck.'}],
+    fallback:'I can help brainstorm on the board. Tell me the idea, who it is for, or the problem it solves.'
+  };
+}
+function local(q,my,reason){
+  closeES();
+  stage('offline preview — '+reason,'warn');
+  sourceEl.textContent='local solver';
+  hint.classList.add('hidden');
+  var lesson = solveLocal(q);
+  var id = lesson ? lesson.id : pickConcept(q);
+  if(!lesson && id==='brainstorm') lesson = buildBrainstorm(q);
+  if(!lesson && id && window.LESSONS[id]) lesson = JSON.parse(JSON.stringify(window.LESSONS[id]));
+  if(!lesson){ lesson = unknownLesson(q); id = 'unknown'; }
+  var meta={id:id,title:lesson.title,view:lesson.view,axes:lesson.axes,expr:lesson.expr,
+            qa:lesson.qa,fallback:lesson.fallback,source:'offline'};
+  TutorApp.startStream(meta);
+  setChecks({ok:true,checks:[
+    {name:'local solver',ok:true,detail:'typed sawal ka jawab board par banaya gaya'},
+    {name:'stream',ok:true,detail:'local beats, not SSE'}
+  ]});
+  var i=0;
+  function next(){
+    if(my!==seq) return;
+    if(i<lesson.beats.length){
+      TutorApp.addBeat(lesson.beats[i++]);
+      stage('drawing beat '+i+' / '+lesson.beats.length+'…','work');
+      timer=setTimeout(next,210);
+    } else {
+      TutorApp.finishStream(lesson.quiz);
+      stage(id==='unknown'?'sawal samajh nahi aaya':'done — jawab board par hai', id==='unknown'?'warn':'ok');
+    }
+  }
+  timer=setTimeout(next,300);
+}
+function run(q){
+  q=(q||'').trim();
+  if(!q) return;
+  qIn.value=q;
+  var my=newRun();
+  sourceEl.textContent='';
+  checks.innerHTML=''; checks.classList.remove('show');
+
+  if(typeof EventSource==='undefined' || location.protocol==='file:' || !LOCAL_SERVER || serverDown){
+    return local(q,my,'ready lessons');
+  }
+  hint.classList.remove('hidden');
+  hint.innerHTML='Brainstorming…<small>planner → SymPy validator → SSE → board</small>';
+  stage('planning…','work');
+  try{ es=new EventSource('/api/lesson?q='+encodeURIComponent(q)); }
+  catch(e){ return local(q,my,'no SSE'); }
+
+  timer=setTimeout(function(){
+    if(my!==seq || gotMeta) return;
+    serverDown=true;
+    local(q,my,'ready lessons');
+  },5000);
+
+  es.addEventListener('meta',function(e){
+    if(my!==seq) return;
+    gotMeta=true;
+    if(timer){ clearTimeout(timer); timer=null; }
+    var meta=JSON.parse(e.data);
+    hint.classList.add('hidden');
+    stage('drawing…','work');
+    sourceEl.textContent=meta.source==='llm'?'LLM planner':'verified recipe';
+    TutorApp.startStream(meta);
+  });
+  es.addEventListener('beat',function(e){
+    if(my!==seq) return;
+    var beat=JSON.parse(e.data);
+    TutorApp.addBeat(beat);
+    var n=TutorApp.state.lesson.beats.length;
+    stage('drawing beat '+n+'…','work');
+  });
+  es.addEventListener('validation',function(e){
+    if(my!==seq) return;
+    try{ setChecks(JSON.parse(e.data)); }catch(err){}
+  });
+  es.addEventListener('notice',function(e){
+    if(my!==seq) return;
+    try{ stage(JSON.parse(e.data).text,'warn'); }catch(err){}
+  });
+  es.addEventListener('quiz',function(e){
+    if(my!==seq) return;
+    try{ TutorApp.finishStream(JSON.parse(e.data)); }catch(err){}
+  });
+  es.addEventListener('done',function(e){
+    if(my!==seq) return;
+    closeES();
+    var d={}; try{ d=JSON.parse(e.data); }catch(err){}
+    stage('done — '+(d.beats||TutorApp.state.lesson.beats.length)+' beats','ok');
+  });
+  es.addEventListener('fail',function(e){
+    if(my!==seq) return;
+    closeES();
+    stage('planner failed','bad');
+    var msg='server error';
+    try{ msg=JSON.parse(e.data).message||msg; }catch(err){}
+    hint.classList.remove('hidden');
+    hint.innerHTML='Planner failed<small>'+escapeHtml(msg)+'</small>';
+  });
+  es.onerror=function(){
+    if(my!==seq) return;
+    if(!gotMeta){ serverDown=true; local(q,my,'ready lessons'); }
+    else { closeES(); stage('stream interrupted','bad'); }
+  };
+}
+
+EXAMPLES.forEach(function(text){
+  var b=document.createElement('button');
+  b.type='button'; b.className='chip'; b.textContent=text;
+  b.onclick=function(){ run(text); };
+  examples.appendChild(b);
+});
+go.onclick=function(){ run(qIn.value); };
+qIn.onkeydown=function(e){ if(e.key==='Enter'){ e.preventDefault(); run(qIn.value); } };
+
+
+/* ---------- chapter-wise course picker (Class 9 pehle, Sehrish ka faisla) ----------
+   Class 9 asal + verified misaalein; 10/11/12 ahista ahista aayenge. */
+var COURSE9={
+ 'Physics':[
+  ['Ch 1 · Physical Quantities & Measurement',['calculate 2.5 * 4','density: mass 300, volume 150']],
+  ['Ch 2 · Kinematics',['speed: distance 100, time 5','acceleration: initial velocity 0, final velocity 20, time 4']],
+  ['Ch 3 · Dynamics',['force: mass 5, acceleration 2','momentum: mass 3, velocity 4','weight: mass 50']],
+  ['Ch 4 · Turning Effect of Forces',['calculate 20 * 0.5']],
+  ['Ch 5 · Gravitation',['weight: mass 10','potential energy: mass 2, height 5']],
+  ['Ch 6 · Work & Energy',['work: force 10, distance 5','power: work 100, time 5','kinetic energy: mass 2, velocity 3']],
+  ['Ch 7 · Properties of Matter',['density: mass 300, volume 150','pressure: force 400, area 0.2']],
+  ['Ch 8 · Thermal Properties of Matter',['calculate 100 - 25']],
+  ['Ch 9 · Transfer of Heat',[]]
+ ],
+ 'Chemistry':[
+  ['Ch 1 · Fundamentals of Chemistry',['balance Zn + HCl -> ZnCl2 + H2','balance H2 + O2 = H2O']],
+  ['Ch 2 · Structure of Atoms',['calculate 11 - 2']],
+  ['Ch 3 · Periodic Table & Periodicity',[]],
+  ['Ch 4 · Structure of Molecules',['balance CH4 + O2 -> CO2 + H2O']],
+  ['Ch 5 · Physical States of Matter',['balance H2O -> H2 + O2']],
+  ['Ch 6 · Solutions',['What is 25% of 80?']],
+  ['Ch 7 · Electrochemistry',['voltage: current 2, resistance 5']],
+  ['Ch 8 · Chemical Reactivity',['balance Fe + O2 -> Fe2O3','balance HCl + NaOH -> NaCl + H2O','balance CaCO3 -> CaO + CO2']]
+ ],
+ 'Maths':[
+  ['Ch 1 · Matrices & Determinants',[]],
+  ['Ch 2 · Real & Complex Numbers',['square root of 64','square root of 50']],
+  ['Ch 3 · Logarithms',['What is 2 to the power of 4?']],
+  ['Ch 4 · Algebraic Expressions',['derivative of x^2']],
+  ['Ch 5 · Factorization',['roots of x² - 4x + 3']],
+  ['Ch 6 · Algebraic Manipulation',['Add 1/2 and 1/4']],
+  ['Ch 7 · Linear Equations',['2x + 3 = 11']],
+  ['Ch 8 · Linear Graphs',[]],
+  ['Ch 9 · Introduction to Coordinate Geometry',[]],
+  ['Ch 10 · Congruent Triangles',[]],
+  ['Ch 11 · Parallelograms & Triangles',['Area of a triangle with base 8 and height 6']],
+  ['Ch 12 · Line Bisectors & Angle Bisectors',[]],
+  ['Ch 13 · Sides & Angles of a Triangle',[]],
+  ['Ch 14 · Ratio & Proportion',['What is 25% of 80?']],
+  ['Ch 15 · Pythagoras Theorem',['hypotenuse 3 4']],
+  ['Ch 16 · Theorems Related with Area',['Area of a circle with radius 3']],
+  ['Ch 17 · Practical Geometry',[]]
+ ]
+};
+(function buildCourse(){
+  var host=E('course'); if(!host) return;
+  var subject='Physics', openChapter=-1;
+  function el(tag,cls,text){
+    var d=document.createElement(tag);
+    if(cls) d.className=cls;
+    if(text) d.textContent=text;
+    return d;
+  }
+  function render(){
+    host.innerHTML='';
+    host.appendChild(el('h3',null,'📚 Chapter-wise Course — Class 9 se shuruat'));
+    var tabs=el('div','coursetabs');
+    ['Class 9','Class 10','Class 11','Class 12'].forEach(function(c,i){
+      var b=el('button',i===0?'on':'soon',c+(i===0?'':' · jald aa raha hai'));
+      b.type='button';
+      b.onclick=function(){
+        if(i>0){
+          var n=host.querySelector('.coursenote');
+          if(n) n.textContent=c+' ke chapters ahista ahista add honge — abhi Class 9 pakka karo!';
+        }
+      };
+      tabs.appendChild(b);
+    });
+    host.appendChild(tabs);
+    var subs=el('div','coursetabs');
+    Object.keys(COURSE9).forEach(function(sub){
+      var b=el('button',sub===subject?'on':null,sub);
+      b.type='button';
+      b.onclick=function(){ subject=sub; openChapter=-1; render(); };
+      subs.appendChild(b);
+    });
+    host.appendChild(subs);
+    var list=el('div','chapters');
+    COURSE9[subject].forEach(function(ch,ci){
+      var b=el('button',ci===openChapter?'on':null,ch[0]);
+      b.type='button';
+      b.onclick=function(){ openChapter=(openChapter===ci?-1:ci); render(); };
+      list.appendChild(b);
+      if(ci===openChapter){
+        var ex=el('div','courseex');
+        if(ch[1].length){
+          ch[1].forEach(function(q){
+            var chip=el('button','chip',q);
+            chip.type='button';
+            chip.onclick=function(){ run(q); };
+            ex.appendChild(chip);
+          });
+        } else {
+          ex.appendChild(el('div','coursenote',
+            'Is chapter ki misaalein jald aa rahi hain — tab tak apna sawal upar likh kar pooch lo.'));
+        }
+        list.appendChild(ex);
+      }
+    });
+    host.appendChild(list);
+    host.appendChild(el('div','coursenote',
+      'Chapter chuno, misaal tap karo — hal board par step-by-step aayega. Apna sawal bhi upar likh sakte ho.'));
+  }
+  render();
+})();
+
+setTimeout(function(){ run(qIn.value); },450);
+
+})();
+
+</script>
+</body>
+</html>
