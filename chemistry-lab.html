@@ -395,6 +395,31 @@
   .prep-template{white-space:pre-wrap;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
     font-size:11px;line-height:1.55;background:#fff8ef;border:1.5px solid var(--line);
     border-radius:10px;padding:10px;color:#334155;margin:0;max-height:220px;overflow:auto}
+  .quiz-options{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+  .quiz-opt{text-align:left;font-size:12px;line-height:1.35;padding:8px 10px;border-radius:9px;
+    background:#fff8ef;border:1px solid #f3d9b8;color:#334155}
+  .quiz-opt:hover{border-color:var(--accent2)}
+  .quiz-opt.good{background:#e6f7f2;border-color:#0e9f8a;color:#0b6b5d}
+  .quiz-opt.bad{background:#ffe4ec;border-color:#e6368f;color:#b4233a}
+  .quiz-opt.selected{background:#e6f7f2;border-color:var(--accent);color:var(--text)}
+
+  /* mock test */
+  .mock-top{display:flex;justify-content:space-between;align-items:center;padding-right:42px;
+    font-size:11.5px;color:var(--muted);letter-spacing:.5px;margin-bottom:7px}
+  #mockTimer{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;
+    color:var(--accent);font-weight:700}
+  #mockTimer.low{color:#ef6b7a}
+  .mock-bar{height:5px;background:#fff8ef;border-radius:999px;overflow:hidden;margin-bottom:12px}
+  .mock-bar-fill{height:100%;width:0;background:linear-gradient(90deg,#33c08f,#5fe0b0);
+    border-radius:999px;transition:width .25s}
+  .mock-review{max-height:44vh;overflow:auto;margin-top:10px;display:flex;flex-direction:column;gap:7px}
+  .mock-rv{border:1px solid var(--line);border-radius:9px;padding:7px 9px;font-size:11.5px;
+    line-height:1.45;background:#fff8ef;color:#334155}
+  .mock-rv.good{border-color:#0e9f8a}
+  .mock-rv.bad{border-color:#e6368f}
+  .mock-rv b{color:var(--text);font-weight:600}
+  .mock-rv .ans{color:#0b6b5d}
+  .mock-rv .wrong{color:#b4233a}
   @media (max-width:700px){.prep-grid{grid-template-columns:1fr}}
 
   /* print-friendly lab report */
@@ -823,6 +848,52 @@
           </div>
         </div>
         <div class="prep-card prep-wide">
+          <h3>🎯 Quick MCQ quiz</h3>
+          <p class="prep-q" id="quizQ">Quiz shuru karein — practicals par based sawal.</p>
+          <div class="quiz-options" id="quizOptions"></div>
+          <p class="prep-a hidden" id="quizFb"></p>
+          <div class="tit-controls" style="margin-top:8px">
+            <button id="quizNext">▶ Next question</button>
+            <span class="salt-hint" id="quizScore" style="margin:0">Score: 0/0</span>
+          </div>
+        </div>
+
+        <div class="prep-card prep-wide">
+          <h3>🎓 Mock test (class-wise)</h3>
+          <p class="salt-hint" style="max-width:none;margin:0 0 8px">10 sawal · 1 minute per sawal · result + full review.</p>
+          <div class="chips" id="mockClassChips" style="margin-bottom:8px">
+            <button class="chip active" data-mockcls="all">All</button>
+            <button class="chip" data-mockcls="9">Class 9</button>
+            <button class="chip" data-mockcls="10">Class 10</button>
+            <button class="chip" data-mockcls="11">Class 11</button>
+            <button class="chip" data-mockcls="12">Class 12</button>
+          </div>
+          <div class="tit-controls">
+            <button id="mockStart">▶ Start mock test</button>
+            <span class="salt-hint" id="mockBest" style="margin:0">Best: —</span>
+          </div>
+        </div>
+
+        <div class="prep-card prep-wide">
+          <h3>💾 Progress backup</h3>
+          <p class="salt-hint" style="max-width:none;margin:0 0 8px">Progress JSON file mein export karein; dusre device/browser par import kar lein.</p>
+          <div class="tit-controls">
+            <button id="progExport">⬇ Export progress</button>
+            <button id="progImportBtn">⬆ Import progress</button>
+            <input type="file" id="progImport" accept="application/json,.json" class="hidden">
+          </div>
+          <p class="salt-hint hidden" id="progMsg" style="margin:8px 0 0"></p>
+        </div>
+
+        <div class="prep-card prep-wide">
+          <h3>🎲 Random practical practice</h3>
+          <p class="salt-hint" style="max-width:none;margin:0">Exam ki tayari ke liye koi bhi random practical khule ga (Exam mode on kar ke behtar practice hoti hai).</p>
+          <div class="tit-controls" style="margin-top:8px">
+            <button id="randExp">🎲 Random practical</button>
+            <button id="randExpExam">🎓 Random + Exam mode</button>
+          </div>
+        </div>
+        <div class="prep-card prep-wide">
           <h3>📘 Important equations (practicals se)</h3>
           <div class="prep-eqs" id="prepEqs"></div>
         </div>
@@ -891,6 +962,36 @@ PRECAUTIONS:
   </div>
 </div>
 
+<div class="modal hidden" id="mockModal">
+  <div class="modal-card">
+    <button class="modal-close" id="mockClose">✕</button>
+    <div class="mock-top">
+      <span id="mockCounter">Q 1/10</span>
+      <span id="mockTimer">10:00</span>
+    </div>
+    <div class="mock-bar"><div class="mock-bar-fill" id="mockBar"></div></div>
+    <h3 id="mockQ"></h3>
+    <div class="quiz-options" id="mockOpts"></div>
+    <div class="tit-controls" style="margin-top:10px">
+      <button id="mockPrev">← Prev</button>
+      <button id="mockNext">Next →</button>
+      <button id="mockSubmit">✅ Submit</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal hidden" id="mockResultModal">
+  <div class="modal-card">
+    <button class="modal-close" id="mockResultClose">✕</button>
+    <h3 id="mockResultTitle">Mock test result</h3>
+    <p class="prep-q" id="mockResultSub"></p>
+    <div class="mock-review" id="mockReview"></div>
+    <div class="mActions">
+      <button id="mockAgain">↻ New mock test</button>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 <pre id="printArea" class="print-only"></pre>
 
@@ -903,6 +1004,7 @@ PRECAUTIONS:
     <div class="mActions">
       <button id="reportCopy">📋 Copy report</button>
       <button id="reportDl">⬇ Download .txt</button>
+      <button id="reportPrint">🖨 Print</button>
     </div>
   </div>
 </div>
@@ -1580,6 +1682,11 @@ $('reportDl').addEventListener('click', ()=>{
   setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); }, 500);
   toast('Report downloaded.');
 });
+$('reportPrint').addEventListener('click', ()=>{
+  $('printArea').textContent = $('reportText').textContent || buildReport();
+  window.print();
+});
+
 /* ==================================================================
    8f. Basic Class 9 practicals: solubility + separation
 ================================================================== */
@@ -2720,6 +2827,263 @@ function showViva(){
 }
 $('vivaNext').addEventListener('click', showViva);
 $('vivaShow').addEventListener('click', ()=> $('vivaA').classList.toggle('hidden'));
+/* quick MCQ quiz */
+const QUIZ = [
+  {q:'Cu(OH)₂ precipitate ka colour kya hota hai?', opts:['White','Blue','Green','Yellow'], a:1, why:'CuSO₄ + NaOH → blue Cu(OH)₂ precipitate.'},
+  {q:'AgCl precipitate ka colour?', opts:['White','Blue','Brick-red','Yellow'], a:0, why:'AgNO₃ + NaCl → white curdy AgCl precipitate.'},
+  {q:'BaSO₄ precipitate ka colour?', opts:['Yellow','Green','White','Blue'], a:2, why:'BaCl₂ + Na₂SO₄ → white BaSO₄ precipitate.'},
+  {q:'Sodium ka flame test colour?', opts:['Lilac','Golden yellow','Brick red','Blue-green'], a:1, why:'Na⁺ golden yellow flame deta hai.'},
+  {q:'Potassium ka flame test colour?', opts:['Lilac','Golden yellow','Blue-green','Brick red'], a:0, why:'K⁺ lilac (pale violet) flame deta hai.'},
+  {q:'Calcium ka flame test colour?', opts:['Blue-green','Brick red','Lilac','Golden yellow'], a:1, why:'Ca²⁺ brick-red flame deta hai.'},
+  {q:'Copper ka flame test colour?', opts:['Golden yellow','Brick red','Blue-green','Lilac'], a:2, why:'Cu²⁺ blue-green flame deta hai.'},
+  {q:'CO₂ gas limewater ke saath kya karti hai?', opts:['Milky karti hai','Blue karti hai','Koi change nahi','Yellow karti hai'], a:0, why:'Ca(OH)₂ + CO₂ → CaCO₃↓ + H₂O; limewater milky.'},
+  {q:'H₂ gas ka confirmatory test?', opts:['Milky limewater','Pop sound','Silver mirror','Yellow ppt'], a:1, why:'Burning splint se pop sound — hydrogen.'},
+  {q:'Fehling’s test aldehyde ke saath kya deta hai?', opts:['White ppt','Brick-red ppt','Yellow ppt','Silver mirror'], a:1, why:'Aldehyde Fehling’s ko reduce kar ke red Cu₂O deta hai.'},
+  {q:'Iodoform test ka positive result?', opts:['Blue solution','White ppt','Yellow ppt','Silver mirror'], a:2, why:'CHI₃ yellow precipitate banta hai.'},
+  {q:'Carboxylic acid + NaHCO₃ se kya nikalti hai?', opts:['H₂','CO₂','O₂','Cl₂'], a:1, why:'–COOH group CO₂ effervescence deta hai.'},
+  {q:'Electrolysis of water mein H₂ : O₂ ratio?', opts:['1 : 1','2 : 1','1 : 2','3 : 1'], a:1, why:'2H₂O → 2H₂ + O₂; hydrogen double volume.'},
+  {q:'Hard water soap ke saath kya karta hai?', opts:['Achhi lather','Kam lather + scum','Colour change','Koi reaction nahi'], a:1, why:'Ca²⁺/Mg²⁺ soap se insoluble scum banate hain.'},
+  {q:'Phenolphthalein base mein kya colour deta hai?', opts:['Colourless','Pink','Yellow','Blue'], a:1, why:'Base mein phenolphthalein pink hota hai.'},
+  {q:'Titration ka end-point kya hota hai?', opts:['Jab colour permanent ho jaye','Jab flask khali ho','Jab burette khatam ho','Jab gas nikle'], a:0, why:'Indicator ka permanent colour change end-point batata hai.'},
+  {q:'Physical change ki misaal?', opts:['Sugar ko heat karna','NaCl ko paani mein halna','Iron ko rust karna','Mg ko jalana'], a:1, why:'NaCl dissolve hone par naya substance nahi banta.'},
+  {q:'Chemical change ki misaal?', opts:['NaCl dissolve','Paani jamna','Sugar charring','Ice melt'], a:2, why:'Sugar charring se black carbon (naya substance) banta hai.'}
+];
+const quizState = {score:0, total:0, answered:false, last:-1};
+
+function quizNext(){
+  let i = Math.floor(Math.random()*QUIZ.length);
+  if (QUIZ.length>1 && i===quizState.last) i = (i+1)%QUIZ.length;
+  quizState.last = i;
+  const item = QUIZ[i];
+  quizState.answered = false;
+  $('quizQ').textContent = item.q;
+  $('quizFb').classList.add('hidden');
+  $('quizFb').textContent = '';
+  const wrap = $('quizOptions');
+  wrap.innerHTML = '';
+  const opts = item.opts.map((t,j)=>({t, ok:j===item.a}));
+  for (let k=opts.length-1;k>0;k--){
+    const r = Math.floor(Math.random()*(k+1));
+    [opts[k],opts[r]]=[opts[r],opts[k]];
+  }
+  opts.forEach(o=>{
+    const b = document.createElement('button');
+    b.className = 'quiz-opt';
+    b.textContent = o.t;
+    b.dataset.ok = o.ok ? '1' : '0';
+    b.addEventListener('click', ()=>{
+      if (quizState.answered) return;
+      quizState.answered = true;
+      quizState.total++;
+      if (o.ok){
+        quizState.score++;
+        b.classList.add('good');
+        $('quizFb').textContent = '✅ Sahi! ' + item.why;
+      } else {
+        b.classList.add('bad');
+        [...wrap.children].forEach(el=>{ if (el.dataset.ok==='1') el.classList.add('good'); });
+        $('quizFb').textContent = '❌ Galat. Sahi jawab: ' + item.opts[item.a] + '. ' + item.why;
+      }
+      $('quizFb').classList.remove('hidden');
+      $('quizScore').textContent = `Score: ${quizState.score}/${quizState.total}`;
+    });
+    wrap.appendChild(b);
+  });
+}
+$('quizNext').addEventListener('click', quizNext);
+
+function openRandomPractical(withExam){
+  if (withExam && !examMode){ examMode = true; applyExamMode(); }
+  const e = EXPERIMENTS[Math.floor(Math.random()*EXPERIMENTS.length)];
+  openExperiment(e);
+}
+$('randExp').addEventListener('click', ()=>openRandomPractical(false));
+$('randExpExam').addEventListener('click', ()=>openRandomPractical(true));
+
+/* ================= class-wise mock test ================= */
+const MOCK_KEY='chemLabMockBest';
+let mockBest={};
+try { mockBest = JSON.parse(localStorage.getItem(MOCK_KEY)||'{}') || {}; } catch(e){ mockBest={}; }
+let mockClass='all';
+const mock = {qs:[], idx:0, answers:[], timeLeft:0, timer:null, active:false};
+
+function shuffleArr(arr){
+  const a=arr.slice();
+  for (let i=a.length-1;i>0;i--){
+    const r=Math.floor(Math.random()*(i+1));
+    [a[i],a[r]]=[a[r],a[i]];
+  }
+  return a;
+}
+function buildMockQuestions(){
+  const pool = EXPERIMENTS.filter(e=>mockClass==='all' || String(e.cls)===mockClass);
+  const chosen = shuffleArr(pool).slice(0, Math.min(10, pool.length));
+  return chosen.map(e=>{
+    const same = shuffleArr(EXPERIMENTS.filter(x=>x.id!==e.id && x.cls===e.cls));
+    const other = shuffleArr(EXPERIMENTS.filter(x=>x.id!==e.id && x.cls!==e.cls));
+    const distractors = [...same, ...other].slice(0,3).map(x=>x.obs);
+    const opts = shuffleArr([e.obs, ...distractors]);
+    return {
+      q:`“${e.title}” — is practical ki sahi observation kya hai?`,
+      opts, correct:opts.indexOf(e.obs), why:e.con, title:e.title, cls:e.cls
+    };
+  });
+}
+function renderMockBest(){
+  const v = mockBest[mockClass];
+  const label = mockClass==='all' ? 'All classes' : 'Class '+mockClass;
+  $('mockBest').textContent = v==null ? 'Best: —' : `Best (${label}): ${v}%`;
+}
+function mockStop(){
+  if (mock.timer){ clearInterval(mock.timer); mock.timer=null; }
+  mock.active=false;
+}
+function mockTick(){
+  if (!mock.active) return;
+  const m=Math.floor(mock.timeLeft/60), s=mock.timeLeft%60;
+  $('mockTimer').textContent = `${m}:${String(s).padStart(2,'0')}`;
+  $('mockTimer').classList.toggle('low', mock.timeLeft<=30);
+  if (mock.timeLeft<=0){ mockSubmit(); return; }
+  mock.timeLeft--;
+}
+function mockRender(){
+  const q=mock.qs[mock.idx];
+  $('mockCounter').textContent = `Q ${mock.idx+1}/${mock.qs.length}`;
+  $('mockBar').style.width = ((mock.idx+1)/mock.qs.length*100)+'%';
+  $('mockQ').textContent = q.q;
+  const wrap=$('mockOpts'); wrap.innerHTML='';
+  q.opts.forEach((t,i)=>{
+    const b=document.createElement('button');
+    b.className='quiz-opt'+(mock.answers[mock.idx]===i?' selected':'');
+    b.textContent=t;
+    b.addEventListener('click', ()=>{ mock.answers[mock.idx]=i; mockRender(); });
+    wrap.appendChild(b);
+  });
+  $('mockPrev').disabled = mock.idx===0;
+  $('mockNext').disabled = mock.idx===mock.qs.length-1;
+}
+function mockStart(){
+  mockStop();
+  mock.qs = buildMockQuestions();
+  if (!mock.qs.length){ toast('Is class ke liye experiments nahi mile.'); return; }
+  mock.idx=0;
+  mock.answers=Array(mock.qs.length).fill(null);
+  mock.timeLeft=mock.qs.length*60;
+  mock.active=true;
+  $('mockResultModal').classList.add('hidden');
+  $('mockModal').classList.remove('hidden');
+  mockRender();
+  mockTick();
+  mock.timer=setInterval(mockTick,1000);
+}
+function mockSubmit(){
+  if (!mock.active || !mock.qs.length) return;
+  mockStop();
+  const total=mock.qs.length;
+  const correct=mock.qs.reduce((n,q,i)=>n+(mock.answers[i]===q.correct?1:0),0);
+  const pct=Math.round(correct/total*100);
+  const oldBest = mockBest[mockClass] || 0;
+  const isBest = pct>oldBest;
+  if (isBest){
+    mockBest[mockClass]=pct;
+    try { localStorage.setItem(MOCK_KEY, JSON.stringify(mockBest)); } catch(e){}
+  }
+  $('mockModal').classList.add('hidden');
+  $('mockResultModal').classList.remove('hidden');
+  $('mockResultTitle').textContent = `Result: ${correct}/${total} (${pct}%) — ${pct>=40?'Pass ✅':'Fail ❌'}`;
+  $('mockResultSub').textContent =
+    `${mockClass==='all'?'All classes':'Class '+mockClass} · ` +
+    `${pct>=40?'Achhi koshish!':'Thora aur practice karein.'}` +
+    `${isBest?' · New best!':''}`;
+  const rev=$('mockReview'); rev.innerHTML='';
+  mock.qs.forEach((q,i)=>{
+    const chosen=mock.answers[i];
+    const ok=chosen===q.correct;
+    const div=document.createElement('div');
+    div.className='mock-rv '+(ok?'good':'bad');
+    const b=document.createElement('b'); b.textContent=`Q${i+1}. ${q.title}`;
+    const l1=document.createElement('div'); l1.className=ok?'':'wrong';
+    l1.textContent='Aap ka jawab: '+(chosen==null?'—':q.opts[chosen]);
+    const l2=document.createElement('div'); l2.className='ans';
+    l2.textContent='Sahi jawab: '+q.opts[q.correct];
+    const l3=document.createElement('div'); l3.textContent=q.why;
+    div.append(b,l1,l2,l3);
+    rev.appendChild(div);
+  });
+  renderMockBest();
+}
+document.querySelectorAll('#mockClassChips .chip').forEach(b=>{
+  b.addEventListener('click', ()=>{
+    mockClass=b.dataset.mockcls;
+    document.querySelectorAll('#mockClassChips .chip').forEach(x=>x.classList.toggle('active', x===b));
+    renderMockBest();
+  });
+});
+$('mockStart').addEventListener('click', mockStart);
+$('mockPrev').addEventListener('click', ()=>{ if(mock.idx>0){ mock.idx--; mockRender(); } });
+$('mockNext').addEventListener('click', ()=>{ if(mock.idx<mock.qs.length-1){ mock.idx++; mockRender(); } });
+$('mockSubmit').addEventListener('click', mockSubmit);
+$('mockClose').addEventListener('click', ()=>{ mockStop(); $('mockModal').classList.add('hidden'); });
+$('mockResultClose').addEventListener('click', ()=>$('mockResultModal').classList.add('hidden'));
+$('mockAgain').addEventListener('click', ()=>{ $('mockResultModal').classList.add('hidden'); mockStart(); });
+
+/* ================= progress export / import ================= */
+function progMsg(text, ok){
+  const el=$('progMsg');
+  el.textContent=text;
+  el.style.color = ok ? '#0b6b5d' : '#b4233a';
+  el.classList.remove('hidden');
+}
+$('progExport').addEventListener('click', ()=>{
+  const data={
+    app:'virtual-chem-lab', version:1, exportedAt:new Date().toISOString(),
+    done:[...doneSet], steps:stepState, mockBest
+  };
+  const blob=new Blob([JSON.stringify(data,null,2)], {type:'application/json'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='chem-lab-progress.json';
+  document.body.appendChild(a); a.click();
+  setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  progMsg('✅ Progress export ho gayi (chem-lab-progress.json).', true);
+});
+$('progImportBtn').addEventListener('click', ()=>$('progImport').click());
+$('progImport').addEventListener('change', ev=>{
+  const file = ev.target.files && ev.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ()=>{
+    let data;
+    try { data=JSON.parse(reader.result); }
+    catch(e){ progMsg('❌ Invalid JSON file.', false); return; }
+    if (!data || !Array.isArray(data.done)){
+      progMsg('❌ Yeh chem-lab progress file nahi lagti.', false); return;
+    }
+    const valid=new Set(EXPERIMENTS.map(e=>e.id));
+    let added=0;
+    data.done.forEach(id=>{ if(valid.has(id) && !doneSet.has(id)){ doneSet.add(id); added++; } });
+    if (data.steps && typeof data.steps==='object'){
+      Object.keys(data.steps).forEach(k=>{
+        if (valid.has(k) && Array.isArray(data.steps[k])) stepState[k]=data.steps[k];
+      });
+      try { localStorage.setItem(STEP_KEY, JSON.stringify(stepState)); } catch(e){}
+    }
+    if (data.mockBest && typeof data.mockBest==='object'){
+      ['all','9','10','11','12'].forEach(k=>{
+        const v=Number(data.mockBest[k]);
+        if (Number.isFinite(v)) mockBest[k]=Math.max(mockBest[k]||0, Math.min(100, Math.round(v)));
+      });
+      try { localStorage.setItem(MOCK_KEY, JSON.stringify(mockBest)); } catch(e){}
+    }
+    saveDone();
+    renderExpList();
+    renderMockBest();
+    progMsg(`✅ Import complete — ${added} naye experiments add hue.`, true);
+  };
+  reader.onerror = ()=>progMsg('❌ File read nahi hui.', false);
+  reader.readAsText(file);
+  ev.target.value='';
+});
 $('nbCopy').addEventListener('click', async ()=>{
   const t=$('nbTemplate').textContent;
   try{ await navigator.clipboard.writeText(t); toast('Template copied.'); }
@@ -2753,6 +3117,8 @@ reactReset();
 orgReset();
 renderPrepEqs();
 showViva();
+quizNext();
+renderMockBest();
 </script>
 </body>
 </html>
