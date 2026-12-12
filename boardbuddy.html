@@ -3,8 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧮</text></svg>">
-<title>BoardBuddy — ask a question, learn it on the board</title>
+<title>BoardBuddy — Number Nomi</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0}
@@ -22,6 +21,9 @@
   .vbtn{font:inherit;font-size:12px;color:#9fb0cc;border:1px solid #2a3547;background:#101a29;padding:5px 12px;
     border-radius:99px;display:inline-flex;gap:6px;align-items:center;cursor:pointer}
   .vbtn.on{color:#9ce5c2;border-color:#1f8a63;background:#0d2419}
+  .vbtn.rec{color:#ff8fa3;border-color:#4a2431;background:#1c1016;padding:5px 10px}
+  .vbtn.rec.on{color:#fff;background:#c62b47;border-color:#ff5b77;animation:recpulse 1.4s infinite}
+  @keyframes recpulse{0%,100%{box-shadow:0 0 0 0 #ff5b7755}50%{box-shadow:0 0 0 5px #ff5b7700}}
   .vbtn:disabled{opacity:.55}
   .vbtn.plead{animation:plead 2.2s infinite}
   @keyframes plead{50%{border-color:#2f6bff;color:#cfe0ff}}
@@ -83,18 +85,89 @@
   .inputrow input{flex:1;min-width:0;background:#0b1320;border:1px solid #22304a;border-radius:12px;
     padding:11px 13px;color:#e6eefc;font:inherit;outline:none}
   .inputrow input:focus{border-color:#2f6bff}
-  .course{background:#0f1725;border:1px solid #1d2a3f;border-radius:14px;padding:12px}
-  .course h3{margin:0 0 9px;font-size:14px;color:#dfe9fd}
-  .coursetabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:9px}
-  .coursetabs button{font-size:12.5px;padding:6px 12px;border-radius:99px}
-  .coursetabs button.on{background:#2f6bff;border-color:#2f6bff;color:#fff}
-  .coursetabs button.soon{opacity:.55}
-  .chapters{display:flex;flex-direction:column;gap:6px}
-  .chapters button{text-align:left;font-size:13px;padding:8px 12px}
-  .chapters button.on{border-color:#2f6bff;background:#16263f}
-  .courseex{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
-  .courseex:empty{display:none}
-  .coursenote{font-size:12.5px;color:#93a4c4;margin-top:8px}
+
+/* ---------- practice ---------- */
+.practice{display:none;margin-top:12px;border-top:1px solid #1d2a3f;padding-top:10px}
+.ptitle{font-weight:700;font-size:13px;color:#9ce5c2;margin-bottom:7px}
+.pcard{background:#0b1320;border:1px solid #22304a;border-radius:11px;padding:8px 10px;margin-top:7px}
+.pq{font-size:13px;color:#cfdcf4}
+.pshow{margin-top:6px;font-size:11.5px;padding:4px 9px;border-radius:99px;background:#152136;border-color:#22304a}
+.pans{margin-top:6px;font-size:12.5px;color:#9ce5c2;line-height:1.5}
+
+/* ---------- modes / board app ---------- */
+.modes{display:flex;gap:5px;background:#101a29;border:1px solid #26334a;border-radius:99px;padding:3px}
+.mode{background:transparent;border:0;border-radius:99px;padding:5px 11px;font-size:12px;color:#93a4c4}
+.mode.on{background:#2f6bff;color:#fff}
+.boardapp{display:none;background:#0b1320;border:1px solid #1d2a3f;border-radius:20px;padding:10px;gap:9px;flex-direction:column}
+.boardapp.show{display:flex}
+.btools{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.btools button{font-size:12px;padding:6px 10px;border-radius:9px}
+.btools select{font-size:12px;padding:6px 8px;border-radius:9px}
+.swatches{display:flex;gap:5px;margin-left:2px}
+.swatch{width:21px;height:21px;border-radius:50%;border:2px solid #ffffff22;cursor:pointer;padding:0}
+.swatch.on{outline:2px solid #7aa6ff;outline-offset:2px}
+.bcanvas{position:relative;aspect-ratio:1000/640;background:#fbf8f1;border-radius:14px;overflow:hidden;
+  box-shadow:inset 0 0 0 1px #ffffff22;touch-action:none}
+#barrows{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#barrows path{stroke:#6b7488;stroke-width:2.4;fill:none}
+#barrows text{font:600 13px system-ui;fill:#6b7488}
+.bnote{position:absolute;border-radius:9px;padding:0;box-shadow:0 8px 18px #0003;display:flex;flex-direction:column;
+  min-width:80px;min-height:56px;border:1px solid #0002;overflow:hidden}
+.bnote.sel{outline:3px solid #2f6bff;outline-offset:2px;z-index:5}
+.bnote .grab{height:14px;background:#00000016;cursor:grab;display:flex;align-items:center;justify-content:space-between;
+  padding:0 5px;font-size:10px;color:#00000066;user-select:none}
+.bnote .grab:active{cursor:grabbing}
+.bnote .grab button{border:0;background:transparent;color:#00000077;padding:0 2px;font-size:13px;cursor:pointer}
+.bnote textarea{flex:1;width:100%;border:0;background:transparent;resize:none;padding:5px 7px;
+  font:600 12px/1.35 system-ui;color:#1b2436;outline:none;min-height:44px}
+.brainpanel{display:none;gap:7px;flex-direction:column;background:#0f1725;border:1px solid #1d2a3f;border-radius:12px;padding:9px}
+.brainpanel.show{display:flex}
+.brainpanel textarea{width:100%;min-height:86px;background:#0b1320;border:1px solid #22304a;border-radius:10px;
+  padding:8px 10px;color:#e6eefc;font:13px/1.45 inherit;outline:none;resize:vertical}
+.brainpanel textarea:focus{border-color:#2f6bff}
+.brainrow{display:flex;gap:7px;flex-wrap:wrap}
+.brainrow button{font-size:12px;padding:6px 11px;border-radius:9px}
+.bhint{font-size:11.5px;color:#6f83a4}
+
+/* ---------- library ---------- */
+.lib{display:none;background:#0b1320;border:1px solid #1d2a3f;border-radius:16px;padding:12px}
+.lib.show{display:block}
+.libhead{display:flex;align-items:center;gap:8px;margin-bottom:9px}
+.libhead h3{margin:0;font-size:14px}
+.libhead button{margin-left:auto;font-size:11.5px;padding:5px 10px}
+.liblist{display:flex;flex-direction:column;gap:7px;max-height:430px;overflow:auto}
+.libitem{display:flex;align-items:center;gap:8px;background:#0f1725;border:1px solid #1d2a3f;border-radius:11px;padding:8px 10px}
+.libitem .lt{flex:1;min-width:0}
+.libitem .lt b{display:block;font-size:13px;color:#dfe9fd;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.libitem .lt span{font-size:11px;color:#6f83a4}
+.libitem button{font-size:11px;padding:4px 8px;border-radius:8px}
+.libitem .fav{color:#f4c542;background:none;border:0;font-size:16px;padding:0 2px}
+.libempty{font-size:12.5px;color:#6f83a4;text-align:center;padding:18px 6px}
+
+/* ---------- why / toast / teacher ---------- */
+.why{display:none;background:#0f1725;border:1px solid #2f6bff55;border-radius:12px;padding:10px 12px;font-size:13px;color:#cfdcf4}
+.why.show{display:block}
+.why b{color:#9ce5c2}
+.teacher{display:none;background:#0b1320;border:1px solid #1d2a3f;border-radius:14px;padding:11px}
+.teacher.show{display:block}
+.teacher h3{margin:0 0 8px;font-size:13px;color:#9ce5c2}
+.tbeat{display:flex;gap:6px;align-items:flex-start;background:#0f1725;border:1px solid #1d2a3f;border-radius:9px;padding:6px 8px;margin-bottom:6px}
+.tbeat .tn{font-size:10.5px;color:#6f83a4;width:18px;flex:none;padding-top:3px}
+.tbeat textarea{flex:1;min-height:30px;background:#0b1320;border:1px solid #22304a;border-radius:7px;padding:5px 7px;color:#dfe9fd;font:12px/1.35 inherit;resize:vertical;outline:none}
+.tbeat button{font-size:11px;padding:2px 6px;border-radius:6px}
+.tquiz{display:grid;gap:6px;margin-top:8px}
+.tquiz input{background:#0b1320;border:1px solid #22304a;border-radius:8px;padding:6px 8px;color:#dfe9fd;font:12px inherit;outline:none}
+.trow{display:flex;gap:6px;flex-wrap:wrap}
+.trow button{font-size:11.5px;padding:5px 10px;border-radius:8px}
+
+/* ---------- toggles ---------- */
+body.darkboard .boardwrap{background:#0b1320;box-shadow:0 26px 60px rgba(0,0,0,.7),0 0 0 1px #ffffff14}
+body.darkboard #board{filter:invert(1) hue-rotate(180deg)}
+body.bigtext #cap{font-size:19px;line-height:1.55}
+body.bigtext .qtitle{font-size:18px}
+body.bigtext .pq,body.bigtext .pans{font-size:15px}
+body.bigtext .bnote textarea{font-size:14px}
+.micbtn.on{color:#ffb3c1;border-color:#a13a52;background:#3a1720}
 
   .lite{opacity:.45;font-weight:400}
   .boardwrap{position:relative}
@@ -143,6 +216,19 @@
     background:rgba(251,248,241,.9);color:#22355c;font-weight:700;font-size:15px;text-align:center;padding:20px}
   .boardhint.hidden{display:none}
   .boardhint small{display:block;font-weight:400;color:#6f7b90;font-size:12px;margin-top:6px}
+  .course{background:#0f1725;border:1px solid #1d2a3f;border-radius:14px;padding:12px}
+  .course h3{margin:0 0 9px;font-size:14px;color:#dfe9fd}
+  .coursetabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:9px}
+  .coursetabs button{font-size:12.5px;padding:6px 12px;border-radius:99px}
+  .coursetabs button.on{background:#2f6bff;border-color:#2f6bff;color:#fff}
+  .coursetabs button.soon{opacity:.55}
+  .chapters{display:flex;flex-direction:column;gap:6px}
+  .chapters button{text-align:left;font-size:13px;padding:8px 12px}
+  .chapters button.on{border-color:#2f6bff;background:#16263f}
+  .courseex{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
+  .courseex:empty{display:none}
+  .coursenote{font-size:12.5px;color:#93a4c4;margin-top:8px}
+
 </style>
 </head>
 <body>
@@ -153,11 +239,19 @@
   </div>
   <a href="index.html" style="display:inline-block;background:#0e7c86;color:#fff;text-decoration:none;font-weight:800;font-size:15px;padding:12px 18px;border-radius:12px">← Wapas Number Nomi Home</a>
 </header>
-
 <div class="wrap">
   <div class="top">
     <div class="logo">Board<b>Buddy</b> <span class="lite">ask a question, learn it on the board</span></div>
+    <div class="modes">
+      <button id="modeTutor" class="mode on" type="button">Tutor</button>
+      <button id="modeBoard" class="mode" type="button">Board</button>
+      <button id="modeLibrary" class="mode" type="button">Library</button>
+    </div>
     <button id="voice" class="vbtn plead" type="button">🔇 <span id="vtxt">Voice off</span></button>
+    <button id="langBtn" class="vbtn" type="button" title="Captions: English → Hinglish → Roman Urdu">EN</button>
+    <button id="themeBtn" class="vbtn" type="button" title="Dark / light board">🌙</button>
+    <button id="bigBtn" class="vbtn" type="button" title="Bigger text">A+</button>
+    <button id="recordBtn" class="vbtn rec" type="button" title="Record this tab as WebM (with voice + captions)">⏺</button>
     <div class="spacer"></div>
     <div class="tag" id="lessonTag">ask a question</div>
   </div>
@@ -199,6 +293,52 @@
     <div class="boardhint" id="boardHint">The board is getting ready…<small>ask a question, learn it on the board</small></div>
   </div>
 
+  <section class="boardapp" id="boardApp" aria-label="Editable brainstorm board">
+    <div class="btools">
+      <button id="addNote" type="button">＋ Note</button>
+      <button id="arrowBtn" type="button">↗ Arrow</button>
+      <button id="delNote" type="button">🗑 Note</button>
+      <button id="clearBoard" type="button">Clear</button>
+      <div class="swatches" id="swatches"></div>
+      <select id="templateSel" aria-label="Board templates">
+        <option value="">Template…</option>
+        <option value="startup">Startup idea</option>
+        <option value="study">Study plan</option>
+        <option value="roadmap">Project roadmap</option>
+        <option value="content">Content plan</option>
+        <option value="exam">Exam revision</option>
+      </select>
+      <button id="brainToggle" type="button">Brain dump → plan</button>
+      <button id="boardExportMd" type="button">Markdown</button>
+      <button id="boardExportPng" type="button">PNG</button>
+      <button id="boardExportJson" type="button">JSON</button>
+      <button id="saveBoard" type="button">Save</button>
+      <button id="shareBoard" type="button">Share</button>
+    </div>
+    <div class="bcanvas" id="bcanvas">
+      <svg id="barrows" viewBox="0 0 1000 640" aria-hidden="true"></svg>
+      <div id="bnotes"></div>
+    </div>
+    <div class="brainpanel" id="brainPanel">
+      <div class="bhint">Paste notes, one idea per line. The board turns them into movable boxes.</div>
+      <textarea id="brainText" placeholder="Launch idea&#10;- Who: students revising maths&#10;- Problem: textbooks are passive&#10;- Test: one 3-minute lesson with 5 students"></textarea>
+      <div class="brainrow">
+        <button id="brainBuild" type="button">Build board</button>
+        <button id="brainClose" type="button">Close</button>
+      </div>
+    </div>
+    <div class="bhint" id="boardStatus">Double-click or type in a note. Drag the top bar to move it.</div>
+  </section>
+
+  <section class="lib" id="library" aria-label="Saved lessons and boards">
+    <div class="libhead">
+      <h3>Local library</h3>
+      <span class="bhint" id="libCount"></span>
+      <button id="libRefresh" type="button">Refresh</button>
+    </div>
+    <div class="liblist" id="libList"></div>
+  </section>
+
   <div class="caption"><span class="spk"></span><span id="cap"></span></div>
 
   <div class="controls">
@@ -206,6 +346,10 @@
     <button id="play" class="play" aria-label="Play">▶</button>
     <button id="next" class="icon" aria-label="Next step">›</button>
     <button id="replay" class="ghost">Replay</button>
+    <button id="whyBtn" class="ghost" type="button">Why this step?</button>
+    <button id="teachBtn" class="ghost" type="button">Teach</button>
+    <button id="saveLesson" class="ghost" type="button">Save</button>
+    <button id="shareLesson" class="ghost" type="button">Share</button>
     <div class="spacer"></div>
     <div class="dots" id="dots"></div>
     <select id="speed" aria-label="Speed">
@@ -216,10 +360,13 @@
     </select>
   </div>
 
+  <div class="why" id="whyPanel"></div>
+
   <div class="quiz" id="quiz">
     <div class="qtitle" id="qtitle"></div>
     <div class="opts" id="opts"></div>
     <div id="qmsg"></div>
+    <div class="practice" id="practice"></div>
   </div>
 
   <div class="ask" id="askWrap">
@@ -227,7 +374,23 @@
     <div class="log" id="log"></div>
     <div class="inputrow">
       <input id="askIn" placeholder="Ask about this lesson…" autocomplete="off">
+      <button id="micBtn" class="micbtn" type="button" title="Speak your question">🎙</button>
       <button id="askGo">Ask</button>
+    </div>
+  </div>
+
+  <div class="teacher" id="teacher">
+    <h3>Teacher mode — edit the beats, then replay</h3>
+    <div id="tbeats"></div>
+    <div class="tquiz">
+      <input id="tq" placeholder="Quiz question">
+      <input id="topts" placeholder="Options, comma separated">
+      <input id="tans" placeholder="Correct answer">
+    </div>
+    <div class="trow">
+      <button id="tapply" type="button">Apply & replay</button>
+      <button id="tclose" type="button">Close</button>
+      <span class="bhint">Editing stays local; use Save / Share when happy.</span>
     </div>
   </div>
 </div>
@@ -3609,77 +3772,25 @@ function buildBeatInst(beat,ctx){
 }
 
 /* ---------- caption / voice ---------- */
-/* BB_LANG: 'en' = English (Sehrish ka hukum 11 Dec 2026, jab tak Roman Urdu
-   theek nahi hoti). Roman Urdu wapas on karne ke liye BB_LANG='ur' karo aur
-   Urdu strings boardbuddy-urdu-backup.html se wapas lao. URDU_WORDS aur
-   toUrduScript neeche mehfooz hain, delete nahi kiye. */
-var BB_LANG='en';
 var voice={on:false,supported:false,blocked:false,started:false,v:null,busy:false,queue:[],utt:null,startedAt:0,fails:0};
-var capWords=[], capTarget='', capChars=0;
+var capWords=[], capTarget='', capChars=0, captionLang='en';
 try{ voice.supported=!!(window.speechSynthesis && window.SpeechSynthesisUtterance); }catch(e){}
 
 function pickVoice(){
   if(!voice.supported) return;
   var vs=[]; try{ vs=speechSynthesis.getVoices()||[]; }catch(e){ return; }
   if(!vs.length) return;
-  /* Urdu awaz sab se pehle, female prefer; na mile to en-IN fallback
-     aur screen par saaf note (jhoota dawa nahi). */
-  function score(v){
-    var L=(v.lang||'').replace('_','-').toLowerCase();
-    var name=(v.name||'').toLowerCase(), sc=0;
-    if(BB_LANG==='ur'&&L==='ur-pk') sc+=100; else if(BB_LANG==='ur'&&L.indexOf('ur')===0) sc+=90;
-    else if(L==='en-in') sc+=40; else if(L.indexOf('en')===0) sc+=30;
-    if(/female|woman|uzma|zira|heera|priya|veena/.test(name)) sc+=10;
-    if(/male|ravi|hemant/.test(name)) sc-=5;
-    return sc;
+  var langs=(captionLang==='ur')
+    ? ['ur-PK','ur-IN','hi-IN','en-IN','en-GB','en-US','en']
+    : (captionLang==='hi')
+    ? ['hi-IN','hi','en-IN','en-GB','en-US','en']
+    : ['en-IN','en-GB','en-US','en-AU','en'], i,j;
+  for(i=0;i<langs.length && !voice.v;i++){
+    for(j=0;j<vs.length;j++){
+      var L=(vs[j].lang||'').replace('_','-');
+      if(L===langs[i] || L.indexOf(langs[i]+'-')===0 || (langs[i]==='en' && L.indexOf('en')===0)){ voice.v=vs[j]; break; }
+    }
   }
-  var best=null,bestSc=-1;
-  vs.forEach(function(v){ var sc=score(v); if(sc>bestSc){bestSc=sc;best=v;} });
-  if(best&&bestSc>0){ voice.v=best;
-    voice.urdu=/^ur/i.test((best.lang||'').replace('_','-')); }
-  voiceNote();
-}
-function voiceNote(){
-  var note=document.getElementById('voiceNote');
-  if(!note){
-    var top=document.querySelector('.top'); if(!top) return;
-    note=document.createElement('div');
-    note.id='voiceNote';
-    note.style.cssText='width:100%;font-size:12.5px;color:#f0c674';
-    top.appendChild(note);
-  }
-  note.textContent=(voice.on&&voice.supported&&!voice.urdu)
-    ? ''
-    : '';
-}
-/* Roman Urdu -> Urdu script (aam alfaaz), taake ur-PK awaz sahi parhe */
-var URDU_WORDS={hai:'ہے',hain:'ہیں',karo:'کرو',kar:'کر',ke:'کے',ka:'کا',ki:'کی',ko:'کو',
- mein:'میں',par:'پر',se:'سے',aur:'اور',ya:'یا',nahi:'نہیں',ab:'اب',pehle:'پہلے',
- phir:'پھر',dekho:'دیکھو',likho:'لکھو',samjho:'سمجھو',barabar:'برابر',dono:'دونوں',
- taraf:'طرف',har:'ہر',jawab:'جواب',sawal:'سوال',board:'بورڈ',ginti:'گنتی',
- lagao:'لگاؤ',aage:'آگے',rakho:'رکھو',yaad:'یاد',order:'ترتیب',sab:'سب',
- aakhir:'آخر',hamesha:'ہمیشہ',kyunke:'کیونکہ',is:'اس',ye:'یہ',wo:'وہ',ek:'ایک',
- do:'دو',teen:'تین',chaar:'چار',paanch:'پانچ',chhe:'چھ',saat:'سات',aath:'آٹھ',
- nau:'نو',das:'دس',formula:'فارمولا',values:'ویلیوز',diya:'دیا',gaya:'گیا',
- gayaa:'گیا',ho:'ہو',hoga:'ہوگا',hogi:'ہوگی',karte:'کرتے',karna:'کرنا',
- matlab:'مطلب',sahi:'صحیح',galat:'غلط',step:'قدم',by:'بائی',tayyar:'تیار',
- aaya:'آیا',aayega:'آئے گا',milega:'ملے گا',rakh:'رکھ',hisaab:'حساب',
- nikalo:'نکالو',nikalna:'نکالنا',chahiye:'چاہیے',zaroorat:'ضرورت',kabhi:'کبھی',
- badalna:'بدلنا',sirf:'صرف',number:'نمبر',yani:'یعنی',gayaa:'گیا',check:'چیک',
- aakhirr:'آخر',phirr:'پھر',samajh:'سمجھ',aayi:'آئی',aayaa:'آیا',likh:'لکھ',
- try:'ٹرائی',tarah:'طرح',darmiyan:'درمیان',arrow:'ایرو',mujhe:'مجھے',
- sorry:'معذرت',purana:'پرانا',lesson:'سبق',chalaunga:'چلاؤں گا',saath:'ساتھ',
- masalan:'مثلاً',pooch:'پوچھ',sakta:'سکتا',sakte:'سکتے',hoon:'ہوں',main:'میں',
- tum:'تم',aap:'آپ',apna:'اپنا',apni:'اپنی',kya:'کیا',kitna:'کتنا',kitni:'کتنی',
- kitne:'کتنے',konsa:'کون سا',kahan:'کہاں',jab:'جب',tab:'تب',agar:'اگر',
- to:'تو',bhi:'بھی',hi:'ہی',na:'نہ',mat:'مت',chhota:'چھوٹا',bara:'بڑا',
- neeche:'نیچے',upar:'اوپر',andar:'اندر',bahar:'باہر',saamne:'سامنے'};
-function toUrduScript(text){
-  if(BB_LANG!=='ur'||!voice.urdu) return text;
-  return String(text).replace(/[A-Za-z]+/g,function(w){
-    var u=URDU_WORDS[w.toLowerCase()];
-    return u||w;
-  });
 }
 if(voice.supported){ pickVoice(); try{ speechSynthesis.onvoiceschanged=pickVoice; }catch(e){} }
 
@@ -3709,10 +3820,10 @@ function highlightAt(idx){
 function nextChunk(){
   if(!voice.queue.length){ voice.busy=false; voice.utt=null; clearHL(); return; }
   var c=voice.queue.shift();
-  var u=new SpeechSynthesisUtterance(toUrduScript(c.t));
+  var u=new SpeechSynthesisUtterance(c.t);
   if(voice.v) u.voice=voice.v;
-  u.onstart=function(){ voice.started=true; if(voice.blocked){ voice.blocked=false; voiceUI(); } };
-  u.lang=(voice.v&&voice.v.lang)||(BB_LANG==='ur'?'ur-PK':'en-US');
+  u.onstart=function(){ voice.started=true; };
+  u.lang=(voice.v&&voice.v.lang)||'en-US';
   u.rate=1.0; u.pitch=1.02; u.volume=1;
   u.onboundary=function(ev){ if(typeof ev.charIndex==='number') highlightAt(c.start+ev.charIndex); };
   u.onend=function(){ if(voice.utt===u) nextChunk(); };
@@ -3738,18 +3849,15 @@ function speak(text){
   if(!q.length) return;
   voice.queue=q; voice.fails=0; voice.busy=true; voice.started=false; voice.startedAt=Date.now();
   highlightAt(q[0].start);
-  try{ speechSynthesis.resume(); }catch(e){}
-  nextChunk(); /* foran, tap ke andar — der karne se browser awaz block kar deta tha */
-  var myUtt=voice.utt;
+  setTimeout(nextChunk,70);
   setTimeout(function(){
-    if(voice.busy && !voice.started && voice.utt && voice.utt===myUtt){
-      /* awaz nahi chali: button band NAHI hoga, dobara tap par phir koshish hogi */
+    if(voice.busy && !voice.started && voice.utt){
       voice.blocked=true; voice.on=false; voice.busy=false; voice.queue=[];
       try{ speechSynthesis.cancel(); }catch(e){}
       voiceUI();
       capChars=capTarget.length; applyChars(capChars);
     }
-  },4000);
+  },1800);
 }
 function setCaption(t){
   capTarget=t; capChars=voice.on?t.length:0; buildCaption(t); applyChars(capChars);
@@ -3759,24 +3867,19 @@ function setCaption(t){
 function voiceUI(){
   var vbtn=document.getElementById('voice'), vtxt=document.getElementById('vtxt');
   if(!vbtn) return;
-  if(voice.blocked){ vbtn.classList.remove('on'); vbtn.classList.add('plead'); vbtn.disabled=false;
-    vbtn.innerHTML='🔇 <span id="vtxt">Tap for voice</span>'; return; }
+  if(voice.blocked){ vbtn.classList.remove('plead','on'); vbtn.textContent='🔇 voice blocked'; vbtn.disabled=true; return; }
   if(!voice.supported){ vbtn.classList.remove('plead'); vbtn.textContent='🔇 voice unavailable'; vbtn.disabled=true; return; }
-  vbtn.disabled=false;
   vbtn.classList.toggle('on',voice.on);
   vbtn.classList.toggle('plead',!voice.on);
-  if(!document.getElementById('vtxt')) vbtn.innerHTML='🔇 <span id="vtxt">Voice off</span>';
-  document.getElementById('vtxt').textContent=voice.on?'Voice on':'Voice off';
-  voiceNote();
+  vtxt.textContent=voice.on?'Voice on':'Voice off';
   vbtn.firstChild.nodeValue = voice.on?'🔊 ':'🔇 ';
 }
 function enableVoice(){
-  if(!voice.supported || voice.on) return;
-  voice.blocked=false;
+  if(!voice.supported || voice.blocked || voice.on) return;
   voice.on=true; if(!voice.v) pickVoice();
   capChars=capTarget.length; applyChars(capChars);
+  speak(capTarget);
   voiceUI();
-  speak(capTarget && capTarget.trim() ? capTarget : 'Voice is on. Ask a question and learn it on the board.');
 }
 
 /* ---------- player state ---------- */
@@ -3864,12 +3967,55 @@ function render(beatIndex,p){
 }
 
 var _lastCapBeat=-1;
+
+/* Free, offline Roman Urdu pass over the Roman Hinglish caption.
+   It keeps numbers/English maths words and only polite-ifies common verbs. */
+var UR_RULES=[
+  [/\btumhari baari\b/gi,'aap ki baari'],
+  [/\btumhara\b/gi,'aap ka'],
+  [/\btumhari\b/gi,'aap ki'],
+  [/\btumhein?\b/gi,'aap ko'],
+  [/\btumne\b/gi,'aap ne'],
+  [/\btum\b/gi,'aap'],
+  [/\bchalo\b/gi,'chaliye'],
+  [/\bkaro\b/gi,'karein'],
+  [/\bbanao\b/gi,'banayein'],
+  [/\bdaalo\b/gi,'daalein'],
+  [/\blagao\b/gi,'lagayein'],
+  [/\bkaato\b/gi,'kaatein'],
+  [/\bdekho\b/gi,'dekhein'],
+  [/\bsocho\b/gi,'sochein'],
+  [/\bsamjho\b/gi,'samjhein'],
+  [/\brakho\b/gi,'rakhein'],
+  [/\bnikalo\b/gi,'nikalein'],
+  [/\blo\b/gi,'lein'],
+  [/\bpe\b/gi,'par']
+];
+function matchCase(src,out){
+  if(src && src.charAt(0)===src.charAt(0).toUpperCase()) return out.charAt(0).toUpperCase()+out.slice(1);
+  return out;
+}
+function toRomanUrdu(s){
+  var t=String(s||'');
+  for(var i=0;i<UR_RULES.length;i++){
+    t=t.replace(UR_RULES[i][0],(function(out){
+      return function(m){ return matchCase(m,out); };
+    })(UR_RULES[i][1]));
+  }
+  return t;
+}
+function captionLineFor(b){
+  if(!b) return '';
+  if(captionLang==='ur') return b.sayUr || toRomanUrdu(b.sayHi || b.say || '');
+  if(captionLang==='hi') return b.sayHi || b.say || '';
+  return b.say || '';
+}
 function ensureCaptionFor(beatIndex){
   if(beatIndex===_lastCapBeat) return;
   _lastCapBeat=beatIndex;
   var lesson=state.lesson; if(!lesson) return;
   var b=lesson.beats[beatIndex];
-  if(b) setCaption(b.say||'');
+  if(b) setCaption(captionLineFor(b));
 }
 
 function goTo(beatIndex,play){
@@ -3909,6 +4055,40 @@ function buildQuiz(lesson){
     b.className='chip'; b.type='button'; b.textContent=item.q;
     b.onclick=function(){ ask(item.q); };
     chips.appendChild(b);
+  });
+  buildPractice(lesson);
+}
+
+function buildPractice(lesson){
+  var wrap=E('practice');
+  if(!wrap) return;
+  wrap.innerHTML='';
+  var items=(lesson&&lesson.practice)||[];
+  if(!items.length){ wrap.style.display='none'; return; }
+  wrap.style.display='block';
+  var head=document.createElement('div');
+  head.className='ptitle';
+  head.textContent='Practice — '+items.length+' similar questions';
+  wrap.appendChild(head);
+  items.forEach(function(item,i){
+    var card=document.createElement('div');
+    card.className='pcard';
+    var q=document.createElement('div');
+    q.className='pq';
+    q.textContent=(i+1)+'. '+(item.q||'');
+    var btn=document.createElement('button');
+    btn.type='button'; btn.className='pshow'; btn.textContent='Show answer';
+    var ans=document.createElement('div');
+    ans.className='pans';
+    ans.textContent=(item.a!==undefined?String(item.a):'')+(item.hint?('  ·  '+item.hint):'');
+    ans.style.display='none';
+    btn.onclick=function(){
+      var open=ans.style.display!=='none';
+      ans.style.display=open?'none':'block';
+      btn.textContent=open?'Show answer':'Hide answer';
+    };
+    card.appendChild(q); card.appendChild(btn); card.appendChild(ans);
+    wrap.appendChild(card);
   });
 }
 function showQuiz(show){ var q=E('quiz'); if(q) q.style.display=(show && state.lesson && state.lesson.quiz)?'block':'none'; }
@@ -3954,7 +4134,7 @@ function appendLog(who,t){
   var log=E('log'); if(!log) return;
   var d=document.createElement('div');
   d.className='msg '+(who==='you'?'me':'ai');
-  d.textContent=(who==='you'?'You: ':'Buddy: ')+t;
+  d.textContent=(who==='you'?'You: ':'Aha: ')+t;
   log.appendChild(d);
   log.scrollTop=log.scrollHeight;
 }
@@ -4053,6 +4233,16 @@ function bindUI(){
   var speed=E('speed');
   if(speed) speed.onchange=function(){ state.speed=parseFloat(speed.value)||1; };
 
+  var langBtn=E('langBtn');
+  if(langBtn){
+    langBtn.onclick=function(){
+      var order=['en','hi','ur'];
+      var next=order[(order.indexOf(captionLang)+1)%order.length];
+      setCaptionLang(next);
+    };
+    setCaptionLang(captionLang);
+  }
+
   if(voiceBtn) voiceBtn.onclick=function(){
     if(!voice.supported) return;
     if(voice.on){
@@ -4136,15 +4326,47 @@ function finishStream(quiz){
   }
 }
 
+function setCaptionLang(lang){
+  captionLang=(lang==='hi'||lang==='ur')?lang:'en';
+  voice.v=null;
+  if(voice.supported){ pickVoice(); }
+  var btn=E('langBtn');
+  if(btn){
+    btn.textContent=captionLang==='ur'?'UR':(captionLang==='hi'?'HI':'EN');
+    btn.title=captionLang==='ur'?'Roman Urdu captions'
+      :(captionLang==='hi'?'Roman Hinglish captions':'English captions');
+    btn.setAttribute('aria-label',btn.title);
+  }
+  _lastCapBeat=-1;
+  if(state.lesson && state.lesson.beats.length){
+    ensureCaptionFor(Math.min(state.beat,state.lesson.beats.length-1));
+  }
+  if(voice.on && capTarget) speak(capTarget);
+}
+
+function currentBeat(){
+  if(!state.lesson || !state.lesson.beats.length) return null;
+  return state.lesson.beats[Math.min(state.beat,state.lesson.beats.length-1)]||null;
+}
+
+function loadLesson(lesson,autoplay){
+  if(!lesson) return;
+  beginLesson(lesson,lesson.id||'custom',autoplay!==false);
+}
+
 window.TutorApp={
   start:start,
   startStream:startStream,
   addBeat:addBeat,
   finishStream:finishStream,
+  loadLesson:loadLesson,
   goTo:goTo,
+  currentBeat:currentBeat,
+  setCaptionLang:setCaptionLang,
+  romanUrdu:toRomanUrdu,
   state:state,
   debug:function(){ return {beat:state.beat,p:state.p,playing:state.playing,hold:state.hold,
-    capChars:capChars,capLen:capTarget.length,voiceOn:voice.on,busy:voice.busy}; }
+    capChars:capChars,capLen:capTarget.length,voiceOn:voice.on,busy:voice.busy,lang:captionLang}; }
 };
 
 document.addEventListener('DOMContentLoaded',bindUI);
@@ -4173,18 +4395,20 @@ var EXAMPLES=[
   'Add 1/2 and 1/4',
   'Area of a circle with radius 3',
   'What is 2 to the power of 4?',
-  'Balance CH4 + O2 -> CO2 + H2O',
-  'Force: mass 5 kg, acceleration 2',
+  'A car accelerates from 5 m/s to 25 m/s in 8 s',
+  'Balance Fe + O2 -> Fe2O3',
+  'A 12 V supply across a 4 ohm resistor — find current',
+  'A force of 20 N acts on 5 kg — find acceleration',
+  'A force of 20 N moves an object 5 m — find work',
+  'A wave has frequency 50 Hz and wavelength 2 m — find speed',
+  'Light travels at 2 x 10^8 m/s — find refractive index',
+  'Find the moles in 36 g of H2O',
+  'Find the pH of a 0.001 M HCl solution',
+  'Neutralise sulphuric acid with sodium hydroxide',
   'Brainstorm an app idea for students'
 ];
 
 var es=null, timer=null, seq=0, gotMeta=false;
-/* The planner server only exists in local dev (server.py on localhost).
-   On the static preview/website there is no /api/lesson — trying it first
-   left phones staring at "Brainstorming…" for up to 5s before the local
-   lesson opened. Static hosts go straight to the local lessons. */
-var LOCAL_SERVER=/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
-var serverDown=false;
 
 function stage(text, cls){
   statusEl.textContent=text;
@@ -4319,9 +4543,9 @@ function ingestFile(file){
   if(/^text\//.test(file.type||'') || /\.(txt|md|markdown|csv)$/i.test(file.name||'')){
     return readTextFile(file);
   }
-  if(location.protocol==='file:' || !LOCAL_SERVER){
-    fileMsg('PDF/photo needs the local server — paste the text instead','bad');
-    stage('paste text for PDF/photo','warn');
+  if(location.protocol==='file:'){
+    fileMsg('PDF/photo needs the local server — run python3 server.py','bad');
+    stage('start server.py for PDF/photo','warn');
     return;
   }
   if(typeof fetch!=='function'){
@@ -4355,14 +4579,2339 @@ if(clearFile) clearFile.onclick=function(){
 };
 if(useText) useText.onclick=useExtracted;
 var exportJson=E('exportJson'); if(exportJson) exportJson.onclick=exportLesson;
-/* ---------- local solver: typed question -> its own board lesson ----------
-   Pehle pick() sirf keyword dekh kar preset lesson utha leta tha ("square
-   ROOT of 64" -> quadratic wali purani list). Ab sawal ke numbers parh kar
-   usi sawal ka step-by-step lesson banta hai. Jo sawal samajh na aaye, us
-   par saaf message aata hai — purani list kabhi nahi ghumti. */
-var NUMWORDS={zero:0,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,
- eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,
- nineteen:19,twenty:20,thirty:30,forty:40,fifty:50,sixty:60,seventy:70,eighty:80,ninety:90};
+function pick(q){
+  var s=q.toLowerCase();
+  if(/pythag|right triangle|hypotenuse/.test(s)) return 'pythagoras';
+  if(/quadratic|parabola|vertex|root|factor|x\s*\^\s*2\s*[-+]|x²\s*[-+]/.test(s)) return 'quadratic';
+  if(/deriv|slope|tangent|steep|rate of change|x\s*\^?\s*2|x²/.test(s)) return 'derivative';
+  if(/linear|equation|solve|balance|2x\s*\+\s*3|3x\s*\+\s*2/.test(s)) return 'linear';
+  if(/triangle|rectangle|perimeter|area/.test(s)) return 'area';
+  if(/percent|percentage|%|discount|interest/.test(s)) return 'percent';
+  if(/fraction|half|quarter|numerator|denominator|1\/2|1\/4/.test(s)) return 'fractions';
+  if(/circle|radius|pi|π|circumference/.test(s)) return 'circle';
+  if(/exponent|power|cube|squared|\^|²|³|⁴/.test(s)) return 'exponents';
+  if(/brainstorm|idea|plan|startup|app idea|project|roadmap|strategy/.test(s)) return 'brainstorm';
+  return 'derivative';
+}
+function clip(s,n){ s=String(s||'').replace(/\s+/g,' ').trim(); return s.length<=n?s:s.slice(0,n-1).trim()+'…'; }
+function buildBrainstorm(q){
+  var idea=clip(String(q||'').replace(/^(brainstorm|plan|design|build|make|help me|how to|idea for|an? app for|a)\s*[:\-]*\s*/i,'').trim(),54) || clip(q,54) || 'a new idea';
+  return {
+    id:'brainstorm', title:'Brainstorm: '+clip(idea,42),
+    view:{x:[0,12],y:[0,8],pad:{l:40,r:40,t:30,b:30}},
+    quizCheck:{kind:'idea',answer:'smallest useful version'},
+    beats:[
+      {dur:1500,say:"Let's turn this idea into a clear plan on the board.",
+       ops:[{op:'text',at:[0.6,7.4],text:'Idea → Plan → First test',size:32,color:'ink',hand:true}]},
+      {dur:2200,say:'Put the core idea in the center so every decision connects to it.',
+       ops:[{op:'polygon',points:[[3.8,3.1],[8.2,3.1],[8.2,4.9],[3.8,4.9]],fill:'#eef3ff',color:'curve',width:2.2},
+            {op:'text',at:[6.0,4.2],text:clip(idea,28),size:22,color:'curve',anchor:'middle'},
+            {op:'text',at:[6.0,3.6],text:'core idea',size:14,color:'muted',anchor:'middle'}]},
+      {dur:2400,say:'Define who it is for, what problem hurts, and the smallest useful version.',
+       ops:[{op:'line',from:[4.2,4.7],to:[2.2,5.8],color:'muted',width:2},{op:'line',from:[6.0,4.9],to:[6.0,6.2],color:'muted',width:2},{op:'line',from:[7.8,4.7],to:[9.8,5.8],color:'muted',width:2},
+            {op:'polygon',points:[[0.5,5.8],[3.9,5.8],[3.9,7.0],[0.5,7.0]],fill:'#fff7e8',color:'accent',width:1.8},{op:'text',at:[2.2,6.55],text:'Who is it for?',size:19,color:'accent',anchor:'middle'},{op:'text',at:[2.2,6.1],text:'specific user',size:14,color:'muted',anchor:'middle'},
+            {op:'polygon',points:[[4.3,6.2],[7.7,6.2],[7.7,7.4],[4.3,7.4]],fill:'#fff7e8',color:'accent',width:1.8},{op:'text',at:[6.0,6.95],text:'What problem hurts?',size:18,color:'accent',anchor:'middle'},{op:'text',at:[6.0,6.5],text:'real pain',size:14,color:'muted',anchor:'middle'},
+            {op:'polygon',points:[[8.1,5.8],[11.5,5.8],[11.5,7.0],[8.1,7.0]],fill:'#fff7e8',color:'accent',width:1.8},{op:'text',at:[9.8,6.55],text:'Smallest useful version',size:17,color:'accent',anchor:'middle'},{op:'text',at:[9.8,6.1],text:'one-day test',size:14,color:'muted',anchor:'middle'}]},
+      {dur:2400,say:'Now make it real: build one thing, test with one person, measure one signal.',
+       ops:[{op:'line',from:[4.2,3.5],to:[2.2,2.0],color:'muted',width:2},{op:'line',from:[6.0,3.1],to:[6.0,1.5],color:'muted',width:2},{op:'line',from:[7.8,3.5],to:[9.8,2.0],color:'muted',width:2},
+            {op:'polygon',points:[[0.6,1.0],[3.8,1.0],[3.8,2.1],[0.6,2.1]],fill:'#eaf7ef',color:'green',width:1.8},{op:'text',at:[2.2,1.7],text:'Build',size:22,color:'green',anchor:'middle'},{op:'text',at:[2.2,1.25],text:'one feature',size:14,color:'muted',anchor:'middle'},
+            {op:'polygon',points:[[4.4,0.4],[7.6,0.4],[7.6,1.5],[4.4,1.5]],fill:'#eaf7ef',color:'green',width:1.8},{op:'text',at:[6.0,1.1],text:'Test',size:22,color:'green',anchor:'middle'},{op:'text',at:[6.0,0.65],text:'one real user',size:14,color:'muted',anchor:'middle'},
+            {op:'polygon',points:[[8.2,1.0],[11.4,1.0],[11.4,2.1],[8.2,2.1]],fill:'#eaf7ef',color:'green',width:1.8},{op:'text',at:[9.8,1.7],text:'Measure',size:22,color:'green',anchor:'middle'},{op:'text',at:[9.8,1.25],text:'one signal',size:14,color:'muted',anchor:'middle'}]},
+      {dur:2000,say:'A good brainstorm ends with a next step you can do today.',
+       ops:[{op:'text',at:[6.0,2.5],text:'Next step: ship one tiny test today',size:21,color:'ink',anchor:'middle',hand:true}]},
+      {dur:900,say:'Your turn: what is the smallest useful version of this idea?',ops:[]}
+    ],
+    quiz:{q:'For this idea, what should you define first?',options:['the smallest useful version','a perfect logo','100 features'],answer:'the smallest useful version',hint:'Reduce risk before building big.',good:'Yes. The smallest useful version lets you test the idea fast.',onCorrect:[{op:'text',at:[6.0,2.0],text:'start small → learn fast',size:22,color:'green',anchor:'middle'}]},
+    qa:[{q:'How do I pick the user?',match:'user|who|audience',a:"Pick one specific person with the pain right now. 'Everyone' is too vague to test."},{q:'What should I measure?',match:'measure|metric|signal',a:'Measure one behavior: did they try it, finish it, come back, or pay? Pick the signal closest to the problem.'},{q:'Give next steps',match:'next|step|build|how',a:'Write the problem in one line, mock one screen, show it to one real user, and watch where they get stuck.'}],
+    fallback:'I can help brainstorm on the board. Tell me the idea, who it is for, or the problem it solves.'
+  };
+}
+function local(q,my,reason){
+  closeES();
+  stage('offline preview — '+reason,'warn');
+  sourceEl.textContent='local lesson';
+  hint.classList.add('hidden');
+  var id=pick(q);
+  var smart=(window.ClientSmart?window.ClientSmart(q):null);
+  var lesson = smart ? smart : ((id==='brainstorm') ? buildBrainstorm(q) : JSON.parse(JSON.stringify(window.LESSONS[id])));
+  if(smart) id=smart.id;
+  var meta={id:id,title:lesson.title,view:lesson.view,axes:lesson.axes,expr:lesson.expr,
+            qa:lesson.qa,fallback:lesson.fallback,source:'offline',practice:lesson.practice};
+  TutorApp.startStream(meta);
+  setChecks({ok:true,checks:[
+    {name:'validator',ok:true,detail:'offline preview — run server.py for SymPy checks'},
+    {name:'stream',ok:true,detail:'local beats, not SSE'}
+  ]});
+  var i=0;
+  function next(){
+    if(my!==seq) return;
+    if(i<lesson.beats.length){
+      TutorApp.addBeat(lesson.beats[i++]);
+      stage('drawing beat '+i+' / '+lesson.beats.length+'…','work');
+      timer=setTimeout(next,210);
+    } else {
+      TutorApp.finishStream(lesson.quiz);
+      stage('done — local preview','ok');
+    }
+  }
+  timer=setTimeout(next,300);
+}
+function run(q){
+  q=(q||'').trim();
+  if(!q) return;
+  qIn.value=q;
+  var my=newRun();
+  hint.classList.remove('hidden');
+  hint.innerHTML='The board is getting ready…<small>ask a question, learn it on the board</small>';
+  stage('planning…','work');
+  sourceEl.textContent='';
+  checks.innerHTML=''; checks.classList.remove('show');
+
+  if(typeof EventSource==='undefined' || location.protocol==='file:' || !/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)){
+    return local(q,my,'ready lessons');
+  }
+  try{ es=new EventSource('/api/lesson?q='+encodeURIComponent(q)); }
+  catch(e){ return local(q,my,'no SSE'); }
+
+  timer=setTimeout(function(){
+    if(my!==seq || gotMeta) return;
+    local(q,my,'server timeout');
+  },5000);
+
+  es.addEventListener('meta',function(e){
+    if(my!==seq) return;
+    gotMeta=true;
+    if(timer){ clearTimeout(timer); timer=null; }
+    var meta=JSON.parse(e.data);
+    hint.classList.add('hidden');
+    stage('drawing…','work');
+    sourceEl.textContent=meta.source==='llm'?'LLM planner':'verified recipe';
+    TutorApp.startStream(meta);
+  });
+  es.addEventListener('beat',function(e){
+    if(my!==seq) return;
+    var beat=JSON.parse(e.data);
+    TutorApp.addBeat(beat);
+    var n=TutorApp.state.lesson.beats.length;
+    stage('drawing beat '+n+'…','work');
+  });
+  es.addEventListener('validation',function(e){
+    if(my!==seq) return;
+    try{ setChecks(JSON.parse(e.data)); }catch(err){}
+  });
+  es.addEventListener('notice',function(e){
+    if(my!==seq) return;
+    try{ stage(JSON.parse(e.data).text,'warn'); }catch(err){}
+  });
+  es.addEventListener('quiz',function(e){
+    if(my!==seq) return;
+    try{ TutorApp.finishStream(JSON.parse(e.data)); }catch(err){}
+  });
+  es.addEventListener('done',function(e){
+    if(my!==seq) return;
+    closeES();
+    var d={}; try{ d=JSON.parse(e.data); }catch(err){}
+    stage('done — '+(d.beats||TutorApp.state.lesson.beats.length)+' beats','ok');
+  });
+  es.addEventListener('fail',function(e){
+    if(my!==seq) return;
+    closeES();
+    stage('planner failed','bad');
+    var msg='server error';
+    try{ msg=JSON.parse(e.data).message||msg; }catch(err){}
+    hint.classList.remove('hidden');
+    hint.innerHTML='Planner failed<small>'+escapeHtml(msg)+'</small>';
+  });
+  es.onerror=function(){
+    if(my!==seq) return;
+    if(!gotMeta){ local(q,my,'server unreachable'); }
+    else { closeES(); stage('stream interrupted','bad'); }
+  };
+}
+
+EXAMPLES.forEach(function(text){
+  var b=document.createElement('button');
+  b.type='button'; b.className='chip'; b.textContent=text;
+  b.onclick=function(){ run(text); };
+  examples.appendChild(b);
+});
+go.onclick=function(){ run(qIn.value); };
+qIn.onkeydown=function(e){ if(e.key==='Enter'){ e.preventDefault(); run(qIn.value); } };
+
+/* ---------- chapter-wise course picker (Class 9 pehle, Sehrish ka faisla) ----------
+   Class 9 asal + verified misaalein; 10/11/12 ahista ahista aayenge. */
+var COURSE9={
+ 'Physics':[
+  ['Ch 1 · Physical Quantities & Measurement',['calculate 2.5 * 4','density: mass 300, volume 150']],
+  ['Ch 2 · Kinematics',['speed: distance 100, time 5','acceleration: initial velocity 0, final velocity 20, time 4']],
+  ['Ch 3 · Dynamics',['force: mass 5, acceleration 2','momentum: mass 3, velocity 4','weight: mass 50']],
+  ['Ch 4 · Turning Effect of Forces',['calculate 20 * 0.5']],
+  ['Ch 5 · Gravitation',['weight: mass 10','potential energy: mass 2, height 5']],
+  ['Ch 6 · Work & Energy',['work: force 10, distance 5','power: work 100, time 5','kinetic energy: mass 2, velocity 3']],
+  ['Ch 7 · Properties of Matter',['density: mass 300, volume 150','pressure: force 400, area 0.2']],
+  ['Ch 8 · Thermal Properties of Matter',['calculate 100 - 25']],
+  ['Ch 9 · Transfer of Heat',[]]
+ ],
+ 'Chemistry':[
+  ['Ch 1 · Fundamentals of Chemistry',['balance Zn + HCl -> ZnCl2 + H2','balance H2 + O2 = H2O']],
+  ['Ch 2 · Structure of Atoms',['calculate 11 - 2']],
+  ['Ch 3 · Periodic Table & Periodicity',[]],
+  ['Ch 4 · Structure of Molecules',['balance CH4 + O2 -> CO2 + H2O']],
+  ['Ch 5 · Physical States of Matter',['balance H2O -> H2 + O2']],
+  ['Ch 6 · Solutions',['What is 25% of 80?']],
+  ['Ch 7 · Electrochemistry',['voltage: current 2, resistance 5']],
+  ['Ch 8 · Chemical Reactivity',['balance Fe + O2 -> Fe2O3','balance HCl + NaOH -> NaCl + H2O','balance CaCO3 -> CaO + CO2']]
+ ],
+ 'Maths':[
+  ['Ch 1 · Matrices & Determinants',[]],
+  ['Ch 2 · Real & Complex Numbers',['square root of 64','square root of 50']],
+  ['Ch 3 · Logarithms',['What is 2 to the power of 4?']],
+  ['Ch 4 · Algebraic Expressions',['derivative of x^2']],
+  ['Ch 5 · Factorization',['roots of x² - 4x + 3']],
+  ['Ch 6 · Algebraic Manipulation',['Add 1/2 and 1/4']],
+  ['Ch 7 · Linear Equations',['2x + 3 = 11']],
+  ['Ch 8 · Linear Graphs',[]],
+  ['Ch 9 · Introduction to Coordinate Geometry',[]],
+  ['Ch 10 · Congruent Triangles',[]],
+  ['Ch 11 · Parallelograms & Triangles',['Area of a triangle with base 8 and height 6']],
+  ['Ch 12 · Line Bisectors & Angle Bisectors',[]],
+  ['Ch 13 · Sides & Angles of a Triangle',[]],
+  ['Ch 14 · Ratio & Proportion',['What is 25% of 80?']],
+  ['Ch 15 · Pythagoras Theorem',['hypotenuse 3 4']],
+  ['Ch 16 · Theorems Related with Area',['Area of a circle with radius 3']],
+  ['Ch 17 · Practical Geometry',[]]
+ ]
+};
+(function buildCourse(){
+  var host=E('course'); if(!host) return;
+  var subject='Physics', openChapter=-1;
+  function el(tag,cls,text){
+    var d=document.createElement(tag);
+    if(cls) d.className=cls;
+    if(text) d.textContent=text;
+    return d;
+  }
+  function render(){
+    host.innerHTML='';
+    host.appendChild(el('h3',null,'📚 Chapter-wise Course — starting with Class 9'));
+    var tabs=el('div','coursetabs');
+    ['Class 9','Class 10','Class 11','Class 12'].forEach(function(c,i){
+      var b=el('button',i===0?'on':'soon',c+(i===0?'':' · coming soon'));
+      b.type='button';
+      b.onclick=function(){
+        if(i>0){
+          var n=host.querySelector('.coursenote');
+          if(n) n.textContent=c+' chapters will be added slowly — master Class 9 first!';
+        }
+      };
+      tabs.appendChild(b);
+    });
+    host.appendChild(tabs);
+    var subs=el('div','coursetabs');
+    Object.keys(COURSE9).forEach(function(sub){
+      var b=el('button',sub===subject?'on':null,sub);
+      b.type='button';
+      b.onclick=function(){ subject=sub; openChapter=-1; render(); };
+      subs.appendChild(b);
+    });
+    host.appendChild(subs);
+    var list=el('div','chapters');
+    COURSE9[subject].forEach(function(ch,ci){
+      var b=el('button',ci===openChapter?'on':null,ch[0]);
+      b.type='button';
+      b.onclick=function(){ openChapter=(openChapter===ci?-1:ci); render(); };
+      list.appendChild(b);
+      if(ci===openChapter){
+        var ex=el('div','courseex');
+        if(ch[1].length){
+          ch[1].forEach(function(q){
+            var chip=el('button','chip',q);
+            chip.type='button';
+            chip.onclick=function(){ run(q); };
+            ex.appendChild(chip);
+          });
+        } else {
+          ex.appendChild(el('div','coursenote',
+            'Examples for this chapter are coming soon — until then, type your own question above.'));
+        }
+        list.appendChild(ex);
+      }
+    });
+    host.appendChild(list);
+    host.appendChild(el('div','coursenote',
+      'Pick a chapter, tap an example — the solution appears step by step on the board. You can also type your own question above.'));
+  }
+  render();
+})();
+
+setTimeout(function(){ run(qIn.value); },450);
+
+})();
+
+/* ============================================================
+   Free brainstorm board, local library, share + polish.
+   Kept in its own IIFE so the tutor/SSE code above stays small.
+   ============================================================ */
+(function(){
+'use strict';
+
+function E(id){ return document.getElementById(id); }
+function esc(s){
+  return String(s==null?'':s).replace(/[&<>"]/g,function(ch){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch];
+  });
+}
+function clip(s,n){ s=String(s||'').replace(/\s+/g,' ').trim(); return s.length<=n?s:s.slice(0,n-1).trim()+'…'; }
+function uid(prefix){ return (prefix||'n')+Date.now().toString(36)+Math.random().toString(36).slice(2,7); }
+function now(){ return Date.now(); }
+
+var LS_KEY='ahaboard.library.v1';
+var BOARD_KEY='ahaboard.board.v1';
+var W=1000, H=640;
+var PALETTE=[
+  {c:'#fff3bf',name:'yellow'}, {c:'#ffe0c2',name:'orange'},
+  {c:'#dce8ff',name:'blue'},   {c:'#d9f3e4',name:'green'},
+  {c:'#f5d9ef',name:'pink'},   {c:'#e6e0ff',name:'violet'}
+];
+
+var boardState={id:uid('b'),title:'Brainstorm board',notes:[],arrows:[],sel:null,color:PALETTE[0].c};
+var arrowFrom=null;
+var mode='tutor';
+var drag=null;
+var teacherBeats=null;
+var teacherLes=null;
+
+function storeGet(k,fallback){
+  try{ var raw=localStorage.getItem(k); return raw?JSON.parse(raw):fallback; }
+  catch(e){ return fallback; }
+}
+function storeSet(k,v){
+  try{ localStorage.setItem(k,JSON.stringify(v)); return true; }
+  catch(e){ return false; }
+}
+function status(text,cls){
+  var el=E('boardStatus');
+  if(el){ el.textContent=text; el.style.color=cls==='bad'?'#ffb3c1':cls==='ok'?'#9ce5c2':''; }
+}
+
+/* ---------- board model ---------- */
+function defaultNote(text,x,y,color){
+  return {id:uid('n'),x:Math.round(x),y:Math.round(y),w:180,h:112,
+          text:text||'New idea',color:color||boardState.color};
+}
+function normalizeNote(n,i){
+  return {id:n.id||uid('n'),x:Number(n.x)||30+(i%3)*210,y:Number(n.y)||30+Math.floor(i/3)*150,
+          w:Number(n.w)||180,h:Number(n.h)||112,text:String(n.text||'New idea'),
+          color:n.color||PALETTE[i%PALETTE.length].c};
+}
+function normalizeBoard(b){
+  b=b||{};
+  return {id:b.id||uid('b'),title:String(b.title||'Brainstorm board'),
+          color:b.color||PALETTE[0].c,
+          notes:(Array.isArray(b.notes)?b.notes:[]).map(normalizeNote),
+          arrows:(Array.isArray(b.arrows)?b.arrows:[]).filter(function(a){
+            return a&&a.from&&a.to;
+          }).map(function(a){ return {from:a.from,to:a.to}; })};
+}
+function loadSavedBoard(){
+  var b=storeGet(BOARD_KEY,null);
+  if(b && b.notes && b.notes.length){
+    boardState=normalizeBoard(b);
+  }else{
+    boardState=normalizeBoard({
+      title:'How to use this board',
+      notes:[
+        defaultNote('Startup idea\nWho is it for? What hurts?',60,80,PALETTE[0].c),
+        defaultNote('Drag the top bar to move me',300,80,PALETTE[2].c),
+        defaultNote('Type directly in a note.\nDouble-click to edit fast.',540,80,PALETTE[3].c),
+        defaultNote('Use a template, or paste a brain dump.\nThen export Markdown / PNG / JSON.',190,270,PALETTE[1].c),
+        defaultNote('Arrow: click Arrow, then click two notes.',500,270,PALETTE[4].c)
+      ],
+      arrows:[]
+    });
+  }
+}
+function persistBoard(){ storeSet(BOARD_KEY,boardState); }
+
+function noteById(id){
+  for(var i=0;i<boardState.notes.length;i++) if(boardState.notes[i].id===id) return boardState.notes[i];
+  return null;
+}
+function renderArrows(){
+  var svg=E('barrows'); if(!svg) return;
+  var paths='<defs><marker id="barr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b7488"/></marker></defs>';
+  boardState.arrows.forEach(function(a){
+    var A=noteById(a.from), B=noteById(a.to);
+    if(!A||!B) return;
+    var x1=A.x+A.w/2, y1=A.y+A.h/2, x2=B.x+B.w/2, y2=B.y+B.h/2;
+    // stop at the target edge
+    var dx=x2-x1, dy=y2-y1, len=Math.hypot(dx,dy)||1;
+    var pad=Math.min(90, Math.min(B.w,B.h)/2 + 6);
+    x2-=dx/len*pad; y2-=dy/len*pad;
+    paths+='<path d="M '+x1.toFixed(1)+' '+y1.toFixed(1)+' L '+x2.toFixed(1)+' '+y2.toFixed(1)+'" marker-end="url(#barr)"/>';
+  });
+  svg.innerHTML=paths;
+}
+
+function renderBoard(){
+  var host=E('bnotes'); if(!host) return;
+  host.innerHTML='';
+  boardState.notes.forEach(function(n){
+    var d=document.createElement('div');
+    d.className='bnote'+(boardState.sel===n.id?' sel':'');
+    d.dataset.id=n.id;
+    d.style.left=(n.x/W*100)+'%';
+    d.style.top=(n.y/H*100)+'%';
+    d.style.width=(n.w/W*100)+'%';
+    d.style.height=(n.h/H*100)+'%';
+    d.style.background=n.color;
+    var g=document.createElement('div');
+    g.className='grab';
+    g.textContent='⋮⋮';
+    var del=document.createElement('button');
+    del.type='button'; del.textContent='×'; del.title='Delete note';
+    del.onclick=function(e){ e.stopPropagation(); removeNote(n.id); };
+    g.appendChild(del);
+    var ta=document.createElement('textarea');
+    ta.value=n.text;
+    ta.oninput=function(){ n.text=ta.value; boardState.dirty=true; persistBoardDebounced(); };
+    ta.onfocus=function(){ boardState.sel=n.id; markSelection(); };
+    g.onpointerdown=function(e){ beginDrag(e,n,d); };
+    d.onpointerdown=function(){ boardState.sel=n.id; markSelection(); };
+    d.appendChild(g); d.appendChild(ta);
+    host.appendChild(d);
+  });
+  renderArrows();
+  renderSwatches();
+}
+function markSelection(){
+  var host=E('bnotes'); if(!host) return;
+  for(var i=0;i<host.children.length;i++){
+    var el=host.children[i];
+    el.classList.toggle('sel',el.dataset.id===boardState.sel);
+  }
+}
+var persistTimer=null;
+function persistBoardDebounced(){
+  if(persistTimer) clearTimeout(persistTimer);
+  persistTimer=setTimeout(persistBoard,350);
+}
+
+function beginDrag(e,n,d){
+  if(e.button!==undefined && e.button!==0) return;
+  e.preventDefault();
+  boardState.sel=n.id; markSelection();
+  var host=E('bcanvas'); if(!host) return;
+  var r=host.getBoundingClientRect();
+  drag={id:n.id,startX:e.clientX,startY:e.clientY,x:n.x,y:n.y,
+        sx:r.width/W,sy:r.height/H,el:d,moved:false};
+  try{ d.setPointerCapture(e.pointerId); }catch(err){}
+  document.addEventListener('pointermove',onDrag);
+  document.addEventListener('pointerup',endDrag,{once:true});
+}
+function onDrag(e){
+  if(!drag) return;
+  var dx=(e.clientX-drag.startX)/drag.sx, dy=(e.clientY-drag.startY)/drag.sy;
+  if(Math.abs(dx)+Math.abs(dy)>2) drag.moved=true;
+  var n=noteById(drag.id); if(!n) return;
+  n.x=Math.max(0,Math.min(W-n.w,drag.x+dx));
+  n.y=Math.max(0,Math.min(H-n.h,drag.y+dy));
+  drag.el.style.left=(n.x/W*100)+'%';
+  drag.el.style.top=(n.y/H*100)+'%';
+  renderArrows();
+}
+function endDrag(){
+  document.removeEventListener('pointermove',onDrag);
+  if(drag&&drag.moved){ persistBoard(); boardState.dirty=true; }
+  drag=null;
+}
+
+function addNote(text,x,y,color){
+  var n=defaultNote(text==null?'New idea':text,
+    x==null?60+((boardState.notes.length*37)%380):x,
+    y==null?60+((boardState.notes.length*53)%300):y,
+    color);
+  boardState.notes.push(n);
+  boardState.sel=n.id;
+  renderBoard();
+  persistBoard();
+  var ta=E('bnotes').querySelector('.bnote[data-id="'+n.id+'"] textarea');
+  if(ta){ ta.focus(); ta.select(); }
+  return n;
+}
+function removeNote(id){
+  boardState.notes=boardState.notes.filter(function(n){ return n.id!==id; });
+  boardState.arrows=boardState.arrows.filter(function(a){ return a.from!==id&&a.to!==id; });
+  if(boardState.sel===id) boardState.sel=null;
+  renderBoard(); persistBoard();
+}
+function deleteSelected(){
+  if(boardState.sel) removeNote(boardState.sel);
+  else status('Select a note first, then press 🗑 Note.','bad');
+}
+
+function renderSwatches(){
+  var host=E('swatches'); if(!host) return;
+  host.innerHTML='';
+  PALETTE.forEach(function(p){
+    var b=document.createElement('button');
+    b.type='button'; b.className='swatch'+(p.c===boardState.color?' on':'');
+    b.style.background=p.c; b.title=p.name;
+    b.onclick=function(){
+      boardState.color=p.c;
+      if(boardState.sel){
+        var n=noteById(boardState.sel);
+        if(n){ n.color=p.c; renderBoard(); persistBoard(); }
+      } else renderSwatches();
+    };
+    host.appendChild(b);
+  });
+}
+
+/* ---------- templates ---------- */
+var TEMPLATES={
+  startup:{title:'Startup idea',notes:[
+    ['Problem — one sentence',40,60,PALETTE[0].c],
+    ['Who feels it most?',280,60,PALETTE[2].c],
+    ['Smallest useful version',520,60,PALETTE[3].c],
+    ['Why now / unfair insight',40,250,PALETTE[1].c],
+    ['First test this week',280,250,PALETTE[4].c],
+    ['Metric: what proves it?',520,250,PALETTE[5].c]
+  ],arrows:[[0,3],[1,3],[2,4],[3,4],[4,5]]},
+  study:{title:'Study plan',notes:[
+    ['Goal — exam / skill',40,60,PALETTE[0].c],
+    ['Daily 30-minute block',280,60,PALETTE[2].c],
+    ['Weak topics first',520,60,PALETTE[1].c],
+    ['Active recall, not rereading',40,250,PALETTE[3].c],
+    ['Practice test each week',280,250,PALETTE[4].c],
+    ['Review mistakes on Sunday',520,250,PALETTE[5].c]
+  ],arrows:[[0,1],[1,2],[2,3],[3,4],[4,5]]},
+  roadmap:{title:'Project roadmap',notes:[
+    ['Now — ship one thing',40,60,PALETTE[3].c],
+    ['Next — after feedback',280,60,PALETTE[2].c],
+    ['Later — only if used',520,60,PALETTE[5].c],
+    ['Risk to kill early',40,250,PALETTE[1].c],
+    ['Measure this signal',280,250,PALETTE[0].c],
+    ['Owner + date',520,250,PALETTE[4].c]
+  ],arrows:[[0,1],[1,2],[3,0],[4,1],[5,0]]},
+  content:{title:'Content plan',notes:[
+    ['Audience — one person',40,60,PALETTE[0].c],
+    ['3 content pillars',280,60,PALETTE[2].c],
+    ['Formats that fit',520,60,PALETTE[3].c],
+    ['Weekly calendar',40,250,PALETTE[4].c],
+    ['Repurpose every piece',280,250,PALETTE[1].c],
+    ['Measure saves / replies',520,250,PALETTE[5].c]
+  ],arrows:[[0,1],[1,2],[2,3],[3,4],[4,5]]},
+  exam:{title:'Exam revision',notes:[
+    ['Syllabus map',40,60,PALETTE[2].c],
+    ['Weak spots list',280,60,PALETTE[1].c],
+    ['Daily 5-question drill',520,60,PALETTE[3].c],
+    ['Two full mock tests',40,250,PALETTE[0].c],
+    ['Fix every mistake',280,250,PALETTE[4].c],
+    ['Sleep + light review',520,250,PALETTE[5].c]
+  ],arrows:[[0,1],[1,2],[2,3],[3,4],[4,5]]}
+};
+function applyTemplate(name){
+  var t=TEMPLATES[name]; if(!t) return;
+  var old={}; boardState.notes.forEach(function(n){ old[n.text]=n.id; });
+  boardState.title=t.title;
+  boardState.notes=t.notes.map(function(row,i){
+    return defaultNote(row[0],row[1],row[2],row[3]);
+  });
+  boardState.arrows=(t.arrows||[]).map(function(pair){
+    return {from:boardState.notes[pair[0]].id,to:boardState.notes[pair[1]].id};
+  });
+  boardState.sel=null;
+  renderBoard(); persistBoard();
+  status('Template loaded: '+t.title+' · edit freely','ok');
+  var sel=E('templateSel'); if(sel) sel.value='';
+}
+
+/* ---------- brain dump ---------- */
+function parseDump(text){
+  var lines=String(text||'').split(/\n+/).map(function(s){ return s.trim(); }).filter(Boolean);
+  return lines.map(function(s){
+    return s.replace(/^[-*•·]\s*/,'').replace(/^\d+[.)]\s*/,'').trim();
+  }).filter(Boolean);
+}
+function buildFromDump(){
+  var ta=E('brainText');
+  var items=parseDump(ta&&ta.value);
+  if(!items.length){ status('Paste a few lines first.','bad'); return; }
+  var title=items.shift();
+  boardState.title=clip(title,44);
+  var cols=3, gap=22, cw=280, ch=128, left=40, top=150;
+  boardState.notes=[];
+  if(title){
+    boardState.notes.push(defaultNote(title,left,45,PALETTE[0].c));
+    boardState.notes[0].w=560; boardState.notes[0].h=72;
+  }
+  items.slice(0,9).forEach(function(t,i){
+    var col=i%cols, row=Math.floor(i/cols);
+    boardState.notes.push(defaultNote(t,left+col*(cw+gap),top+row*(ch+gap),PALETTE[(i+1)%PALETTE.length].c));
+  });
+  boardState.arrows=[];
+  boardState.sel=null;
+  renderBoard(); persistBoard();
+  var panel=E('brainPanel'); if(panel) panel.classList.remove('show');
+  status('Structured '+items.length+' ideas into boxes. Drag to rearrange.','ok');
+}
+
+/* ---------- exports ---------- */
+function download(name,blob){
+  try{
+    var a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);
+    a.download=name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); },1200);
+    return true;
+  }catch(e){ return false; }
+}
+function downloadText(name,text,type){
+  if(typeof Blob==='undefined'){ status('Download not supported in this browser.','bad'); return; }
+  download(name,new Blob([text],{type:type||'text/plain;charset=utf-8'}));
+}
+function boardMarkdown(){
+  var lines=['# '+boardState.title,''];
+  lines.push('## Notes');
+  boardState.notes.forEach(function(n){
+    lines.push('- [ ] '+String(n.text||'').replace(/\n+/g,' / '));
+  });
+  if(boardState.arrows.length){
+    lines.push('','## Connections');
+    boardState.arrows.forEach(function(a){
+      var A=noteById(a.from), B=noteById(a.to);
+      if(A&&B) lines.push('- '+clip(A.text,60)+' → '+clip(B.text,60));
+    });
+  }
+  return lines.join('\n');
+}
+function exportMarkdown(){
+  downloadText((boardState.title||'brainstorm').replace(/[^\w\-]+/g,'-').toLowerCase()+'.md',boardMarkdown(),'text/markdown;charset=utf-8');
+  status('Markdown checklist downloaded.','ok');
+}
+function exportBoardJson(){
+  downloadText((boardState.title||'board').replace(/[^\w\-]+/g,'-').toLowerCase()+'.json',
+    JSON.stringify({kind:'board',board:boardState},null,2),'application/json;charset=utf-8');
+  status('Board JSON downloaded.','ok');
+}
+function roundRect(ctx,x,y,w,h,r){
+  r=Math.min(r,w/2,h/2);
+  ctx.beginPath();
+  ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r);
+  ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath();
+}
+function wrapText(ctx,text,x,y,maxW,lineH,maxLines){
+  var words=String(text||'').replace(/\n/g,' ').split(/\s+/), line='', lines=[];
+  for(var i=0;i<words.length;i++){
+    var test=line?line+' '+words[i]:words[i];
+    if(ctx.measureText(test).width>maxW && line){ lines.push(line); line=words[i]; }
+    else line=test;
+  }
+  if(line) lines.push(line);
+  if(maxLines && lines.length>maxLines){ lines=lines.slice(0,maxLines); lines[maxLines-1]+='…'; }
+  lines.forEach(function(t,i){ ctx.fillText(t,x,y+i*lineH); });
+  return lines.length;
+}
+function exportPng(){
+  try{
+    var canvas=document.createElement('canvas'); canvas.width=W; canvas.height=H;
+    var ctx=canvas.getContext('2d');
+    ctx.fillStyle='#fbf8f1'; ctx.fillRect(0,0,W,H);
+    // arrows first
+    ctx.strokeStyle='#6b7488'; ctx.lineWidth=2.4; ctx.fillStyle='#6b7488';
+    boardState.arrows.forEach(function(a){
+      var A=noteById(a.from), B=noteById(a.to); if(!A||!B) return;
+      var x1=A.x+A.w/2,y1=A.y+A.h/2,x2=B.x+B.w/2,y2=B.y+B.h/2;
+      var dx=x2-x1,dy=y2-y1,len=Math.hypot(dx,dy)||1,pad=Math.min(90,Math.min(B.w,B.h)/2+6);
+      x2-=dx/len*pad; y2-=dy/len*pad;
+      ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke();
+      var ang=Math.atan2(y2-y1,x2-x1);
+      ctx.beginPath(); ctx.moveTo(x2,y2);
+      ctx.lineTo(x2-10*Math.cos(ang-0.4),y2-10*Math.sin(ang-0.4));
+      ctx.lineTo(x2-10*Math.cos(ang+0.4),y2-10*Math.sin(ang+0.4));
+      ctx.closePath(); ctx.fill();
+    });
+    boardState.notes.forEach(function(n){
+      ctx.fillStyle=n.color; ctx.strokeStyle='#00000022'; ctx.lineWidth=1;
+      roundRect(ctx,n.x,n.y,n.w,n.h,9); ctx.fill(); ctx.stroke();
+      ctx.fillStyle='#1b2436'; ctx.font='600 13px system-ui,-apple-system,Segoe UI,Roboto,sans-serif';
+      wrapText(ctx,n.text,n.x+8,n.y+22,n.w-16,17,Math.max(2,Math.floor((n.h-24)/17)));
+    });
+    canvas.toBlob(function(blob){
+      if(blob) download((boardState.title||'board').replace(/[^\w\-]+/g,'-').toLowerCase()+'.png',blob);
+      status('PNG downloaded.','ok');
+    },'image/png');
+  }catch(e){ status('PNG export not supported here.','bad'); }
+}
+
+/* ---------- share ---------- */
+function b64enc(obj){
+  return btoa(unescape(encodeURIComponent(JSON.stringify(obj))));
+}
+function b64dec(s){
+  return JSON.parse(decodeURIComponent(escape(atob(s))));
+}
+function share(obj,label){
+  var link=location.href.split('#')[0]+'#share='+b64enc(obj);
+  function done(){ status(label+' link copied. Open it in a new tab to test.','ok'); }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(link).then(done,function(){ prompt('Copy this link:',link); });
+  }else{
+    try{ prompt('Copy this link:',link); }catch(e){}
+  }
+}
+function shareBoard(){ share({kind:'board',board:boardState},'Board'); }
+function shareLesson(){
+  var lesson=window.TutorApp && TutorApp.state && TutorApp.state.lesson;
+  if(!lesson){ status('Ask a lesson first, then share it.','bad'); return; }
+  share({kind:'lesson',lesson:lesson},'Lesson');
+}
+
+/* ---------- library ---------- */
+function libLoad(){ var l=storeGet(LS_KEY,[]); return Array.isArray(l)?l:[]; }
+function libSave(items){ return storeSet(LS_KEY,items); }
+function saveBoardToLib(){
+  var items=libLoad();
+  var id=boardState.id||uid('b');
+  boardState.id=id;
+  var item={id:id,type:'board',title:boardState.title||'Brainstorm board',
+            created:now(),updated:now(),fav:false,data:JSON.parse(JSON.stringify(boardState))};
+  var found=false;
+  for(var i=0;i<items.length;i++) if(items[i].id===id){ item.created=items[i].created; item.fav=items[i].fav; items[i]=item; found=true; break; }
+  if(!found) items.unshift(item);
+  libSave(items); persistBoard();
+  status('Board saved to local library.','ok');
+  renderLibrary();
+}
+function saveLessonToLib(){
+  var lesson=window.TutorApp && TutorApp.state && TutorApp.state.lesson;
+  if(!lesson){ status('No lesson to save yet.','bad'); return; }
+  var items=libLoad();
+  var id=lesson.id||('lesson-'+now());
+  var item={id:id,type:'lesson',title:lesson.title||'Lesson',created:now(),updated:now(),fav:false,
+            data:JSON.parse(JSON.stringify(lesson))};
+  var found=false;
+  for(var i=0;i<items.length;i++) if(items[i].id===id){ item.created=items[i].created; item.fav=items[i].fav; items[i]=item; found=true; break; }
+  if(!found) items.unshift(item);
+  libSave(items);
+  status('Lesson saved to local library.','ok');
+  renderLibrary();
+}
+function renderLibrary(){
+  var host=E('libList'); if(!host) return;
+  var items=libLoad().sort(function(a,b){ return (b.fav?1:0)-(a.fav?1:0) || (b.updated||0)-(a.updated||0); });
+  host.innerHTML='';
+  var count=E('libCount'); if(count) count.textContent=items.length+' saved';
+  if(!items.length){
+    host.innerHTML='<div class="libempty">Nothing saved yet. Ask a lesson, or build a board, then press Save.</div>';
+    return;
+  }
+  items.forEach(function(item){
+    var row=document.createElement('div');
+    row.className='libitem';
+    var fav=document.createElement('button');
+    fav.type='button'; fav.className='fav'; fav.textContent=item.fav?'★':'☆';
+    fav.title='Favourite';
+    fav.onclick=function(){ item.fav=!item.fav; item.updated=now(); libSave(items); renderLibrary(); };
+    var box=document.createElement('div'); box.className='lt';
+    var b=document.createElement('b'); b.textContent=item.title||'Untitled';
+    var s=document.createElement('span');
+    s.textContent=(item.type==='board'?'board':'lesson')+' · '+
+      new Date(item.updated||item.created||now()).toLocaleDateString();
+    box.appendChild(b); box.appendChild(s);
+    var open=document.createElement('button'); open.type='button'; open.textContent='Open';
+    open.onclick=function(){ openLibraryItem(item); };
+    var ren=document.createElement('button'); ren.type='button'; ren.textContent='Rename';
+    ren.onclick=function(){
+      var v=prompt('Rename',item.title||'');
+      if(v&&v.trim()){ item.title=v.trim(); item.updated=now(); libSave(items); renderLibrary(); }
+    };
+    var ex=document.createElement('button'); ex.type='button'; ex.textContent='JSON';
+    ex.onclick=function(){
+      downloadText((item.title||item.id)+'.json',JSON.stringify(item,null,2),'application/json;charset=utf-8');
+    };
+    var del=document.createElement('button'); del.type='button'; del.textContent='🗑';
+    del.onclick=function(){
+      if(!confirm('Delete "'+(item.title||'item')+'" from local library?')) return;
+      libSave(items.filter(function(x){ return x.id!==item.id; })); renderLibrary(); status('Deleted.','ok');
+    };
+    row.appendChild(fav); row.appendChild(box); row.appendChild(open);
+    row.appendChild(ren); row.appendChild(ex); row.appendChild(del);
+    host.appendChild(row);
+  });
+}
+function loadLessonObject(lesson){
+  if(!lesson) return;
+  try{
+    if(window.TutorApp && TutorApp.loadLesson) TutorApp.loadLesson(lesson,true);
+    setMode('tutor');
+    status('Loaded: '+clip(lesson.title||'lesson',55),'ok');
+  }catch(e){ status('Could not load lesson.','bad'); }
+}
+function openLibraryItem(item){
+  if(!item) return;
+  if(item.type==='board' && item.data){
+    boardState=normalizeBoard(item.data);
+    renderBoard(); setMode('board');
+  }else if(item.data){
+    loadLessonObject(item.data);
+  }
+}
+
+/* ---------- modes / toggles ---------- */
+function setMode(m){
+  mode=m;
+  var tutor=m==='tutor', bd=m==='board', lib=m==='library';
+  ['modeTutor','modeBoard','modeLibrary'].forEach(function(id){
+    var el=E(id); if(el) el.classList.toggle('on',(id==='modeTutor'&&tutor)||(id==='modeBoard'&&bd)||(id==='modeLibrary'&&lib));
+  });
+  ['boardApp'].forEach(function(id){ var el=E(id); if(el) el.classList.toggle('show',bd); });
+  ['library'].forEach(function(id){ var el=E(id); if(el) el.classList.toggle('show',lib); });
+  var planner=document.querySelector('.planner'); if(planner) planner.style.display=tutor?'':'none';
+  var wrap=document.querySelector('.boardwrap'); if(wrap) wrap.style.display=tutor?'':'none';
+  var cap=document.querySelector('.caption'); if(cap) cap.style.display=tutor?'':'none';
+  var ctr=document.querySelector('.controls'); if(ctr) ctr.style.display=tutor?'':'none';
+  var quiz=E('quiz'); if(quiz && !tutor) quiz.style.display='none';
+  var ask=E('askWrap'); if(ask) ask.style.display=tutor?'':'none';
+  var why=E('whyPanel'); if(why && !tutor) why.classList.remove('show');
+  if(lib) renderLibrary();
+  if(bd){ renderBoard(); status('Drag notes, type inside them, or load a template.',''); }
+}
+
+/* ---------- why this step ---------- */
+function showWhy(){
+  var panel=E('whyPanel'); if(!panel) return;
+  if(panel.classList.contains('show')){ panel.classList.remove('show'); return; }
+  var b=window.TutorApp && TutorApp.currentBeat && TutorApp.currentBeat();
+  if(!b){ status('Play a lesson first.','bad'); return; }
+  var ops=(b.ops||[]).length;
+  var why=b.why||'This step turns the narration into a visual check you can follow.';
+  panel.innerHTML='<b>Why this step?</b> '+esc(why)+
+    '<div style="margin-top:6px;color:#93a4c4;font-size:12px">Narration: '+esc(b.say||b.sayHi||'')+
+    ' · '+ops+' drawing step'+(ops===1?'':'s')+'</div>';
+  panel.classList.add('show');
+}
+
+/* ---------- teacher mode ---------- */
+function openTeacher(){
+  var lesson=window.TutorApp && TutorApp.state && TutorApp.state.lesson;
+  if(!lesson||!lesson.beats){ status('Ask a lesson first.','bad'); return; }
+  teacherLes=JSON.parse(JSON.stringify(lesson));
+  teacherBeats=teacherLes.beats.map(function(b){ return {dur:b.dur,say:b.say,sayHi:b.sayHi,why:b.why,ops:b.ops}; });
+  var q=E('tq'), o=E('topts'), a=E('tans');
+  if(q) q.value=(lesson.quiz&&lesson.quiz.q)||'';
+  if(o) o.value=((lesson.quiz&&lesson.quiz.options)||[]).join(', ');
+  if(a) a.value=(lesson.quiz&&lesson.quiz.answer!=null)?String(lesson.quiz.answer):'';
+  renderTeacher();
+  var panel=E('teacher'); if(panel) panel.classList.add('show');
+}
+function renderTeacher(){
+  var host=E('tbeats'); if(!host) return;
+  host.innerHTML='';
+  teacherBeats.forEach(function(b,i){
+    var row=document.createElement('div'); row.className='tbeat';
+    var n=document.createElement('div'); n.className='tn'; n.textContent=String(i+1);
+    var ta=document.createElement('textarea'); ta.value=b.say||b.sayHi||'';
+    ta.oninput=function(){ b.say=ta.value; };
+    var up=document.createElement('button'); up.type='button'; up.textContent='↑';
+    up.onclick=function(){ if(i>0){ var t=teacherBeats[i-1]; teacherBeats[i-1]=teacherBeats[i]; teacherBeats[i]=t; renderTeacher(); } };
+    var dn=document.createElement('button'); dn.type='button'; dn.textContent='↓';
+    dn.onclick=function(){ if(i<teacherBeats.length-1){ var t=teacherBeats[i+1]; teacherBeats[i+1]=teacherBeats[i]; teacherBeats[i]=t; renderTeacher(); } };
+    var del=document.createElement('button'); del.type='button'; del.textContent='✕';
+    del.onclick=function(){ teacherBeats.splice(i,1); renderTeacher(); };
+    row.appendChild(n); row.appendChild(ta); row.appendChild(up); row.appendChild(dn); row.appendChild(del);
+    host.appendChild(row);
+  });
+}
+function applyTeacher(){
+  if(!teacherLes) return;
+  teacherLes.beats=teacherBeats.map(function(b){ return {dur:b.dur||1800,say:b.say||'',sayHi:b.sayHi,why:b.why,ops:b.ops||[]}; });
+  var q=E('tq'), o=E('topts'), a=E('tans');
+  var opts=(o&&o.value||'').split(',').map(function(s){ return s.trim(); }).filter(Boolean);
+  var ansRaw=a&&a.value.trim();
+  var answer=ansRaw;
+  if(ansRaw!=='' && !isNaN(Number(ansRaw))) answer=Number(ansRaw);
+  if(opts.length>=2 && answer!==''){
+    var match=opts.filter(function(x){ return String(x)===String(answer) || Number(x)===Number(answer); })[0];
+    if(match!==undefined) answer=match;
+    teacherLes.quiz={q:(q&&q.value)||'Quick check',options:opts,answer:answer,
+      hint:teacherLes.quiz&&teacherLes.quiz.hint||'Try again.',good:'Correct.'};
+  }
+  var panel=E('teacher'); if(panel) panel.classList.remove('show');
+  loadLessonObject(teacherLes);
+  status('Lesson edited. Use Save to keep it locally.','ok');
+}
+
+/* ---------- mic ---------- */
+function setupMic(){
+  var btn=E('micBtn'); if(!btn) return;
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){ btn.title='Speech-to-text not supported in this browser'; btn.disabled=true; return; }
+  var rec=null, on=false;
+  btn.onclick=function(){
+    if(on){ try{ rec.stop(); }catch(e){} return; }
+    rec=new SR(); rec.lang='en-IN'; rec.interimResults=false; rec.maxAlternatives=1;
+    rec.onstart=function(){ on=true; btn.classList.add('on'); btn.textContent='●'; };
+    rec.onend=function(){ on=false; btn.classList.remove('on'); btn.textContent='🎙'; };
+    rec.onerror=function(){ on=false; btn.classList.remove('on'); btn.textContent='🎙'; status('Mic could not start.','bad'); };
+    rec.onresult=function(ev){
+      var text='';
+      for(var i=0;i<ev.results.length;i++) text+=ev.results[i][0].transcript;
+      var askIn=E('askIn'); if(askIn){ askIn.value=text.trim(); }
+      var go=E('askGo'); if(go) go.click();
+    };
+    try{ rec.start(); }catch(e){ status('Mic unavailable.','bad'); }
+  };
+}
+
+/* ---------- screen recording (optional, free) ---------- */
+var recChunks=[];
+function setupRecording(){
+  var btn=E('recordBtn'); if(!btn) return;
+  btn.onclick=function(){
+    if(window.__ahaboardRec){ try{ window.__ahaboardRec.stop(); }catch(e){} return; }
+    if(!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia || typeof MediaRecorder==='undefined'){
+      status('Recording needs a desktop browser with screen capture.','bad'); return;
+    }
+    navigator.mediaDevices.getDisplayMedia({video:{frameRate:30},audio:true}).then(function(stream){
+      var mime='video/webm;codecs=vp9,opus';
+      if(!MediaRecorder.isTypeSupported(mime)) mime='video/webm;codecs=vp8,opus';
+      if(!MediaRecorder.isTypeSupported(mime)) mime='video/webm';
+      if(!MediaRecorder.isTypeSupported(mime)) mime='';
+      var rec;
+      try{ rec=mime?new MediaRecorder(stream,{mimeType:mime}):new MediaRecorder(stream); }
+      catch(e){ stream.getTracks().forEach(function(t){t.stop();}); status('This browser cannot record WebM.','bad'); return; }
+      recChunks=[];
+      rec.ondataavailable=function(ev){ if(ev.data&&ev.data.size) recChunks.push(ev.data); };
+      rec.onstop=function(){
+        var type=(recChunks[0]&&recChunks[0].type)||'video/webm';
+        var blob=new Blob(recChunks,{type:type});
+        recChunks=[];
+        stream.getTracks().forEach(function(t){t.stop();});
+        window.__ahaboardRec=null;
+        btn.classList.remove('on'); btn.textContent='⏺';
+        btn.title='Record this tab as WebM (with voice + captions)';
+        if(blob.size){
+          download('ahaboard-'+new Date().toISOString().replace(/[:.]/g,'-')+'.webm',blob);
+          status('Recording downloaded ('+Math.round(blob.size/1024)+' KB).','ok');
+        }else status('Recording was empty. Keep the tab open a little longer.','bad');
+      };
+      stream.getVideoTracks().forEach(function(t){
+        t.onended=function(){ if(window.__ahaboardRec===rec) rec.stop(); };
+      });
+      window.__ahaboardRec=rec;
+      rec.start(1000);
+      btn.classList.add('on'); btn.textContent='⏹'; btn.title='Stop recording';
+      status('Recording this tab. Press ⏹ when done, then save the WebM.','ok');
+    }).catch(function(e){
+      status(e&&e.name==='NotAllowedError'?'Screen capture was cancelled.':'Could not start recording.','bad');
+    });
+  };
+}
+
+/* ---------- init ---------- */
+function init(){
+  loadSavedBoard();
+  renderBoard();
+  renderLibrary();
+  var hash=(location.hash||'').replace(/^#/,'');
+  if(hash.indexOf('share=')===0){
+    var q=E('q'); if(q) q.value=''; // stop the default auto-lesson
+    try{
+      var payload=b64dec(hash.slice(6));
+      if(payload.kind==='board' && payload.board){
+        boardState=normalizeBoard(payload.board); renderBoard(); setMode('board');
+        status('Shared board loaded.','ok');
+      }else if(payload.kind==='lesson' && payload.lesson){
+        loadLessonObject(payload.lesson);
+        status('Shared lesson loaded.','ok');
+      }
+    }catch(e){
+      status('Shared link is invalid or too long.','bad');
+    }
+  }
+
+  // top buttons
+  var t=E('modeTutor'), b=E('modeBoard'), l=E('modeLibrary');
+  if(t) t.onclick=function(){ setMode('tutor'); };
+  if(b) b.onclick=function(){ setMode('board'); };
+  if(l) l.onclick=function(){ setMode('library'); };
+
+  var theme=E('themeBtn');
+  if(theme) theme.onclick=function(){
+    document.body.classList.toggle('darkboard');
+    theme.textContent=document.body.classList.contains('darkboard')?'☀':'🌙';
+  };
+  var big=E('bigBtn');
+  if(big) big.onclick=function(){
+    document.body.classList.toggle('bigtext');
+    big.classList.toggle('on',document.body.classList.contains('bigtext'));
+  };
+  var lang=E('langBtn');
+  var CAP_ORDER=['en','hi','ur'];
+  function applyCaption(id,announce){
+    if(CAP_ORDER.indexOf(id)<0) id='en';
+    if(window.TutorApp && TutorApp.setCaptionLang) TutorApp.setCaptionLang(id);
+    storeSet('ahaboard.captionLang',id);
+    if(announce){
+      status(id==='ur'?'Roman Urdu captions on.'
+        :(id==='hi'?'Roman Hinglish captions on.':'English captions on.'),'ok');
+    }
+  }
+  if(lang){
+    lang.onclick=function(){
+      var cur=(window.TutorApp && TutorApp.debug && TutorApp.debug().lang) || storeGet('ahaboard.captionLang','en');
+      var next=CAP_ORDER[(CAP_ORDER.indexOf(cur)+1)%CAP_ORDER.length];
+      applyCaption(next,true);
+    };
+    applyCaption(storeGet('ahaboard.captionLang','en'),false);
+  }
+
+  // board buttons
+  var an=E('addNote'); if(an) an.onclick=function(){ addNote('New idea'); };
+  var ar=E('arrowBtn'); if(ar) ar.onclick=function(){
+    if(arrowFrom){ arrowFrom=null; status('Arrow cancelled.',''); ar.classList.remove('on'); return; }
+    arrowFrom='waiting'; ar.classList.add('on');
+    status('Arrow: click the source note, then the target note.','');
+    var host=E('bnotes');
+    if(host) host.onclick=function(e){
+      var card=e.target.closest?e.target.closest('.bnote'):null;
+      if(!card) return;
+      var id=card.dataset.id;
+      if(arrowFrom==='waiting'){
+        arrowFrom=id; status('Now click the target note.','');
+      }else if(arrowFrom && arrowFrom!==id){
+        boardState.arrows.push({from:arrowFrom,to:id});
+        arrowFrom=null; ar.classList.remove('on'); renderArrows(); persistBoard();
+        status('Arrow added.','ok');
+      }
+    };
+  };
+  var dn=E('delNote'); if(dn) dn.onclick=deleteSelected;
+  var cb=E('clearBoard'); if(cb) cb.onclick=function(){
+    if(!confirm('Clear every note and arrow on this board?')) return;
+    boardState.notes=[]; boardState.arrows=[]; boardState.sel=null;
+    renderBoard(); persistBoard(); status('Board cleared.','ok');
+  };
+  var ts=E('templateSel'); if(ts) ts.onchange=function(){ applyTemplate(ts.value); };
+  var bt=E('brainToggle'); if(bt) bt.onclick=function(){
+    var p=E('brainPanel'); if(p) p.classList.toggle('show');
+  };
+  var bc=E('brainClose'); if(bc) bc.onclick=function(){ var p=E('brainPanel'); if(p) p.classList.remove('show'); };
+  var bb=E('brainBuild'); if(bb) bb.onclick=buildFromDump;
+  var bm=E('boardExportMd'); if(bm) bm.onclick=exportMarkdown;
+  var bp=E('boardExportPng'); if(bp) bp.onclick=exportPng;
+  var bj=E('boardExportJson'); if(bj) bj.onclick=exportBoardJson;
+  var sb=E('saveBoard'); if(sb) sb.onclick=saveBoardToLib;
+  var shb=E('shareBoard'); if(shb) shb.onclick=shareBoard;
+  var lr=E('libRefresh'); if(lr) lr.onclick=renderLibrary;
+
+  // tutor buttons
+  var why=E('whyBtn'); if(why) why.onclick=showWhy;
+  var teach=E('teachBtn'); if(teach) teach.onclick=openTeacher;
+  var saveL=E('saveLesson'); if(saveL) saveL.onclick=saveLessonToLib;
+  var shareL=E('shareLesson'); if(shareL) shareL.onclick=shareLesson;
+  var tclose=E('tclose'); if(tclose) tclose.onclick=function(){ var p=E('teacher'); if(p) p.classList.remove('show'); };
+  var tapply=E('tapply'); if(tapply) tapply.onclick=applyTeacher;
+
+  setupMic();
+  setupRecording();
+
+  // keyboard shortcuts (ignore when typing)
+  document.addEventListener('keydown',function(e){
+    var tag=(e.target&&e.target.tagName||'').toLowerCase();
+    if(tag==='input'||tag==='textarea'||e.target&&e.target.isContentEditable) return;
+    if(e.key===' '){ var p=E('play'); if(p&&mode==='tutor'){ e.preventDefault(); p.click(); } }
+    else if(e.key==='ArrowRight'){ var n=E('next'); if(n&&mode==='tutor'){ e.preventDefault(); n.click(); } }
+    else if(e.key==='ArrowLeft'){ var pr=E('prev'); if(pr&&mode==='tutor'){ e.preventDefault(); pr.click(); } }
+    else if(e.key==='v'||e.key==='V'){ var v=E('voice'); if(v) v.click(); }
+    else if(e.key==='b'||e.key==='B'){ setMode('board'); }
+    else if(e.key==='t'||e.key==='T'){ setMode('tutor'); }
+    else if(e.key==='l'||e.key==='L'){ setMode('library'); }
+    else if(e.key==='?'){ showWhy(); }
+    else if(e.key==='Escape'){ var w=E('whyPanel'); if(w) w.classList.remove('show'); }
+  });
+
+  // expose a tiny debug surface for tests / advanced users
+  window.BoardApp={
+    state:boardState, setMode:setMode, applyTemplate:applyTemplate,
+    addNote:addNote, buildFromDump:buildFromDump, boardMarkdown:boardMarkdown,
+    saveBoard:saveBoardToLib, exportPng:exportPng, openTeacher:openTeacher,
+    setTheme:function(on){ document.body.classList.toggle('darkboard',!!on); },
+    setBig:function(on){ document.body.classList.toggle('bigtext',!!on); },
+    share:share
+  };
+}
+
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init);
+else init();
+
+})();
+
+/* ============================================================
+   Client-side smart lessons for the single-file / file:// demo.
+   Same categories as smart.py, but only polynomial + school maths.
+   The Python server still uses SymPy for verification.
+   ============================================================ */
+(function(){
+'use strict';
+
+function norm(s){
+  return String(s||'').toLowerCase().replace(/[−–]/g,'-').replace(/[×·]/g,'*').replace(/÷/g,'/')
+    .replace(/²/g,'^2').replace(/³/g,'^3').replace(/⁴/g,'^4').replace(/\s+/g,'');
+}
+function splitTerms(s){
+  s=norm(s).replace(/\*\*/g,'^');
+  if(!s) return null;
+  s=s.replace(/-/g,'+-');
+  var parts=s.split('+').filter(function(x){return x!=='';}), out=[];
+  for(var i=0;i<parts.length;i++){
+    var p=parts[i], sign=1;
+    if(p.charAt(0)==='-'){ sign=-1; p=p.slice(1); }
+    var m=p.match(/^(\d*\.?\d*)\*?x(?:\^(\d+))?$/);
+    if(m){ var c=(m[1]===''||m[1]==='.'||m[1]==='0.')?1:parseFloat(m[1]);
+      out.push([sign*c, m[2]?parseInt(m[2],10):1]); continue; }
+    var c2=parseFloat(p);
+    if(isFinite(c2)) out.push([sign*c2,0]); else return null;
+  }
+  return out;
+}
+function combine(ts){
+  var map={};
+  ts.forEach(function(t){ map[t[1]]=(map[t[1]]||0)+t[0]; });
+  return Object.keys(map).map(function(k){ return [map[k],parseInt(k,10)]; }).filter(function(t){return Math.abs(t[0])>1e-12;});
+}
+function deg(ts){ var d=0; ts.forEach(function(t){ if(Math.abs(t[0])>1e-12&&t[1]>d) d=t[1]; }); return d; }
+function evalPoly(ts,x){ var y=0; ts.forEach(function(t){ y+=t[0]*Math.pow(x,t[1]); }); return y; }
+function derivPoly(ts){ return combine(ts.filter(function(t){return t[1]>0;}).map(function(t){return [t[0]*t[1],t[1]-1];})); }
+function dispPoly(ts){
+  ts=combine(ts).sort(function(a,b){return b[1]-a[1];});
+  if(!ts.length) return '0';
+  var s='';
+  ts.forEach(function(t,i){
+    var c=t[0], p=t[1], neg=c<0, a=Math.abs(c), body;
+    if(p===0) body=String(a);
+    else{
+      var xp='x'+(p===1?'':'^'+p);
+      body=(Math.abs(a-1)<1e-12?'':(a+'·'))+xp;
+    }
+    s+=(i===0?(neg?'-':''):(neg?' − ':' + '))+body;
+  });
+  return s;
+}
+function exprPoly(ts){
+  return dispPoly(ts).replace(/·/g,'*').replace(/−/g,'-');
+}
+function num(v){
+  if(!isFinite(v)) return 0;
+  return Math.abs(v-Math.round(v))<1e-9?Math.round(v):Math.round(v*10000)/10000;
+}
+function ticks(lo,hi,target){
+  var span=hi-lo, raw=span/(target||8), mag=Math.pow(10,Math.floor(Math.log(raw)/Math.LN10)), step=mag;
+  [1,2,5,10].some(function(m){ if(raw<=m*mag){step=m*mag;return true;} return false; });
+  var out=[], v=Math.ceil(lo/step)*step;
+  while(v<=hi+step*0.25&&out.length<14){ if(Math.abs(v)>1e-9) out.push(num(v)); v+=step; }
+  return out;
+}
+function view(xr,yr,equal){
+  var v={x:[Math.round(xr[0]*100)/100,Math.round(xr[1]*100)/100],
+         y:[Math.round(yr[0]*100)/100,Math.round(yr[1]*100)/100],
+         pad:{l:100,r:60,t:36,b:54}};
+  if(equal) v.aspect='equal';
+  return v;
+}
+function axesFor(v){ return {xticks:ticks(v.x[0],v.x[1]),yticks:ticks(v.y[0],v.y[1])}; }
+function T(x,y,s,size,color,hand,anchor){
+  var o={op:'text',at:[Math.round(x*1000)/1000,Math.round(y*1000)/1000],text:String(s),size:size||22,color:color||'ink',hand:hand!==false};
+  if(anchor) o.anchor=anchor; return o;
+}
+function opts(ans){
+  var a=Number(ans), out={};
+  out[num(a)]=1;
+  var cands=[a+1,a-1,a*2,a/2,a*3,a+2,a-2,Math.abs(a)+1];
+  for(var i=0;i<cands.length&&Object.keys(out).length<3;i++){
+    var c=num(cands[i]);
+    if(isFinite(c)&&c!==num(a)&&(a<0||c>=0)) out[c]=1;
+  }
+  var k=1;
+  while(Object.keys(out).length<3&&k<60){
+    var c2=num(a+k);
+    if(a<0||c2>=0) out[c2]=1;
+    k++;
+  }
+  return Object.keys(out).map(Number).sort(function(x,y){return x-y;});
+}
+
+/* ---------- linear ---------- */
+function linear(q){
+  var s=norm(q).replace(/^(solve|findx|whatisx|solveforx)[:\-]*/, '').replace(/[?.!]+$/,'');
+  if(s.indexOf('=')<0) return null;
+  var p=s.split('='), L=splitTerms(p[0]), R=splitTerms(p[1]);
+  if(!L||!R||deg(L)>1||deg(R)>1) return null;
+  var Lc=combine(L), Rc=combine(R);
+  var A=0,B=0,R1=0,R0=0;
+  Lc.forEach(function(t){ if(t[1]===1)A+=t[0]; else if(t[1]===0)B+=t[0]; else B+=0; });
+  Rc.forEach(function(t){ if(t[1]===1)R1+=t[0]; else if(t[1]===0)R0+=t[0]; });
+  var coef=A-R1, constant=B-R0;
+  if(Math.abs(coef)<1e-9) return null;
+  var ans=num(-constant/coef), rhsVal=num(evalPoly(R,ans));
+  var x0=Math.floor(ans-3.2), x1=Math.ceil(ans+3.2);
+  var ys=[0,rhsVal];
+  for(var i=0;i<=6;i++){ var xv=x0+(x1-x0)*i/6; ys.push(evalPoly(L,xv)); if(deg(R)>0) ys.push(evalPoly(R,xv)); }
+  var y0=Math.floor(Math.min.apply(null,ys)-1), y1=Math.ceil(Math.max.apply(null,ys)+1);
+  if(y1-y0<6){ var mid=(y0+y1)/2; y0=Math.floor(mid-3); y1=Math.ceil(mid+3); }
+  var v=view([x0,x1],[y0,y1]), ax=axesFor(v);
+  var xl=v.x[0]+0.35, xr=v.x[1]-0.35, top=v.y[1]-(v.y[1]-v.y[0])*0.05;
+  var ld=dispPoly(L), rd=dispPoly(R), xd=String(ans);
+  var beats=[
+    {dur:1600,say:'Let\'s solve '+ld+' equals '+rd+'. Keep both sides balanced.',sayHi:'Chalo '+ld+' barabar '+rd+' solve karte hain. Dono side balance rakho.',why:'The solution is the x where both sides have the same value.',ops:[{op:'axes'},T(xl,top,ld+' = '+rd,28,'ink',true)]},
+    {dur:2100,say:'Plot the left side as y equals '+ld+'.',sayHi:'Left side ko y equals '+ld+' plot karo.',why:'A line turns the equation into a picture.',ops:[{op:'plot',fn:exprPoly(L),from:xl,to:xr,color:'curve',label:{text:'y = '+ld,at:[xl+(xr-xl)*0.56,evalPoly(L,xl+(xr-xl)*0.56)+(v.y[1]-v.y[0])*0.1],size:20,color:'curve'}}]},
+  ];
+  if(deg(R)===0){
+    beats.push({dur:1900,say:'The right side is '+rhsVal+', so draw a flat line there.',sayHi:'Right side '+rhsVal+' hai, wahan flat line banao.',why:'A constant side does not change with x.',ops:[{op:'line',from:[xl,rhsVal],to:[xr,rhsVal],dash:true,color:'accent',width:2.2},T(xl,rhsVal+(v.y[1]-v.y[0])*0.05,'y = '+rhsVal,18,'accent',false)]});
+  }else{
+    beats.push({dur:1900,say:'Plot the right side too: y equals '+rd+'.',sayHi:'Right side bhi plot karo: y equals '+rd+'.',why:'The crossing point is the solution.',ops:[{op:'plot',fn:exprPoly(R),from:xl,to:xr,color:'accent',label:{text:'y = '+rd,at:[xl+(xr-xl)*0.3,evalPoly(R,xl+(xr-xl)*0.3)+(v.y[1]-v.y[0])*0.1],size:20,color:'accent'}}]});
+  }
+  beats.push({dur:2000,say:'They meet at x equals '+xd+'. That is the solution.',sayHi:'Dono x equals '+xd+' pe milte hain. Wahi solution hai.',why:'At the meeting point both expressions are equal.',ops:[{op:'guide',from:[ans,0],to:[ans,rhsVal]},{op:'point',at:[ans,rhsVal],color:'green',label:'x = '+xd,labelAt:[ans+(xr-xl)*0.05,rhsVal+(v.y[1]-v.y[0])*0.07],size:24}]});
+  var steps=[ld+' = '+rd];
+  if(Math.abs(constant)>1e-9) steps.push(dispPoly([[coef,1]])+' = '+num(-constant));
+  steps.push('x = '+xd);
+  var px=v.x[0]+(v.x[1]-v.x[0])*0.58, pt=v.y[1]-(v.y[1]-v.y[0])*0.12, ph=0.9*steps.length+0.9;
+  var ops=[{op:'polygon',points:[[px,pt-ph],[v.x[1]-0.2,pt-ph],[v.x[1]-0.2,pt],[px,pt]],fill:'#eef3ff',color:'muted',width:1.4}];
+  steps.forEach(function(st,i){ ops.push(T(px+0.18,pt-0.55-i*0.9,st,20,i===steps.length-1?'green':'ink',true)); });
+  beats.push({dur:2300,say:'Same thing with algebra: move the constant, then divide.',sayHi:'Algebra se bhi same: constant move karo, phir divide karo.',why:'Isolating x is the algebraic version of finding the crossing.',ops:ops});
+  beats.push({dur:900,say:'Your turn: solve a similar equation.',sayHi:'Ab tumhari baari: aisa hi equation solve karo.',why:'A new equation checks the method, not the answer.',ops:[]});
+  var practice=[];
+  for(var j=0;j<3;j++){ var aa=2+Math.floor(Math.random()*4), xx=2+Math.floor(Math.random()*7), bb=1+Math.floor(Math.random()*8), cc=aa*xx-bb; practice.push({q:'Solve: '+aa+'x - '+bb+' = '+cc,a:'x = '+xx,hint:'Add '+bb+', then divide by '+aa+'.'}); }
+  return {id:'client-linear',title:'Solve: '+ld+' = '+rd,view:v,axes:ax,expr:exprPoly(L),beats:beats,
+    quizCheck:{kind:'solve',expr:exprPoly(L),rhs:rhsVal,answer:ans},
+    quiz:{q:'What is x in '+ld+' = '+rd+'?',options:opts(ans),answer:ans,hint:'Isolate x.',good:'Correct — x = '+xd+'.',onCorrect:[T(ans,v.y[0]+(v.y[1]-v.y[0])*0.08,'x = '+xd+' ✓',24,'green')]},
+    qa:[{q:'Why not guess?',match:'guess|why|check',a:'Substitution proves it: both sides equal '+rhsVal+' at x = '+xd+'.'},{q:'Show another way',match:'another|graph|visual',a:'The graph shows the solution where the two lines cross.'}],
+    practice:practice,fallback:'Try "solve 3x-7=11".',source:'client-smart'};
+}
+
+/* ---------- derivative ---------- */
+function derivative(q){
+  var s=norm(q), m=s.match(/(?:derivativeof|differentiate|d\/dx|f')[:\(]?(.+)/);
+  var src=m?m[1]:s;
+  src=src.split(/(?:equal|is|when|at)/)[0];
+  var f=splitTerms(src);
+  if(!f||!f.length||deg(f)<1) return null;
+  f=combine(f); var df=combine(derivPoly(f));
+  if(!df.length) return null;
+  var a=2, y=num(evalPoly(f,a)), sl=num(evalPoly(df,a)), b=a+2, yb=num(evalPoly(f,b));
+  var qx=a+1, qa=num(evalPoly(df,qx));
+  var xs=[a-3,a-2,a-1,a,a+1,a+2,a+3,0], ys=[0,y,yb,sl];
+  xs.forEach(function(x){ var yy=evalPoly(f,x); if(isFinite(yy)&&Math.abs(yy)<1e6) ys.push(yy); });
+  var x0=Math.floor(a-3.4), x1=Math.ceil(a+3.4), y0=Math.floor(Math.min.apply(null,ys)-1), y1=Math.ceil(Math.max.apply(null,ys)+1);
+  if(y1-y0<6){ var mid=(y0+y1)/2; y0=Math.floor(mid-3); y1=Math.ceil(mid+3); }
+  var v=view([x0,x1],[y0,y1]), ax=axesFor(v), xl=v.x[0]+0.35, xr=v.x[1]-0.35, span=v.y[1]-v.y[0];
+  var fd=dispPoly(f), dd=dispPoly(df);
+  function ev(ts,x){ return num(evalPoly(ts,x)); }
+  var beats=[
+    {dur:1500,say:'Let\'s find the derivative of '+fd+'.',sayHi:'Chalo '+fd+' ka derivative nikalte hain.',why:'A derivative is a slope, so a graph helps.',ops:[{op:'axes'}]},
+    {dur:2100,say:'This is y equals '+fd+'. The derivative gives its slope at every x.',sayHi:'Yeh y equals '+fd+' hai. Derivative har x pe slope deta hai.',why:'The curve is not the derivative; the derivative describes steepness.',ops:[{op:'plot',fn:exprPoly(f),from:xl,to:xr,color:'curve',label:{text:'y = '+fd,at:[xl+(xr-xl)*0.56,v.y[1]-span*0.12],size:21,color:'curve'}}]},
+    {dur:1700,say:'Pick point A at x equals '+a+'. Here y equals '+y+'.',sayHi:'Point A x equals '+a+' pe lo. Yahan y equals '+y+' hai.',why:'We zoom in on one point first.',ops:[{op:'point',at:[a,y],color:'ink',label:'A ('+a+', '+y+')',labelAt:[a+(xr-xl)*0.04,y+span*0.06],size:21}]},
+    {dur:2000,say:'Take a nearby point B and draw the secant. Its slope is the average rate.',sayHi:'Paas ka point B lo aur secant banao. Iska slope average rate hai.',why:'A secant uses two points, so it is an average.',ops:[{op:'secant',a:[a,y],b:[b,yb],bLabel:'B',readout:{label:'average slope'}}]},
+    {dur:2400,say:'Slide B toward A. The secant becomes the tangent, and the slope settles at '+sl+'.',sayHi:'B ko A ki taraf slide karo. Secant tangent ban jayega, slope '+sl+' pe settle hoga.',why:'The limit of average slopes is the instantaneous slope.',ops:[{op:'secant',a:[a,y],b:[b,yb],slide:[a+0.05,ev(f,a+0.05)],bLabel:'B',readout:{label:'slope → tangent'},replace:true}]},
+    {dur:2100,say:'So the tangent slope at x equals '+a+' is '+sl+'.',sayHi:'Toh x equals '+a+' pe tangent ka slope '+sl+' hai.',why:'The tangent touches at one point; its slope is f prime.',ops:[{op:'tangent',at:[a,y],slope:sl,len:Math.max(0.8,(xr-xl)*0.16),color:'green',label:{text:'slope '+sl,at:[a+(xr-xl)*0.1,y-sl*0.25-span*0.06],size:19,color:'green'}},{op:'readout',value:String(sl),label:'slope at x='+a}]},
+    {dur:2200,say:'The derivative formula is f prime of x equals '+dd+'.',sayHi:'Derivative formula f prime of x equals '+dd+' hai.',why:'Power rule: x^n becomes n·x^(n−1).',ops:[T(xl,v.y[0]+span*0.2,'f′(x) = '+dd,26,'curve',true)]},
+    {dur:900,say:'Your turn: what is the slope at x equals '+qx+'?',sayHi:'Ab tumhari baari: x equals '+qx+' pe slope kya hai?',why:'Using the formula on a new x checks understanding.',ops:[]}
+  ];
+  var practice=[];
+  for(var j=0;j<3;j++){ var xx=[-2,-1,0,1,3,4][Math.floor(Math.random()*6)]; practice.push({q:'For f(x) = '+fd+', find f′('+xx+').',a:String(ev(df,xx)),hint:'Use f′(x) = '+dd+'.'}); }
+  return {id:'client-derivative',title:'Derivative of '+fd,view:v,axes:ax,expr:exprPoly(f),beats:beats,
+    quizCheck:{kind:'derivative',expr:exprPoly(f),at:qx,answer:qa},
+    quiz:{q:'For f(x) = '+fd+', what is f′('+qx+')?',options:opts(qa),answer:qa,hint:'Use f′(x) = '+dd+' and plug x = '+qx+'.',good:'Correct — f′('+qx+') = '+qa+'.',onCorrect:[{op:'tangent',at:[qx,ev(f,qx)],slope:qa,len:Math.max(0.7,(xr-xl)*0.13),color:'green'},{op:'readout',value:String(qa),label:'slope at x='+qx}]},
+    qa:[{q:'Which rule?',match:'rule|power|how',a:'For each x^n, the derivative is n·x^(n−1). Constants disappear.'},{q:'Check it',match:'check|verify',a:'Put x = '+qx+' into f′(x) = '+dd+'. You get '+qa+'.'}],
+    practice:practice,fallback:'Try "derivative of x^3 + 2x".',source:'client-smart'};
+}
+
+/* ---------- percent ---------- */
+function percent(q){
+  var s=norm(q), numr='(-?\\d+(?:\\.\\d+)?)', m, mode=null, pct=0, whole=0, part=0;
+  if((m=s.match(new RegExp(numr+'%of'+numr)))){ mode='of'; pct=+m[1]; whole=+m[2]; }
+  else if((m=s.match(new RegExp(numr+'%(?:off|discountof)'+numr)))){ mode='off'; pct=+m[1]; whole=+m[2]; }
+  else if((m=s.match(new RegExp('(increase|decrease|raise|reduce)'+numr+'by'+numr+'%')))){ mode=m[1]; whole=+m[2]; pct=+m[3]; }
+  else if((m=s.match(new RegExp('whatpercent(?:is|of)'+numr+'of'+numr)))){ mode='what'; part=+m[1]; whole=+m[2]; }
+  else return null;
+  var ans, display, step1, step2;
+  if(mode==='what'){ ans=part/whole*100; display=part+' is '+num(ans)+'% of '+whole; step1=part+' ÷ '+whole+' = '+num(part/whole); step2=num(part/whole)+' × 100 = '+num(ans)+'%'; }
+  else if(mode==='off'){ var off=pct/100*whole; ans=whole-off; display=num(pct)+'% off '+whole+' = '+num(ans); step1=num(pct)+'% of '+whole+' = '+num(off); step2=whole+' − '+num(off)+' = '+num(ans); }
+  else if(mode==='increase'||mode==='raise'||mode==='decrease'||mode==='reduce'){ var ch=pct/100*whole, up=(mode==='increase'||mode==='raise'); ans=up?whole+ch:whole-ch; display=num(pct)+'% '+(up?'increase':'decrease')+' on '+whole+' = '+num(ans); step1=num(pct)+'% of '+whole+' = '+num(ch); step2=whole+(up?' + ':' − ')+num(ch)+' = '+num(ans); }
+  else { ans=pct/100*whole; display=num(pct)+'% of '+whole+' = '+num(ans); step1=num(pct)+'% = '+num(pct/100); step2=num(pct/100)+' × '+whole+' = '+num(ans); }
+  var v=view([0.2,12],[-2.5,13.5]), shade=Math.max(0,Math.min(100,Math.round(mode==='what'?ans:pct)));
+  var full=Math.floor(shade/10), rem=shade%10, ops=[{op:'polygon',points:[[1,2],[11,2],[11,12],[1,12]],fill:'#f6f1e7',color:'ink',width:2.2}];
+  for(var i=1;i<10;i++){ ops.push({op:'line',from:[1+i,2],to:[1+i,12],color:'grid',width:0.9}); ops.push({op:'line',from:[1,2+i],to:[11,2+i],color:'grid',width:0.9}); }
+  if(full) ops.push({op:'polygon',points:[[1,2],[11,2],[11,2+full],[1,2+full]],fill:'#dce8ff',color:'curve',width:0.8});
+  if(rem) ops.push({op:'polygon',points:[[1,2+full],[1+rem*0.1,2+full],[1+rem*0.1,3+full],[1,3+full]],fill:'#dce8ff',color:'curve',width:0.8});
+  ops.push(T(1,1.35,shade+' shaded squares = '+shade+' out of 100',17,'muted',false));
+  var quizQ=mode==='of'?('What is '+num(pct)+'% of '+whole+'?'):mode==='off'?(num(pct)+'% off '+whole+' is what?'):mode==='what'?('What percent is '+part+' of '+whole+'?'):(whole+' '+(mode==='increase'||mode==='raise'?'increased':'decreased')+' by '+num(pct)+'% is what?');
+  var practice=[];
+  for(var j=0;j<3;j++){ var pp=[10,15,20,25,30,40,50,60,75][Math.floor(Math.random()*9)], ww=[40,60,80,120,150,200,240,300][Math.floor(Math.random()*8)]; practice.push({q:'What is '+pp+'% of '+ww+'?',a:String(num(pp/100*ww)),hint:'Turn '+pp+'% into '+pp+'/100, then multiply by '+ww+'.'}); }
+  return {id:'client-percent',title:quizQ,view:v,beats:[
+    {dur:1500,say:'Percent means per hundred. One whole is one hundred equal squares.',sayHi:'Percent ka matlab per hundred. Ek whole sau barabar squares hai.',why:'The grid makes percentages visible.',ops:[T(1,12.8,'Percent means per 100',30,'ink',true)]},
+    {dur:2200,say:'Shade '+shade+' squares to show '+num(pct)+' percent.',sayHi:shade+' squares shade karo — yeh '+num(pct)+' percent hai.',why:'Each square is one percent.',ops:ops},
+    {dur:2100,say:step1,sayHi:'Step one: '+step1,why:'A percent is a fraction with denominator 100.',ops:[T(1,0.6,step1,24,'curve',true)]},
+    {dur:2100,say:step2+'. So '+display+'.',sayHi:'Step two: '+step2+'. Toh '+display+'.',why:'Multiplying by the whole gives the actual amount.',ops:[T(1,-0.4,step2,24,'ink',true),T(1,-1.5,display,25,'green',true)]},
+    {dur:900,say:'Your turn: use the same two steps.',sayHi:'Ab tumhari baari: wahi do steps lagao.',why:'The method transfers to new numbers.',ops:[]}
+  ],quizCheck:{kind:mode==='off'?'percent_off':mode==='what'?'percent_what':(mode==='increase'||mode==='raise'||mode==='decrease'||mode==='reduce')?'percent_change':'percent',percent:pct,of:whole,part:part,whole:whole,mode:mode,answer:num(ans)},quiz:{q:quizQ,options:opts(ans),answer:num(ans),hint:step1+'. Then '+step2+'.',good:'Correct — '+display+'.',onCorrect:[T(5.5,1.2,display,24,'green',true)]},qa:[{q:'Why divide by 100?',match:'why|divide|hundred',a:'Percent literally means per hundred, so 25% is 25/100 = 0.25.'},{q:'Show a shortcut',match:'shortcut|quick',a:'25% is one quarter, 50% is one half, 10% is one tenth.'}],practice:practice,fallback:'Try "25% of 80".',source:'client-smart'};
+}
+
+/* ---------- area ---------- */
+function area(q){
+  var s=String(q||'').toLowerCase().replace(/[−–]/g,'-').replace(/[×·]/g,'*').replace(/\s+/g,' ');
+  var numr='(\\d+(?:\\.\\d+)?)', shape=null, dims=null, m;
+  if(/triangle/.test(s)) shape='triangle'; else if(/rectangle/.test(s)) shape='rectangle'; else if(/square/.test(s)) shape='square'; else if(/circle/.test(s)) shape='circle';
+  if(!shape) return null;
+  function grab(keys){ for(var i=0;i<keys.length;i++){ var re=new RegExp('\\b'+keys[i]+'\\b\\s*(?:=|is|of|:)?\\s*'+numr); var mm=s.match(re); if(mm) return +mm[1]; } return null; }
+  if(shape==='circle'){ var r=grab(['radius','r']); if(r==null) return null; dims=[r]; }
+  else if(shape==='triangle'){ var b=grab(['base','b']), h=grab(['height','h','altitude']); if(b==null||h==null){ m=s.match(new RegExp(numr+'\\s*by\\s*'+numr)); if(m){b=+m[1];h=+m[2];} } if(b==null||h==null) return null; dims=[b,h]; }
+  else { var w=grab(['length','width','w','l','side']), hh=grab(['height','h','width','w','side']); if(w==null||hh==null){ m=s.match(new RegExp(numr+'\\s*by\\s*'+numr)); if(m){w=+m[1];hh=+m[2];} } if(w==null) return null; if(hh==null) hh=w; dims=[w,hh]; if(shape==='square') hh=w; }
+  var ans, v, ops, formula, short, quizQ;
+  if(shape==='triangle'){
+    var bb=dims[0], hh2=dims[1]; ans=0.5*bb*hh2; var sc=Math.min(7.5/Math.max(bb,.1),5.6/Math.max(hh2,.1)), bw=bb*sc, hh3=hh2*sc, x0=1.2,y0=1.2, ax=x0+bw*.42;
+    v=view([0.2,Math.max(9.2,x0+bw+.8)],[0.2,Math.max(7.2,y0+hh3+.9)]);
+    ops=[{op:'polygon',points:[[x0,y0],[x0+bw,y0],[ax,y0+hh3]],fill:'#eef3ff',color:'ink',width:2.4},{op:'line',from:[ax,y0],to:[ax,y0+hh3],color:'muted',width:1.6,dash:true},T(x0+bw/2,y0-.35,'base = '+bb,21,'curve',true,'middle'),T(ax+.18,y0+hh3/2,'height = '+hh2,21,'muted',true)];
+    formula='Area = ½ × '+bb+' × '+hh2+' = '+num(ans); short='A = ½ × b × h'; quizQ='A triangle has base '+bb+' and height '+hh2+'. What is its area?';
+  }else if(shape==='circle'){
+    var r2=dims[0]; ans=3.14*r2*r2; v=view([-r2-1.3,r2+1.3],[-r2-1.2,r2+1.2],true);
+    ops=[{op:'arc',at:[0,0],from:[r2,0],to:[r2*.999,-.01],r:r2,color:'ink'},{op:'line',from:[0,0],to:[r2,0],color:'accent',width:2.6},{op:'point',at:[0,0],label:'center',labelAt:[-.2,-.55],size:17,color:'ink'},T(r2*.45,.3,'r = '+r2,22,'accent',true)];
+    formula='Area = πr² = 3.14 × '+r2+'² = '+num(ans); short='A = πr²'; quizQ='A circle has radius '+r2+'. What is its area? (π ≈ 3.14)';
+  }else{
+    var w2=dims[0], h2=dims[1]; ans=w2*h2; var sc2=Math.min(7.5/Math.max(w2,.1),5.6/Math.max(h2,.1)), bw2=w2*sc2, hh4=h2*sc2, x2=1.2,y2=1.2;
+    v=view([0.2,Math.max(9.2,x2+bw2+.8)],[0.2,Math.max(7.2,y2+hh4+.9)]);
+    ops=[{op:'polygon',points:[[x2,y2],[x2+bw2,y2],[x2+bw2,y2+hh4],[x2,y2+hh4]],fill:'#eaf7ef',color:'green',width:2.4},T(x2+bw2/2,y2-.35,'width = '+w2,21,'curve',true,'middle'),T(x2+bw2+.18,y2+hh4/2,'height = '+h2,21,'muted',true)];
+    formula='Area = '+w2+' × '+h2+' = '+num(ans); short='A = w × h'; quizQ='A '+shape+' has width '+w2+' and height '+h2+'. What is its area?';
+  }
+  var practice=[];
+  for(var j=0;j<3;j++){ if(shape==='circle'){ var rr=[2,3,4,5,6][Math.floor(Math.random()*5)]; practice.push({q:'A circle has radius '+rr+'. What is its area? (π ≈ 3.14)',a:String(num(3.14*rr*rr)),hint:'Square the radius, then multiply by 3.14.'}); } else if(shape==='triangle'){ var b2=[4,6,8,10,12][Math.floor(Math.random()*5)], h5=[3,5,6,7,9][Math.floor(Math.random()*5)]; practice.push({q:'A triangle has base '+b2+' and height '+h5+'. What is its area?',a:String(num(.5*b2*h5)),hint:'Use ½ × base × height.'}); } else { var w3=[3,4,5,6,8,10][Math.floor(Math.random()*6)], h6=[2,3,4,5,7][Math.floor(Math.random()*5)]; practice.push({q:'A rectangle has width '+w3+' and height '+h6+'. What is its area?',a:String(w3*h6),hint:'Multiply width by height.'}); } }
+  return {id:'client-area',title:'Area of a '+shape,view:v,beats:[
+    {dur:1500,say:'Area is the amount of flat space inside a shape.',sayHi:'Area ka matlab shape ke andar ki flat jagah.',why:'Area is measured in square units.',ops:[T(v.x[0]+.3,v.y[1]-.35,'Area of a '+shape,30,'ink',true)]},
+    {dur:2100,say:'Here is the '+shape+' with your measurements.',sayHi:'Yeh '+shape+' hai, tumhare measurements ke saath.',why:'Drawing the measurements prevents mix-ups.',ops:ops},
+    {dur:2200,say:'The formula is '+short+'. Put the numbers in: '+formula+'.',sayHi:'Formula hai '+short+'. Numbers daalo: '+formula+'.',why:'The formula is a shortcut for counting unit squares.',ops:[T(v.x[0]+.3,v.y[0]+.9,short,24,'ink',true),T(v.x[0]+.3,v.y[0]+.1,formula,23,'green',true)]},
+    {dur:900,say:'Your turn: same formula, new numbers.',sayHi:'Ab tumhari baari: same formula, naye numbers.',why:'Changing numbers checks the method.',ops:[]}
+  ],quizCheck:shape==='circle'?{kind:'circle_area',r:dims[0],answer:num(ans)}:{kind:'area',shape:shape==='triangle'?'triangle':'rectangle',dims:dims,answer:num(ans)},quiz:{q:quizQ,options:opts(ans),answer:num(ans),hint:'Use '+short+'.',good:'Correct — '+formula+'.',onCorrect:[T(v.x[0]+.3,v.y[0]+.1,num(ans)+' ✓',24,'green',true)]},qa:[{q:'Why this formula?',match:'why|formula|derive',a:short+' comes from counting unit squares.'},{q:'What units?',match:'unit|cm|m|square',a:'Area is in square units, such as cm² or m².'}],practice:practice,fallback:'Try "area of a triangle base 8 height 6".',source:'client-smart'};
+}
+
+/* ---------- fractions ---------- */
+function gcd(a,b){ a=Math.abs(a); b=Math.abs(b); while(b){ var t=b; b=a%b; a=t; } return a||1; }
+function fraction(q){
+  var s=norm(q).replace(/^(whatis|calculate|solve|add|subtract)[:\-]*/,'');
+  var m=s.match(/(-?\d+)\/(\d+)([+\-])(-?\d+)\/(\d+)/);
+  if(!m) return null;
+  var a=+m[1],b=+m[2],op=m[3],c=+m[4],d=+m[5];
+  if(!b||!d||b>16||d>16) return null;
+  var den=b*d/gcd(b,d), n1=a*(den/b), n2=c*(den/d), num=n1+(op==='+'?n2:-n2), g=gcd(num,den); num/=g; den/=g;
+  var ans=num+'/'+den, commonDen=b*d/gcd(b,d);
+  var v=view([.2,10.5],[-1.2,7.2]), bx=.8,bw=8.6,bh=1.05;
+  function bar(y,dd,sh,color,label){ var ops=[{op:'polygon',points:[[bx,y],[bx+bw,y],[bx+bw,y+bh],[bx,y+bh]],fill:'#f6f1e7',color:'ink',width:2}], st=bw/dd; if(sh) ops.push({op:'polygon',points:[[bx,y],[bx+st*sh,y],[bx+st*sh,y+bh],[bx,y+bh]],fill:color==='accent'?'#ffe6d6':'#dce8ff',color:color,width:1.4}); for(var i=1;i<dd;i++) ops.push({op:'line',from:[bx+st*i,y],to:[bx+st*i,y+bh],color:'ink',width:1.2}); if(label) ops.push(T(bx+bw+.18,y+bh*.68,label,20,color,true)); return ops; }
+  var beats=[
+    {dur:1500,say:'A fraction is a part of a whole. The bottom number tells how many equal parts.',sayHi:'Fraction whole ka ek part hai. Neeche wala number batata hai kitne parts.',why:'The denominator defines piece size; the numerator counts pieces.',ops:[T(.4,6.6,'Fractions = equal parts of a whole',29,'ink',true)]},
+    {dur:2100,say:'Draw a bar cut into '+b+' parts and shade '+Math.abs(a)+'.',sayHi:'Bar ko '+b+' parts me kaato aur '+Math.abs(a)+' shade karo.',why:'The bar makes the fraction concrete.',ops:bar(4.9,b,Math.abs(a),'curve',a+'/'+b)},
+    {dur:2100,say:'Draw another bar cut into '+d+' parts and shade '+Math.abs(c)+'.',sayHi:'Dusri bar '+d+' parts me kaato aur '+Math.abs(c)+' shade karo.',why:'Different denominators mean different piece sizes.',ops:bar(3.1,d,Math.abs(c),'accent',c+'/'+d)},
+    {dur:2200,say:'Use a common denominator, '+commonDen+': '+n1+'/'+commonDen+' '+op+' '+n2+'/'+commonDen+'.',sayHi:'Common denominator '+commonDen+' use karo: '+n1+'/'+commonDen+' '+op+' '+n2+'/'+commonDen+'.',why:'You can only add equal-sized pieces.',ops:[T(.5,2.1,a+'/'+b+' = '+n1+'/'+commonDen,23,'curve',true),T(.5,1.25,c+'/'+d+' = '+n2+'/'+commonDen,23,'accent',true),T(4.8,1.7,'common denominator = '+commonDen,19,'muted',false)]},
+    {dur:2200,say:'So the answer is '+num+'/'+den+'.',sayHi:'Toh answer '+ans+' hai.',why:'Simplifying divides top and bottom by their common factor.',ops:bar(0,den,Math.abs(num),'green',ans)},
+    {dur:900,say:'Your turn: use a common denominator.',sayHi:'Ab tumhari baari: common denominator use karo.',why:'The method stays the same.',ops:[]}
+  ];
+  var practice=[];
+  for(var j=0;j<3;j++){ var b1=[2,3,4,6][Math.floor(Math.random()*4)], d1=[2,3,4,6][Math.floor(Math.random()*4)], a1=1+Math.floor(Math.random()*(b1-1)), c1=1+Math.floor(Math.random()*(d1-1)), op1=Math.random()<.5?'+':'-'; var rr={p:a1,b:b1,c:c1,d:d1,op:op1}; var dd2=b1*d1/gcd(b1,d1), nn=a1*(dd2/b1)+(op1==='+'?c1*(dd2/d1):-c1*(dd2/d1)), gg=gcd(nn,dd2); practice.push({q:'What is '+a1+'/'+b1+' '+op1+' '+c1+'/'+d1+'?',a:(nn/gg)+'/'+(dd2/gg),hint:'Use a common denominator of '+dd2+'.'}); }
+  var optSet={}; optSet[ans]=1; optSet[(a+c)+'/'+(b+d)]=1; optSet[(a*c)+'/'+(b*d)]=1; var optList=Object.keys(optSet); if(optList.length<3) optList.push((a+1)+'/'+(b+1)); if(optList.indexOf(ans)<0) optList[0]=ans;
+  return {id:'client-fraction',title:'Fractions — '+a+'/'+b+' '+op+' '+c+'/'+d,view:v,beats:beats,quizCheck:{kind:'fraction',num:num,den:den,answer:ans},quiz:{q:'What is '+a+'/'+b+' '+op+' '+c+'/'+d+'?',options:optList.slice(0,3),answer:ans,hint:'Use a common denominator of '+commonDen+'.',good:'Correct — '+ans+'.',onCorrect:[T(5.2,.7,'✓ '+ans,24,'green',true)]},qa:[{q:'Why a common denominator?',match:'why|common|denominator',a:'You can only add pieces of the same size.'},{q:'How do I simplify?',match:'simplify|reduce',a:'Divide top and bottom by their greatest common factor.'}],practice:practice,fallback:'Try "1/2 + 1/4".',source:'client-smart'};
+}
+
+/* ---------- physics numerical: kinematics ---------- */
+function kinematics(q){
+  var s=String(q||'').toLowerCase().replace(/[−–]/g,'-').replace(/\s+/g,' ');
+  var u=null,vv=null,t=null,m;
+  m=s.match(/from\s+rest\s+to\s+(-?\d+(?:\.\d+)?)\s*(?:m\/s|ms-1|m s-1)?\s*(?:in|over|for)\s*(-?\d+(?:\.\d+)?)\s*(?:s|sec|seconds?)\b/);
+  if(m){ u=0; vv=+m[1]; t=+m[2]; }
+  if(t===null){
+    m=s.match(/from\s+(-?\d+(?:\.\d+)?)\s*(?:m\/s|ms-1|m s-1)?\s*(?:to|→)\s*(-?\d+(?:\.\d+)?)\s*(?:m\/s|ms-1|m s-1)?\s*(?:in|over|for)\s*(-?\d+(?:\.\d+)?)\s*(?:s|sec|seconds?)\b/);
+    if(m){ u=+m[1]; vv=+m[2]; t=+m[3]; }
+  }
+  if(t===null){
+    var mu=s.match(/(?:\bu\b|initial(?:\s+velocity)?)\s*(?:=|is|of|:)?\s*(-?\d+(?:\.\d+)?)/);
+    var mv=s.match(/(?:\bv\b|final(?:\s+velocity)?)\s*(?:=|is|of|:)?\s*(-?\d+(?:\.\d+)?)/);
+    var mt=s.match(/(?:\bt\b|time)\s*(?:=|is|of|:)?\s*(-?\d+(?:\.\d+)?)\s*(?:s|sec|seconds?)?\b/);
+    if(mu&&mv&&mt){ u=+mu[1]; vv=+mv[1]; t=+mt[1]; }
+  }
+  if(u===null||vv===null||t===null||t<=0) return null;
+  if(!/(accelerat|decelerat|velocity|speed|m\/s|from .* to|\bu\s*=|\bv\s*=)/.test(s)) return null;
+  var a=(vv-u)/t, dist=(u+vv)/2*t;
+  var ask=/\b(distance|displacement|how far)\b/.test(s)&&!/accelerat/.test(s)?'s':'a';
+  return {u:u,v:vv,t:t,a:a,s:dist,ask:ask};
+}
+function physicsKinematics(q){
+  var p=kinematics(q); if(!p) return null;
+  var u=p.u,vv=p.v,t=p.t,a=p.a,dist=p.s,ask=p.ask;
+  var x1=Math.max(1,t*1.25), lo=Math.min(0,u,vv), hi=Math.max(u,vv,1), pad=Math.max(2,(hi-lo)*0.22);
+  var v=view([0,x1],[Math.floor(lo-pad),Math.ceil(hi+pad)]), ax=axesFor(v);
+  var xl=v.x[0]+0.25, xr=v.x[1]-0.25, ylo=v.y[0], yhi=v.y[1], span=yhi-ylo, mid=(ylo+yhi)/2;
+  var aDisp=String(num(a)), sDisp=String(num(dist));
+  var eq='u = '+num(u)+' m/s   v = '+num(vv)+' m/s   t = '+num(t)+' s';
+  var quizQ=ask==='a'
+    ? 'A vehicle goes from '+num(u)+' m/s to '+num(vv)+' m/s in '+num(t)+' s. What is its acceleration?'
+    : 'A vehicle goes from '+num(u)+' m/s to '+num(vv)+' m/s in '+num(t)+' s. How far does it travel?';
+  var beats=[
+    {dur:1600,say:'A vehicle changes velocity from '+num(u)+' metres per second to '+num(vv)+' metres per second in '+num(t)+' seconds. Let us draw the velocity-time graph.',
+     sayHi:'Ek vehicle ki velocity '+num(u)+' m/s se '+num(vv)+' m/s ho jati hai, '+num(t)+' second me. Velocity-time graph banate hain.',
+     why:'On a v-t graph, slope is acceleration and area under the line is distance.',
+     ops:[{op:'axes'},T(xl,yhi-span*0.08,'Velocity vs time',30,'ink',true),T(xl,yhi-span*0.22,eq,19,'muted',true)]},
+    {dur:2100,say:'Plot the starting point at time zero, velocity '+num(u)+', and the end point at '+num(t)+' seconds, velocity '+num(vv)+'.',
+     sayHi:'Time zero par velocity '+num(u)+' ka point lagao, aur '+num(t)+' second par velocity '+num(vv)+' ka point.',
+     why:'Two points from the data fix the whole motion line.',
+     ops:[{op:'line',from:[0,u],to:[t,vv],color:'curve',width:3},
+          {op:'point',at:[0,u],color:'ink',label:'0 s, '+num(u)+' m/s',labelAt:[0.15,u+span*0.08],size:18},
+          {op:'point',at:[t,vv],color:'ink',label:num(t)+' s, '+num(vv)+' m/s',labelAt:[t-0.1,vv+span*0.09],size:18}]},
+    {dur:2200,say:'Acceleration is the slope: change in velocity divided by time. That gives '+aDisp+' metres per second squared.',
+     sayHi:'Acceleration slope hai: velocity ka change divided by time. Yeh '+aDisp+' m/s² aata hai.',
+     why:'Slope = rise over run = (v−u)/t.',
+     ops:[{op:'line',from:[0,u],to:[t,u],dash:true,color:'muted',width:1.6},
+          {op:'line',from:[t,u],to:[t,vv],dash:true,color:'muted',width:1.6},
+          {op:'readout',value:aDisp,label:'acceleration (m/s²)'},
+          T(xl,ylo+span*0.16,'a = (v − u) / t = ('+num(vv)+' − '+num(u)+') / '+num(t)+' = '+aDisp+' m/s²',18,'accent',true)]},
+    {dur:2200,say:'Distance is the area under the line. The trapezium has average velocity times time, so the distance is '+sDisp+' metres.',
+     sayHi:'Distance line ke neeche ka area hai. Average velocity × time se distance '+sDisp+' metre aata hai.',
+     why:'The area of a trapezium is ½(u+v)t.',
+     ops:[{op:'polygon',points:[[0,0],[0,u],[t,vv],[t,0]],fill:'#dce8ff',color:'curve',width:1.6},
+          T(xl,mid,'area = distance',21,'curve',true),
+          T(xl,ylo+span*0.08,'s = ½(u + v)t = ½('+num(u)+' + '+num(vv)+') × '+num(t)+' = '+sDisp+' m',18,'green',true)]},
+    {dur:1700,say:'So the acceleration is '+aDisp+' metres per second squared and the distance travelled is '+sDisp+' metres.',
+     sayHi:'Toh acceleration '+aDisp+' m/s² hai aur distance '+sDisp+' metre hai.',
+     why:'Both answers come from the same straight v-t line: slope and area.',
+     ops:[{op:'readout',value:sDisp,label:'distance (m)'},T(xl,yhi-span*0.34,'a = '+aDisp+' m/s²     s = '+sDisp+' m',25,'green',true)]},
+    {dur:900,say:'Your turn: use the same slope and area idea on new numbers.',
+     sayHi:'Ab aap ki baari: naye numbers par wahi slope aur area idea use karein.',
+     why:'Changing numbers checks the method, not memory.',ops:[]}
+  ];
+  var practice=[];
+  for(var i=0;i<3;i++){
+    var tt=[2,4,5,8,10][Math.floor(Math.random()*5)], uu=[0,5,10,15,20][Math.floor(Math.random()*5)];
+    var vv2=uu+[10,20,30,40,50][Math.floor(Math.random()*5)];
+    if((vv2-uu)%tt) vv2=uu+tt*(2+Math.floor(Math.random()*4));
+    practice.push({q:'A vehicle goes from '+uu+' m/s to '+vv2+' m/s in '+tt+' s. Find its acceleration.',
+      a:String(num((vv2-uu)/tt))+' m/s²',hint:'Use a = (v − u) / t; distance would be ½(u + v)t = '+num((uu+vv2)/2*tt)+' m.'});
+  }
+  var unit=ask==='a'?'m/s²':'m', ans=ask==='a'?a:dist;
+  return {id:'client-kinematics',title:'Kinematics: from '+num(u)+' to '+num(vv)+' m/s',view:v,axes:ax,beats:beats,
+    quizCheck:{kind:'kinematics',u:num(u),v:num(vv),t:num(t),ask:ask,answer:num(ans)},
+    quiz:{q:quizQ,options:opts(ans),answer:num(ans),hint:'a = (v − u)/t; distance = ½(u + v)t.',good:'Correct — '+num(ans)+' '+unit+'.',
+      onCorrect:[T(xl,ylo+span*0.2,(ask==='a'?'acceleration':'distance')+' = '+num(ans)+' '+unit+' ✓',24,'green',true)]},
+    qa:[{q:'Why is slope acceleration?',match:'why|slope|acceleration',a:'Acceleration is the rate of change of velocity, so on a v-t graph it is rise over run.'},
+        {q:'Why is area distance?',match:'area|distance|why',a:'Velocity × time is distance. The area under the line adds all the tiny velocity × time pieces.'}],
+    practice:practice,fallback:'Try "A car accelerates from 5 m/s to 25 m/s in 8 s".',source:'client-smart'};
+}
+
+/* ---------- chemistry: balance an equation ---------- */
+var CHEM_SUBS='₀₁₂₃₄₅₆₇₈₉';
+function chemAscii(s){
+  return String(s||'').replace(/[₀₁₂₃₄₅₆₇₈₉]/g,function(ch){ return String(CHEM_SUBS.indexOf(ch)); });
+}
+function chemAsciiStr(s){
+  return String(s||'').replace(/[₀₁₂₃₄₅₆₇₈₉]/g,function(ch){ return String(CHEM_SUBS.indexOf(ch)); });
+}
+function chemSub(f){
+  return chemAsciiStr(f).replace(/[0-9]/g,function(d){ return CHEM_SUBS.charAt(+d); });
+}
+function chemClean(f){
+  return chemAscii(f).replace(/\s+/g,'').replace(/\((s|l|g|aq)\)$/i,'').replace(/^\d+/,'').replace(/\^/g,'');
+}
+function parseChemFormula(formula){
+  var f=chemClean(formula), i=0;
+  function readNum(){ var j=i; while(i<f.length&&/[0-9]/.test(f.charAt(i))) i++; return i>j?parseInt(f.slice(j,i),10):1; }
+  function group(){
+    var c={};
+    while(i<f.length){
+      var ch=f.charAt(i);
+      if(ch==='('){ i++; var sub=group(); if(f.charAt(i)===')') i++; var n=readNum();
+        for(var k in sub) if(Object.prototype.hasOwnProperty.call(sub,k)) c[k]=(c[k]||0)+sub[k]*n; }
+      else if(ch===')') break;
+      else if(/[A-Z]/.test(ch)){ var sym=ch; i++; while(i<f.length&&/[a-z]/.test(f.charAt(i))){ sym+=f.charAt(i); i++; } var m=readNum(); c[sym]=(c[sym]||0)+m; }
+      else i++;
+    }
+    return c;
+  }
+  var out=group();
+  return Object.keys(out).length?out:null;
+}
+function splitChemSide(side){
+  return String(side||'').split(/\s*\+\s*/).map(function(x){return x.trim();}).filter(Boolean);
+}
+function parseChemEq(q){
+  var s=String(q||'').replace(/→/g,'->').replace(/⟶/g,'->').replace(/—>/g,'->')
+    .replace(/^\s*balance(?:\s+the)?(?:\s+equation)?\s*[:\-]?\s*/i,'');
+  var left,right;
+  if(s.indexOf('->')>=0){ var parts=s.split('->'); left=parts[0]; right=parts.slice(1).join('->'); }
+  else if(s.indexOf('=')>=0&&/[A-Z][a-z]?/.test(s)){ var p2=s.split('='); left=p2[0]; right=p2.slice(1).join('='); }
+  else return null;
+  var rs=splitChemSide(left), ps=splitChemSide(right);
+  if(!rs.length||!ps.length||rs.length+ps.length>6) return null;
+  var all=rs.concat(ps);
+  for(var i=0;i<all.length;i++){ if(!/[A-Z]/.test(all[i])||!parseChemFormula(all[i])) return null; }
+  return {reactants:rs,products:ps};
+}
+function balanceChem(reactants,products){
+  var species=reactants.concat(products), counts=species.map(parseChemFormula);
+  var nr=reactants.length, n=species.length, elements={}, coeff=[], best=null;
+  counts.forEach(function(c){ Object.keys(c).forEach(function(k){ elements[k]=1; }); });
+  var els=Object.keys(elements);
+  function rec(i){
+    if(best) return;
+    if(i===n){
+      for(var e=0;e<els.length;e++){
+        var el=els[e], l=0, r=0, j;
+        for(j=0;j<nr;j++) l+=coeff[j]*(counts[j][el]||0);
+        for(j=nr;j<n;j++) r+=coeff[j]*(counts[j][el]||0);
+        if(l!==r) return;
+      }
+      best=coeff.slice(); return;
+    }
+    for(var c=1;c<=12;c++){ coeff[i]=c; rec(i+1); if(best) return; }
+  }
+  rec(0);
+  return best;
+}
+function balancedChem(reactants,products,coeff){
+  var nr=reactants.length;
+  var left=reactants.map(function(f,i){ return (coeff[i]>1?coeff[i]:'')+chemSub(f); }).join(' + ');
+  var right=products.map(function(f,i){ return (coeff[nr+i]>1?coeff[nr+i]:'')+chemSub(f); }).join(' + ');
+  return left+' → '+right;
+}
+function chemistryBalance(q){
+  var parsed=parseChemEq(q); if(!parsed) return null;
+  var rs=parsed.reactants, ps=parsed.products, coeff=balanceChem(rs,ps); if(!coeff) return null;
+  var nr=rs.length, species=rs.concat(ps), balanced=balancedChem(rs,ps,coeff);
+  var unbalanced=rs.map(chemSub).join(' + ')+' → '+ps.map(chemSub).join(' + ');
+  var counts=species.map(parseChemFormula), elements={};
+  counts.forEach(function(c){ Object.keys(c).forEach(function(k){ elements[k]=1; }); });
+  var els=Object.keys(elements).slice(0,6), div=view([0,12],[0,8]);
+  var target=0; for(var ti=0;ti<coeff.length;ti++){ if(coeff[ti]>1){ target=ti; break; } }
+  var quizAns=coeff[target];
+  var rowOps=[T(0.6,6.1,'Atom',17,'muted',true),T(3.7,6.1,'Reactants',17,'muted',true),T(7.2,6.1,'Products',17,'muted',true)];
+  els.forEach(function(el,i){
+    var y=5.45-i*0.55;
+    var l=0,r=0,j;
+    for(j=0;j<nr;j++) l+=counts[j][el]||0;
+    for(j=nr;j<counts.length;j++) r+=counts[j][el]||0;
+    rowOps.push(T(0.6,y,el,20,'ink',true),T(3.9,y,String(l),20,l===r?'curve':'accent',true),T(7.4,y,String(r),20,l===r?'curve':'accent',true));
+  });
+  var checkOps=[];
+  els.forEach(function(el,i){
+    var y=5.45-i*0.55, l=0,r=0,j;
+    for(j=0;j<nr;j++) l+=coeff[j]*(counts[j][el]||0);
+    for(j=nr;j<counts.length;j++) r+=coeff[j]*(counts[j][el]||0);
+    checkOps.push(T(0.6,y,el,20,'ink',true),T(3.9,y,String(l),20,'green',true),T(7.4,y,String(r),20,'green',true));
+  });
+  var beats=[
+    {dur:1600,say:'Balance the equation '+unbalanced+'. Count every atom before changing anything.',
+     sayHi:'Equation '+unbalanced+' ko balance karna hai. Pehle har atom count karein, phir coefficient badayein.',
+     why:'Atoms are conserved, so the number on the left must equal the number on the right.',
+     ops:[T(0.6,7.5,'Balance the equation',31,'ink',true),T(0.6,6.9,unbalanced,26,'accent',true),T(0.6,6.35,'Unbalanced — count the atoms:',17,'muted',true)].concat(rowOps)},
+    {dur:2200,say:'The counts do not match yet. A subscript belongs to the formula; only the coefficient in front can change.',
+     sayHi:'Counts abhi match nahi karte. Subscript formula ka hissa hai; sirf aage wala coefficient badal sakte hain.',
+     why:'Changing a subscript changes the substance; changing a coefficient changes only how many particles react.',
+     ops:[T(0.6,7.5,'Only coefficients may change',28,'ink',true),T(0.6,6.9,unbalanced,25,'accent',true)].concat(rowOps)},
+    {dur:2300,say:'Use coefficients to make each element equal. The balanced equation is '+balanced+'.',
+     sayHi:'Coefficients se har element barabar karein. Balanced equation hai '+balanced+'.',
+     why:'The smallest whole-number coefficients give the simplest balanced equation.',
+     ops:[T(0.6,7.5,'Balanced equation',28,'ink',true),T(0.6,6.65,balanced,25,'green',true)].concat(checkOps)},
+    {dur:1900,say:'Check the table: every element has the same count on both sides, so mass is conserved.',
+     sayHi:'Table check karein: har element ka count dono side same hai, isliye mass conserved hai.',
+     why:'A balanced equation is an atom-count proof, not a guess.',
+     ops:[T(0.6,7.5,'Atom check',28,'ink',true),T(0.6,6.65,balanced,24,'green',true),T(0.6,1.15,'Same atoms on both sides → mass is conserved.',19,'muted',true)].concat(checkOps)},
+    {dur:900,say:'Your turn: balance a similar equation and count one element.',
+     sayHi:'Ab aap ki baari: aisa hi equation balance karein aur ek element count karein.',
+     why:'The atom-count method works for every equation.',ops:[]}
+  ];
+  var pool=[
+    ['H2 + O2 -> H2O','2H₂ + O₂ → 2H₂O'],['N2 + H2 -> NH3','N₂ + 3H₂ → 2NH₃'],
+    ['CH4 + O2 -> CO2 + H2O','CH₄ + 2O₂ → CO₂ + 2H₂O'],['Mg + O2 -> MgO','2Mg + O₂ → 2MgO'],
+    ['Al + O2 -> Al2O3','4Al + 3O₂ → 2Al₂O₃'],['Fe + O2 -> Fe2O3','4Fe + 3O₂ → 2Fe₂O₃']
+  ];
+  for(var si=pool.length-1;si>0;si--){ var ri=Math.floor(Math.random()*(si+1)); var tmp=pool[si]; pool[si]=pool[ri]; pool[ri]=tmp; }
+  var practice=pool.slice(0,3).map(function(p){ return {q:'Balance: '+p[0],a:p[1],hint:'Balance one element at a time; adjust coefficients only.'}; });
+  var speciesDisp=species.map(chemSub);
+  return {id:'client-balance',title:'Balance: '+unbalanced,view:div,beats:beats,
+    quizCheck:{kind:'balance',equation:unbalanced,coefficients:coeff,target:target,answer:quizAns},
+    quiz:{q:'In '+unbalanced+', what coefficient belongs in front of '+speciesDisp[target]+'?',options:opts(quizAns),answer:quizAns,
+      hint:'Balance one element at a time; do not change subscripts.',good:'Correct — the balanced equation is '+balanced+'.',
+      onCorrect:[T(0.6,2.0,balanced,22,'green',true)]},
+    qa:[{q:'Why not change subscripts?',match:'subscript|why|change',a:'A subscript is part of the chemical formula. Changing it makes a different compound; coefficients only change the amount.'},
+        {q:'How do I start?',match:'start|how|first|method',a:'Count each element on both sides, pick one that is not equal, and adjust a coefficient. Repeat until every element matches.'}],
+    practice:practice,fallback:'Try "Balance Fe + O2 -> Fe2O3" or "Balance CH4 + O2 -> CO2 + H2O".',source:'client-smart'};
+}
+
+/* ---------- physics: Ohm's law ---------- */
+function ohmsParse(q){
+  var s=String(q||'').toLowerCase().replace(/[−–]/g,'-').replace(/ω/g,'Ω');
+  if(!/(volt|ohm|Ω|ampere|\bamp\b|current|resistan|\bv\s*=|\bi\s*=|\br\s*=)/.test(s)) return null;
+  function unitVals(pat){
+    var out=[],re=new RegExp('(-?\\d+(?:\\.\\d+)?)\\s*(?:'+pat+')(?!\\w)','g'),m;
+    while((m=re.exec(s))) out.push(+m[1]);
+    return out;
+  }
+  function sym(l){
+    var m=s.match(new RegExp('\\b'+l+'\\b\\s*=\\s*(-?\\d+(?:\\.\\d+)?)'));
+    return m?+m[1]:null;
+  }
+  var volts=unitVals('volts?|v'), amps=unitVals('amps?|amperes?|a'), ohms=unitVals('ohms?|Ω');
+  var vv=volts.length?volts[0]:sym('v');
+  var ii=amps.length?amps[0]:sym('i');
+  var rr=ohms.length?ohms[0]:sym('r');
+  if(sym('v')!==null) vv=sym('v');
+  if(sym('i')!==null) ii=sym('i');
+  if(sym('r')!==null) rr=sym('r');
+  var ask;
+  if(vv!==null&&ii!==null&&rr!==null){
+    if(/resistan|find\s+r\b/.test(s)) ask='r';
+    else if(/current|find\s+i\b/.test(s)) ask='i';
+    else if(/voltage|potential difference|find\s+v\b/.test(s)) ask='v';
+    else ask='i';
+  } else if(vv===null&&ii!==null&&rr!==null) ask='v';
+  else if(ii===null&&vv!==null&&rr!==null) ask='i';
+  else if(rr===null&&vv!==null&&ii!==null) ask='r';
+  else return null;
+  if(ask==='v') vv=ii*rr;
+  else if(ask==='i'){ if(!rr) return null; ii=vv/rr; }
+  else { if(!ii) return null; rr=vv/ii; }
+  if(!isFinite(vv)||!isFinite(ii)||!isFinite(rr)) return null;
+  var answer=ask==='v'?vv:(ask==='i'?ii:rr);
+  return {v:vv,i:ii,r:rr,ask:ask,answer:answer};
+}
+function ohmsLesson(q){
+  var p=ohmsParse(q); if(!p) return null;
+  var vv=p.v,ii=p.i,rr=p.r,ask=p.ask,ans=p.answer;
+  var vD=String(num(vv)),iD=String(num(ii)),rD=String(num(rr)),aD=String(num(ans));
+  var unit=ask==='v'?'V':(ask==='i'?'A':'Ω');
+  var qask=ask==='v'?'voltage':(ask==='i'?'current':'resistance');
+  var xmax=Math.max(1,ii*1.45),ymax=Math.max(1,vv*1.45,rr*xmax*1.02);
+  var v=view([0,xmax],[0,ymax]),ax=axesFor(v);
+  var xl=v.x[0]+0.2, yhi=v.y[1], span=yhi-v.y[0];
+  var quizQ=ask==='v'
+    ? 'A current of '+iD+' A flows through a '+rD+' Ω resistor. What is the voltage?'
+    : ask==='i'
+    ? 'A '+vD+' V supply is connected across a '+rD+' Ω resistor. What is the current?'
+    : 'A '+vD+' V supply drives '+iD+' A. What is the resistance?';
+  var beats=[
+    {dur:1600,say:"Ohm's law connects voltage, current and resistance. Here the resistance is "+rD+' ohms and the current is '+iD+' amperes.',
+     sayHi:"Ohm's law voltage, current aur resistance ko jodta hai. Yahan resistance "+rD+' ohm aur current '+iD+' ampere hai.',
+     why:"Ohm's law says V = I × R for a conductor at constant temperature.",
+     ops:[{op:'axes'},T(xl,yhi-span*0.08,"Ohm's law: V = I × R",30,'ink',true),T(xl,yhi-span*0.22,'R = '+rD+' Ω    I = '+iD+' A',19,'muted',true)]},
+    {dur:2100,say:'Plot current on the x-axis and voltage on the y-axis. The straight line has slope equal to the resistance, '+rD+' ohms.',
+     sayHi:'Current ko x-axis par aur voltage ko y-axis par plot karein. Straight line ka slope resistance ke barabar hai, '+rD+' ohm.',
+     why:'For a fixed resistance, V is directly proportional to I.',
+     ops:[{op:'line',from:[0,0],to:[xmax,rr*xmax],color:'curve',width:3},
+          {op:'point',at:[ii,vv],color:'ink',label:iD+' A, '+vD+' V',labelAt:[ii+xmax*0.04,vv+span*0.09],size:18},
+          T(xl,span*0.14,'slope = R',20,'curve',true)]},
+    {dur:2100,say:'Drop a vertical line from the point to the current axis and a horizontal line to the voltage axis.',
+     sayHi:'Point se current axis par vertical line aur voltage axis par horizontal line lagayein.',
+     why:'The two coordinates of the point are the current and voltage.',
+     ops:[{op:'line',from:[ii,0],to:[ii,vv],dash:true,color:'muted',width:1.6},
+          {op:'line',from:[0,vv],to:[ii,vv],dash:true,color:'muted',width:1.6}]},
+    {dur:2200,say:'Use V equals I times R. That gives '+aD+' '+unit+' for the '+qask+'.',
+     sayHi:'V = I × R use karein. '+qask+' ke liye '+aD+' '+unit+' aata hai.',
+     why:'Rearrange the same equation to isolate the unknown quantity.',
+     ops:[T(xl,span*0.32,'V = I × R = '+iD+' × '+rD+' = '+vD+' V',23,'ink',true),
+          {op:'readout',value:aD,label:qask+' ('+unit+')'}]},
+    {dur:900,say:'Your turn: use V = I R and keep the units consistent.',
+     sayHi:'Ab aap ki baari: V = I R use karein aur units consistent rakhein.',
+     why:'The same triangle works for every Ohm\'s-law numerical.',ops:[]}
+  ];
+  var practice=[];
+  for(var i=0;i<3;i++){
+    var r2=[2,3,4,5,6,8,10,12][Math.floor(Math.random()*8)];
+    var i2=[0.5,1,1.5,2,3,4][Math.floor(Math.random()*6)];
+    var v2=r2*i2, kind=['v','i','r'][Math.floor(Math.random()*3)];
+    if(kind==='v') practice.push({q:'A current of '+num(i2)+' A flows through a '+num(r2)+' Ω resistor. Find the voltage.',a:num(v2)+' V',hint:'Use V = I R.'});
+    else if(kind==='i') practice.push({q:'A '+num(v2)+' V supply is connected across '+num(r2)+' Ω. Find the current.',a:num(i2)+' A',hint:'Use I = V / R.'});
+    else practice.push({q:'A '+num(v2)+' V supply drives '+num(i2)+' A. Find the resistance.',a:num(r2)+' Ω',hint:'Use R = V / I.'});
+  }
+  return {id:'client-ohms',title:"Ohm's law: "+qask,view:v,axes:ax,beats:beats,
+    quizCheck:{kind:'ohms',v:num(vv),i:num(ii),r:num(rr),ask:ask,answer:num(ans)},
+    quiz:{q:quizQ,options:opts(ans),answer:num(ans),hint:'Use V = I R and rearrange for the unknown.',
+      good:'Correct — '+aD+' '+unit+'.',onCorrect:[T(xl,span*0.2,qask+' = '+aD+' '+unit+' ✓',24,'green',true)]},
+    qa:[{q:'Why is the graph a straight line?',match:'straight|graph|line|proportional',a:'At constant temperature, resistance is constant, so voltage is directly proportional to current.'},
+        {q:'What is the slope?',match:'slope|gradient',a:'The slope of the V–I graph is resistance R, because V = R I.'}],
+    practice:practice,fallback:'Try "A 12 V supply is connected across 4 ohm. Find the current".',source:'client-smart'};
+}
+
+/* ---------- physics: Newton's second law ---------- */
+function newtonParse(q){
+  var s=String(q||'').toLowerCase().replace(/[−–]/g,'-');
+  if(!/(force|newton|\bn\b|mass|acceleration|\bf\s*=|\bm\s*=|\ba\s*=)/.test(s)) return null;
+  function oneUnit(pat){ var m=s.match(new RegExp('(-?\\d+(?:\\.\\d+)?)\\s*(?:'+pat+')(?!\\w)')); return m?+m[1]:null; }
+  function sym(l){ var m=s.match(new RegExp('\\b'+l+'\\b\\s*=\\s*(-?\\d+(?:\\.\\d+)?)')); return m?+m[1]:null; }
+  var ff=sym('f')!==null?sym('f'):oneUnit('newtons?|n');
+  var mm=sym('m')!==null?sym('m'):oneUnit('kg|kilograms?');
+  var aa=sym('a')!==null?sym('a'):oneUnit('m/s\\^?2|m/s²|metres? per second squared');
+  var ask;
+  if(ff!==null&&mm!==null&&aa!==null){
+    if(/mass|find\s+m\b/.test(s)) ask='m';
+    else if(/accelerat|find\s+a\b/.test(s)) ask='a';
+    else if(/force|find\s+f\b/.test(s)) ask='f';
+    else ask='a';
+  } else if(aa===null&&ff!==null&&mm!==null) ask='a';
+  else if(ff===null&&mm!==null&&aa!==null) ask='f';
+  else if(mm===null&&ff!==null&&aa!==null) ask='m';
+  else return null;
+  if(ask==='a'){ if(!mm) return null; aa=ff/mm; }
+  else if(ask==='f') ff=mm*aa;
+  else { if(!aa) return null; mm=ff/aa; }
+  if(!isFinite(ff)||!isFinite(mm)||!isFinite(aa)) return null;
+  return {f:ff,m:mm,a:aa,ask:ask,answer:ask==='f'?ff:(ask==='m'?mm:aa)};
+}
+function newtonLesson(q){
+  var p=newtonParse(q); if(!p) return null;
+  var ff=p.f,mm=p.m,aa=p.a,ask=p.ask,ans=p.answer;
+  var fD=String(num(ff)),mD=String(num(mm)),aD=String(num(aa)),ansD=String(num(ans));
+  var unit=ask==='f'?'N':(ask==='m'?'kg':'m/s²');
+  var qask=ask==='f'?'force':(ask==='m'?'mass':'acceleration');
+  var xmax=Math.max(1,aa*1.45),ymax=Math.max(1,ff*1.45,mm*xmax*1.02);
+  var v=view([0,xmax],[0,ymax]),ax=axesFor(v);
+  var xl=v.x[0]+0.2, yhi=v.y[1], span=yhi-v.y[0];
+  var quizQ=ask==='a'
+    ? 'A force of '+fD+' N acts on a mass of '+mD+' kg. What is its acceleration?'
+    : ask==='f'
+    ? 'A mass of '+mD+' kg accelerates at '+aD+' m/s². What force is needed?'
+    : 'A force of '+fD+' N produces an acceleration of '+aD+' m/s². What is the mass?';
+  var beats=[
+    {dur:1600,say:"Newton's second law says force equals mass times acceleration. Here the mass is "+mD+' kilograms and the force is '+fD+' newtons.',
+     sayHi:'Newton ka second law kehta hai force mass × acceleration hai. Yahan mass '+mD+' kg aur force '+fD+' N hai.',
+     why:'F = m a connects the cause (force) with the response (acceleration).',
+     ops:[{op:'axes'},T(xl,yhi-span*0.08,"Newton's second law: F = m a",29,'ink',true),T(xl,yhi-span*0.22,'m = '+mD+' kg    F = '+fD+' N',19,'muted',true)]},
+    {dur:2100,say:'Plot acceleration on the x-axis and force on the y-axis. The slope is the mass, '+mD+' kilograms.',
+     sayHi:'Acceleration ko x-axis par aur force ko y-axis par plot karein. Slope mass ke barabar hai, '+mD+' kg.',
+     why:'For a fixed mass, force is directly proportional to acceleration.',
+     ops:[{op:'line',from:[0,0],to:[xmax,mm*xmax],color:'curve',width:3},
+          {op:'point',at:[aa,ff],color:'ink',label:aD+' m/s², '+fD+' N',labelAt:[aa+xmax*0.04,ff+span*0.09],size:18},
+          T(xl,span*0.14,'slope = m',20,'curve',true)]},
+    {dur:2100,say:'The same force on a larger mass gives a smaller acceleration, so mass measures inertia.',
+     sayHi:'Same force bade mass par chhoti acceleration deta hai, isliye mass inertia ka measure hai.',
+     why:'a = F/m: mass and acceleration are inversely related for a fixed force.',
+     ops:[{op:'readout',value:ansD,label:qask+' ('+unit+')'}]},
+    {dur:2100,say:'Rearrange F equals m a for the unknown. That gives '+ansD+' '+unit+' for the '+qask+'.',
+     sayHi:'F = m a ko unknown ke liye rearrange karein. '+qask+' ke liye '+ansD+' '+unit+' aata hai.',
+     why:'The equation is a balance: force, mass and acceleration are linked.',
+     ops:[T(xl,span*0.32,'F = m a = '+mD+' × '+aD+' = '+fD+' N',23,'ink',true)]},
+    {dur:900,say:'Your turn: decide which quantity is missing, then rearrange F = m a.',
+     sayHi:'Ab aap ki baari: dekhein kaunsi quantity missing hai, phir F = m a rearrange karein.',
+     why:'The method is the same for every numerical.',ops:[]}
+  ];
+  var practice=[];
+  for(var i=0;i<3;i++){
+    var m2=[2,4,5,8,10,12,20][Math.floor(Math.random()*7)];
+    var a2=[1,2,2.5,4,5,8][Math.floor(Math.random()*6)];
+    var f2=m2*a2, kind=['f','a','m'][Math.floor(Math.random()*3)];
+    if(kind==='f') practice.push({q:'A mass of '+m2+' kg accelerates at '+a2+' m/s². Find the force.',a:num(f2)+' N',hint:'Use F = m a.'});
+    else if(kind==='a') practice.push({q:'A force of '+num(f2)+' N acts on '+m2+' kg. Find the acceleration.',a:num(a2)+' m/s²',hint:'Use a = F / m.'});
+    else practice.push({q:'A force of '+num(f2)+' N produces '+a2+' m/s². Find the mass.',a:num(m2)+' kg',hint:'Use m = F / a.'});
+  }
+  return {id:'client-newton2',title:"Newton's second law: "+qask,view:v,axes:ax,beats:beats,
+    quizCheck:{kind:'newton2',f:num(ff),m:num(mm),a:num(aa),ask:ask,answer:num(ans)},
+    quiz:{q:quizQ,options:opts(ans),answer:num(ans),hint:'Use F = m a and rearrange.',
+      good:'Correct — '+ansD+' '+unit+'.',onCorrect:[T(xl,span*0.2,qask+' = '+ansD+' '+unit+' ✓',24,'green',true)]},
+    qa:[{q:'Why is the graph a straight line?',match:'straight|graph|line|proportional',a:'For a fixed mass, force is directly proportional to acceleration, so F against a is a straight line.'},
+        {q:'What does mass measure?',match:'mass|inertia',a:'Mass measures inertia: a larger mass needs a larger force for the same acceleration.'}],
+    practice:practice,fallback:'Try "A force of 20 N acts on a mass of 5 kg. Find acceleration".',source:'client-smart'};
+}
+
+/* ---------- chemistry: mole concept ---------- */
+var ATOMIC={H:1,He:4,Li:7,C:12,N:14,O:16,F:19,Na:23,Mg:24,Al:27,Si:28,P:31,S:32,Cl:35.5,K:39,Ca:40,Cr:52,Mn:55,Fe:56,Ni:59,Cu:63.5,Zn:65,Br:80,Ag:108,Sn:119,I:127,Ba:137,Pb:207};
+function molarMass(formula){
+  var c=parseChemFormula(formula); if(!c) return null;
+  var total=0;
+  for(var el in c){ if(!Object.prototype.hasOwnProperty.call(c,el)) continue; if(!Object.prototype.hasOwnProperty.call(ATOMIC,el)) return null; total+=ATOMIC[el]*c[el]; }
+  return Math.round(total*1000)/1000;
+}
+function moleBreakdown(formula){
+  var c=parseChemFormula(formula)||{}, parts=[];
+  for(var el in c){ if(!Object.prototype.hasOwnProperty.call(c,el)) continue; if(!Object.prototype.hasOwnProperty.call(ATOMIC,el)) continue; parts.push((c[el]>1?c[el]+'×':'')+el+' ('+num(ATOMIC[el])+')'); }
+  return parts.join(' + ');
+}
+function moleParse(q){
+  var raw=String(q||'').trim(), s=raw.toLowerCase();
+  if(raw.indexOf('->')>=0||/balance/.test(s)) return null;
+  if(!/mol/.test(s)) return null;
+  var formula=null,given=null,givenKind=null,ask=null,m;
+  m=raw.match(/molar mass of\s+(\(?[A-Z][A-Za-z0-9()]*)/i);
+  if(m){ formula=m[1]; ask='molar'; }
+  else {
+    m=raw.match(/(-?\d+(?:\.\d+)?)\s*(?:g|grams?)\s*(?:of\s+)?(\(?[A-Z][A-Za-z0-9()]*)/);
+    if(m){ given=+m[1]; formula=m[2]; givenKind='mass'; ask=(/\bmass\b|find mass|what mass/.test(s)&&!/\bmoles?\b/.test(s))?'mass':'moles'; }
+    else {
+      m=raw.match(/(-?\d+(?:\.\d+)?)\s*(?:mol|moles?)\s*(?:of\s+)?(\(?[A-Z][A-Za-z0-9()]*)/);
+      if(m){ given=+m[1]; formula=m[2]; givenKind='moles'; ask=/mass|find mass|what mass/.test(s)?'mass':'moles'; }
+    }
+  }
+  if(!formula) return null;
+  var M=molarMass(formula); if(!M||M<=0) return null;
+  var n=0,mass=0,ans;
+  if(ask==='molar'){ given=0; givenKind='none'; ans=M; }
+  else {
+    if(givenKind===null||given===null) return null;
+    n=givenKind==='mass'?given/M:given;
+    mass=givenKind==='mass'?given:n*M;
+    ans=ask==='moles'?n:(ask==='mass'?mass:M);
+  }
+  return {formula:formula,molar:M,given:given,givenKind:givenKind,ask:ask,answer:ans,moles:n,mass:mass};
+}
+function moleLesson(q){
+  var p=moleParse(q); if(!p) return null;
+  var formula=p.formula,M=p.molar,given=p.given,givenKind=p.givenKind,ask=p.ask,ans=p.answer;
+  var fD=chemSub(formula),MD=String(num(M)),givenD=String(num(given)),ansD=String(num(ans));
+  var nD=String(num(p.moles)),massD=String(num(p.mass)),breakdown=moleBreakdown(formula);
+  var qask=ask==='moles'?'number of moles':(ask==='mass'?'mass in grams':'molar mass');
+  var unit=ask==='moles'?'mol':(ask==='mass'?'g':'g/mol');
+  var v=view([0,12],[0,8]),xl=0.6;
+  var quizQ=ask==='moles'
+    ? 'How many moles are in '+givenD+' g of '+fD+'? (M = '+MD+' g/mol)'
+    : ask==='mass'
+    ? 'What is the mass of '+givenD+' mol of '+fD+'? (M = '+MD+' g/mol)'
+    : 'What is the molar mass of '+fD+'?';
+  var beats=[
+    {dur:1600,say:"The mole is a counting unit. One mole contains Avogadro's number of particles. Let us find the "+qask+' of '+fD+'.',
+     sayHi:'Mole ek counting unit hai. Ek mole me Avogadro number ke particles hote hain. '+fD+' ka '+qask+' nikalte hain.',
+     why:'Moles convert a visible mass into a countable number of particles.',
+     ops:[T(xl,7.35,'Mole concept',31,'ink',true),T(xl,6.75,'Formula: '+fD,25,'accent',true),T(xl,6.15,'1 mol = 6.022 × 10²³ particles',19,'muted',true)]},
+    {dur:2200,say:'First find the molar mass. Add the atomic masses: '+breakdown+'. That gives '+MD+' grams per mole for '+fD+'.',
+     sayHi:'Pehle molar mass nikalte hain. Atomic masses add karein: '+breakdown+'. '+fD+' ka molar mass '+MD+' g/mol aata hai.',
+     why:'Molar mass turns grams into moles: n = mass ÷ molar mass.',
+     ops:[T(xl,7.35,'Molar mass',29,'ink',true),T(xl,6.65,'M('+fD+') = '+breakdown,19,'ink',true),T(xl,5.95,'M = '+MD+' g/mol',24,'green',true)]},
+    {dur:2200,say:'Use the bridge: mass divided by molar mass gives moles; moles multiplied by molar mass gives mass.',
+     sayHi:'Bridge use karein: mass ÷ molar mass se moles milte hain; moles × molar mass se mass milta hai.',
+     why:'The mole is the bridge between the balance (grams) and the particle count.',
+     ops:[T(xl,7.35,'Mass ↔ Moles ↔ Particles',27,'ink',true),T(xl,6.65,'n = m / M',26,'curve',true),T(xl,5.95,'m = n × M',26,'accent',true),T(xl,5.2,'N = n × 6.022 × 10²³',21,'muted',true)]},
+    {dur:2200,say:'Put in the values: the '+qask+' is '+ansD+' '+unit+'.',
+     sayHi:'Values daalein: '+qask+' '+ansD+' '+unit+' hai.',
+     why:'Always keep the units: grams cancel to leave moles, or moles cancel to leave grams.',
+     ops:[T(xl,7.35,'Working',29,'ink',true),T(xl,6.65,'m = '+massD+' g    n = '+nD+' mol',21,'ink',true),{op:'readout',value:ansD,label:qask+' ('+unit+')'}]},
+    {dur:900,say:'Your turn: find the molar mass first, then use the mass–mole bridge.',
+     sayHi:'Ab aap ki baari: pehle molar mass nikalain, phir mass–mole bridge use karein.',
+     why:'The same two-step method works for every mole numerical.',ops:[]}
+  ];
+  var pool=[['H2O',[18,36,90]],['CO2',[44,22,88]],['NaCl',[58.5,117,29.25]],['CaCO3',[100,50,200]],['H2SO4',[98,49,196]],['NaOH',[40,20,80]],['MgO',[40,20,80]]];
+  var practice=[];
+  for(var i=0;i<3;i++){
+    var pair=pool[Math.floor(Math.random()*pool.length)], f2=pair[0], masses=pair[1], mval=masses[Math.floor(Math.random()*masses.length)];
+    var M2=molarMass(f2);
+    if(Math.random()<0.5) practice.push({q:'Find the number of moles in '+mval+' g of '+f2+'.',a:num(mval/M2)+' mol',hint:'M('+f2+') = '+num(M2)+' g/mol; use n = m/M.'});
+    else { var nval=[0.25,0.5,1,1.5,2][Math.floor(Math.random()*5)]; practice.push({q:'Find the mass of '+nval+' mol of '+f2+'.',a:num(nval*M2)+' g',hint:'M('+f2+') = '+num(M2)+' g/mol; use m = n M.'}); }
+  }
+  return {id:'client-mole',title:'Mole concept: '+fD,view:v,beats:beats,
+    quizCheck:{kind:'mole',formula:formula,molar:num(M),given:num(given),given_kind:givenKind,ask:ask,answer:num(ans)},
+    quiz:{q:quizQ,options:opts(ans),answer:num(ans),hint:'Find molar mass first; then n = m/M or m = n M.',
+      good:'Correct — '+ansD+' '+unit+'.',onCorrect:[T(xl,4.4,qask+' = '+ansD+' '+unit+' ✓',25,'green',true)]},
+    qa:[{q:'Why is molar mass useful?',match:'molar mass|why|useful',a:'Molar mass converts between grams on a balance and moles, which count particles.'},
+        {q:'What is a mole?',match:'what is a mole|define mole|avogadro',a:'One mole is 6.022 × 10²³ particles, the same way one dozen is 12.'}],
+    practice:practice,fallback:'Try "Find the number of moles in 36 g of H2O".',source:'client-smart'};
+}
+
+/* ---------- physics: work, power, energy ---------- */
+function coeffOpts(ans){
+  var a=Math.max(1,Math.round(ans)), out={};
+  out[a]=1; var d=1;
+  while(Object.keys(out).length<3&&d<20){
+    if(a-d>=1) out[a-d]=1;
+    if(Object.keys(out).length<3) out[a+d]=1;
+    d++;
+  }
+  return Object.keys(out).map(Number).sort(function(x,y){return x-y;});
+}
+function numBefore(s,pat){
+  var m=s.match(new RegExp('(-?\\d+(?:\\.\\d+)?)\\s*(?:'+pat+')'));
+  return m?+m[1]:null;
+}
+function wpeParse(q){
+  var s=String(q||'').toLowerCase().replace(/[−–]/g,'-');
+  if(!/(work|power|energy|kinetic|potential|joule|watt)/.test(s)) return null;
+  var force=numBefore(s,'n(?:ewtons?)?\\b');
+  var dist=numBefore(s,'(?:metres?|meters?|m)(?![a-z/])');
+  var work=numBefore(s,'j(?:oules?)?\\b');
+  var time=numBefore(s,'(?:seconds?|secs?|s)\\b');
+  var mass=numBefore(s,'(?:kg|kilograms?)\\b');
+  var speed=numBefore(s,'(?:m/s|metres? per second|meters? per second)(?!\\s*(?:\\^?2|²))');
+  var height=null,m;
+  m=s.match(/(?:height|high)\s*(?:of|=|is)?\s*(-?\d+(?:\.\d+)?)\s*(?:m|metres?|meters?)?/);
+  if(m) height=+m[1];
+  if(height===null){ m=s.match(/(-?\d+(?:\.\d+)?)\s*(?:m|metres?|meters?)\s*(?:high|height)/); if(m) height=+m[1]; }
+  var g=10,mg=s.match(/g\s*=\s*(\d+(?:\.\d+)?)/); if(mg) g=+mg[1];
+  if(/kinetic|\bke\b/.test(s)&&mass!==null&&speed!==null) return {type:'kinetic',mass:mass,speed:speed,answer:0.5*mass*speed*speed};
+  if(/potential|\bpe\b/.test(s)&&mass!==null&&height!==null) return {type:'potential',mass:mass,height:height,g:g,answer:mass*g*height};
+  if(/power|watt/.test(s)){
+    if(work!==null&&time) return {type:'power',work:work,time:time,answer:work/time};
+    if(force!==null&&dist!==null&&time){ var w=force*dist; return {type:'power',force:force,distance:dist,work:w,time:time,answer:w/time}; }
+    return null;
+  }
+  if(/work|joule/.test(s)&&force!==null&&dist!==null) return {type:'work',force:force,distance:dist,answer:force*dist};
+  return null;
+}
+function wpeLesson(q){
+  var p=wpeParse(q); if(!p) return null;
+  var typ=p.type, ans=p.answer, v=view([0,12],[0,8]), xl=0.6;
+  var aD=String(num(ans)), unit, qask, formula, quizQ, diagram, why;
+  if(typ==='work'){
+    var F=p.force,d=p.distance; unit='J'; qask='work done';
+    formula='W = F × d = '+num(F)+' × '+num(d)+' = '+aD+' J';
+    quizQ='A force of '+num(F)+' N moves an object '+num(d)+' m in its direction. Find the work done.';
+    diagram=[
+      {op:'polygon',points:[[1.4,3.25],[3.7,3.25],[3.7,4.75],[1.4,4.75]],fill:'#dce8ff',color:'curve',width:1.6},
+      {op:'line',from:[3.9,4.0],to:[8.4,4.0],color:'accent',width:3.0},
+      {op:'line',from:[7.6,4.45],to:[8.4,4.0],color:'accent',width:2.2},
+      {op:'line',from:[7.6,3.55],to:[8.4,4.0],color:'accent',width:2.2},
+      T(4.0,4.35,'F = '+num(F)+' N',20,'accent',true),
+      {op:'line',from:[1.4,2.55],to:[8.4,2.55],dash:true,color:'muted',width:1.4},
+      T(4.6,2.15,'d = '+num(d)+' m',19,'muted',true)];
+    why='Work is force times the displacement in the direction of the force.';
+  } else if(typ==='power'){
+    var W=p.work,t=p.time; unit='W'; qask='power';
+    formula='P = W / t = '+num(W)+' / '+num(t)+' = '+aD+' W';
+    quizQ='A machine does '+num(W)+' J of work in '+num(t)+' s. Find its power.';
+    diagram=[
+      {op:'polygon',points:[[1.4,2.2],[3.0,2.2],[3.0,5.6],[1.4,5.6]],fill:'#ffe6d6',color:'accent',width:1.6},
+      T(1.5,5.9,'work = '+num(W)+' J',18,'muted',true),
+      T(4.2,5.9,'time = '+num(t)+' s',18,'muted',true),
+      T(5.4,4.0,'P = W / t',26,'curve',true)];
+    why='Power is the rate of doing work: energy transferred per second.';
+  } else if(typ==='kinetic'){
+    var km=p.mass,kv=p.speed; unit='J'; qask='kinetic energy';
+    formula='KE = ½ m v² = ½ × '+num(km)+' × '+num(kv)+'² = '+aD+' J';
+    quizQ='Find the kinetic energy of a '+num(km)+' kg body moving at '+num(kv)+' m/s.';
+    diagram=[
+      {op:'polygon',points:[[1.5,2.4],[4.0,2.4],[4.0,5.8],[1.5,5.8]],fill:'#dce8ff',color:'curve',width:1.6},
+      T(1.7,5.1,'m = '+num(km)+' kg',21,'ink',true),
+      T(1.7,4.35,'v = '+num(kv)+' m/s',21,'accent',true),
+      T(5.2,4.0,'KE = ½ m v²',26,'curve',true)];
+    why='Kinetic energy depends on the square of the speed, so doubling v gives four times KE.';
+  } else {
+    var pm=p.mass,ph=p.height,pg=p.g; unit='J'; qask='potential energy';
+    formula='PE = m g h = '+num(pm)+' × '+num(pg)+' × '+num(ph)+' = '+aD+' J';
+    quizQ='Find the potential energy of a '+num(pm)+' kg body at height '+num(ph)+' m (g = '+num(pg)+' m/s²).';
+    diagram=[
+      {op:'polygon',points:[[1.5,1.6],[4.0,1.6],[4.0,4.9],[1.5,4.9]],fill:'#e8f2ff',color:'curve',width:1.6},
+      T(1.7,4.25,'m = '+num(pm)+' kg',21,'ink',true),
+      {op:'line',from:[4.5,1.6],to:[4.5,4.9],dash:true,color:'muted',width:1.4},
+      T(4.8,3.1,'h = '+num(ph)+' m',20,'muted',true),
+      T(2.0,5.25,'height above ground',17,'muted',true),
+      T(5.8,2.6,'PE = m g h',26,'curve',true)];
+    why='Potential energy is stored because the object is raised against gravity.';
+  }
+  var beats=[
+    {dur:1600,say:'Let us solve a '+qask+' numerical. Write the formula first, then put in the values.',
+     sayHi:'Chaliye '+qask+' ka numerical solve karte hain. Pehle formula likhein, phir values daalein.',
+     why:'The formula tells you which quantities are needed before any calculation.',
+     ops:[T(xl,7.35,typ.charAt(0).toUpperCase()+typ.slice(1),31,'ink',true),T(xl,6.75,formula,22,'ink',true)].concat(diagram)},
+    {dur:2200,say:'The values give '+aD+' '+unit+'. Always write the unit with the answer.',
+     sayHi:'Values se '+aD+' '+unit+' aata hai. Answer ke saath unit zaroor likhein.',
+     why:why,ops:[{op:'readout',value:aD,label:qask+' ('+unit+')'},T(xl,1.1,formula,20,'green',true)]},
+    {dur:1700,say:'Your turn: identify the known quantities, choose the formula, then substitute.',
+     sayHi:'Ab aap ki baari: known quantities dekhein, formula chunein, phir substitute karein.',
+     why:'The same three-step method works for every work-energy numerical.',ops:[]}
+  ];
+  var practice=[];
+  for(var i=0;i<3;i++){
+    var kind=['work','power','kinetic','potential'][Math.floor(Math.random()*4)];
+    if(kind==='work'){ var F2=[5,10,20,25,40][Math.floor(Math.random()*5)],d2=[2,3,4,5,8][Math.floor(Math.random()*5)];
+      practice.push({q:'A force of '+F2+' N moves an object '+d2+' m in its direction. Find the work done.',a:(F2*d2)+' J',hint:'Use W = F d.'}); }
+    else if(kind==='power'){ var W2=[100,200,400,500,1000][Math.floor(Math.random()*5)],t2=[2,4,5,10,20][Math.floor(Math.random()*5)];
+      practice.push({q:'A machine does '+W2+' J of work in '+t2+' s. Find its power.',a:num(W2/t2)+' W',hint:'Use P = W / t.'}); }
+    else if(kind==='kinetic'){ var km2=[2,4,5,10][Math.floor(Math.random()*4)],kv2=[2,3,4,5,10][Math.floor(Math.random()*5)];
+      practice.push({q:'Find the kinetic energy of a '+km2+' kg body moving at '+kv2+' m/s.',a:num(0.5*km2*kv2*kv2)+' J',hint:'Use KE = ½ m v².'}); }
+    else { var pm2=[2,4,5,10][Math.floor(Math.random()*4)],ph2=[2,3,4,5,10][Math.floor(Math.random()*5)];
+      practice.push({q:'Find the potential energy of a '+pm2+' kg body at height '+ph2+' m (g = 10 m/s²).',a:(pm2*10*ph2)+' J',hint:'Use PE = m g h.'}); }
+  }
+  return {id:'client-wpe',title:'Work, power and energy: '+qask,view:v,beats:beats,
+    quizCheck:{kind:'wpe',type:typ,force:num(p.force),distance:num(p.distance),work:num(p.work),
+      time:num(p.time),mass:num(p.mass),speed:num(p.speed),height:num(p.height),g:num(p.g),answer:num(ans)},
+    quiz:{q:quizQ,options:opts(ans),answer:num(ans),hint:'Choose the correct formula, then substitute the values.',
+      good:'Correct — '+aD+' '+unit+'.',onCorrect:[T(xl,1.1,qask+' = '+aD+' '+unit+' ✓',23,'green',true)]},
+    qa:[{q:'Why does kinetic energy use v squared?',match:'square|v²|kinetic|why',a:'Doubling speed makes the body cover twice the distance in the same time, so the energy rises by a factor of four.'},
+        {q:'What is power?',match:'power|rate',a:'Power is the rate of transferring energy or doing work: P = W/t.'}],
+    practice:practice,fallback:'Try "A force of 20 N moves an object 5 m. Find the work done".',source:'client-smart'};
+}
+
+/* ---------- physics: waves and sound ---------- */
+function wavesParse(q){
+  var s=String(q||'').toLowerCase().replace(/[−–]/g,'-');
+  if(!/(wave|sound|echo|frequency|wavelength|hertz|\bhz\b)/.test(s)) return null;
+  var f=numBefore(s,'(?:hz|hertz)\\b');
+  var lam=numBefore(s,'(?:m|metres?|meters?)(?![a-z/])');
+  var speed=numBefore(s,'(?:m/s|metres? per second|meters? per second)(?!\\s*(?:\\^?2|²))');
+  var time=numBefore(s,'(?:seconds?|secs?|s)\\b');
+  if(/echo/.test(s)&&speed!==null&&time) return {type:'echo',speed:speed,time:time,answer:speed*time/2};
+  if(/time period|period/.test(s)&&f) return {type:'period',frequency:f,answer:1/f};
+  if(f!==null&&lam!==null&&speed===null) return {type:'speed',frequency:f,wavelength:lam,answer:f*lam};
+  if(speed!==null&&f!==null&&lam===null) return {type:'wavelength',speed:speed,frequency:f,answer:speed/f};
+  if(speed!==null&&lam!==null&&f===null) return {type:'frequency',speed:speed,wavelength:lam,answer:speed/lam};
+  return null;
+}
+function wavesLesson(q){
+  var p=wavesParse(q); if(!p) return null;
+  var typ=p.type, ans=p.answer, aD=String(num(ans));
+  var unit={speed:'m/s',wavelength:'m',frequency:'Hz',period:'s',echo:'m'}[typ];
+  var qask={speed:'wave speed',wavelength:'wavelength',frequency:'frequency',period:'time period',echo:'distance to the reflecting surface'}[typ];
+  var v, diagram, formula, quizQ, why;
+  if(typ==='echo'){
+    var ev=p.speed,et=p.time;
+    formula='d = v t / 2 = '+num(ev)+' × '+num(et)+' / 2 = '+aD+' m';
+    quizQ='A sound wave travels at '+num(ev)+' m/s and returns as an echo after '+num(et)+' s. How far is the reflecting surface?';
+    v=view([0,12],[0,8]);
+    diagram=[T(0.8,5.0,'source',20,'ink',true),T(9.4,5.0,'wall',20,'ink',true),
+      {op:'point',at:[1.6,4.2],color:'accent',label:'sound out',labelAt:[1.2,4.8],size:17},
+      {op:'point',at:[9.2,4.2],color:'green',label:'echo back',labelAt:[7.4,4.8],size:17},
+      {op:'line',from:[1.8,4.2],to:[9.0,4.2],dash:true,color:'muted',width:1.5},
+      {op:'line',from:[1.8,3.3],to:[9.0,3.3],color:'curve',width:1.2},
+      T(4.4,2.9,'d = '+aD+' m',21,'curve',true)];
+    why='The sound travels to the wall and back, so the total distance is 2d.';
+  } else {
+    var f=p.frequency,lam=p.wavelength,sp=p.speed;
+    if(typ==='speed'){ formula='v = f λ = '+num(f)+' × '+num(lam)+' = '+aD+' m/s';
+      quizQ='A wave has frequency '+num(f)+' Hz and wavelength '+num(lam)+' m. Find its speed.'; }
+    else if(typ==='wavelength'){ formula='λ = v / f = '+num(sp)+' / '+num(f)+' = '+aD+' m';
+      quizQ='A sound wave has speed '+num(sp)+' m/s and frequency '+num(f)+' Hz. Find its wavelength.'; }
+    else if(typ==='frequency'){ formula='f = v / λ = '+num(sp)+' / '+num(lam)+' = '+aD+' Hz';
+      quizQ='A wave has speed '+num(sp)+' m/s and wavelength '+num(lam)+' m. Find its frequency.'; }
+    else { formula='T = 1 / f = 1 / '+num(f)+' = '+aD+' s';
+      quizQ='Find the time period of a wave of frequency '+num(f)+' Hz.'; }
+    if(lam===null||lam===undefined) lam=typ==='wavelength'?ans:(sp!==null&&sp!==undefined&&f?sp/f:2);
+    if(lam<=0) lam=2;
+    v=view([0,Math.round(2*lam*1000)/1000],[-1.2,1.2]);
+    diagram=[{op:'plot',fn:'sin(2*pi*x/'+num(lam)+')',from:0,to:2*lam,color:'curve',width:2.4},
+      {op:'line',from:[0,0],to:[2*lam,0],color:'muted',width:1.0},
+      T(0.1,1.0,'one wavelength λ',18,'ink',true),
+      T(0.1,-1.05,formula,19,'accent',true)];
+    why='The wave equation v = f λ links speed, frequency and wavelength.';
+  }
+  var beats=[
+    {dur:1600,say:'Let us work out the '+qask+'. Start with the wave equation and the data on the board.',
+     sayHi:'Chaliye '+qask+' nikalte hain. Wave equation aur board par diya data se shuru karein.',
+     why:'A wave transfers energy without transferring matter.',
+     ops:[T(0.6,7.35,'Waves and sound: '+qask,30,'ink',true)].concat(diagram)},
+    {dur:2200,say:'The '+qask+' is '+aD+' '+unit+'.',sayHi:qask+' '+aD+' '+unit+' hai.',why:why,
+     ops:[{op:'readout',value:aD,label:qask+' ('+unit+')'},T(0.6,1.0,formula,19,'green',true)]},
+    {dur:1700,say:'Your turn: choose the right rearrangement of v = f λ.',
+     sayHi:'Ab aap ki baari: v = f λ ki sahi rearrangement chunein.',
+     why:'Frequency is the number of waves per second; wavelength is the length of one wave.',ops:[]}
+  ];
+  var practice=[];
+  for(var i=0;i<3;i++){
+    var kind=['speed','wavelength','period'][Math.floor(Math.random()*3)];
+    if(kind==='speed'){ var f2=[20,50,100,170,250][Math.floor(Math.random()*5)],l2=[2,3,4,5][Math.floor(Math.random()*4)];
+      practice.push({q:'A wave has frequency '+f2+' Hz and wavelength '+l2+' m. Find its speed.',a:(f2*l2)+' m/s',hint:'Use v = f λ.'}); }
+    else if(kind==='wavelength'){ var v2=[340,300,1500][Math.floor(Math.random()*3)],f3=[20,50,100,170][Math.floor(Math.random()*4)];
+      practice.push({q:'A sound wave has speed '+v2+' m/s and frequency '+f3+' Hz. Find its wavelength.',a:num(v2/f3)+' m',hint:'Use λ = v / f.'}); }
+    else { var f4=[2,4,5,10,20][Math.floor(Math.random()*5)];
+      practice.push({q:'Find the time period of a wave with frequency '+f4+' Hz.',a:num(1/f4)+' s',hint:'Use T = 1 / f.'}); }
+  }
+  return {id:'client-waves',title:'Waves and sound: '+qask,view:v,beats:beats,
+    quizCheck:{kind:'wave',type:typ,frequency:num(p.frequency),wavelength:num(p.wavelength),speed:num(p.speed),time:num(p.time),answer:num(ans)},
+    quiz:{q:quizQ,options:opts(ans),answer:num(ans),hint:'Use v = f λ, T = 1/f, or 2d = v t for an echo.',
+      good:'Correct — '+aD+' '+unit+'.',onCorrect:[T(0.6,1.0,qask+' = '+aD+' '+unit+' ✓',22,'green',true)]},
+    qa:[{q:'What is wavelength?',match:'wavelength|lambda',a:'Wavelength is the distance between two consecutive crests or two consecutive troughs.'},
+        {q:'Why divide by 2 in an echo?',match:'echo|divide|2',a:'The sound travels to the wall and back, so the total path is twice the distance to the wall.'}],
+    practice:practice,fallback:'Try "A wave has frequency 50 Hz and wavelength 2 m. Find the speed".',source:'client-smart'};
+}
+
+/* ---------- physics: light ---------- */
+function parseSciClient(tok){
+  var t=String(tok||'').toLowerCase().replace(/×/g,'x').replace(/·/g,'x').replace(/\s+/g,'');
+  var m=t.match(/^(-?\d+(?:\.\d+)?)x10\^?(-?\d+)$/);
+  return m?(+m[1])*Math.pow(10,+m[2]):parseFloat(t);
+}
+function lightParse(q){
+  var s=String(q||'').toLowerCase().replace(/[−–]/g,'-').replace(/°/g,' deg ');
+  if(!/(light|refract|refractive|snell|critical|glass|water|medium)/.test(s)) return null;
+  var C=3.0e8,speed=null,m;
+  m=s.match(/(\d+(?:\.\d+)?(?:\s*[x×]\s*10\s*\^?\s*-?\d+)?(?:e-?\d+)?)\s*m\/s/);
+  if(m){ speed=parseSciClient(m[1]); }
+  var n=null,mn=s.match(/(?:refractive index|n)\s*(?:=|is|of|:)?\s*(\d+(?:\.\d+)?)/);
+  if(mn) n=+mn[1];
+  var n1=null,n2=null,mm;
+  mm=s.match(/n\s*1\s*=\s*(\d+(?:\.\d+)?)/); if(mm) n1=+mm[1];
+  mm=s.match(/n\s*2\s*=\s*(\d+(?:\.\d+)?)/); if(mm) n2=+mm[1];
+  if(n1===null&&n2===null){
+    var media={air:1.0,vacuum:1.0,water:1.33,glass:1.5,diamond:2.42};
+    mm=s.match(/from\s+(\w+)\s+to\s+(\w+)/);
+    if(mm&&media[mm[1]]&&media[mm[2]]){ n1=media[mm[1]]; n2=media[mm[2]]; }
+    else if(n!==null){ n1=1.0; n2=n; }
+  }
+  var theta=null,mt=s.match(/(\d+(?:\.\d+)?)\s*(?:deg|degrees?)/);
+  if(mt) theta=+mt[1];
+  else { mt=s.match(/angle of (?:incidence|refraction)\s*(?:=|is|of|:)?\s*(\d+(?:\.\d+)?)/); if(mt) theta=+mt[1]; }
+  if(/critical/.test(s)&&(n||n2)){
+    var nn=n||n2;
+    if(nn&&nn>1) return {type:'critical',n:nn,answer:Math.asin(1/nn)*180/Math.PI};
+  }
+  if(/refract|snell|angle of|incidence/.test(s)&&theta!==null){
+    if(n1===null) n1=1.0;
+    if(n2===null) n2=n||1.5;
+    if(n1<=0||n2<=0) return null;
+    var val=n1*Math.sin(theta*Math.PI/180)/n2;
+    if(val>1) return null;
+    return {type:'snell',n1:n1,n2:n2,theta1:theta,answer:Math.asin(val)*180/Math.PI};
+  }
+  if(/speed/.test(s)&&n) return {type:'speed',n:n,answer:C/n};
+  if(/refractive index/.test(s)&&speed) return {type:'index',speed:speed,answer:C/speed};
+  return null;
+}
+function lightLesson(q){
+  var p=lightParse(q); if(!p) return null;
+  var typ=p.type, ans=p.answer, aD=String(num(ans)), v=view([0,12],[0,8]);
+  var border=[{op:'line',from:[1.0,4.0],to:[11.0,4.0],color:'muted',width:1.5},
+              {op:'line',from:[6.0,1.2],to:[6.0,6.8],dash:true,color:'muted',width:1.2}];
+  var unit,qask,formula,quizQ,diagram,why;
+  if(typ==='snell'){
+    var n1=p.n1,n2=p.n2,th1=p.theta1; unit='°'; qask='angle of refraction';
+    formula='n₁ sin θ₁ = n₂ sin θ₂ → θ₂ = '+aD+'°';
+    quizQ='Light passes from medium 1 (n = '+num(n1)+') to medium 2 (n = '+num(n2)+') at '+num(th1)+'°. Find the angle of refraction.';
+    diagram=border.concat([
+      {op:'line',from:[4.2,6.8],to:[6.0,4.0],color:'accent',width:2.6},
+      {op:'line',from:[6.0,4.0],to:[7.6,1.2],color:'green',width:2.6},
+      T(4.2,5.4,'θ₁ = '+num(th1)+'°',19,'accent',true),
+      T(7.0,2.8,'θ₂ = '+aD+'°',19,'green',true),
+      T(1.1,4.35,'medium 1',17,'muted',true),T(1.1,3.55,'medium 2',17,'muted',true)]);
+    why="Snell's law says the ratio of the sines of the angles equals the inverse ratio of the refractive indices.";
+  } else if(typ==='critical'){
+    var cn=p.n; unit='°'; qask='critical angle';
+    formula='sin C = 1 / n = 1 / '+num(cn)+' → C = '+aD+'°';
+    quizQ='Find the critical angle for a medium of refractive index '+num(cn)+'.';
+    diagram=border.concat([
+      {op:'line',from:[4.2,6.8],to:[6.0,4.0],color:'accent',width:2.6},
+      {op:'line',from:[6.0,4.0],to:[10.2,4.0],color:'green',width:2.6},
+      T(6.2,4.35,'refracted along the surface',17,'muted',true),
+      T(4.1,5.5,'C = '+aD+'°',20,'green',true)]);
+    why='At the critical angle the refracted ray travels along the boundary.';
+  } else {
+    var boxes=[
+      {op:'polygon',points:[[1.2,2.0],[5.4,2.0],[5.4,5.8],[1.2,5.8]],fill:'#e8f2ff',color:'curve',width:1.5},
+      {op:'polygon',points:[[6.2,2.0],[10.8,2.0],[10.8,5.8],[6.2,5.8]],fill:'#ffe6d6',color:'accent',width:1.5},
+      {op:'line',from:[2.0,5.2],to:[5.0,3.6],color:'accent',width:2.4},
+      {op:'line',from:[5.0,3.6],to:[8.0,3.0],color:'green',width:2.4}];
+    if(typ==='speed'){
+      var sn=p.n; unit='m/s'; qask='speed of light in the medium';
+      formula='v = c / n = 3 × 10⁸ / '+num(sn)+' = '+aD+' m/s';
+      quizQ='Find the speed of light in a medium of refractive index '+num(sn)+'.';
+      diagram=boxes.concat([T(2.1,2.5,'air / vacuum',18,'muted',true),T(6.4,2.5,'n = '+num(sn),18,'ink',true)]);
+      why='Light slows down in a denser medium; n = c/v.';
+    } else {
+      var lv=p.speed; unit=''; qask='refractive index';
+      formula='n = c / v = 3 × 10⁸ / '+num(lv)+' = '+aD;
+      quizQ='Light travels at '+num(lv)+' m/s in a medium. Find its refractive index.';
+      diagram=boxes.concat([T(2.1,2.5,'vacuum',18,'muted',true),T(6.4,2.5,'medium',18,'muted',true)]);
+      why='The refractive index compares the speed of light in vacuum with its speed in the medium.';
+    }
+  }
+  var beats=[
+    {dur:1600,say:'Let us find the '+qask+'. Mark the normal and the boundary first.',
+     sayHi:'Chaliye '+qask+' nikalte hain. Pehle normal aur boundary mark karein.',
+     why:'Angles in optics are always measured from the normal, not from the surface.',
+     ops:[T(0.6,7.35,'Light: '+qask,30,'ink',true)].concat(diagram)},
+    {dur:2200,say:'The '+qask+' is '+aD+' '+unit+'.',sayHi:qask+' '+aD+' '+unit+' hai.',why:why,
+     ops:[{op:'readout',value:aD,label:qask+' ('+unit+')'},T(0.6,1.0,formula,19,'green',true)]},
+    {dur:1700,say:'Your turn: identify the two media and use the correct formula.',
+     sayHi:'Ab aap ki baari: dono media identify karein aur sahi formula use karein.',
+     why:'Refraction happens because light changes speed when it enters a new medium.',ops:[]}
+  ];
+  var practice=[];
+  for(var i=0;i<3;i++){
+    var kind=['index','speed','snell'][Math.floor(Math.random()*3)];
+    if(kind==='index'){ var vv=[2.0e8,2.5e8,1.5e8,1.0e8][Math.floor(Math.random()*4)];
+      practice.push({q:'Light travels at '+num(vv)+' m/s in a medium. Find its refractive index.',a:String(num(3.0e8/vv)),hint:'Use n = c / v with c = 3 × 10⁸ m/s.'}); }
+    else if(kind==='speed'){ var nn=[1.5,1.33,2.0,2.42][Math.floor(Math.random()*4)];
+      practice.push({q:'Find the speed of light in a medium of refractive index '+nn+'.',a:num(3.0e8/nn)+' m/s',hint:'Use v = c / n.'}); }
+    else { var th=[20,30,40,45][Math.floor(Math.random()*4)],nn2=[1.33,1.5,1.6][Math.floor(Math.random()*3)];
+      var val2=Math.sin(th*Math.PI/180)/nn2;
+      practice.push({q:'Light goes from air into a medium of refractive index '+nn2+' at '+th+'°. Find the angle of refraction.',a:num(Math.asin(val2)*180/Math.PI)+'°',hint:'Use sin θ₂ = sin θ₁ / n.'}); }
+  }
+  return {id:'client-light',title:'Light: '+qask,view:v,beats:beats,
+    quizCheck:{kind:'light',type:typ,n:num(p.n),n1:num(p.n1),n2:num(p.n2),theta1:num(p.theta1),speed:num(p.speed),answer:num(ans)},
+    quiz:{q:quizQ,options:opts(ans),answer:num(ans),hint:"Use n = c/v, Snell's law, or sin C = 1/n.",
+      good:'Correct — '+aD+' '+unit+'.',onCorrect:[T(0.6,1.0,qask+' = '+aD+' '+unit+' ✓',22,'green',true)]},
+    qa:[{q:'Why does light bend?',match:'bend|refract|why',a:'Light changes speed when it enters a different medium, so its direction changes at the boundary.'},
+        {q:'What is the normal?',match:'normal|angle',a:'The normal is the perpendicular line drawn at the point of incidence; angles are measured from it.'}],
+    practice:practice,fallback:'Try "Light travels at 2 x 10^8 m/s in a medium. Find its refractive index".',source:'client-smart'};
+}
+
+/* ---------- chemistry: acids, bases, salts ---------- */
+var ACID_INFO={
+  'hydrochloric acid':['HCl','Cl',1],
+  'sulphuric acid':['H2SO4','SO4',2],
+  'sulfuric acid':['H2SO4','SO4',2],
+  'nitric acid':['HNO3','NO3',1],
+  'ethanoic acid':['CH3COOH','CH3COO',1],
+  'acetic acid':['CH3COOH','CH3COO',1],
+  'carbonic acid':['H2CO3','CO3',2]
+};
+var BASE_INFO={
+  'sodium hydroxide':['NaOH','Na',1],
+  'potassium hydroxide':['KOH','K',1],
+  'calcium hydroxide':['Ca(OH)2','Ca',2],
+  'magnesium hydroxide':['Mg(OH)2','Mg',2],
+  'ammonium hydroxide':['NH4OH','NH4',1]
+};
+var POLY_ANIONS=['SO4','NO3','CO3','CH3COO'];
+function saltFormula(cation,cch,anion,ach){
+  var g=1,a=Math.abs(cch),b=Math.abs(ach);
+  while(b){ var t=b; b=a%b; a=t; }
+  g=a||1;
+  var nCat=Math.abs(ach)/g, nAn=Math.abs(cch)/g;
+  function wrap(sym,n,poly){ return n===1?sym:((poly?'('+sym+')':sym)+n); }
+  if(anion==='CH3COO') return wrap(anion,nAn,nAn>1)+wrap(cation,nCat,cation==='NH4');
+  return wrap(cation,nCat,cation==='NH4')+wrap(anion,nAn,POLY_ANIONS.indexOf(anion)>=0);
+}
+function acidsParse(q){
+  var s=String(q||'').toLowerCase().replace(/[−–]/g,'-');
+  if(!/(acid|base|salt|ph|poh|neutral)/.test(s)) return null;
+  var acidKey=null,baseKey=null,k;
+  for(k in ACID_INFO) if(Object.prototype.hasOwnProperty.call(ACID_INFO,k)&&s.indexOf(k)>=0){ acidKey=k; break; }
+  for(k in BASE_INFO) if(Object.prototype.hasOwnProperty.call(BASE_INFO,k)&&s.indexOf(k)>=0){ baseKey=k; break; }
+  if(acidKey&&baseKey){
+    var ai=ACID_INFO[acidKey],bi=BASE_INFO[baseKey];
+    var salt=saltFormula(bi[1],bi[2],ai[1],ai[2]);
+    var rs=[ai[0],bi[0]],ps=[salt,'H2O'];
+    var coeff=balanceChem(rs,ps); if(!coeff) return null;
+    return {type:'neutral',acid_name:acidKey,base_name:baseKey,reactants:rs,products:ps,coeff:coeff,salt:salt};
+  }
+  var conc=null,m=s.match(/\[\s*h\s*\+?\s*\]\s*=\s*(\d+(?:\.\d+)?(?:\s*[x×]\s*10\s*\^?\s*-?\d+)?(?:e-?\d+)?)/);
+  if(!m) m=s.match(/(\d+(?:\.\d+)?(?:\s*[x×]\s*10\s*\^?\s*-?\d+)?(?:e-?\d+)?)\s*m\b/);
+  if(m){ try{ conc=parseSciClient(m[1]); }catch(e){ conc=null; } }
+  var ph=null,mp=s.match(/\bph\s*(?:=|is|:)\s*(\d+(?:\.\d+)?)/);
+  if(!mp) mp=s.match(/\bph\s+(\d+(?:\.\d+)?)\b(?!\s*(?:m|mol|of))/);
+  if(mp) ph=+mp[1];
+  var poh=null,mo=s.match(/\bpoh\s*(?:=|is|:)\s*(\d+(?:\.\d+)?)/);
+  if(!mo) mo=s.match(/\bpoh\s+(\d+(?:\.\d+)?)\b(?!\s*(?:m|mol|of))/);
+  if(mo) poh=+mo[1];
+  var basePresent=!!baseKey||/\b(naoh|koh|ca\(oh\)2|mg\(oh\)2|nh4oh)\b/.test(s);
+  var asksPh=/\bph\b/.test(s), asksPoh=/\bpoh\b/.test(s);
+  var asksConc=/\[h\s*\+?\]|hydrogen ion concentration/.test(s);
+  if(conc!==null&&conc>0&&conc<=1){
+    if(basePresent){ if(asksPoh) return {type:'poh_base',conc:conc,answer:-Math.log(conc)/Math.LN10}; return {type:'ph_base',conc:conc,answer:14+Math.log(conc)/Math.LN10}; }
+    if(asksPoh) return {type:'poh',conc:conc,answer:14+Math.log(conc)/Math.LN10};
+    return {type:'ph',conc:conc,answer:-Math.log(conc)/Math.LN10};
+  }
+  if(ph!==null){
+    if(asksConc) return {type:'conc',ph:ph,answer:Math.pow(10,-ph)};
+    if(asksPoh) return {type:'poh',ph:ph,answer:14-ph};
+    return null;
+  }
+  if(poh!==null&&asksPh) return {type:'ph_from_poh',poh:poh,answer:14-poh};
+  return null;
+}
+function phScaleOps(phValue){
+  var segs=[[0,3,'#e05a4f'],[3,6,'#e8a33d'],[6,8,'#7fb069'],[8,11,'#4a90c2'],[11,14,'#7a5ea8']];
+  var x0=1.0,x1=11.0,ops=[];
+  segs.forEach(function(sg){
+    var xa=x0+(sg[0]/14)*(x1-x0),xb=x0+(sg[1]/14)*(x1-x0);
+    ops.push({op:'polygon',points:[[xa,3.6],[xb,3.6],[xb,4.2],[xa,4.2]],fill:sg[2],color:sg[2],width:0.5});
+  });
+  [0,7,14].forEach(function(tk){ ops.push(T(x0+(tk/14)*(x1-x0),3.2,String(tk),17,'muted',true)); });
+  ops.push(T(2.0,2.7,'acidic',17,'accent',true),T(5.6,2.7,'neutral',17,'green',true),T(9.6,2.7,'basic',17,'curve',true));
+  var marker=Math.max(0,Math.min(14,Number(phValue)));
+  var xm=x0+(marker/14)*(x1-x0);
+  ops.push({op:'point',at:[xm,3.9],color:'ink',label:'pH = '+num(marker),labelAt:[xm,4.85],size:20});
+  return ops;
+}
+function acidsLesson(q){
+  var p=acidsParse(q); if(!p) return null;
+  var typ=p.type, rng=Math.random, v=view([0,12],[0,8]), xl=0.6;
+  if(typ==='neutral'){
+    var rs=p.reactants,ps=p.products,coeff=p.coeff,nr=rs.length;
+    var balanced=balancedChem(rs,ps,coeff);
+    var unbalanced=rs.map(chemSub).join(' + ')+' → '+ps.map(chemSub).join(' + ');
+    var acidName=p.acid_name.charAt(0).toUpperCase()+p.acid_name.slice(1);
+    var baseName=p.base_name.charAt(0).toUpperCase()+p.base_name.slice(1);
+    var saltDisp=chemSub(p.salt);
+    var target=0; for(var ti=0;ti<coeff.length;ti++){ if(coeff[ti]>1){ target=ti; break; } }
+    var ans=coeff[target], targetDisp=chemSub(rs.concat(ps)[target]);
+    var beats=[
+      {dur:1700,say:'When an acid reacts with a base, hydrogen ions and hydroxide ions join to form water. '+acidName+' reacts with '+baseName+'.',
+       sayHi:'Jab acid aur base milte hain to H+ aur OH- milkar paani banate hain. '+acidName+' '+baseName+' ke saath react karta hai.',
+       why:'Neutralisation is H⁺ + OH⁻ → H₂O; the remaining ions form a salt.',
+       ops:[T(xl,7.4,'Acid + base → salt + water',29,'ink',true),
+         T(xl,6.8,'Acid: '+acidName+' ('+chemSub(rs[0])+')',20,'accent',true),
+         T(xl,6.3,'Base: '+baseName+' ('+chemSub(rs[1])+')',20,'curve',true),
+         T(xl,5.7,'Salt formed: '+saltDisp,21,'green',true)]},
+      {dur:2300,say:'Balance the equation. Count every atom, then change only the coefficients. The balanced equation is '+balanced+'.',
+       sayHi:'Equation balance karein. Har atom count karein, sirf coefficients badlein. Balanced equation hai '+balanced+'.',
+       why:'Atoms are conserved in a chemical reaction, so both sides must match.',
+       ops:[T(xl,7.4,'Balance the equation',29,'ink',true),T(xl,6.8,unbalanced,24,'accent',true),
+         T(xl,5.9,balanced,23,'green',true),T(xl,1.6,'Only coefficients change — never the subscripts.',18,'muted',true)]},
+      {dur:2100,say:'The salt is neutral when the acid and base cancel each other. On the pH scale, neutral is pH 7.',
+       sayHi:'Jab acid aur base ek doosre ko cancel karte hain to salt neutral hota hai. pH scale par neutral pH 7 hota hai.',
+       why:'A strong acid and a strong base neutralise to a solution close to pH 7.',
+       ops:[T(xl,7.4,'Neutral solution: pH 7',28,'ink',true)].concat(phScaleOps(7))},
+      {dur:1500,say:'Your turn: balance the neutralisation equation and name the salt.',
+       sayHi:'Ab aap ki baari: neutralisation equation balance karein aur salt ka naam batayein.',
+       why:'Salt is made from the metal of the base and the acid radical.',ops:[]}
+    ];
+    return {id:'client-acids',title:'Acids, bases and salts: '+saltDisp,view:v,beats:beats,
+      quizCheck:{kind:'balance',equation:rs.join(' + ')+' -> '+ps.join(' + '),coefficients:coeff,target:target,answer:ans},
+      quiz:{q:'In '+unbalanced+', what coefficient belongs in front of '+targetDisp+'?',options:coeffOpts(ans),answer:num(ans),
+        hint:'Balance one element at a time; change coefficients only.',good:'Correct — the balanced equation is '+balanced+'.',
+        onCorrect:[T(xl,4.0,balanced,22,'green',true)]},
+      qa:[{q:'What is a salt?',match:'salt|what',a:'A salt is the ionic compound left when the hydrogen of an acid is replaced by a metal or ammonium ion.'},
+          {q:'Why is neutralisation important?',match:'neutral|why|important',a:'It removes excess acid or base: for example, an antacid neutralises stomach acid, and lime neutralises acidic soil.'}],
+      practice:[{q:'Complete and balance: HCl + Ca(OH)2 → CaCl2 + H2O',a:'2HCl + Ca(OH)2 → CaCl2 + 2H2O',hint:'Balance H and O last.'},
+        {q:'Complete and balance: HNO3 + KOH → KNO3 + H2O',a:'HNO3 + KOH → KNO3 + H2O',hint:'All coefficients are 1 here.'},
+        {q:'Name the salt formed by sulphuric acid and sodium hydroxide.',a:'sodium sulphate (Na2SO4)',hint:'Metal from the base + acid radical.'}],
+      fallback:'Try "Neutralise sulphuric acid with sodium hydroxide".',source:'client-smart'};
+  }
+  var answer=p.answer, aD=String(num(answer)), conc=p.conc, ph=p.ph, poh=p.poh;
+  var concD=conc!==null&&conc!==undefined?String(num(conc)):null;
+  var phD=ph!==null&&ph!==undefined?String(num(ph)):null;
+  var pohD=poh!==null&&poh!==undefined?String(num(poh)):null;
+  var unit=typ==='conc'?'M':'';
+  var qask={ph:'pH',ph_base:'pH',conc:'[H⁺] concentration',poh:'pOH',poh_base:'pOH',ph_from_poh:'pH'}[typ];
+  var formula,quizQ,marker;
+  if(typ==='ph'){ formula='pH = −log[H⁺] = −log('+concD+') = '+aD; quizQ='Find the pH of a solution with [H⁺] = '+concD+' M.'; marker=-Math.log(conc)/Math.LN10; }
+  else if(typ==='ph_base'){ formula='pOH = −log[OH⁻] = −log('+concD+') = '+String(num(-Math.log(conc)/Math.LN10))+';  pH = 14 − pOH = '+aD;
+    quizQ='Find the pH of a '+concD+' M strong base solution.'; marker=14+Math.log(conc)/Math.LN10; }
+  else if(typ==='conc'){ formula='[H⁺] = 10^(−pH) = 10^(−'+phD+') = '+aD+' M'; quizQ='A solution has pH '+phD+'. Find its [H⁺] in mol/L.'; marker=ph; }
+  else if(typ==='poh'){ formula='pH + pOH = 14 → pOH = 14 − '+(phD||concD)+' = '+aD; quizQ='A solution has pH '+phD+'. Find its pOH.'; marker=ph!==null&&ph!==undefined?ph:(14-answer); }
+  else if(typ==='poh_base'){ formula='pOH = −log[OH⁻] = −log('+concD+') = '+aD; quizQ='Find the pOH of a '+concD+' M strong base solution.'; marker=14-answer; }
+  else { formula='pH + pOH = 14 → pH = 14 − '+pohD+' = '+aD; quizQ='A solution has pOH '+pohD+'. Find its pH.'; marker=answer; }
+  var optsList;
+  if(typ==='conc'){ var s1=num(Math.pow(10,-ph-1)),s2=num(Math.pow(10,-ph)),s3=num(Math.pow(10,-ph+1));
+    optsList=[s1,s2,s3].filter(function(x,i,a){return a.indexOf(x)===i;}).sort(function(x,y){return x-y;}); }
+  else optsList=opts(answer);
+  var beats=[
+    {dur:1700,say:'The pH scale runs from 0 to 14. Values below 7 are acidic, 7 is neutral, and above 7 is basic. Let us find the '+qask+'.',
+     sayHi:'pH scale 0 se 14 tak hota hai. 7 se kam acidic, 7 neutral, aur 7 se zyada basic hai. Chaliye '+qask+' nikalte hain.',
+     why:'pH measures the hydrogen ion concentration: pH = −log[H⁺].',
+     ops:[T(xl,7.35,'Acids, bases and salts',31,'ink',true),T(xl,6.75,formula,21,'ink',true)]},
+    {dur:2100,say:'The '+qask+' is '+aD+(unit?' '+unit:'')+'. Mark it on the pH scale.',
+     sayHi:qask+' '+aD+(unit?' '+unit:'')+' hai. Isay pH scale par mark karein.',
+     why:'Each step of 1 on the pH scale means a tenfold change in hydrogen ion concentration.',
+     ops:[{op:'readout',value:aD,label:qask}].concat(phScaleOps(marker))},
+    {dur:1600,say:'Your turn: use pH = −log[H⁺], or rearrange it to find the concentration.',
+     sayHi:'Ab aap ki baari: pH = −log[H⁺] use karein, ya rearrange karke concentration nikalain.',
+     why:'A logarithmic scale turns very small concentrations into easy numbers from 0 to 14.',
+     ops:[T(xl,1.6,'pH = −log[H⁺]    pH + pOH = 14',22,'curve',true)]}
+  ];
+  var practice=[];
+  for(var i=0;i<3;i++){
+    var kind=['ph','poh','conc'][Math.floor(Math.random()*3)];
+    if(kind==='ph'){ var c=[0.1,0.01,0.001,0.0001][Math.floor(Math.random()*4)];
+      practice.push({q:'Find the pH of a solution with [H⁺] = '+num(c)+' M.',a:String(num(-Math.log(c)/Math.LN10)),hint:'Use pH = −log[H⁺].'}); }
+    else if(kind==='poh'){ var pv=[2,3,4,10,11][Math.floor(Math.random()*5)];
+      practice.push({q:'A solution has pH '+pv+'. Find its pOH.',a:String(14-pv),hint:'Use pH + pOH = 14.'}); }
+    else { var pc=[2,3,4][Math.floor(Math.random()*3)];
+      practice.push({q:'A solution has pH '+pc+'. Find its [H⁺] in mol/L.',a:num(Math.pow(10,-pc))+' M',hint:'Use [H⁺] = 10^(−pH).'}); }
+  }
+  return {id:'client-acids',title:'Acids, bases and salts: '+qask,view:v,beats:beats,
+    quizCheck:{kind:'acidbase',type:typ,conc:num(conc),ph:num(ph),poh:num(poh),answer:num(answer)},
+    quiz:{q:quizQ,options:optsList,answer:num(answer),hint:'Use pH = −log[H⁺], [H⁺] = 10^(−pH), or pH + pOH = 14.',
+      good:'Correct — '+aD+(unit?' '+unit:'')+'.',onCorrect:[T(xl,4.9,qask+' = '+aD+(unit?' '+unit:'')+' ✓',23,'green',true)]},
+    qa:[{q:'What does pH measure?',match:'ph|measure|hydrogen',a:'pH measures the concentration of hydrogen ions: pH = −log[H⁺].'},
+        {q:'What is a neutral pH?',match:'neutral|7',a:'Pure water is neutral at pH 7, where [H⁺] = [OH⁻].'},
+        {q:'What is a salt?',match:'salt',a:'A salt is formed when the hydrogen of an acid is replaced by a metal or ammonium ion.'}],
+    practice:practice,fallback:'Try "Find the pH of a 0.001 M HCl solution" or "Neutralise sulphuric acid with sodium hydroxide".',source:'client-smart'};
+}
+
+/* live BoardBuddy solvers (balancing CHO order, pressure/density/lens physics, maths) — fallback */
+var liveSolve=(function(){
 function normQ(q){
   var s=' '+String(q||'').toLowerCase().replace(/[−–]/g,'-').replace(/×/g,' x ').replace(/÷/g,' / ')
     .replace(/²/g,'^2').replace(/³/g,'^3').replace(/⁴/g,'^4').replace(/π/g,' pi ').replace(/√/g,' sqrt ')
@@ -5048,282 +7597,14 @@ function solveLocal(rawQ){
   }
   return null;
 }
-function unknownLesson(q){
-  return {id:'unknown',title:'Question not understood',
-    view:{x:[0,12],y:[0,8],pad:{l:40,r:40,t:30,b:30}},
-    beats:[
-      {dur:2600,say:'Sorry, I could not understand this question. I will not play an old lesson.',
-       ops:[{op:'text',at:[0.6,7.0],text:'Question not understood',size:34,color:'ink',hand:true}]},
-      {dur:3400,say:'Try writing it like this: square root of 64. Or 25 percent of 80. Or area of a circle with radius 3.',
-       ops:[{op:'text',at:[0.6,5.9],text:'Write it like this:',size:27,color:'curve',hand:true},
-            {op:'text',at:[0.6,5.0],text:'• square root of 64',size:27,color:'ink',hand:true},
-            {op:'text',at:[0.6,4.15],text:'• 25% of 80',size:27,color:'ink',hand:true},
-            {op:'text',at:[0.6,3.3],text:'• roots of x² - 4x + 3',size:27,color:'ink',hand:true},
-            {op:'text',at:[0.6,2.45],text:'• balance CH4 + O2 -> CO2 + H2O',size:27,color:'ink',hand:true}]}],
-    quiz:null,qa:[],fallback:'Write the question with numbers, for example: square root of 64'};
-}
-function pickConcept(q){
-  var s=q.toLowerCase();
-  if(/pythag|right triangle|hypotenuse/.test(s)) return 'pythagoras';
-  if(/brainstorm|idea|plan|startup|app idea|project|roadmap|strategy/.test(s)) return 'brainstorm';
-  return null;
-}
-function clip(s,n){ s=String(s||'').replace(/\s+/g,' ').trim(); return s.length<=n?s:s.slice(0,n-1).trim()+'…'; }
-function buildBrainstorm(q){
-  var idea=clip(String(q||'').replace(/^(brainstorm|plan|design|build|make|help me|how to|idea for|an? app for|a)\s*[:\-]*\s*/i,'').trim(),54) || clip(q,54) || 'a new idea';
-  return {
-    id:'brainstorm', title:'Brainstorm: '+clip(idea,42),
-    view:{x:[0,12],y:[0,8],pad:{l:40,r:40,t:30,b:30}},
-    quizCheck:{kind:'idea',answer:'smallest useful version'},
-    beats:[
-      {dur:1500,say:"Let's turn this idea into a clear plan on the board.",
-       ops:[{op:'text',at:[0.6,7.4],text:'Idea → Plan → First test',size:32,color:'ink',hand:true}]},
-      {dur:2200,say:'Put the core idea in the center so every decision connects to it.',
-       ops:[{op:'polygon',points:[[3.8,3.1],[8.2,3.1],[8.2,4.9],[3.8,4.9]],fill:'#eef3ff',color:'curve',width:2.2},
-            {op:'text',at:[6.0,4.2],text:clip(idea,28),size:22,color:'curve',anchor:'middle'},
-            {op:'text',at:[6.0,3.6],text:'core idea',size:14,color:'muted',anchor:'middle'}]},
-      {dur:2400,say:'Define who it is for, what problem hurts, and the smallest useful version.',
-       ops:[{op:'line',from:[4.2,4.7],to:[2.2,5.8],color:'muted',width:2},{op:'line',from:[6.0,4.9],to:[6.0,6.2],color:'muted',width:2},{op:'line',from:[7.8,4.7],to:[9.8,5.8],color:'muted',width:2},
-            {op:'polygon',points:[[0.5,5.8],[3.9,5.8],[3.9,7.0],[0.5,7.0]],fill:'#fff7e8',color:'accent',width:1.8},{op:'text',at:[2.2,6.55],text:'Who is it for?',size:19,color:'accent',anchor:'middle'},{op:'text',at:[2.2,6.1],text:'specific user',size:14,color:'muted',anchor:'middle'},
-            {op:'polygon',points:[[4.3,6.2],[7.7,6.2],[7.7,7.4],[4.3,7.4]],fill:'#fff7e8',color:'accent',width:1.8},{op:'text',at:[6.0,6.95],text:'What problem hurts?',size:18,color:'accent',anchor:'middle'},{op:'text',at:[6.0,6.5],text:'real pain',size:14,color:'muted',anchor:'middle'},
-            {op:'polygon',points:[[8.1,5.8],[11.5,5.8],[11.5,7.0],[8.1,7.0]],fill:'#fff7e8',color:'accent',width:1.8},{op:'text',at:[9.8,6.55],text:'Smallest useful version',size:17,color:'accent',anchor:'middle'},{op:'text',at:[9.8,6.1],text:'one-day test',size:14,color:'muted',anchor:'middle'}]},
-      {dur:2400,say:'Now make it real: build one thing, test with one person, measure one signal.',
-       ops:[{op:'line',from:[4.2,3.5],to:[2.2,2.0],color:'muted',width:2},{op:'line',from:[6.0,3.1],to:[6.0,1.5],color:'muted',width:2},{op:'line',from:[7.8,3.5],to:[9.8,2.0],color:'muted',width:2},
-            {op:'polygon',points:[[0.6,1.0],[3.8,1.0],[3.8,2.1],[0.6,2.1]],fill:'#eaf7ef',color:'green',width:1.8},{op:'text',at:[2.2,1.7],text:'Build',size:22,color:'green',anchor:'middle'},{op:'text',at:[2.2,1.25],text:'one feature',size:14,color:'muted',anchor:'middle'},
-            {op:'polygon',points:[[4.4,0.4],[7.6,0.4],[7.6,1.5],[4.4,1.5]],fill:'#eaf7ef',color:'green',width:1.8},{op:'text',at:[6.0,1.1],text:'Test',size:22,color:'green',anchor:'middle'},{op:'text',at:[6.0,0.65],text:'one real user',size:14,color:'muted',anchor:'middle'},
-            {op:'polygon',points:[[8.2,1.0],[11.4,1.0],[11.4,2.1],[8.2,2.1]],fill:'#eaf7ef',color:'green',width:1.8},{op:'text',at:[9.8,1.7],text:'Measure',size:22,color:'green',anchor:'middle'},{op:'text',at:[9.8,1.25],text:'one signal',size:14,color:'muted',anchor:'middle'}]},
-      {dur:2000,say:'A good brainstorm ends with a next step you can do today.',
-       ops:[{op:'text',at:[6.0,2.5],text:'Next step: ship one tiny test today',size:21,color:'ink',anchor:'middle',hand:true}]},
-      {dur:900,say:'Your turn: what is the smallest useful version of this idea?',ops:[]}
-    ],
-    quiz:{q:'For this idea, what should you define first?',options:['the smallest useful version','a perfect logo','100 features'],answer:'the smallest useful version',hint:'Reduce risk before building big.',good:'Yes. The smallest useful version lets you test the idea fast.',onCorrect:[{op:'text',at:[6.0,2.0],text:'start small → learn fast',size:22,color:'green',anchor:'middle'}]},
-    qa:[{q:'How do I pick the user?',match:'user|who|audience',a:"Pick one specific person with the pain right now. 'Everyone' is too vague to test."},{q:'What should I measure?',match:'measure|metric|signal',a:'Measure one behavior: did they try it, finish it, come back, or pay? Pick the signal closest to the problem.'},{q:'Give next steps',match:'next|step|build|how',a:'Write the problem in one line, mock one screen, show it to one real user, and watch where they get stuck.'}],
-    fallback:'I can help brainstorm on the board. Tell me the idea, who it is for, or the problem it solves.'
-  };
-}
-function local(q,my,reason){
-  closeES();
-  stage('offline preview — '+reason,'warn');
-  sourceEl.textContent='local solver';
-  hint.classList.add('hidden');
-  var lesson = solveLocal(q);
-  var id = lesson ? lesson.id : pickConcept(q);
-  if(!lesson && id==='brainstorm') lesson = buildBrainstorm(q);
-  if(!lesson && id && window.LESSONS[id]) lesson = JSON.parse(JSON.stringify(window.LESSONS[id]));
-  if(!lesson){ lesson = unknownLesson(q); id = 'unknown'; }
-  var meta={id:id,title:lesson.title,view:lesson.view,axes:lesson.axes,expr:lesson.expr,
-            qa:lesson.qa,fallback:lesson.fallback,source:'offline'};
-  TutorApp.startStream(meta);
-  setChecks({ok:true,checks:[
-    {name:'local solver',ok:true,detail:'answer built on the board from the typed question'},
-    {name:'stream',ok:true,detail:'local beats, not SSE'}
-  ]});
-  var i=0;
-  function next(){
-    if(my!==seq) return;
-    if(i<lesson.beats.length){
-      TutorApp.addBeat(lesson.beats[i++]);
-      stage('drawing beat '+i+' / '+lesson.beats.length+'…','work');
-      timer=setTimeout(next,210);
-    } else {
-      TutorApp.finishStream(lesson.quiz);
-      stage(id==='unknown'?'question not understood':'done — the answer is on the board', id==='unknown'?'warn':'ok');
-    }
-  }
-  timer=setTimeout(next,300);
-}
-function run(q){
-  q=(q||'').trim();
-  if(!q) return;
-  qIn.value=q;
-  var my=newRun();
-  sourceEl.textContent='';
-  checks.innerHTML=''; checks.classList.remove('show');
-
-  if(typeof EventSource==='undefined' || location.protocol==='file:' || !LOCAL_SERVER || serverDown){
-    return local(q,my,'ready lessons');
-  }
-  hint.classList.remove('hidden');
-  hint.innerHTML='Brainstorming…<small>planner → SymPy validator → SSE → board</small>';
-  stage('planning…','work');
-  try{ es=new EventSource('/api/lesson?q='+encodeURIComponent(q)); }
-  catch(e){ return local(q,my,'no SSE'); }
-
-  timer=setTimeout(function(){
-    if(my!==seq || gotMeta) return;
-    serverDown=true;
-    local(q,my,'ready lessons');
-  },5000);
-
-  es.addEventListener('meta',function(e){
-    if(my!==seq) return;
-    gotMeta=true;
-    if(timer){ clearTimeout(timer); timer=null; }
-    var meta=JSON.parse(e.data);
-    hint.classList.add('hidden');
-    stage('drawing…','work');
-    sourceEl.textContent=meta.source==='llm'?'LLM planner':'verified recipe';
-    TutorApp.startStream(meta);
-  });
-  es.addEventListener('beat',function(e){
-    if(my!==seq) return;
-    var beat=JSON.parse(e.data);
-    TutorApp.addBeat(beat);
-    var n=TutorApp.state.lesson.beats.length;
-    stage('drawing beat '+n+'…','work');
-  });
-  es.addEventListener('validation',function(e){
-    if(my!==seq) return;
-    try{ setChecks(JSON.parse(e.data)); }catch(err){}
-  });
-  es.addEventListener('notice',function(e){
-    if(my!==seq) return;
-    try{ stage(JSON.parse(e.data).text,'warn'); }catch(err){}
-  });
-  es.addEventListener('quiz',function(e){
-    if(my!==seq) return;
-    try{ TutorApp.finishStream(JSON.parse(e.data)); }catch(err){}
-  });
-  es.addEventListener('done',function(e){
-    if(my!==seq) return;
-    closeES();
-    var d={}; try{ d=JSON.parse(e.data); }catch(err){}
-    stage('done — '+(d.beats||TutorApp.state.lesson.beats.length)+' beats','ok');
-  });
-  es.addEventListener('fail',function(e){
-    if(my!==seq) return;
-    closeES();
-    stage('planner failed','bad');
-    var msg='server error';
-    try{ msg=JSON.parse(e.data).message||msg; }catch(err){}
-    hint.classList.remove('hidden');
-    hint.innerHTML='Planner failed<small>'+escapeHtml(msg)+'</small>';
-  });
-  es.onerror=function(){
-    if(my!==seq) return;
-    if(!gotMeta){ serverDown=true; local(q,my,'ready lessons'); }
-    else { closeES(); stage('stream interrupted','bad'); }
-  };
-}
-
-EXAMPLES.forEach(function(text){
-  var b=document.createElement('button');
-  b.type='button'; b.className='chip'; b.textContent=text;
-  b.onclick=function(){ run(text); };
-  examples.appendChild(b);
-});
-go.onclick=function(){ run(qIn.value); };
-qIn.onkeydown=function(e){ if(e.key==='Enter'){ e.preventDefault(); run(qIn.value); } };
-
-
-/* ---------- chapter-wise course picker (Class 9 pehle, Sehrish ka faisla) ----------
-   Class 9 asal + verified misaalein; 10/11/12 ahista ahista aayenge. */
-var COURSE9={
- 'Physics':[
-  ['Ch 1 · Physical Quantities & Measurement',['calculate 2.5 * 4','density: mass 300, volume 150']],
-  ['Ch 2 · Kinematics',['speed: distance 100, time 5','acceleration: initial velocity 0, final velocity 20, time 4']],
-  ['Ch 3 · Dynamics',['force: mass 5, acceleration 2','momentum: mass 3, velocity 4','weight: mass 50']],
-  ['Ch 4 · Turning Effect of Forces',['calculate 20 * 0.5']],
-  ['Ch 5 · Gravitation',['weight: mass 10','potential energy: mass 2, height 5']],
-  ['Ch 6 · Work & Energy',['work: force 10, distance 5','power: work 100, time 5','kinetic energy: mass 2, velocity 3']],
-  ['Ch 7 · Properties of Matter',['density: mass 300, volume 150','pressure: force 400, area 0.2']],
-  ['Ch 8 · Thermal Properties of Matter',['calculate 100 - 25']],
-  ['Ch 9 · Transfer of Heat',[]]
- ],
- 'Chemistry':[
-  ['Ch 1 · Fundamentals of Chemistry',['balance Zn + HCl -> ZnCl2 + H2','balance H2 + O2 = H2O']],
-  ['Ch 2 · Structure of Atoms',['calculate 11 - 2']],
-  ['Ch 3 · Periodic Table & Periodicity',[]],
-  ['Ch 4 · Structure of Molecules',['balance CH4 + O2 -> CO2 + H2O']],
-  ['Ch 5 · Physical States of Matter',['balance H2O -> H2 + O2']],
-  ['Ch 6 · Solutions',['What is 25% of 80?']],
-  ['Ch 7 · Electrochemistry',['voltage: current 2, resistance 5']],
-  ['Ch 8 · Chemical Reactivity',['balance Fe + O2 -> Fe2O3','balance HCl + NaOH -> NaCl + H2O','balance CaCO3 -> CaO + CO2']]
- ],
- 'Maths':[
-  ['Ch 1 · Matrices & Determinants',[]],
-  ['Ch 2 · Real & Complex Numbers',['square root of 64','square root of 50']],
-  ['Ch 3 · Logarithms',['What is 2 to the power of 4?']],
-  ['Ch 4 · Algebraic Expressions',['derivative of x^2']],
-  ['Ch 5 · Factorization',['roots of x² - 4x + 3']],
-  ['Ch 6 · Algebraic Manipulation',['Add 1/2 and 1/4']],
-  ['Ch 7 · Linear Equations',['2x + 3 = 11']],
-  ['Ch 8 · Linear Graphs',[]],
-  ['Ch 9 · Introduction to Coordinate Geometry',[]],
-  ['Ch 10 · Congruent Triangles',[]],
-  ['Ch 11 · Parallelograms & Triangles',['Area of a triangle with base 8 and height 6']],
-  ['Ch 12 · Line Bisectors & Angle Bisectors',[]],
-  ['Ch 13 · Sides & Angles of a Triangle',[]],
-  ['Ch 14 · Ratio & Proportion',['What is 25% of 80?']],
-  ['Ch 15 · Pythagoras Theorem',['hypotenuse 3 4']],
-  ['Ch 16 · Theorems Related with Area',['Area of a circle with radius 3']],
-  ['Ch 17 · Practical Geometry',[]]
- ]
-};
-(function buildCourse(){
-  var host=E('course'); if(!host) return;
-  var subject='Physics', openChapter=-1;
-  function el(tag,cls,text){
-    var d=document.createElement(tag);
-    if(cls) d.className=cls;
-    if(text) d.textContent=text;
-    return d;
-  }
-  function render(){
-    host.innerHTML='';
-    host.appendChild(el('h3',null,'📚 Chapter-wise Course — starting with Class 9'));
-    var tabs=el('div','coursetabs');
-    ['Class 9','Class 10','Class 11','Class 12'].forEach(function(c,i){
-      var b=el('button',i===0?'on':'soon',c+(i===0?'':' · coming soon'));
-      b.type='button';
-      b.onclick=function(){
-        if(i>0){
-          var n=host.querySelector('.coursenote');
-          if(n) n.textContent=c+' chapters will be added slowly — master Class 9 first!';
-        }
-      };
-      tabs.appendChild(b);
-    });
-    host.appendChild(tabs);
-    var subs=el('div','coursetabs');
-    Object.keys(COURSE9).forEach(function(sub){
-      var b=el('button',sub===subject?'on':null,sub);
-      b.type='button';
-      b.onclick=function(){ subject=sub; openChapter=-1; render(); };
-      subs.appendChild(b);
-    });
-    host.appendChild(subs);
-    var list=el('div','chapters');
-    COURSE9[subject].forEach(function(ch,ci){
-      var b=el('button',ci===openChapter?'on':null,ch[0]);
-      b.type='button';
-      b.onclick=function(){ openChapter=(openChapter===ci?-1:ci); render(); };
-      list.appendChild(b);
-      if(ci===openChapter){
-        var ex=el('div','courseex');
-        if(ch[1].length){
-          ch[1].forEach(function(q){
-            var chip=el('button','chip',q);
-            chip.type='button';
-            chip.onclick=function(){ run(q); };
-            ex.appendChild(chip);
-          });
-        } else {
-          ex.appendChild(el('div','coursenote',
-            'Examples for this chapter are coming soon — until then, type your own question above.'));
-        }
-        list.appendChild(ex);
-      }
-    });
-    host.appendChild(list);
-    host.appendChild(el('div','coursenote',
-      'Pick a chapter, tap an example — the solution appears step by step on the board. You can also type your own question above.'));
-  }
-  render();
+return solveLocal;
 })();
 
-setTimeout(function(){ run(qIn.value); },450);
-
+window.ClientSmart=function(q){
+  var gens=[linear,derivative,percent,area,fraction,physicsKinematics,newtonLesson,ohmsLesson,wpeLesson,wavesLesson,lightLesson,chemistryBalance,acidsLesson,moleLesson,liveSolve];
+  for(var i=0;i<gens.length;i++){ try{ var l=gens[i](q); if(l) return l; }catch(e){} }
+  return null;
+};
 })();
 
 </script>
