@@ -4737,6 +4737,9 @@ EXAMPLES.forEach(function(text){
 });
 go.onclick=function(){ run(qIn.value); };
 qIn.onkeydown=function(e){ if(e.key==='Enter'){ e.preventDefault(); run(qIn.value); } };
+/* main-page board se aaya sawal (?q=) khud submit karo */
+try{ var _q=new URLSearchParams(location.search).get('q');
+  if(_q){ qIn.value=_q; setTimeout(function(){ run(_q); },60); } }catch(e){}
 
 /* ---------- chapter-wise course picker (Class 9 pehle, Sehrish ka faisla) ----------
    Class 9 asal + verified misaalein; 10/11/12 ahista ahista aayenge. */
