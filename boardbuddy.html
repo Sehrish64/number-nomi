@@ -4402,6 +4402,17 @@ var EXAMPLES=[
   'A force of 20 N moves an object 5 m — find work',
   'A wave has frequency 50 Hz and wavelength 2 m — find speed',
   'Light travels at 2 x 10^8 m/s — find refractive index',
+  'A block of mass 2 kg has volume 0.5 m3 — find density',
+  'A force of 50 N acts on 2 m2 — find pressure',
+  'Heat 2 kg of water by 30 C — find the heat',
+  'A 12 V supply drives 2 A — find the power',
+  'A gas occupies 2 L at 3 atm — find volume at 6 atm',
+  '0.5 mol in 2 L — find the molarity',
+  'A ball is projected at 20 m/s at 30 degrees — find maximum height',
+  'A force of 20 N acts at 0.5 m — find torque',
+  'A gas absorbs 500 J and does 200 J — find internal energy',
+  'Two charges of 2 µC and 3 µC at 0.3 m — find force',
+  'A transformer changes 240 V to 12 V with 1000 turns in the primary — find secondary turns',
   'Find the moles in 36 g of H2O',
   'Find the pH of a 0.001 M HCl solution',
   'Neutralise sulphuric acid with sodium hydroxide',
@@ -4737,6 +4748,7 @@ EXAMPLES.forEach(function(text){
 });
 go.onclick=function(){ run(qIn.value); };
 qIn.onkeydown=function(e){ if(e.key==='Enter'){ e.preventDefault(); run(qIn.value); } };
+
 /* main-page board se aaya sawal (?q=) khud submit karo */
 try{ var _q=new URLSearchParams(location.search).get('q');
   if(_q){ qIn.value=_q; setTimeout(function(){ run(_q); },60); } }catch(e){}
@@ -4753,12 +4765,12 @@ var COURSE9={
   ['Ch 6 · Work & Energy',['work: force 10, distance 5','power: work 100, time 5','kinetic energy: mass 2, velocity 3']],
   ['Ch 7 · Properties of Matter',['density: mass 300, volume 150','pressure: force 400, area 0.2']],
   ['Ch 8 · Thermal Properties of Matter',['calculate 100 - 25']],
-  ['Ch 9 · Transfer of Heat',[]]
+  ['Ch 9 · Transfer of Heat',['Heat 1 kg of water by 10 C — find the heat']]
  ],
  'Chemistry':[
   ['Ch 1 · Fundamentals of Chemistry',['balance Zn + HCl -> ZnCl2 + H2','balance H2 + O2 = H2O']],
   ['Ch 2 · Structure of Atoms',['calculate 11 - 2']],
-  ['Ch 3 · Periodic Table & Periodicity',[]],
+  ['Ch 3 · Periodic Table & Periodicity',['Find the moles in 23 g of Na','Find the moles in 40 g of Ca']],
   ['Ch 4 · Structure of Molecules',['balance CH4 + O2 -> CO2 + H2O']],
   ['Ch 5 · Physical States of Matter',['balance H2O -> H2 + O2']],
   ['Ch 6 · Solutions',['What is 25% of 80?']],
@@ -4766,28 +4778,88 @@ var COURSE9={
   ['Ch 8 · Chemical Reactivity',['balance Fe + O2 -> Fe2O3','balance HCl + NaOH -> NaCl + H2O','balance CaCO3 -> CaO + CO2']]
  ],
  'Maths':[
-  ['Ch 1 · Matrices & Determinants',[]],
+  ['Ch 1 · Matrices & Determinants',['calculate 2 * 3 - 1 * 4']],
   ['Ch 2 · Real & Complex Numbers',['square root of 64','square root of 50']],
-  ['Ch 3 · Logarithms',['What is 2 to the power of 4?']],
-  ['Ch 4 · Algebraic Expressions',['derivative of x^2']],
+  ['Ch 3 · Logarithms',['calculate 2^4']],
+  ['Ch 4 · Algebraic Expressions',['calculate (10 + 2) * (10 + 2)']],
   ['Ch 5 · Factorization',['roots of x² - 4x + 3']],
   ['Ch 6 · Algebraic Manipulation',['Add 1/2 and 1/4']],
   ['Ch 7 · Linear Equations',['2x + 3 = 11']],
-  ['Ch 8 · Linear Graphs',[]],
-  ['Ch 9 · Introduction to Coordinate Geometry',[]],
-  ['Ch 10 · Congruent Triangles',[]],
+  ['Ch 8 · Linear Graphs',['2x + 4 = 10']],
+  ['Ch 9 · Introduction to Coordinate Geometry',['hypotenuse 3 4']],
+  ['Ch 10 · Congruent Triangles',['calculate 180 - 50 - 60']],
   ['Ch 11 · Parallelograms & Triangles',['Area of a triangle with base 8 and height 6']],
-  ['Ch 12 · Line Bisectors & Angle Bisectors',[]],
-  ['Ch 13 · Sides & Angles of a Triangle',[]],
+  ['Ch 12 · Line Bisectors & Angle Bisectors',['calculate 90 / 2']],
+  ['Ch 13 · Sides & Angles of a Triangle',['calculate 70 + 60']],
   ['Ch 14 · Ratio & Proportion',['What is 25% of 80?']],
   ['Ch 15 · Pythagoras Theorem',['hypotenuse 3 4']],
   ['Ch 16 · Theorems Related with Area',['Area of a circle with radius 3']],
-  ['Ch 17 · Practical Geometry',[]]
+  ['Ch 17 · Practical Geometry',['calculate 180 - 90 - 45']]
+ ]
+};
+var COURSE10={
+ 'Physics':[
+  ['Ch 10 · Simple Harmonic Motion & Waves',['A pendulum makes 20 oscillations in 10 s — find frequency','A wave has frequency 50 Hz and wavelength 6 m — find speed']],
+  ['Ch 11 · Sound',['speed: distance 680, time 2','A wave has frequency 10 Hz and wavelength 34 m — find speed']],
+  ['Ch 12 · Geometrical Optics',['lens: focal length 10 cm, object distance 30 cm — find image distance','mirror: focal length 15 cm, object distance 30 cm']],
+  ['Ch 13 · Electrostatics',['Two charges of 2 microcoulomb and 3 microcoulomb are 0.5 m apart — find the force']],
+  ['Ch 14 · Current Electricity',['A 12 V supply across 4 ohm — find current','resistance: voltage 220, current 2','Electric power: voltage 220 V, current 2 A — find power']],
+  ['Ch 15 · Electromagnetism',['A transformer changes 220 V to 11 V with 1000 turns in the primary — find secondary turns']],
+  ['Ch 16 · Basic Electronics',['calculate 1 + 1']],
+  ['Ch 17 · Information & Communication Technology',['calculate 8 * 1024']],
+  ['Ch 18 · Atomic & Nuclear Physics',['calculate 80 / 2 / 2']]
+ ],
+ 'Chemistry':[
+  ['Ch 9 · Chemical Equilibrium',['balance N2 + H2 -> NH3']],
+  ['Ch 10 · Acids, Bases & Salts',['What is the pH of 0.01 M HCl','balance H2SO4 + NaOH -> Na2SO4 + H2O','Neutralise sulphuric acid with sodium hydroxide']],
+  ['Ch 11 · Organic Chemistry',['balance C2H6 + O2 -> CO2 + H2O']],
+  ['Ch 12 · Hydrocarbons',['balance CH4 + O2 -> CO2 + H2O','balance C3H8 + O2 -> CO2 + H2O']],
+  ['Ch 13 · Biochemistry',['Find the moles in 44 g of CO2']],
+  ['Ch 14 · Environmental Chemistry — Atmosphere',['balance CO2 + Ca(OH)2 -> CaCO3 + H2O']],
+  ['Ch 15 · Environmental Chemistry — Water',['0.25 mol in 1 L — find the molarity']],
+  ['Ch 16 · Chemical Industries',['balance CaCO3 -> CaO + CO2']]
+ ],
+ 'Maths':[
+  ['Ch 1 · Quadratic Equations',['roots of x² - 5x + 6','solve x² - 7x + 12 = 0']],
+  ['Ch 2 · Theory of Quadratic Equations',['roots of x² + 5x + 6']],
+  ['Ch 3 · Variations',['What is 20% of 150?']],
+  ['Ch 4 · Partial Fractions',['Add 2/3 and 1/6']],
+  ['Ch 5 · Sets & Functions',['calculate 5 + 3 - 2']],
+  ['Ch 6 · Basic Statistics',['calculate (10 + 20 + 30) / 3']],
+  ['Ch 7 · Introduction to Trigonometry',['hypotenuse 6 8']],
+  ['Ch 8 · Projection of a Side',['hypotenuse 5 12']],
+  ['Ch 9 · Chords of a Circle',['calculate 24 / 2']],
+  ['Ch 10 · Tangents to a Circle',['square root of 169']],
+  ['Ch 11 · Chords & Arcs',['Circumference with radius 7']],
+  ['Ch 12 · Angles in a Segment',['calculate 180 / 2']],
+  ['Ch 13 · Practical Geometry: Circles',['Area of a circle with radius 7']]
+ ]
+};
+var COURSE1112={
+ 'Class 11':[
+  ['Projectile Motion · range','A projectile is launched at 20 m/s at 30 degrees — find the range'],
+  ['Projectile Motion · maximum height','A ball is projected at 20 m/s at 30 degrees — find maximum height'],
+  ['Rotational Motion · torque','A force of 20 N acts at 0.5 m — find torque'],
+  ['Rotational Motion · moment of inertia','A torque of 40 N·m produces an angular acceleration of 5 rad/s². Find the moment of inertia'],
+  ['Thermodynamics · internal energy','A gas absorbs 500 J and does 200 J — find internal energy'],
+  ['Gas Laws · Boyle\'s law','A gas occupies 2 L at 3 atm — find volume at 6 atm'],
+  ['Solutions · molarity','0.5 mol in 2 L — find the molarity'],
+  ['Mole Concept','Find the moles in 36 g of H2O']
+ ],
+ 'Class 12':[
+  ['Electrostatics · Coulomb\'s law','Two charges of 2 µC and 3 µC at 0.3 m — find force'],
+  ['Transformers · secondary turns','A transformer changes 240 V to 12 V with 1000 turns in the primary — find secondary turns'],
+  ['Transformers · secondary voltage','A transformer has 200 turns in the primary and 1000 turns in the secondary. The primary voltage is 220 V. Find the secondary voltage'],
+  ['Electric Power','A 12 V supply drives 2 A — find the power'],
+  ['Heat · specific heat capacity','Heat 2 kg of water by 30 C — find the heat'],
+  ['Density & Pressure','A block of mass 2 kg has volume 0.5 m3 — find density'],
+  ['Acids & Bases · pH','Find the pH of a 0.001 M HCl solution'],
+  ['Neutralisation','Neutralise sulphuric acid with sodium hydroxide']
  ]
 };
 (function buildCourse(){
   var host=E('course'); if(!host) return;
-  var subject='Physics', openChapter=-1;
+  var subject='Physics', openChapter=-1, cls='Class 9';
   function el(tag,cls,text){
     var d=document.createElement(tag);
     if(cls) d.className=cls;
@@ -4796,22 +4868,34 @@ var COURSE9={
   }
   function render(){
     host.innerHTML='';
-    host.appendChild(el('h3',null,'📚 Chapter-wise Course — starting with Class 9'));
+    host.appendChild(el('h3',null,'📚 Chapter-wise Course — Class 9, 10, 11 & 12'));
     var tabs=el('div','coursetabs');
     ['Class 9','Class 10','Class 11','Class 12'].forEach(function(c,i){
-      var b=el('button',i===0?'on':'soon',c+(i===0?'':' · coming soon'));
+      var b=el('button',cls===c?'on':null,c);
       b.type='button';
       b.onclick=function(){
-        if(i>0){
-          var n=host.querySelector('.coursenote');
-          if(n) n.textContent=c+' chapters will be added slowly — master Class 9 first!';
-        }
+        cls=c; openChapter=-1; render();
       };
       tabs.appendChild(b);
     });
     host.appendChild(tabs);
+    if(cls==='Class 11'||cls==='Class 12'){
+      var topics=COURSE1112[cls]||[];
+      var list2=el('div','chapters');
+      topics.forEach(function(t){
+        var b=el('button',null,t[0]);
+        b.type='button';
+        b.onclick=function(){ run(t[1]); };
+        list2.appendChild(b);
+      });
+      host.appendChild(list2);
+      host.appendChild(el('div','coursenote',
+        'Tap a topic — the numerical is solved step by step on the board. You can also type your own question above.'));
+      return;
+    }
     var subs=el('div','coursetabs');
-    Object.keys(COURSE9).forEach(function(sub){
+    var COURSE=(cls==='Class 10')?COURSE10:COURSE9;
+    Object.keys(COURSE).forEach(function(sub){
       var b=el('button',sub===subject?'on':null,sub);
       b.type='button';
       b.onclick=function(){ subject=sub; openChapter=-1; render(); };
@@ -4819,7 +4903,7 @@ var COURSE9={
     });
     host.appendChild(subs);
     var list=el('div','chapters');
-    COURSE9[subject].forEach(function(ch,ci){
+    COURSE[subject].forEach(function(ch,ci){
       var b=el('button',ci===openChapter?'on':null,ch[0]);
       b.type='button';
       b.onclick=function(){ openChapter=(openChapter===ci?-1:ci); render(); };
@@ -5733,15 +5817,19 @@ function T(x,y,s,size,color,hand,anchor){
 function opts(ans){
   var a=Number(ans), out={};
   out[num(a)]=1;
-  var cands=[a+1,a-1,a*2,a/2,a*3,a+2,a-2,Math.abs(a)+1];
-  for(var i=0;i<cands.length&&Object.keys(out).length<3;i++){
-    var c=num(cands[i]);
-    if(isFinite(c)&&c!==num(a)&&(a<0||c>=0)) out[c]=1;
+  var mag=Math.pow(10,Math.floor(Math.log(Math.abs(a)||1)/Math.LN10));
+  var deltas=[mag,2*mag,3*mag,5*mag];
+  var cands=[];
+  for(var i=0;i<deltas.length;i++){ cands.push(a+deltas[i],a-deltas[i]); }
+  cands=cands.concat([a*2,a/2,a+1,a-1]);
+  for(var j=0;j<cands.length&&Object.keys(out).length<3;j++){
+    var c=num(cands[j]);
+    if(isFinite(c)&&c!==num(a)&&(a<0||c>0)) out[c]=1;
   }
   var k=1;
   while(Object.keys(out).length<3&&k<60){
-    var c2=num(a+k);
-    if(a<0||c2>=0) out[c2]=1;
+    var c2=num(a+k*mag);
+    if(a<0||c2>0) out[c2]=1;
     k++;
   }
   return Object.keys(out).map(Number).sort(function(x,y){return x-y;});
@@ -6913,6 +7001,988 @@ function acidsLesson(q){
     practice:practice,fallback:'Try "Find the pH of a 0.001 M HCl solution" or "Neutralise sulphuric acid with sodium hydroxide".',source:'client-smart'};
 }
 
+/* ---------- physics: density and pressure ---------- */
+function numN(v){ return (v===null||v===undefined)?null:num(v); }
+function pressureParse(q){
+  var s=String(q||'').toLowerCase().replace(/[−–]/g,'-').replace(/³/g,'3').replace(/²/g,'2');
+  if(!/(density|pressure|pascal|liquid|depth|kg\/m3|kg\/m\^3)/.test(s)) return null;
+  var g=9.8,mg=s.match(/g\s*=\s*(\d+(?:\.\d+)?)/);
+  if(mg) g=+mg[1]; else if(/\b10\s*m\/s2/.test(s)) g=10;
+  var mass=numBefore(s,'(?:kg|kilograms?)\\b');
+  var volume=numBefore(s,'(?:m3|m\\^3|cubic metres?|cubic meters?)\\b');
+  var force=numBefore(s,'(?:n|newtons?)\\b');
+  var area=numBefore(s,'(?:m2|m\\^2|square metres?|square meters?)\\b');
+  var density=numBefore(s,'(?:kg/m3|kg/m\\^3|kg per cubic metre)\\b');
+  var depth=null,m=s.match(/(?:depth|deep|height)\s*(?:of|=|is)?\s*(-?\d+(?:\.\d+)?)/);
+  if(m) depth=+m[1];
+  if(depth===null){ m=s.match(/(-?\d+(?:\.\d+)?)\s*(?:m|metres?|meters?)\s*(?:deep|depth|below)/); if(m) depth=+m[1]; }
+  if(density!==null&&depth!==null) return {type:'liquid',density:density,depth:depth,g:g,answer:density*g*depth};
+  if(force!==null&&area) return {type:'pressure',force:force,area:area,answer:force/area};
+  if(mass!==null&&volume) return {type:'density',mass:mass,volume:volume,answer:mass/volume};
+  return null;
+}
+function pressureLesson(q){
+  var p=pressureParse(q); if(!p) return null;
+  var typ=p.type,ans=p.answer,aD=String(num(ans)),v=view([0,12],[0,8]),xl=0.6;
+  var unit,qask,formula,quizQ,diagram,why;
+  if(typ==='density'){
+    unit='kg/m³'; qask='density';
+    formula='ρ = m / V = '+num(p.mass)+' / '+num(p.volume)+' = '+aD+' kg/m³';
+    quizQ='A block of mass '+num(p.mass)+' kg has volume '+num(p.volume)+' m³. Find its density.';
+    diagram=[{op:'polygon',points:[[1.6,2.3],[4.6,2.3],[4.6,5.9],[1.6,5.9]],fill:'#dce8ff',color:'curve',width:2},
+      T(2.0,4.6,'m = '+num(p.mass)+' kg',21,'ink',true),T(2.0,3.8,'V = '+num(p.volume)+' m³',21,'accent',true),
+      T(6.0,4.3,'ρ = m / V',28,'curve',true),T(6.0,3.5,'mass per unit volume',18,'muted',true)];
+    why='Density tells how much mass is packed into each cubic metre.';
+  } else if(typ==='pressure'){
+    unit='Pa'; qask='pressure';
+    formula='P = F / A = '+num(p.force)+' / '+num(p.area)+' = '+aD+' Pa';
+    quizQ='A force of '+num(p.force)+' N acts on an area of '+num(p.area)+' m². Find the pressure.';
+    diagram=[{op:'line',from:[1.0,2.6],to:[5.6,2.6],color:'muted',width:2},
+      {op:'polygon',points:[[1.8,2.6],[4.8,2.6],[4.8,4.9],[1.8,4.9]],fill:'#ffe6d6',color:'accent',width:2},
+      {op:'line',from:[3.3,7.0],to:[3.3,5.1],color:'accent',width:3},
+      {op:'line',from:[2.9,5.6],to:[3.3,5.1],color:'accent',width:2},
+      {op:'line',from:[3.7,5.6],to:[3.3,5.1],color:'accent',width:2},
+      T(3.5,6.3,'F = '+num(p.force)+' N',21,'accent',true),T(4.9,2.2,'A = '+num(p.area)+' m²',20,'muted',true),
+      T(6.4,4.3,'P = F / A',28,'curve',true),T(6.4,3.5,'force spread over area',18,'muted',true)];
+    why='The same force gives more pressure when it acts on a smaller area.';
+  } else {
+    unit='Pa'; qask='liquid pressure';
+    formula='P = ρ g h = '+num(p.density)+' × '+num(p.g)+' × '+num(p.depth)+' = '+aD+' Pa';
+    quizQ='Find the pressure at a depth of '+num(p.depth)+' m in a liquid of density '+num(p.density)+' kg/m³ (g = '+num(p.g)+' m/s²).';
+    diagram=[{op:'polygon',points:[[1.4,1.7],[5.0,1.7],[5.0,6.3],[1.4,6.3]],fill:'#e8f2ff',color:'curve',width:2},
+      {op:'polygon',points:[[1.5,1.8],[4.9,1.8],[4.9,4.9],[1.5,4.9]],fill:'#bcd8f5',color:'#bcd8f5',width:0.5},
+      {op:'line',from:[1.2,4.9],to:[5.2,4.9],dash:true,color:'muted',width:1.3},
+      {op:'line',from:[5.5,4.9],to:[5.5,1.8],color:'accent',width:2.2},
+      T(5.8,3.3,'h = '+num(p.depth)+' m',20,'accent',true),
+      T(1.7,5.4,'ρ = '+num(p.density)+' kg/m³',18,'ink',true),
+      T(6.6,4.3,'P = ρ g h',28,'curve',true),T(6.6,3.5,'depth below the surface',17,'muted',true)];
+    why='Liquid pressure depends on density, depth and gravity, not on the shape of the container.';
+  }
+  var practice=[];
+  var kinds=['density','pressure','liquid'],vs=[0.5,1,2,4];
+  for(var i=0;i<3;i++){
+    var kind=kinds[Math.floor(Math.random()*3)];
+    if(kind==='density'){ var mm=[2,4,5,8,10][Math.floor(Math.random()*5)],vv=vs[Math.floor(Math.random()*4)];
+      practice.push({q:'A block of mass '+mm+' kg has volume '+vv+' m³. Find its density.',a:num(mm/vv)+' kg/m³',hint:'Use ρ = m / V.'}); }
+    else if(kind==='pressure'){ var ff=[10,20,50,100][Math.floor(Math.random()*4)],aa=vs[Math.floor(Math.random()*4)];
+      practice.push({q:'A force of '+ff+' N acts on an area of '+aa+' m². Find the pressure.',a:num(ff/aa)+' Pa',hint:'Use P = F / A.'}); }
+    else { var rr=[800,1000,1200][Math.floor(Math.random()*3)],hh=[2,3,5][Math.floor(Math.random()*3)];
+      practice.push({q:'Find the pressure at a depth of '+hh+' m in a liquid of density '+rr+' kg/m³ (g = 10 m/s²).',a:num(rr*10*hh)+' Pa',hint:'Use P = ρ g h.'}); }
+  }
+  var beats=[
+    {dur:1700,say:'Let us work out the '+qask+'. First look at the data drawn on the board.',
+     sayHi:'Chaliye '+qask+' nikalte hain. Pehle board par diya data dekhein.',
+     why:'Write the known quantities before choosing a formula.',
+     ops:[T(xl,7.35,qask.charAt(0).toUpperCase()+qask.slice(1),30,'ink',true)].concat(diagram)},
+    {dur:2100,say:'Substitute the values: the '+qask+' is '+aD+' '+unit+'.',
+     sayHi:'Values daalein: '+qask+' '+aD+' '+unit+' hai.',why:why,
+     ops:[{op:'readout',value:aD,label:qask+' ('+unit+')'},T(xl,1.3,formula,19,'green',true)]},
+    {dur:1600,say:'Your turn: check the units, then substitute into the same formula.',
+     sayHi:'Ab aap ki baari: units check karein, phir wahi formula use karein.',
+     why:'The method stays the same when the numbers change.',ops:[]}
+  ];
+  return {id:'client-pressure',title:'Density and pressure: '+qask,view:v,beats:beats,
+    quizCheck:{kind:'pressure',type:typ,mass:numN(p.mass),volume:numN(p.volume),force:numN(p.force),
+      area:numN(p.area),density:numN(p.density),depth:numN(p.depth),g:numN(p.g),answer:num(ans)},
+    quiz:{q:quizQ,options:opts(ans),answer:num(ans),hint:'ρ = m/V, P = F/A, or P = ρgh.',
+      good:'Correct — '+aD+' '+unit+'.',onCorrect:[T(xl,1.3,qask+' = '+aD+' '+unit+' ✓',23,'green',true)]},
+    qa:[{q:'Why does a sharp knife cut better?',match:'knife|sharp|why|area',a:'A sharp edge has a very small area, so the same force produces a much larger pressure.'},
+        {q:'Why does pressure increase with depth?',match:'depth|why|liquid',a:'Each metre of liquid adds its weight above the point, so deeper points carry more liquid and more pressure.'}],
+    practice:practice,
+    fallback:'Try "A block of mass 2 kg has volume 0.5 m³. Find its density" or "Find the pressure at a depth of 2 m in water".',
+    source:'client-smart'};
+}
+
+/* ---------- physics: heat and specific heat ---------- */
+var SPECIFIC_HEAT={water:4200,aluminium:900,aluminum:900,iron:450,copper:390,glass:840,lead:130};
+function heatParse(q){
+  var s=String(q||'').toLowerCase().replace(/[−–]/g,'-').replace(/°c/g,' c');
+  if(!/(heat|thermal|specific heat|temperature)/.test(s)||/latent/.test(s)) return null;
+  var mass=numBefore(s,'(?:kg|kilograms?)\\b');
+  var c=null,m=s.match(/(?:specific heat(?: capacity)?|c)\s*(?:=|of|is|:)?\s*(\d+(?:\.\d+)?)/);
+  if(m) c=+m[1];
+  if(c===null){ for(var k in SPECIFIC_HEAT){ if(s.indexOf(k)>=0){ c=SPECIFIC_HEAT[k]; break; } } }
+  if(c===null) c=4200;
+  var dt=null;
+  m=s.match(/from\s*(-?\d+(?:\.\d+)?)\s*(?:c|degrees?)?\s*to\s*(-?\d+(?:\.\d+)?)/);
+  if(m) dt=Math.abs(+m[2]-+m[1]);
+  if(dt===null){ m=s.match(/(?:rise|raises|increase|increases|change|heated|heat)\D{0,20}?by\s*(-?\d+(?:\.\d+)?)/); if(m) dt=Math.abs(+m[1]); }
+  if(dt===null){ m=s.match(/by\s*(-?\d+(?:\.\d+)?)\s*(?:c|degrees?|k)?\b/); if(m) dt=Math.abs(+m[1]); }
+  if(mass===null||!dt) return null;
+  return {type:'heat',mass:mass,c:c,dt:dt,answer:mass*c*dt};
+}
+function heatLesson(q){
+  var p=heatParse(q); if(!p) return null;
+  var ans=p.answer,aD=String(num(ans)),v=view([0,12],[0,8]),xl=0.6;
+  var formula='Q = m c ΔT = '+num(p.mass)+' × '+num(p.c)+' × '+num(p.dt)+' = '+aD+' J';
+  var quizQ='How much heat is needed to raise '+num(p.mass)+' kg of a substance by '+num(p.dt)+' °C if its specific heat capacity is '+num(p.c)+' J/(kg·°C)?';
+  var diagram=[{op:'polygon',points:[[1.8,1.8],[3.2,1.8],[3.2,6.1],[1.8,6.1]],fill:'#f6f1e7',color:'muted',width:1.8},
+    {op:'polygon',points:[[1.95,2.1],[3.05,2.1],[3.05,4.7],[1.95,4.7]],fill:'#e05a4f',color:'#e05a4f',width:0.5},
+    {op:'line',from:[1.5,4.7],to:[3.5,4.7],dash:true,color:'accent',width:1.4},
+    T(3.7,4.8,'rise = '+num(p.dt)+' °C',19,'accent',true),
+    T(1.6,1.4,'cold',17,'muted',true),T(1.6,6.35,'hot',17,'muted',true),
+    T(6.1,4.4,'Q = m c ΔT',28,'curve',true),T(6.1,3.6,'heat = mass × specific heat × rise',17,'muted',true),
+    T(1.0,7.2,'m = '+num(p.mass)+' kg    c = '+num(p.c)+' J/(kg·°C)',19,'ink',true)];
+  var practice=[];
+  for(var i=0;i<3;i++){
+    var mm=[1,2,3,5][Math.floor(Math.random()*4)],dd=[10,20,30,50][Math.floor(Math.random()*4)],cc=[4200,900,450,390][Math.floor(Math.random()*4)];
+    practice.push({q:'Find the heat needed to raise '+mm+' kg of a substance by '+dd+' °C (c = '+cc+' J/(kg·°C)).',a:num(mm*cc*dd)+' J',hint:'Use Q = m c ΔT.'});
+  }
+  var beats=[
+    {dur:1700,say:'Heat needed depends on mass, the material, and the temperature rise. Here the rise is '+num(p.dt)+' degree Celsius.',
+     sayHi:'Zaroori heat mass, material aur temperature rise par depend karti hai. Yahan rise '+num(p.dt)+' degree Celsius hai.',
+     why:'Q = mcΔT multiplies the mass, the specific heat and the temperature change.',
+     ops:[T(xl,7.6,'Heat and specific heat capacity',29,'ink',true)].concat(diagram)},
+    {dur:2100,say:'Substitute the values to get '+aD+' joules.',sayHi:'Values daalne par '+aD+' joule aate hain.',
+     why:'Specific heat capacity is the energy needed to raise 1 kg by 1 °C.',
+     ops:[{op:'readout',value:aD,label:'heat (J)'},T(xl,1.4,formula,19,'green',true)]},
+    {dur:1600,say:'Your turn: find the temperature rise for the same heat on a different mass.',
+     sayHi:'Ab aap ki baari: usi heat se doosri mass ka temperature rise nikalain.',
+     why:'Rearranging Q = mcΔT gives ΔT = Q/(mc).',ops:[]}
+  ];
+  return {id:'client-heat',title:'Heat: specific heat capacity',view:v,beats:beats,
+    quizCheck:{kind:'heat',type:'heat',mass:num(p.mass),c:num(p.c),dt:num(p.dt),answer:num(ans)},
+    quiz:{q:quizQ,options:opts(ans),answer:num(ans),hint:'Use Q = m c ΔT.',
+      good:'Correct — '+aD+' J.',onCorrect:[T(xl,1.4,'Q = '+aD+' J ✓',23,'green',true)]},
+    qa:[{q:'Why does water heat slowly?',match:'water|slow|why',a:'Water has a high specific heat capacity, so it needs a lot of energy for each degree of temperature rise.'},
+        {q:'What is specific heat capacity?',match:'specific heat|meaning|what',a:'It is the heat needed to raise the temperature of 1 kg of a substance by 1 °C.'}],
+    practice:practice,fallback:'Try "Find the heat needed to raise 2 kg of water by 30 °C (c = 4200)".',source:'client-smart'};
+}
+
+/* ---------- physics: electric power and energy ---------- */
+function epowerParse(q){
+  var s=String(q||'').toLowerCase().replace(/[−–]/g,'-');
+  if(!/(power|watt|kilowatt|kwh|energy|electric)/.test(s)) return null;
+  var volts=numBefore(s,'(?:volts?|v)\\b');
+  var amps=numBefore(s,'(?:amps?|amperes?|a)\\b');
+  var ohms=numBefore(s,'(?:ohms?|Ω|\u03a9)\\b');
+  var kw=numBefore(s,'(?:kw|kilowatts?)\\b');
+  var watts=numBefore(s,'(?:w|watts?)\\b');
+  if(kw!==null) watts=kw*1000;
+  var hours=numBefore(s,'(?:hours?|hrs?|h)\\b');
+  var minutes=numBefore(s,'(?:minutes?|mins?)\\b');
+  var seconds=numBefore(s,'(?:seconds?|secs?|s)\\b');
+  var tsec=null;
+  if(hours!==null) tsec=hours*3600; else if(minutes!==null) tsec=minutes*60; else if(seconds!==null) tsec=seconds;
+  if(watts!==null&&hours!==null&&/(kwh|kilowatt.?hour|units? of electricity)/.test(s))
+    return {type:'energy_kwh',power:watts,hours:hours,answer:watts*hours/1000};
+  if(watts!==null&&tsec!==null) return {type:'energy',power:watts,time:tsec,answer:watts*tsec};
+  if(watts!==null&&volts) return {type:'current',power:watts,voltage:volts,answer:watts/volts};
+  if(volts!==null&&amps!==null) return {type:'power_vi',voltage:volts,current:amps,answer:volts*amps};
+  if(amps!==null&&ohms!==null) return {type:'power_ir',current:amps,resistance:ohms,answer:amps*amps*ohms};
+  return null;
+}
+function epowerLesson(q){
+  var p=epowerParse(q); if(!p) return null;
+  var typ=p.type,ans=p.answer,aD=String(num(ans)),v=view([0,12],[0,8]),xl=0.6;
+  var circuit=[{op:'polygon',points:[[1.5,2.2],[4.9,2.2],[4.9,5.8],[1.5,5.8]],fill:'#f7f4ec',color:'ink',width:2},
+    {op:'line',from:[4.9,3.1],to:[4.9,4.9],color:'green',width:4},
+    {op:'line',from:[4.6,3.8],to:[5.2,3.8],color:'bg',width:2},
+    T(1.8,5.1,'supply',18,'muted',true),T(2.4,3.0,'current I',18,'accent',true)];
+  var unit,qask,formula,quizQ,diagram,why;
+  if(typ==='power_vi'){
+    unit='W'; qask='electrical power';
+    formula='P = V I = '+num(p.voltage)+' × '+num(p.current)+' = '+aD+' W';
+    quizQ='A supply of '+num(p.voltage)+' V drives a current of '+num(p.current)+' A. Find the power.';
+    diagram=circuit.concat([T(6.2,4.4,'P = V I',28,'curve',true),T(6.2,3.6,'volts × amperes = watts',17,'muted',true)]);
+    why='Power is the rate of energy transfer: one volt times one ampere is one watt.';
+  } else if(typ==='power_ir'){
+    unit='W'; qask='power dissipated';
+    formula='P = I² R = '+num(p.current)+'² × '+num(p.resistance)+' = '+aD+' W';
+    quizQ='A current of '+num(p.current)+' A flows through a '+num(p.resistance)+' Ω resistor. Find the power dissipated.';
+    diagram=circuit.concat([T(6.2,4.4,'P = I² R',28,'curve',true),T(6.2,3.6,'heating in a resistor',17,'muted',true)]);
+    why='The power turns into heat in the resistor; doubling the current gives four times the heating.';
+  } else if(typ==='current'){
+    unit='A'; qask='current';
+    formula='I = P / V = '+num(p.power)+' / '+num(p.voltage)+' = '+aD+' A';
+    quizQ='A '+num(p.power)+' W appliance runs on '+num(p.voltage)+' V. Find the current.';
+    diagram=circuit.concat([T(6.2,4.4,'I = P / V',28,'curve',true),T(6.2,3.6,'rearrange P = V I',17,'muted',true)]);
+    why='Rearranging P = VI gives the current drawn by the appliance.';
+  } else if(typ==='energy_kwh'){
+    unit='kWh'; qask='energy consumed';
+    formula='E = P t = '+num(p.power)+' W × '+num(p.hours)+' h = '+aD+' kWh';
+    quizQ='A '+num(p.power)+' W appliance runs for '+num(p.hours)+' hours. Find the energy in kWh.';
+    diagram=circuit.concat([T(6.2,4.4,'E = P t',28,'curve',true),T(6.2,3.6,'1 kWh = 1 unit of electricity',17,'muted',true)]);
+    why='One kilowatt for one hour is one kilowatt-hour, the unit used on electricity bills.';
+  } else {
+    unit='J'; qask='energy used';
+    formula='E = P t = '+num(p.power)+' × '+num(p.time)+' = '+aD+' J';
+    quizQ='A '+num(p.power)+' W appliance runs for '+num(p.time)+' s. Find the energy used.';
+    diagram=circuit.concat([T(6.2,4.4,'E = P t',28,'curve',true),T(6.2,3.6,'watts × seconds = joules',17,'muted',true)]);
+    why='Power multiplied by time gives the total energy transferred.';
+  }
+  var practice=[];
+  for(var i=0;i<3;i++){
+    var kind=['vi','ir','current','energy'][Math.floor(Math.random()*4)];
+    if(kind==='vi'){ var V=[6,12,24,120][Math.floor(Math.random()*4)],I=[2,3,4,5][Math.floor(Math.random()*4)];
+      practice.push({q:'A supply of '+V+' V drives a current of '+I+' A. Find the power.',a:(V*I)+' W',hint:'Use P = V I.'}); }
+    else if(kind==='ir'){ var I2=[2,3,4][Math.floor(Math.random()*3)],R=[4,5,10][Math.floor(Math.random()*3)];
+      practice.push({q:'A current of '+I2+' A flows through a '+R+' Ω resistor. Find the power dissipated.',a:(I2*I2*R)+' W',hint:'Use P = I² R.'}); }
+    else if(kind==='current'){ var P=[60,100,240][Math.floor(Math.random()*3)],V2=[12,24,120][Math.floor(Math.random()*3)];
+      practice.push({q:'A '+P+' W appliance runs on '+V2+' V. Find the current.',a:num(P/V2)+' A',hint:'Use I = P / V.'}); }
+    else { var P2=[100,500,1000][Math.floor(Math.random()*3)],t=[2,5,10][Math.floor(Math.random()*3)];
+      practice.push({q:'A '+P2+' W appliance runs for '+t+' s. Find the energy used.',a:(P2*t)+' J',hint:'Use E = P t.'}); }
+  }
+  var beats=[
+    {dur:1700,say:'Let us find the '+qask+' from the circuit data.',sayHi:'Chaliye circuit ke data se '+qask+' nikalte hain.',
+     why:'Write the known V, I, R or power and time before choosing the formula.',
+     ops:[T(xl,7.35,qask.charAt(0).toUpperCase()+qask.slice(1),30,'ink',true)].concat(diagram)},
+    {dur:2100,say:'The '+qask+' is '+aD+' '+unit+'.',sayHi:qask+' '+aD+' '+unit+' hai.',why:why,
+     ops:[{op:'readout',value:aD,label:qask+' ('+unit+')'},T(xl,1.35,formula,19,'green',true)]},
+    {dur:1600,say:'Your turn: check which two quantities you have, then pick the matching form of the power formula.',
+     sayHi:'Ab aap ki baari: dekhein kaunsi do quantities hain, phir power formula ka matching form chunein.',
+     why:'P = VI, P = I²R, E = Pt and I = P/V are the same family of relationships.',ops:[]}
+  ];
+  return {id:'client-epower',title:'Electric power: '+qask,view:v,beats:beats,
+    quizCheck:{kind:'epower',type:typ,voltage:numN(p.voltage),current:numN(p.current),
+      resistance:numN(p.resistance),power:numN(p.power),time:numN(p.time),hours:numN(p.hours),answer:num(ans)},
+    quiz:{q:quizQ,options:opts(ans),answer:num(ans),hint:'Use P = VI, P = I²R, I = P/V, or E = Pt.',
+      good:'Correct — '+aD+' '+unit+'.',onCorrect:[T(xl,1.35,qask+' = '+aD+' '+unit+' ✓',23,'green',true)]},
+    qa:[{q:'Why is power billed in kWh?',match:'kwh|bill|unit|why',a:'A kilowatt-hour is a practical energy unit: power in kilowatts multiplied by time in hours.'},
+        {q:'Why does a resistor get hot?',match:'resistor|hot|heat',a:'Electrical energy is converted into heat, and P = I²R tells us how fast that happens.'}],
+    practice:practice,
+    fallback:'Try "A 12 V supply drives 2 A. Find the power" or "A 60 W bulb runs for 5 hours. Find the energy in kWh".',
+    source:'client-smart'};
+}
+
+/* ---------- chemistry: gas laws ---------- */
+function gasParse(q){
+  var s=String(q||'').toLowerCase().replace(/[−–]/g,'-').replace(/°c/g,' c');
+  if(!/\bgas\b|boyle|charles/.test(s)||!/(pressure|volume|temperature)/.test(s)) return null;
+  var pressures=[],volumes=[],temps=[],m,re;
+  re=/(-?\d+(?:\.\d+)?)\s*(?:atm|atmospheres?|kpa|pa)\b/g;
+  while((m=re.exec(s))) pressures.push(+m[1]);
+  re=/(-?\d+(?:\.\d+)?)\s*(ml|millilitres?|milliliters?|l|litres?|liters?|cm3|cm\^3)\b/g;
+  while((m=re.exec(s))) volumes.push(+m[1]);
+  re=/(-?\d+(?:\.\d+)?)\s*(?:°\s*)?(c|degrees? celsius|k)\b/g;
+  while((m=re.exec(s))) temps.push(m[2]==='k'?+m[1]:+m[1]+273);
+  if(temps.length>=2&&volumes.length&&pressures.length<2)
+    return {type:'charles',v1:volumes[0],t1:temps[0],t2:temps[1],answer:volumes[0]*temps[1]/temps[0]};
+  if(pressures.length>=2&&volumes.length&&volumes.length<2)
+    return {type:'boyle_v',p1:pressures[0],p2:pressures[1],v1:volumes[0],answer:pressures[0]*volumes[0]/pressures[1]};
+  if(volumes.length>=2&&pressures.length&&pressures.length<2)
+    return {type:'boyle_p',p1:pressures[0],v1:volumes[0],v2:volumes[1],answer:pressures[0]*volumes[0]/volumes[1]};
+  return null;
+}
+function gasLesson(q){
+  var p=gasParse(q); if(!p) return null;
+  var typ=p.type,ans=p.answer,aD=String(num(ans)),v=view([0,12],[0,8]),xl=0.6;
+  var cylinder=[{op:'polygon',points:[[1.4,1.8],[4.8,1.8],[4.8,6.3],[1.4,6.3]],fill:'#eef4fb',color:'curve',width:2},
+    {op:'polygon',points:[[1.55,1.95],[4.65,1.95],[4.65,4.6],[1.55,4.6]],fill:'#cfe1f5',color:'#cfe1f5',width:0.5},
+    {op:'line',from:[1.4,4.6],to:[4.8,4.6],color:'ink',width:3},
+    {op:'line',from:[3.1,4.6],to:[3.1,5.7],color:'muted',width:2}];
+  var unit,qask,formula,quizQ,diagram,why;
+  if(typ==='charles'){
+    unit=''; qask='new volume';
+    formula='V₁ / T₁ = V₂ / T₂ → V₂ = '+num(p.v1)+' × '+num(p.t2)+' / '+num(p.t1)+' = '+aD;
+    quizQ='A gas occupies '+num(p.v1)+' at '+num(p.t1)+' K. Find its volume at '+num(p.t2)+' K (pressure constant).';
+    diagram=cylinder.concat([T(1.6,6.6,'T₁ = '+num(p.t1)+' K',18,'muted',true),T(5.4,5.4,'T₂ = '+num(p.t2)+' K',18,'green',true),
+      T(7.1,4.3,'V₁/T₁ = V₂/T₂',24,'curve',true),T(7.1,3.5,"Charles' law: pressure constant",16,'muted',true)]);
+    why='At constant pressure, volume is directly proportional to absolute temperature.';
+  } else if(typ==='boyle_v'){
+    unit=''; qask='new volume';
+    formula='P₁ V₁ = P₂ V₂ → V₂ = '+num(p.p1)+' × '+num(p.v1)+' / '+num(p.p2)+' = '+aD;
+    quizQ='A gas occupies '+num(p.v1)+' at '+num(p.p1)+' atm. Find its volume at '+num(p.p2)+' atm (temperature constant).';
+    diagram=cylinder.concat([T(1.6,6.6,'P₁ = '+num(p.p1)+' atm',18,'muted',true),T(5.4,5.4,'P₂ = '+num(p.p2)+' atm',18,'green',true),
+      T(7.0,4.3,'P₁V₁ = P₂V₂',26,'curve',true),T(7.0,3.5,"Boyle's law: temperature constant",16,'muted',true)]);
+    why='At constant temperature, pressure and volume are inversely proportional.';
+  } else {
+    unit='atm'; qask='new pressure';
+    formula='P₁ V₁ = P₂ V₂ → P₂ = '+num(p.p1)+' × '+num(p.v1)+' / '+num(p.v2)+' = '+aD+' atm';
+    quizQ='A gas at '+num(p.p1)+' atm occupies '+num(p.v1)+'. Find the pressure needed to compress it to '+num(p.v2)+'.';
+    diagram=cylinder.concat([T(1.6,6.6,'V₁ = '+num(p.v1),18,'muted',true),T(5.4,5.4,'V₂ = '+num(p.v2),18,'green',true),
+      T(7.0,4.3,'P₂ = P₁V₁/V₂',25,'curve',true),T(7.0,3.5,'smaller volume, larger pressure',16,'muted',true)]);
+    why='Compressing a fixed amount of gas at constant temperature raises its pressure.';
+  }
+  var practice=[];
+  for(var i=0;i<3;i++){
+    if(Math.random()<0.5){ var p1=[1,2,3,4][Math.floor(Math.random()*4)],v1=[2,4,6][Math.floor(Math.random()*3)],p2=[2,3,6][Math.floor(Math.random()*3)];
+      practice.push({q:'A gas occupies '+v1+' L at '+p1+' atm. Find its volume at '+p2+' atm (temperature constant).',a:num(p1*v1/p2)+' L',hint:'Use P₁V₁ = P₂V₂.'}); }
+    else { var vv=[200,300,400][Math.floor(Math.random()*3)],t1=[300,400][Math.floor(Math.random()*2)],t2=[400,500,600][Math.floor(Math.random()*3)];
+      practice.push({q:'A gas occupies '+vv+' cm³ at '+t1+' K. Find its volume at '+t2+' K (pressure constant).',a:num(vv*t2/t1)+' cm³',hint:'Use V₁/T₁ = V₂/T₂.'}); }
+  }
+  var beats=[
+    {dur:1700,say:'A gas law problem: list the two states, then decide what stays constant.',
+     sayHi:'Gas law ka sawal: do states likhein, phir dekhein kya constant hai.',
+     why:"Boyle's law keeps temperature constant; Charles' law keeps pressure constant.",
+     ops:[T(xl,7.4,'Gas laws',30,'ink',true)].concat(diagram)},
+    {dur:2100,say:('The '+qask+' is '+aD+' '+unit+'.').replace(/\s+/g,' '),
+     sayHi:(qask+' '+aD+' '+unit+' hai.').replace(/\s+/g,' '),why:why,
+     ops:[{op:'readout',value:aD,label:qask},T(xl,1.35,formula,18,'green',true)]},
+    {dur:1600,say:'Your turn: temperatures must be in kelvin, and the two states must use the same units.',
+     sayHi:'Ab aap ki baari: temperature kelvin mein ho, aur dono states ki units same hon.',
+     why:'Gas-law ratios only work with absolute temperature and matching units.',ops:[]}
+  ];
+  return {id:'client-gas',title:'Gas laws: '+qask,view:v,beats:beats,
+    quizCheck:{kind:'gas',type:typ,p1:numN(p.p1),p2:numN(p.p2),v1:numN(p.v1),v2:numN(p.v2),t1:numN(p.t1),t2:numN(p.t2),answer:num(ans)},
+    quiz:{q:quizQ,options:opts(ans),answer:num(ans),hint:'Boyle: P₁V₁ = P₂V₂. Charles: V₁/T₁ = V₂/T₂ (T in kelvin).',
+      good:('Correct — '+aD+' '+unit+'.').replace(/\s+/g,' '),onCorrect:[T(xl,1.35,(qask+' = '+aD+' '+unit+' ✓').replace(/\s+/g,' '),23,'green',true)]},
+    qa:[{q:'Why use kelvin?',match:'kelvin|temperature|why',a:'Absolute temperature is needed because gas volume becomes zero at 0 K; Celsius ratios do not work.'},
+        {q:"When do we use Boyle's law?",match:'boyle|pressure|when',a:"Use Boyle's law when the temperature is constant and pressure and volume change."}],
+    practice:practice,
+    fallback:'Try "A gas occupies 2 L at 3 atm. Find its volume at 6 atm" or "300 cm³ at 300 K, find volume at 400 K".',
+    source:'client-smart'};
+}
+
+/* ---------- chemistry: molarity and dilution ---------- */
+function solutionParse(q){
+  var s=String(q||'').toLowerCase().replace(/[−–]/g,'-');
+  if(!/(molar|solution|dilut|\bmol\b|moles?\b)/.test(s)) return null;
+  var moles=numBefore(s,'(?:mol|moles)\\b');
+  var volumes=[],m,re;
+  re=/(-?\d+(?:\.\d+)?)\s*(ml|millilitres?|milliliters?|l|litres?|liters?)\b/g;
+  while((m=re.exec(s))) volumes.push(m[2].charAt(0)==='m'?+m[1]/1000:+m[1]);
+  var molarities=[];
+  re=/(-?\d+(?:\.\d+)?)\s*(?:m|molar)\b/g;
+  while((m=re.exec(s))) molarities.push(+m[1]);
+  if(s.indexOf('dilut')>=0&&molarities.length&&volumes.length){
+    if(molarities.length>=2) return {type:'dilution_v',m1:molarities[0],m2:molarities[1],v1:volumes[0],answer:molarities[0]*volumes[0]/molarities[1]};
+    if(volumes.length>=2) return {type:'dilution_m',m1:molarities[0],v1:volumes[0],v2:volumes[1],answer:molarities[0]*volumes[0]/volumes[1]};
+  }
+  if(moles!==null&&volumes.length) return {type:'molarity',moles:moles,volume:volumes[0],answer:moles/volumes[0]};
+  if(molarities.length&&volumes.length) return {type:'moles',molarity:molarities[0],volume:volumes[0],answer:molarities[0]*volumes[0]};
+  return null;
+}
+function solutionLesson(q){
+  var p=solutionParse(q); if(!p) return null;
+  var typ=p.type,ans=p.answer,aD=String(num(ans)),v=view([0,12],[0,8]),xl=0.6;
+  var beaker=[{op:'polygon',points:[[1.4,1.9],[4.9,1.9],[4.9,6.1],[1.4,6.1]],fill:'#f6fbff',color:'curve',width:2},
+    {op:'polygon',points:[[1.55,1.9],[4.75,1.9],[4.75,4.8],[1.55,4.8]],fill:'#d6ecfa',color:'#d6ecfa',width:0.5},
+    {op:'line',from:[1.4,4.8],to:[4.9,4.8],color:'accent',width:1.2},
+    {op:'point',at:[2.0,3.2],color:'accent',size:12},{op:'point',at:[2.9,2.6],color:'accent',size:12},
+    {op:'point',at:[3.9,3.6],color:'accent',size:12},{op:'point',at:[2.4,4.1],color:'accent',size:12},
+    {op:'point',at:[3.6,4.4],color:'accent',size:12}];
+  var unit,qask,formula,quizQ,diagram,why;
+  if(typ==='molarity'){
+    unit='M'; qask='molarity';
+    formula='M = n / V = '+num(p.moles)+' / '+num(p.volume)+' = '+aD+' M';
+    quizQ=num(p.moles)+' mol of solute is dissolved in '+num(p.volume)+' L of solution. Find the molarity.';
+    diagram=beaker.concat([T(5.6,4.3,'M = n / V',28,'curve',true),T(5.6,3.5,'moles per litre',18,'muted',true),
+      T(1.7,6.45,'n = '+num(p.moles)+' mol    V = '+num(p.volume)+' L',18,'ink',true)]);
+    why='Molarity is the number of moles of solute in one litre of solution.';
+  } else if(typ==='moles'){
+    unit='mol'; qask='moles of solute';
+    formula='n = M V = '+num(p.molarity)+' × '+num(p.volume)+' = '+aD+' mol';
+    quizQ='Find the moles of solute in '+num(p.volume)+' L of a '+num(p.molarity)+' M solution.';
+    diagram=beaker.concat([T(5.6,4.3,'n = M V',28,'curve',true),T(5.6,3.5,'molarity × litres',18,'muted',true)]);
+    why='Rearranging M = n/V gives moles = molarity × volume in litres.';
+  } else if(typ==='dilution_m'){
+    unit='M'; qask='new molarity';
+    formula='M₁ V₁ = M₂ V₂ → M₂ = '+num(p.m1)+' × '+num(p.v1)+' / '+num(p.v2)+' = '+aD+' M';
+    quizQ=num(p.v1)+' L of '+num(p.m1)+' M solution is diluted to '+num(p.v2)+' L. Find the new molarity.';
+    diagram=beaker.concat([T(5.6,4.3,'M₁V₁ = M₂V₂',26,'curve',true),T(5.6,3.5,'moles stay the same on dilution',16,'muted',true)]);
+    why='Dilution adds solvent but keeps the number of moles of solute unchanged.';
+  } else {
+    unit='L'; qask='final volume';
+    formula='M₁ V₁ = M₂ V₂ → V₂ = '+num(p.m1)+' × '+num(p.v1)+' / '+num(p.m2)+' = '+aD+' L';
+    quizQ='How much solution is needed to dilute '+num(p.v1)+' L of '+num(p.m1)+' M solution to '+num(p.m2)+' M?';
+    diagram=beaker.concat([T(5.6,4.3,'V₂ = M₁V₁ / M₂',25,'curve',true),T(5.6,3.5,'same moles, larger volume',16,'muted',true)]);
+    why='The moles of solute are fixed, so a lower molarity must mean a larger final volume.';
+  }
+  var practice=[];
+  for(var i=0;i<3;i++){
+    var kind=['molarity','moles','dilution'][Math.floor(Math.random()*3)];
+    if(kind==='molarity'){ var n=[0.5,1,2,3][Math.floor(Math.random()*4)],vv=[0.5,1,2,4][Math.floor(Math.random()*4)];
+      practice.push({q:n+' mol of solute is dissolved in '+vv+' L of solution. Find the molarity.',a:num(n/vv)+' M',hint:'Use M = n / V.'}); }
+    else if(kind==='moles'){ var M=[0.5,1,2][Math.floor(Math.random()*3)],v2=[0.5,1,2][Math.floor(Math.random()*3)];
+      practice.push({q:'Find the moles of solute in '+v2+' L of a '+M+' M solution.',a:num(M*v2)+' mol',hint:'Use n = M V.'}); }
+    else { var M1=[2,3,4][Math.floor(Math.random()*3)],M2=[0.5,1,2][Math.floor(Math.random()*3)],v1=[0.5,1,2][Math.floor(Math.random()*3)];
+      practice.push({q:v1+' L of '+M1+' M solution is diluted to '+num(M1*v1/M2)+' L. Find the new molarity.',a:M2+' M',hint:'Use M₁V₁ = M₂V₂.'}); }
+  }
+  var beats=[
+    {dur:1700,say:'Let us find the '+qask+' using the mole and volume data.',
+     sayHi:'Chaliye mole aur volume ke data se '+qask+' nikalte hain.',
+     why:'Molarity links moles of solute to litres of solution.',
+     ops:[T(xl,7.35,qask.charAt(0).toUpperCase()+qask.slice(1),30,'ink',true)].concat(diagram)},
+    {dur:2100,say:('The '+qask+' is '+aD+' '+unit+'.').replace(/\s+/g,' '),
+     sayHi:(qask+' '+aD+' '+unit+' hai.').replace(/\s+/g,' '),why:why,
+     ops:[{op:'readout',value:aD,label:qask+' ('+unit+')'},T(xl,1.35,formula,18,'green',true)]},
+    {dur:1600,say:'Your turn: convert millilitres to litres before substituting.',
+     sayHi:'Ab aap ki baari: substitute karne se pehle millilitres ko litres mein badlein.',
+     why:'Molarity uses litres, so 500 mL is 0.5 L.',ops:[]}
+  ];
+  return {id:'client-solution',title:'Solutions: '+qask,view:v,beats:beats,
+    quizCheck:{kind:'solution',type:typ,moles:numN(p.moles),volume:numN(p.volume),molarity:numN(p.molarity),
+      m1:numN(p.m1),m2:numN(p.m2),v1:numN(p.v1),v2:numN(p.v2),answer:num(ans)},
+    quiz:{q:quizQ,options:opts(ans),answer:num(ans),hint:'M = n/V, n = MV, or M₁V₁ = M₂V₂.',
+      good:('Correct — '+aD+' '+unit+'.').replace(/\s+/g,' '),onCorrect:[T(xl,1.35,(qask+' = '+aD+' '+unit+' ✓').replace(/\s+/g,' '),23,'green',true)]},
+    qa:[{q:'What is molarity?',match:'molarity|what|moles',a:'Molarity is moles of solute per litre of solution, written mol/L or M.'},
+        {q:'What happens to moles on dilution?',match:'dilution|moles|water',a:'Adding water increases the volume but does not change the number of moles of solute.'}],
+    practice:practice,
+    fallback:'Try "0.5 mol in 2 L, find the molarity" or "Dilute 2 L of 3 M solution to 6 L".',
+    source:'client-smart'};
+}
+
+/* ---------- physics: projectile motion ---------- */
+function parabolaPoints(x0,x1,yg,ypeak,n){
+  n=n||16; var pts=[];
+  for(var i=0;i<=n;i++){
+    var x=x0+(x1-x0)*i/n;
+    var y=yg+(ypeak-yg)*4*(x-x0)*(x1-x)/((x1-x0)*(x1-x0));
+    pts.push([Math.round(x*1000)/1000,Math.round(y*1000)/1000]);
+  }
+  return pts;
+}
+function circlePoints(cx,cy,rad,n){
+  n=n||44; var pts=[];
+  for(var i=0;i<=n;i++){
+    var a=2*Math.PI*i/n;
+    pts.push([Math.round((cx+rad*Math.cos(a))*1000)/1000,Math.round((cy+rad*Math.sin(a))*1000)/1000]);
+  }
+  return pts;
+}
+function projectileParse(q){
+  var s=String(q||'').toLowerCase().replace(/[−–]/g,'-').replace(/°/g,' degrees ').replace(/\s+/g,' ');
+  if(!/(project|projectile|launch|thrown|fired|kicked|initial (?:speed|velocity))/.test(s)) return null;
+  if(/(vertical|straight up|dropped)/.test(s)) return null;
+  var u=numBefore(s,'(?:m/s|metres? per second|meters? per second)\\b');
+  var ang=null,m=s.match(/(?:angle(?:\s+of)?|at)\s*(-?\d+(?:\.\d+)?)\s*(?:degrees?|deg)\b/);
+  if(m) ang=+m[1];
+  var g=9.8,mg=s.match(/g\s*=\s*(\d+(?:\.\d+)?)/);
+  if(mg) g=+mg[1];
+  if(u===null) return null;
+  var typ;
+  if(/maximum range|max range/.test(s)) typ='max_range';
+  else if(/range|horizontal distance/.test(s)) typ='range';
+  else if(/maximum height|max height|height|highest/.test(s)) typ='height';
+  else if(/time of flight|time|flight|air/.test(s)) typ='time';
+  else typ='range';
+  if(typ!=='max_range'&&ang===null) return null;
+  var rad=(ang===null?45:ang)*Math.PI/180,ans;
+  if(typ==='max_range') ans=u*u/g;
+  else if(typ==='range') ans=u*u*Math.sin(2*rad)/g;
+  else if(typ==='height') ans=u*u*Math.pow(Math.sin(rad),2)/(2*g);
+  else ans=2*u*Math.sin(rad)/g;
+  return {type:typ,u:u,angle:ang,g:g,answer:num(ans)};
+}
+function projectileLesson(q){
+  var p=projectileParse(q); if(!p) return null;
+  var u=p.u,ang=p.angle,g=p.g,typ=p.type,ans=p.answer;
+  var aD=String(num(ans)),uD=String(num(u)),gD=String(num(g));
+  var anD=ang===null?'45':String(num(ang));
+  var v=view([0,10],[0,8]),xl=0.6;
+  var traj=parabolaPoints(1.1,8.9,1.35,6.35);
+  var diagram=[
+    {op:'line',from:[0.7,1.35],to:[9.4,1.35],color:'muted',width:2},
+    {op:'polygon',points:traj,color:'curve',width:3},
+    {op:'line',from:[1.1,1.35],to:[2.55,3.05],color:'accent',width:2.4},
+    {op:'arc',at:[1.1,1.35],from:[3.0,1.35],to:[2.55,3.05],color:'accent'},
+    T(1.15,0.95,'u = '+uD+' m/s',20,'ink',true),
+    T(2.75,1.85,anD+'°',20,'accent',true)
+  ];
+  if(typ==='height'||typ==='time'||typ==='max_range'){
+    diagram.push({op:'line',from:[5.0,1.35],to:[5.0,6.35],dash:true,color:'muted',width:1.4});
+    diagram.push({op:'point',at:[5.0,6.35],color:'curve',label:'peak',labelAt:[5.55,6.55]});
+    diagram.push(T(5.35,3.9,typ==='height'?('H = '+aD+' m'):'H',20,'green',true));
+  }
+  if(typ==='range'||typ==='max_range'){
+    var y=typ==='range'?1.7:2.15;
+    diagram.push({op:'line',from:[1.1,y],to:[8.9,y],color:'green',width:1.6});
+    diagram.push(T(5.0,y+0.42,typ==='range'?('R = '+aD+' m'):'R max',20,'green',true));
+  }
+  if(typ==='time') diagram.push(T(6.3,4.4,'T = '+aD+' s',24,'green',true));
+
+  var formula,qask,quizQ,unit,titleAsk,sayFormula;
+  if(typ==='max_range'){
+    unit='m'; qask='maximum range';
+    formula='R(max) = u² / g = '+uD+'² / '+gD+' = '+aD+' m  (at 45°)';
+    quizQ='Find the maximum range of a projectile launched at '+uD+' m/s (g = '+gD+' m/s²).';
+    sayFormula='At 45 degrees the range is largest: R equals u squared over g.';
+  } else if(typ==='range'){
+    unit='m'; qask='range';
+    formula='R = u² sin 2θ / g = '+uD+'² sin(2×'+anD+'°) / '+gD+' = '+aD+' m';
+    quizQ='A ball is projected at '+uD+' m/s at '+anD+' degrees. Find its horizontal range (g = '+gD+' m/s²).';
+    sayFormula='For range, use R equals u squared times sin two theta over g.';
+  } else if(typ==='height'){
+    unit='m'; qask='maximum height';
+    formula='H = u² sin²θ / (2g) = '+uD+'² sin²('+anD+'°) / (2×'+gD+') = '+aD+' m';
+    quizQ='A ball is projected at '+uD+' m/s at '+anD+' degrees. Find its maximum height (g = '+gD+' m/s²).';
+    sayFormula='For maximum height, use H equals u squared sin squared theta over two g.';
+  } else {
+    unit='s'; qask='time of flight';
+    formula='T = 2u sinθ / g = 2×'+uD+' sin('+anD+'°) / '+gD+' = '+aD+' s';
+    quizQ='A ball is projected at '+uD+' m/s at '+anD+' degrees. Find its time of flight (g = '+gD+' m/s²).';
+    sayFormula='For time of flight, use T equals two u sin theta over g.';
+  }
+  var practice=[];
+  for(var i=0;i<3;i++){
+    var kind=['range','height','time'][Math.floor(Math.random()*3)];
+    var uu=[10,15,20,30][Math.floor(Math.random()*4)];
+    var aa=[30,45,60][Math.floor(Math.random()*3)];
+    var gg=[9.8,10][Math.floor(Math.random()*2)];
+    var rr=aa*Math.PI/180,val;
+    if(kind==='range'){ val=uu*uu*Math.sin(2*rr)/gg;
+      practice.push({q:'A ball is projected at '+uu+' m/s at '+aa+' degrees. Find its range (g = '+gg+' m/s²).',a:num(val)+' m',hint:'Use R = u² sin2θ / g.'}); }
+    else if(kind==='height'){ val=uu*uu*Math.pow(Math.sin(rr),2)/(2*gg);
+      practice.push({q:'A ball is projected at '+uu+' m/s at '+aa+' degrees. Find its maximum height (g = '+gg+' m/s²).',a:num(val)+' m',hint:'Use H = u² sin²θ / (2g).'}); }
+    else { val=2*uu*Math.sin(rr)/gg;
+      practice.push({q:'A ball is projected at '+uu+' m/s at '+aa+' degrees. Find its time of flight (g = '+gg+' m/s²).',a:num(val)+' s',hint:'Use T = 2u sinθ / g.'}); }
+  }
+  var beats=[
+    {dur:1800,say:'Projectile motion has two independent parts: constant horizontal speed and vertical acceleration g. Let us find the '+qask+'.',
+     sayHi:'Projectile motion ke do hisse hote hain: horizontal speed constant aur vertical acceleration g. Chaliye '+qask+' nikalte hain.',
+     why:'Resolve the initial velocity into horizontal u cosθ and vertical u sinθ.',
+     ops:[T(xl,7.55,'Projectile motion: '+qask,27,'ink',true)].concat(diagram)},
+    {dur:2200,say:'Substituting gives '+aD+'. '+sayFormula,
+     sayHi:'Values daalne par '+aD+' aata hai. '+sayFormula,
+     why:'The horizontal and vertical motions share the same time, which links the formulas.',
+     ops:[{op:'readout',value:aD,label:qask},T(xl,1.25,formula,18,'green',true)]},
+    {dur:1600,say:'Your turn: keep the same angle and change the speed, then watch how the range scales.',
+     sayHi:'Ab aap ki baari: wahi angle rakhein aur speed badlein, phir dekhein range kaise badalti hai.',
+     why:'Range depends on u squared, so doubling the speed gives four times the range.',ops:[]}
+  ];
+  return {id:'client-projectile',title:'Projectile motion: '+qask,view:v,beats:beats,
+    quizCheck:{kind:'projectile',type:typ,u:num(u),angle:num(ang),g:num(g),answer:num(ans)},
+    quiz:{q:quizQ,options:opts(ans),answer:num(ans),hint:'R = u²sin2θ/g, H = u²sin²θ/(2g), T = 2u sinθ/g.',
+      good:'Correct — '+aD+' '+unit+'.',onCorrect:[T(xl,1.25,qask+' = '+aD+' '+unit+' ✓',22,'green',true)]},
+    qa:[{q:'Which angle gives the maximum range?',match:'45|angle|maximum range',a:'45 degrees gives the maximum range on level ground, because sin 2θ is largest there.'},
+        {q:'Why does horizontal velocity stay constant?',match:'horizontal|constant|why',a:'With no air resistance there is no horizontal force, so horizontal velocity does not change.'}],
+    practice:practice,
+    fallback:'Try "A ball is projected at 20 m/s at 30 degrees. Find its maximum height (g = 10)".',
+    source:'client-smart'};
+}
+
+/* ---------- physics: rotational motion ---------- */
+function rotationParse(q){
+  var s=String(q||'').toLowerCase().replace(/[−–]/g,'-').replace(/²/g,'^2');
+  if(!/(torque|angular|rotation|rotates?|rad\/s|radian|moment of inertia|centripetal|circular)/.test(s)) return null;
+  var r=null,m=s.match(/radius\s*(?:of|=|is)?\s*(-?\d+(?:\.\d+)?)/);
+  if(m) r=+m[1];
+  if(r===null) r=numBefore(s,'(?:m|metres?|meters?)(?![a-z/0-9])');
+  var F=numBefore(s,'(?:n|newtons?)\\b');
+  var Tq=null,m2=s.match(/torque\s*(?:of|=|is)?\s*(-?\d+(?:\.\d+)?)/);
+  if(m2) Tq=+m2[1];
+  var alpha=null,m3=s.match(/(-?\d+(?:\.\d+)?)\s*rad\s*\/\s*s(?:2|\^2)/);
+  if(m3) alpha=+m3[1];
+  if(alpha===null){ m3=s.match(/angular acceleration\s*(?:of|=|is)?\s*(-?\d+(?:\.\d+)?)/); if(m3) alpha=+m3[1]; }
+  var omegas=[],re=/(-?\d+(?:\.\d+)?)\s*rad\s*\/\s*s(?!\s*(?:2|\^2))\b/g,mm;
+  while((mm=re.exec(s))) omegas.push(+mm[1]);
+  var t=null,m4=s.match(/(?:for|in|over)\s*(-?\d+(?:\.\d+)?)\s*(?:s|seconds?|secs?)\b/);
+  if(m4) t=+m4[1];
+  var v=numBefore(s,'(?:m/s|metres? per second|meters? per second)\\b');
+  if(/centripetal/.test(s)||(/circular/.test(s)&&r!==null&&v!==null)){
+    if(r===null||v===null) return null;
+    return {type:'centripetal',radius:r,speed:v,answer:num(v*v/r)};
+  }
+  if(/linear speed|tangential speed|speed of (?:a )?point/.test(s)){
+    if(r===null||!omegas.length) return null;
+    return {type:'linear_v',radius:r,omega:omegas[0],answer:num(r*omegas[0])};
+  }
+  if(/angular acceleration/.test(s)&&omegas.length>=2&&t!==null)
+    return {type:'alpha',omega1:omegas[0],omega2:omegas[1],time:t,answer:num((omegas[1]-omegas[0])/t)};
+  if(/angular velocity|angular speed/.test(s)){
+    if(alpha===null||t===null) return null;
+    var w0=omegas.length?omegas[0]:0;
+    return {type:'omega',omega0:w0,alpha:alpha,time:t,answer:num(w0+alpha*t)};
+  }
+  if(/moment of inertia/.test(s)){
+    if(Tq===null||alpha===null) return null;
+    return {type:'torque_i',torque:Tq,alpha:alpha,answer:num(Tq/alpha)};
+  }
+  if(/torque/.test(s)){
+    if(F===null||r===null) return null;
+    return {type:'torque_fr',force:F,radius:r,answer:num(F*r)};
+  }
+  return null;
+}
+function rotationLesson(q){
+  var p=rotationParse(q); if(!p) return null;
+  var typ=p.type,ans=p.answer,aD=String(num(ans));
+  var v=view([0,12],[0,8]),xl=0.6;
+  var disc=[
+    {op:'polygon',points:circlePoints(3.3,4.1,2.25),color:'curve',width:2.6},
+    {op:'line',from:[3.3,4.1],to:[5.55,4.1],color:'accent',width:2.2},
+    {op:'point',at:[3.3,4.1],color:'ink',label:'axis'}
+  ];
+  if(typ==='torque_fr'||typ==='torque_i'||typ==='alpha'||typ==='omega'){
+    disc.push({op:'line',from:[5.55,4.1],to:[5.55,5.6],color:'green',width:3});
+    disc.push(T(5.75,4.95,'F',22,'green',true));
+  }
+  if(typ==='linear_v'){ disc.push({op:'point',at:[5.55,4.1],color:'green',label:'v'}); disc.push(T(4.0,3.45,'r',20,'accent',true)); }
+  if(typ==='centripetal'){ disc.push({op:'point',at:[5.55,4.1],color:'green',label:'v',labelAt:[5.9,3.6]}); disc.push(T(4.0,3.45,'r',20,'accent',true)); }
+  var formula,qask,unit,quizQ,why;
+  if(typ==='torque_fr'){
+    formula='τ = F × r = '+num(p.force)+' × '+num(p.radius)+' = '+aD+' N·m';
+    quizQ='A force of '+num(p.force)+' N is applied at '+num(p.radius)+' m from the axis. Find the torque.';
+    qask='torque'; unit='N·m'; why='Torque is force times the perpendicular distance from the axis.';
+  } else if(typ==='torque_i'){
+    formula='τ = I α → I = τ / α = '+num(p.torque)+' / '+num(p.alpha)+' = '+aD+' kg·m²';
+    quizQ='A torque of '+num(p.torque)+' N·m produces an angular acceleration of '+num(p.alpha)+' rad/s². Find the moment of inertia.';
+    qask='moment of inertia'; unit='kg·m²'; why="The rotational form of Newton's second law is τ = Iα.";
+  } else if(typ==='omega'){
+    formula='ω = ω₀ + α t = '+num(p.omega0)+' + '+num(p.alpha)+' × '+num(p.time)+' = '+aD+' rad/s';
+    quizQ='A wheel starts at '+num(p.omega0)+' rad/s with angular acceleration '+num(p.alpha)+' rad/s² for '+num(p.time)+' s. Find its angular velocity.';
+    qask='angular velocity'; unit='rad/s'; why='Angular velocity changes linearly with time, just like ordinary velocity.';
+  } else if(typ==='alpha'){
+    formula='α = (ω₂ − ω₁) / t = ('+num(p.omega2)+' − '+num(p.omega1)+') / '+num(p.time)+' = '+aD+' rad/s²';
+    quizQ='A wheel speeds up from '+num(p.omega1)+' rad/s to '+num(p.omega2)+' rad/s in '+num(p.time)+' s. Find its angular acceleration.';
+    qask='angular acceleration'; unit='rad/s²'; why='Angular acceleration is the change in angular velocity divided by time.';
+  } else if(typ==='linear_v'){
+    formula='v = r ω = '+num(p.radius)+' × '+num(p.omega)+' = '+aD+' m/s';
+    quizQ='A wheel rotates at '+num(p.omega)+' rad/s. A point is '+num(p.radius)+' m from the axis. Find its linear speed.';
+    qask='linear speed'; unit='m/s'; why='A point farther from the axis moves faster for the same angular speed.';
+  } else {
+    formula='a = v² / r = '+num(p.speed)+'² / '+num(p.radius)+' = '+aD+' m/s²';
+    quizQ='A body moves in a circle of radius '+num(p.radius)+' m at '+num(p.speed)+' m/s. Find its centripetal acceleration.';
+    qask='centripetal acceleration'; unit='m/s²'; why='Centripetal acceleration always points towards the centre of the circle.';
+  }
+  var practice=[];
+  for(var i=0;i<3;i++){
+    var kind=['torque','omega','linear','centripetal'][Math.floor(Math.random()*4)];
+    if(kind==='torque'){ var ff=[10,20,25,40][Math.floor(Math.random()*4)],rr=[0.2,0.5,1,2][Math.floor(Math.random()*4)];
+      practice.push({q:'A force of '+ff+' N is applied at '+rr+' m from the axis. Find the torque.',a:num(ff*rr)+' N·m',hint:'Use τ = F r.'}); }
+    else if(kind==='omega'){ var aa=[2,3,4,5][Math.floor(Math.random()*4)],tt=[2,3,5,10][Math.floor(Math.random()*4)];
+      practice.push({q:'A wheel starts from rest with angular acceleration '+aa+' rad/s² for '+tt+' s. Find its angular velocity.',a:(aa*tt)+' rad/s',hint:'Use ω = ω₀ + αt.'}); }
+    else if(kind==='linear'){ var r2=[0.25,0.5,1,2][Math.floor(Math.random()*4)],w2=[2,4,6,10][Math.floor(Math.random()*4)];
+      practice.push({q:'A wheel rotates at '+w2+' rad/s. A point is '+r2+' m from the axis. Find its linear speed.',a:num(r2*w2)+' m/s',hint:'Use v = rω.'}); }
+    else { var r3=[1,2,4,5][Math.floor(Math.random()*4)],v3=[4,6,8,10][Math.floor(Math.random()*4)];
+      practice.push({q:'A body moves in a circle of radius '+r3+' m at '+v3+' m/s. Find its centripetal acceleration.',a:num(v3*v3/r3)+' m/s²',hint:'Use a = v²/r.'}); }
+  }
+  var beats=[
+    {dur:1700,say:'Rotation problems use the same ideas as straight-line motion. Let us find the '+qask+'.',
+     sayHi:'Rotation ke sawal seedhi line wali motion jaisay hote hain. Chaliye '+qask+' nikalte hain.',
+     why:'Angular quantities replace distance, velocity and acceleration; torque replaces force.',
+     ops:[T(xl,7.55,'Rotational motion: '+qask,27,'ink',true)].concat(disc).concat([
+       T(7.0,4.6,'τ = I α',26,'curve',true),T(7.0,3.9,'ω = ω₀ + αt',20,'muted',true)])},
+    {dur:2100,say:'The '+qask+' is '+aD+' '+unit+'.',sayHi:qask+' '+aD+' '+unit+' hai.',why:why,
+     ops:[{op:'readout',value:aD,label:qask+' ('+unit+')'},T(xl,1.25,formula,18,'green',true)]},
+    {dur:1600,say:'Your turn: check whether the distance is from the axis before multiplying.',
+     sayHi:'Ab aap ki baari: multiply karne se pehle dekhein distance axis se hai ya nahi.',
+     why:'Only the perpendicular distance from the axis contributes to torque.',ops:[]}
+  ];
+  return {id:'client-rotation',title:'Rotational motion: '+qask,view:v,beats:beats,
+    quizCheck:{kind:'rotation',type:typ,force:num(p.force),radius:num(p.radius),torque:num(p.torque),
+      alpha:num(p.alpha),omega0:num(p.omega0),omega1:num(p.omega1),omega2:num(p.omega2),
+      time:num(p.time),omega:num(p.omega),speed:num(p.speed),answer:num(ans)},
+    quiz:{q:quizQ,options:opts(ans),answer:num(ans),hint:'τ = Fr, τ = Iα, ω = ω₀ + αt, v = rω, a = v²/r.',
+      good:'Correct — '+aD+' '+unit+'.',onCorrect:[T(xl,1.25,qask+' = '+aD+' '+unit+' ✓',22,'green',true)]},
+    qa:[{q:'What is torque?',match:'torque|what',a:'Torque is the turning effect of a force: τ = F × perpendicular distance from the axis.'},
+        {q:'Why does the outer part of a wheel move faster?',match:'outer|faster|radius|why',a:'Every point has the same angular speed, but v = rω grows with distance from the axis.'}],
+    practice:practice,
+    fallback:'Try "A force of 20 N is applied at 0.5 m from the axis. Find the torque".',
+    source:'client-smart'};
+}
+
+/* ---------- physics: thermodynamics ---------- */
+function firstMatch(s,pats){
+  for(var i=0;i<pats.length;i++){ var m=s.match(new RegExp(pats[i])); if(m) return +m[1]; }
+  return null;
+}
+function thermoParse(q){
+  var s=String(q||'').toLowerCase().replace(/[−–]/g,'-').replace(/²/g,'2');
+  if(!/(internal energy|heat engine|thermodynamic|efficiency)/.test(s)) return null;
+  var Q=firstMatch(s,[
+    '(?:absorbs?|gains?|takes?(?:\\s+in)?|receives?)\\s*(\\d+(?:\\.\\d+)?)\\s*j',
+    '(?:heat|energy)\\s*(?:of|=|is)?\\s*(\\d+(?:\\.\\d+)?)\\s*j',
+    '(\\d+(?:\\.\\d+)?)\\s*j\\s*of heat']);
+  var W=firstMatch(s,[
+    '(?:does|done by|performs?)\\s*(\\d+(?:\\.\\d+)?)\\s*j',
+    '(\\d+(?:\\.\\d+)?)\\s*j\\s*of work']);
+  var dU=null,m=s.match(/internal energy\s*(?:increases?|rises?|goes up|increased)\s*by\s*(\d+(?:\.\d+)?)\s*j/);
+  if(m) dU=+m[1];
+  else { m=s.match(/internal energy\s*(?:decreases?|falls?|drops?|decreased)\s*by\s*(\d+(?:\.\d+)?)\s*j/); if(m) dU=-m[1]; }
+  if(/efficiency/.test(s)){
+    if(Q===null||W===null||Q<=0) return null;
+    return {type:'efficiency',heat_in:Q,work:W,answer:num(W/Q*100)};
+  }
+  if((/internal energy/.test(s)&&dU===null)||/find\s+(?:the\s+)?change in internal energy/.test(s)){
+    if(Q===null||W===null) return null;
+    return {type:'internal',heat:Q,work:W,answer:num(Q-W)};
+  }
+  if(/find\s+(?:the\s+)?work/.test(s)||W===null){
+    if(Q===null||dU===null) return null;
+    return {type:'work',heat:Q,internal:dU,answer:num(Q-dU)};
+  }
+  if(/find\s+(?:the\s+)?(?:heat|energy)/.test(s)||Q===null){
+    if(dU===null||W===null) return null;
+    return {type:'heat',internal:dU,work:W,answer:num(dU+W)};
+  }
+  return null;
+}
+function thermoLesson(q){
+  var p=thermoParse(q); if(!p) return null;
+  var typ=p.type,ans=p.answer,aD=String(num(ans));
+  var v=view([0,12],[0,8]),xl=0.6;
+  var gas=[
+    {op:'polygon',points:[[1.6,1.7],[4.7,1.7],[4.7,5.9],[1.6,5.9]],fill:'#eef6ff',color:'ink',width:2.2},
+    {op:'polygon',points:[[1.75,1.85],[4.55,1.85],[4.55,4.4],[1.75,4.4]],fill:'#cfe6ff',color:'#cfe6ff',width:0.5},
+    {op:'line',from:[1.6,4.4],to:[4.7,4.4],color:'ink',width:3.4},
+    {op:'line',from:[3.15,4.4],to:[3.15,5.55],color:'muted',width:2.4},
+    T(1.95,2.9,'gas',22,'ink',true),T(5.0,5.0,'Q in',20,'accent',true),T(5.0,3.0,'W out',20,'green',true),
+    T(1.9,6.25,typ==='internal'?('ΔU = '+aD+' J'):'ΔU = internal energy',18,'muted',true)
+  ];
+  if(typ==='efficiency'){ gas.push(T(6.6,4.6,'η = W / Q₁',26,'curve',true)); gas.push(T(6.6,3.9,'useful work ÷ heat input',17,'muted',true)); }
+  var formula,qask,unit,quizQ,why;
+  if(typ==='internal'){
+    formula='ΔU = Q − W = '+num(p.heat)+' − '+num(p.work)+' = '+aD+' J';
+    quizQ='A gas absorbs '+num(p.heat)+' J of heat and does '+num(p.work)+' J of work. Find the change in internal energy.';
+    qask='change in internal energy'; unit='J'; why='The first law of thermodynamics is ΔU = Q − W for work done by the gas.';
+  } else if(typ==='work'){
+    formula='W = Q − ΔU = '+num(p.heat)+' − '+num(p.internal)+' = '+aD+' J';
+    quizQ='A gas absorbs '+num(p.heat)+' J of heat and its internal energy increases by '+num(p.internal)+' J. Find the work done.';
+    qask='work done'; unit='J'; why='Rearranging ΔU = Q − W gives W = Q − ΔU.';
+  } else if(typ==='heat'){
+    formula='Q = ΔU + W = '+num(p.internal)+' + '+num(p.work)+' = '+aD+' J';
+    quizQ='A gas does '+num(p.work)+' J of work while its internal energy changes by '+num(p.internal)+' J. Find the heat absorbed.';
+    qask='heat absorbed'; unit='J'; why='Energy conservation gives Q = ΔU + W.';
+  } else {
+    formula='η = W / Q₁ × 100 = '+num(p.work)+' / '+num(p.heat_in)+' × 100 = '+aD+'%';
+    quizQ='A heat engine takes '+num(p.heat_in)+' J of heat and does '+num(p.work)+' J of useful work. Find its efficiency.';
+    qask='efficiency'; unit='%'; why='Efficiency compares the useful work output with the heat energy input.';
+  }
+  var practice=[];
+  for(var i=0;i<3;i++){
+    var qq=[200,300,400,500,600][Math.floor(Math.random()*5)],ww=[50,100,150,200,250][Math.floor(Math.random()*5)];
+    var du=qq-ww; if(du<=0){ du=ww-qq; ww=qq-du; }
+    practice.push({q:'A gas absorbs '+qq+' J of heat and does '+ww+' J of work. Find the change in internal energy.',a:du+' J',hint:'Use ΔU = Q − W.'});
+  }
+  var beats=[
+    {dur:1800,say:'Thermodynamics tracks energy: heat in, work out, and the change in internal energy. Let us find the '+qask+'.',
+     sayHi:'Thermodynamics energy track karti hai: heat andar, work bahar, aur internal energy ka change. Chaliye '+qask+' nikalte hain.',
+     why:'The first law is energy conservation for a gas: ΔU = Q − W.',
+     ops:[T(xl,7.55,'Thermodynamics: '+qask,27,'ink',true)].concat(gas).concat([T(6.6,5.9,'ΔU = Q − W',26,'curve',true)])},
+    {dur:2100,say:'The '+qask+' is '+aD+' '+unit+'.',sayHi:qask+' '+aD+' '+unit+' hai.',why:why,
+     ops:[{op:'readout',value:aD,label:qask+' ('+unit+')'},T(xl,1.25,formula,18,'green',true)]},
+    {dur:1600,say:'Your turn: fix the sign of work first — work done by the gas is positive.',
+     sayHi:'Ab aap ki baari: pehle work ka sign fix karein — gas ka kiya hua work positive hai.',
+     why:'A sign mistake is the most common error in first-law numericals.',ops:[]}
+  ];
+  return {id:'client-thermo',title:'Thermodynamics: '+qask,view:v,beats:beats,
+    quizCheck:{kind:'thermo',type:typ,heat:num(p.heat),work:num(p.work),internal:num(p.internal),heat_in:num(p.heat_in),answer:num(ans)},
+    quiz:{q:quizQ,options:opts(ans),answer:num(ans),hint:'ΔU = Q − W; efficiency η = W/Q₁ × 100.',
+      good:'Correct — '+aD+' '+unit+'.',onCorrect:[T(xl,1.25,qask+' = '+aD+' '+unit+' ✓',22,'green',true)]},
+    qa:[{q:'What does the first law of thermodynamics say?',match:'first law|thermodynamic|what',a:'Energy is conserved: the heat given to a gas equals the change in internal energy plus the work done by it.'},
+        {q:'Can efficiency be 100%?',match:'100|efficiency|second law',a:'No real engine reaches 100%; some heat is always rejected to the surroundings.'}],
+    practice:practice,
+    fallback:'Try "A gas absorbs 500 J of heat and does 200 J of work. Find the change in internal energy".',
+    source:'client-smart'};
+}
+
+/* ---------- physics: Coulomb's law ---------- */
+function prec(v){ if(!isFinite(v)) return 0; if(v!==0&&Math.abs(v)<0.001) return Number(v.toPrecision(6)); return num(v); }
+function coulombParse(q){
+  var s=String(q||'').toLowerCase().replace(/[−–]/g,'-').replace(/μ/g,'µ');
+  if(!/(charge|coulomb|electric field|electric potential|electrostatic)/.test(s)) return null;
+  var charges=[],re=/(-?\d+(?:\.\d+)?)\s*(?:µc|microcoulombs?|uc)\b/g,mm;
+  while((mm=re.exec(s))) charges.push(+mm[1]*1e-6);
+  var r=numBefore(s,'(?:m|metres?|meters?)(?![a-z/0-9])');
+  var F=numBefore(s,'(?:n|newtons?)\\b');
+  var k=9e9;
+  if(/potential/.test(s)){
+    if(!charges.length||r===null||r===0) return null;
+    return {type:'potential',charge:charges[0],distance:r,answer:num(k*charges[0]/r)};
+  }
+  if(/electric field/.test(s)){
+    if(F!==null&&charges.length) return {type:'field',force:F,charge:charges[0],answer:num(F/charges[0])};
+    if(charges.length&&r) return {type:'field_point',charge:charges[0],distance:r,answer:num(k*charges[0]/(r*r))};
+    return null;
+  }
+  if(/force/.test(s)){
+    if(charges.length>=2&&r) return {type:'force',q1:charges[0],q2:charges[1],distance:r,answer:num(k*charges[0]*charges[1]/(r*r))};
+  }
+  return null;
+}
+function coulombLesson(q){
+  var p=coulombParse(q); if(!p) return null;
+  var typ=p.type,ans=p.answer,aD=String(num(ans));
+  var v=view([0,12],[0,8]),xl=0.6;
+  var src=p.q1!==undefined?p.q1:p.charge;
+  var ch1=num(src*1e6)+' µC',ch2=p.q2!==undefined?(num(p.q2*1e6)+' µC'):ch1;
+  var rD=p.distance!==undefined?String(num(p.distance)):'0';
+  var diagram=[
+    {op:'polygon',points:circlePoints(2.4,4.2,0.5),fill:'#ffe3d8',color:'accent',width:2},
+    {op:'polygon',points:circlePoints(6.1,4.2,0.5),fill:'#dcecff',color:'curve',width:2},
+    T(2.1,4.15,'q₁',22,'ink',true),T(5.8,4.15,'q₂',22,'ink',true),
+    {op:'line',from:[2.95,4.2],to:[5.55,4.2],dash:true,color:'muted',width:1.4},
+    T(4.0,3.7,'r = '+rD+' m',19,'muted',true),
+    T(1.85,2.8,ch1,18,'accent',true),T(5.55,2.8,ch2,18,'curve',true),
+    T(1.45,6.3,'like charges repel, unlike charges attract',16,'muted',true)
+  ];
+  var formula,qask,unit,quizQ,why;
+  if(typ==='force'){
+    formula='F = k q₁ q₂ / r² = 9×10⁹ × '+ch1+' × '+ch2+' / ('+rD+')² = '+aD+' N';
+    quizQ='Two charges of '+ch1+' and '+ch2+' are '+rD+' m apart. Find the force between them.';
+    qask='electrostatic force'; unit='N'; why="Coulomb's law is the electric version of Newton's law of gravitation.";
+  } else if(typ==='field'){
+    formula='E = F / q = '+num(p.force)+' / '+ch1.replace(' µC','×10⁻⁶ C')+' = '+aD+' N/C';
+    quizQ='A charge of '+ch1+' experiences a force of '+num(p.force)+' N. Find the electric field.';
+    qask='electric field'; unit='N/C'; why='Electric field is the force per unit positive charge: E = F/q.';
+  } else if(typ==='field_point'){
+    formula='E = k Q / r² = 9×10⁹ × '+ch1+' / ('+rD+')² = '+aD+' N/C';
+    quizQ='Find the electric field at '+rD+' m from a charge of '+ch1+'.';
+    qask='electric field'; unit='N/C'; why='The field of a point charge falls off as one over r squared.';
+  } else {
+    formula='V = k Q / r = 9×10⁹ × '+ch1+' / '+rD+' = '+aD+' V';
+    quizQ='Find the electric potential at '+rD+' m from a charge of '+ch1+'.';
+    qask='electric potential'; unit='V'; why='Potential is energy per unit charge and falls off as one over r.';
+  }
+  if(typ==='field_point'||typ==='potential'){
+    diagram=[
+      {op:'polygon',points:circlePoints(3.6,4.1,0.55),fill:'#ffe3d8',color:'accent',width:2},
+      T(3.25,4.05,'Q',22,'ink',true),
+      {op:'point',at:[7.1,4.1],color:'green',label:'test point',labelAt:[6.4,3.45]},
+      {op:'line',from:[4.25,4.1],to:[6.75,4.1],dash:true,color:'muted',width:1.5},
+      T(5.4,3.65,'r = '+rD+' m',19,'muted',true),
+      T(1.5,6.3,'field lines point away from a positive charge',16,'muted',true)
+    ];
+  }
+  var practice=[];
+  for(var i=0;i<3;i++){
+    var kind=['force','field','potential'][Math.floor(Math.random()*3)];
+    var q1=[1,2,3,4][Math.floor(Math.random()*4)],q2=[1,2,3,5][Math.floor(Math.random()*4)];
+    var rr=[0.1,0.2,0.3,0.5][Math.floor(Math.random()*4)];
+    if(kind==='force'){ var val=9e9*q1*1e-6*q2*1e-6/(rr*rr);
+      practice.push({q:'Two charges of '+q1+' µC and '+q2+' µC are '+rr+' m apart. Find the force between them.',a:num(val)+' N',hint:'Use F = k q₁q₂ / r².'}); }
+    else if(kind==='field'){ var vf=9e9*q1*1e-6/(rr*rr);
+      practice.push({q:'Find the electric field at '+rr+' m from a charge of '+q1+' µC.',a:num(vf)+' N/C',hint:'Use E = kQ / r².'}); }
+    else { var vp=9e9*q1*1e-6/rr;
+      practice.push({q:'Find the electric potential at '+rr+' m from a charge of '+q1+' µC.',a:num(vp)+' V',hint:'Use V = kQ / r.'}); }
+  }
+  var beats=[
+    {dur:1800,say:'Electric charges exert forces through their fields. Let us find the '+qask+'.',
+     sayHi:'Electric charges apne field ke zariye force lagate hain. Chaliye '+qask+' nikalte hain.',
+     why:"Coulomb's law uses the product of the charges and the square of the separation.",
+     ops:[T(xl,7.55,'Electrostatics: '+qask,27,'ink',true)].concat(diagram).concat([
+       T(7.3,5.0,'F = k q₁q₂ / r²',23,'curve',true),T(7.3,4.3,'k = 9×10⁹ N·m²/C²',17,'muted',true)])},
+    {dur:2100,say:'The '+qask+' is '+aD+' '+unit+'.',sayHi:qask+' '+aD+' '+unit+' hai.',why:why,
+     ops:[{op:'readout',value:aD,label:qask+' ('+unit+')'},T(xl,1.25,formula,17,'green',true)]},
+    {dur:1600,say:'Your turn: convert microcoulombs to coulombs before substituting.',
+     sayHi:'Ab aap ki baari: substitute karne se pehle microcoulombs ko coulombs mein badlein.',
+     why:'1 µC = 10⁻⁶ C, and forgetting this makes the answer a million times too large.',ops:[]}
+  ];
+  return {id:'client-coulomb',title:'Electrostatics: '+qask,view:v,beats:beats,
+    quizCheck:{kind:'coulomb',type:typ,q1:prec(p.q1),q2:prec(p.q2),force:prec(p.force),charge:prec(p.charge),
+      distance:prec(p.distance),answer:num(ans)},
+    quiz:{q:quizQ,options:opts(ans),answer:num(ans),hint:'F = kq₁q₂/r², E = F/q, V = kQ/r, with k = 9×10⁹.',
+      good:'Correct — '+aD+' '+unit+'.',onCorrect:[T(xl,1.25,qask+' = '+aD+' '+unit+' ✓',22,'green',true)]},
+    qa:[{q:'What is the value of k?',match:'k|constant|9',a:"Coulomb's constant k = 9×10⁹ N·m²/C² in air or vacuum."},
+        {q:'How does force change if distance doubles?',match:'distance|double|force|r',a:'Force falls to one quarter, because F is inversely proportional to r².'}],
+    practice:practice,
+    fallback:'Try "Two charges of 2 µC and 3 µC are 0.3 m apart. Find the force between them".',
+    source:'client-smart'};
+}
+
+/* ---------- physics: transformer ---------- */
+function turnsFor(s,side){
+  var m=s.match(new RegExp('(-?\\d+(?:\\.\\d+)?)\\s*turns?\\s*(?:in|on|of)?\\s*(?:the\\s*)?'+side));
+  if(m) return +m[1];
+  m=s.match(new RegExp(side+'[^.]{0,30}?(-?\\d+(?:\\.\\d+)?)\\s*turns?'));
+  return m?+m[1]:null;
+}
+function voltFor(s,side){
+  var m=s.match(new RegExp(side+'[^.]{0,30}?(-?\\d+(?:\\.\\d+)?)\\s*v\\b'));
+  if(m) return +m[1];
+  m=s.match(new RegExp('(-?\\d+(?:\\.\\d+)?)\\s*v\\s*(?:in|on|at|of)?\\s*(?:the\\s*)?'+side));
+  return m?+m[1]:null;
+}
+function ampFor(s,side){
+  var m=s.match(new RegExp(side+'[^.]{0,30}?(-?\\d+(?:\\.\\d+)?)\\s*a\\b'));
+  if(m) return +m[1];
+  m=s.match(new RegExp('(-?\\d+(?:\\.\\d+)?)\\s*a\\s*(?:in|on|at|of)?\\s*(?:the\\s*)?'+side));
+  return m?+m[1]:null;
+}
+function transformerParse(q){
+  var s=String(q||'').toLowerCase().replace(/[−–]/g,'-');
+  if(s.indexOf('transform')<0&&!/coil.*turns?/.test(s)) return null;
+  var Vp=voltFor(s,'(?:primary|input)'),Vs=voltFor(s,'(?:secondary|output)');
+  var m=s.match(/(?:changes?|converts?|steps?\s*(?:down|up))\s*(\d+(?:\.\d+)?)\s*v\s*to\s*(\d+(?:\.\d+)?)\s*v/);
+  if(m){ if(Vp===null) Vp=+m[1]; if(Vs===null) Vs=+m[2]; }
+  var Np=turnsFor(s,'(?:primary|input)'),Ns=turnsFor(s,'(?:secondary|output)');
+  var Ip=ampFor(s,'(?:primary|input)'),Is=ampFor(s,'(?:secondary|output)');
+  var am=s.match(/(?:find|calculate|determine|what is|what are|how many|how much)\b(.*)$/);
+  var ask=am?am[1]:s;
+  var asksVs=/(?:output|secondary)\s*voltage|voltage\s*(?:in|of|at)\s*(?:the\s*)?secondary/.test(ask);
+  var asksNs=/(?:number of\s+)?turns\s*(?:in|on|of)?\s*(?:the\s*)?secondary|secondary\s+turns/.test(ask);
+  var asksNp=/(?:number of\s+)?turns\s*(?:in|on|of)?\s*(?:the\s*)?primary|primary\s+turns/.test(ask);
+  var asksIs=/(?:secondary|output)\s+current|current\s*(?:in|of|at)\s*(?:the\s*)?secondary/.test(ask);
+  var asksIp=/(?:primary|input)\s+current|current\s*(?:in|of|at)\s*(?:the\s*)?primary/.test(ask);
+  if(asksIs||(Is===null&&Ip!==null&&Vp!==null&&Vs!==null)){
+    if(Vp===null||Vs===null||Ip===null||Vs===0) return null;
+    return {type:'current_secondary',vp:Vp,vs:Vs,ip:Ip,answer:num(Vp*Ip/Vs)};
+  }
+  if(asksIp||(Ip===null&&Is!==null&&Vp!==null&&Vs!==null)){
+    if(Vp===null||Vs===null||Is===null||Vp===0) return null;
+    return {type:'current_primary',vp:Vp,vs:Vs,is_:Is,answer:num(Vs*Is/Vp)};
+  }
+  if(asksNs){
+    if(Np===null||Vp===null||Vs===null||Vp===0) return null;
+    return {type:'turns_secondary',np:Np,vp:Vp,vs:Vs,answer:num(Np*Vs/Vp)};
+  }
+  if(asksNp){
+    if(Ns===null||Vp===null||Vs===null||Vs===0) return null;
+    return {type:'turns_primary',ns:Ns,vp:Vp,vs:Vs,answer:num(Ns*Vp/Vs)};
+  }
+  if(asksVs){
+    if(Np===null||Ns===null||Vp===null||Np===0) return null;
+    return {type:'voltage_secondary',np:Np,ns:Ns,vp:Vp,answer:num(Vp*Ns/Np)};
+  }
+  return null;
+}
+function transformerLesson(q){
+  var p=transformerParse(q); if(!p) return null;
+  var typ=p.type,ans=p.answer,aD=String(num(ans));
+  var v=view([0,12],[0,8]),xl=0.6;
+  var diagram=[
+    {op:'polygon',points:[[1.2,1.9],[4.1,1.9],[4.1,6.1],[1.2,6.1]],fill:'#fff6e8',color:'accent',width:2},
+    {op:'polygon',points:[[5.9,1.9],[8.8,1.9],[8.8,6.1],[5.9,6.1]],fill:'#eef6ff',color:'curve',width:2},
+    {op:'line',from:[4.1,2.4],to:[5.9,2.4],color:'muted',width:3},
+    {op:'line',from:[4.1,3.4],to:[5.9,3.4],color:'muted',width:3},
+    {op:'line',from:[4.1,4.4],to:[5.9,4.4],color:'muted',width:3},
+    T(2.05,5.45,'primary',19,'accent',true),T(6.55,5.45,'secondary',19,'curve',true),
+    T(2.05,4.65,'N₁',22,'ink',true),T(6.55,4.65,'N₂',22,'ink',true),
+    T(1.05,7.25,'iron core links the two coils',16,'muted',true)
+  ];
+  var formula,qask,unit,quizQ,why;
+  if(typ==='voltage_secondary'){
+    formula='V₂ = V₁ N₂ / N₁ = '+num(p.vp)+' × '+num(p.ns)+' / '+num(p.np)+' = '+aD+' V';
+    quizQ='A transformer has '+num(p.np)+' turns in the primary and '+num(p.ns)+' turns in the secondary. The primary voltage is '+num(p.vp)+' V. Find the secondary voltage.';
+    qask='secondary voltage'; unit='V'; why='Voltage ratio equals turns ratio: V₂/V₁ = N₂/N₁.';
+  } else if(typ==='turns_secondary'){
+    formula='N₂ = N₁ V₂ / V₁ = '+num(p.np)+' × '+num(p.vs)+' / '+num(p.vp)+' = '+aD+' turns';
+    quizQ='A transformer changes '+num(p.vp)+' V to '+num(p.vs)+' V. It has '+num(p.np)+' turns in the primary. Find the number of turns in the secondary.';
+    qask='secondary turns'; unit=''; why='For a step-down transformer the secondary has fewer turns than the primary.';
+  } else if(typ==='turns_primary'){
+    formula='N₁ = N₂ V₁ / V₂ = '+num(p.ns)+' × '+num(p.vp)+' / '+num(p.vs)+' = '+aD+' turns';
+    quizQ='A transformer changes '+num(p.vp)+' V to '+num(p.vs)+' V. It has '+num(p.ns)+' turns in the secondary. Find the number of turns in the primary.';
+    qask='primary turns'; unit=''; why='Rearrange V₂/V₁ = N₂/N₁ to find the missing turn count.';
+  } else if(typ==='current_secondary'){
+    formula='V₁ I₁ = V₂ I₂ → I₂ = V₁ I₁ / V₂ = '+num(p.vp)+' × '+num(p.ip)+' / '+num(p.vs)+' = '+aD+' A';
+    quizQ='An ideal transformer has a primary of '+num(p.vp)+' V and '+num(p.ip)+' A. Its secondary is at '+num(p.vs)+' V. Find the secondary current.';
+    qask='secondary current'; unit='A'; why='An ideal transformer conserves power: V₁I₁ = V₂I₂.';
+  } else {
+    formula='V₁ I₁ = V₂ I₂ → I₁ = V₂ I₂ / V₁ = '+num(p.vs)+' × '+num(p.is_)+' / '+num(p.vp)+' = '+aD+' A';
+    quizQ='An ideal transformer has a secondary of '+num(p.vs)+' V and '+num(p.is_)+' A. Its primary is at '+num(p.vp)+' V. Find the primary current.';
+    qask='primary current'; unit='A'; why='A step-down voltage means a step-up current, keeping power constant.';
+  }
+  var practice=[];
+  for(var i=0;i<3;i++){
+    var np_=[100,200,500,1000][Math.floor(Math.random()*4)],ns_=[50,100,500,1000][Math.floor(Math.random()*4)];
+    var vp_=[120,220,240][Math.floor(Math.random()*3)];
+    var val=vp_*ns_/np_;
+    practice.push({q:'A transformer has '+np_+' turns in the primary and '+ns_+' turns in the secondary. The primary voltage is '+vp_+' V. Find the secondary voltage.',a:num(val)+' V',hint:'Use V₂ = V₁ N₂ / N₁.'});
+  }
+  var beats=[
+    {dur:1800,say:'A transformer trades voltage for current using two coils on one core. Let us find the '+qask+'.',
+     sayHi:'Transformer do coils aur ek core se voltage aur current ka balance banata hai. Chaliye '+qask+' nikalte hain.',
+     why:'The changing magnetic flux links both coils, so voltage ratio equals turns ratio.',
+     ops:[T(xl,7.55,'Transformer: '+qask,27,'ink',true)].concat(diagram).concat([T(6.5,1.35,'V₁ / V₂ = N₁ / N₂',21,'curve',true)])},
+    {dur:2100,say:'The '+qask+' is '+aD+' '+unit+'.',sayHi:qask+' '+aD+' '+unit+' hai.',why:why,
+     ops:[{op:'readout',value:aD,label:qask+' ('+unit+')'},T(xl,1.25,formula,17,'green',true)]},
+    {dur:1600,say:'Your turn: decide first whether the transformer steps voltage up or down.',
+     sayHi:'Ab aap ki baari: pehle decide karein transformer voltage up karta hai ya down.',
+     why:'Step-up means more secondary turns; step-down means fewer.',ops:[]}
+  ];
+  return {id:'client-transformer',title:'Transformer: '+qask,view:v,beats:beats,
+    quizCheck:{kind:'transformer',type:typ,np:num(p.np),ns:num(p.ns),vp:num(p.vp),vs:num(p.vs),ip:num(p.ip),is_:num(p.is_),answer:num(ans)},
+    quiz:{q:quizQ,options:opts(ans),answer:num(ans),hint:'V₂/V₁ = N₂/N₁ and V₁I₁ = V₂I₂.',
+      good:'Correct — '+aD+' '+unit+'.',onCorrect:[T(xl,1.25,qask+' = '+aD+' '+unit+' ✓',22,'green',true)]},
+    qa:[{q:'Why does a transformer need alternating current?',match:'alternating|ac|why',a:'Only a changing current gives a changing magnetic flux, which is needed to induce a voltage.'},
+        {q:'What is a step-down transformer?',match:'step-down|step down',a:'It has fewer turns in the secondary, so the output voltage is lower than the input.'}],
+    practice:practice,
+    fallback:'Try "A transformer has 200 turns in the primary and 1000 in the secondary. The input is 220 V. Find the output voltage".',
+    source:'client-smart'};
+}
+
 /* live BoardBuddy solvers (balancing CHO order, pressure/density/lens physics, maths) — fallback */
 var liveSolve=(function(){
 function normQ(q){
@@ -7435,6 +8505,7 @@ function solvePhysics(rawQ){
   return null;
 }
 function solveLocal(rawQ){
+  if(/torque|transformer|projectile|internal energy|molarity|angular|centripetal|moment of inertia|coulomb|electrostatic|thermodynamic/i.test(String(rawQ||''))) return null;
   var chem=solveChemistry(rawQ); if(chem) return chem;
   var phys=solvePhysics(rawQ); if(phys) return phys;
   var s=normQ(rawQ), m, a, b, c;
@@ -7603,8 +8674,9 @@ function solveLocal(rawQ){
 return solveLocal;
 })();
 
+
 window.ClientSmart=function(q){
-  var gens=[linear,derivative,percent,area,fraction,physicsKinematics,newtonLesson,ohmsLesson,wpeLesson,wavesLesson,lightLesson,chemistryBalance,acidsLesson,moleLesson,liveSolve];
+  var gens=[linear,derivative,percent,fraction,projectileLesson,rotationLesson,area,physicsKinematics,thermoLesson,coulombLesson,transformerLesson,newtonLesson,epowerLesson,ohmsLesson,wpeLesson,wavesLesson,lightLesson,pressureLesson,heatLesson,gasLesson,solutionLesson,chemistryBalance,acidsLesson,moleLesson,liveSolve];
   for(var i=0;i<gens.length;i++){ try{ var l=gens[i](q); if(l) return l; }catch(e){} }
   return null;
 };
