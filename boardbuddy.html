@@ -4416,6 +4416,11 @@ var EXAMPLES=[
   'Find the moles in 36 g of H2O',
   'Find the pH of a 0.001 M HCl solution',
   'Neutralise sulphuric acid with sodium hydroxide',
+  'Two masses of 10 kg and 20 kg are 2 m apart — find gravitational force',
+  'A 2 kg mass on a 200 N/m spring — find period',
+  'An AC supply has a peak voltage of 340 V — find rms voltage',
+  'The flux through a 200-turn coil changes by 0.05 Wb in 0.1 s — find induced emf',
+  'A current of 2 A passes for 30 min through copper solution — find mass deposited',
   'Brainstorm an app idea for students'
 ];
 
@@ -4844,7 +4849,11 @@ var COURSE1112={
   ['Thermodynamics · internal energy','A gas absorbs 500 J and does 200 J — find internal energy'],
   ['Gas Laws · Boyle\'s law','A gas occupies 2 L at 3 atm — find volume at 6 atm'],
   ['Solutions · molarity','0.5 mol in 2 L — find the molarity'],
-  ['Mole Concept','Find the moles in 36 g of H2O']
+  ['Mole Concept','Find the moles in 36 g of H2O'],
+  ['Gravitation · gravitational force','Two masses of 10 kg and 20 kg are 2 m apart — find gravitational force'],
+  ['Gravitation · escape velocity','Find the escape velocity from a planet of mass 6x10^24 kg and radius 6.4x10^6 m'],
+  ['SHM · pendulum period','A simple pendulum has length 1 m — find its period'],
+  ['SHM · spring period','A 2 kg mass on a 200 N/m spring — find period']
  ],
  'Class 12':[
   ['Electrostatics · Coulomb\'s law','Two charges of 2 µC and 3 µC at 0.3 m — find force'],
@@ -4854,7 +4863,13 @@ var COURSE1112={
   ['Heat · specific heat capacity','Heat 2 kg of water by 30 C — find the heat'],
   ['Density & Pressure','A block of mass 2 kg has volume 0.5 m3 — find density'],
   ['Acids & Bases · pH','Find the pH of a 0.001 M HCl solution'],
-  ['Neutralisation','Neutralise sulphuric acid with sodium hydroxide']
+  ['Neutralisation','Neutralise sulphuric acid with sodium hydroxide'],
+  ['AC Circuits · rms voltage','An AC supply has a peak voltage of 340 V — find rms voltage'],
+  ['AC Circuits · impedance','AC circuit impedance with R = 30 and XL = 40 — find impedance'],
+  ['AC Circuits · resonance','Find the resonance frequency of an LC circuit with L = 0.1 H and C = 100 µF'],
+  ['EM Induction · induced emf','The flux through a 200-turn coil changes by 0.05 Wb in 0.1 s — find induced emf'],
+  ['Electrochemistry · cell potential','Find the cell potential when E cathode = 0.34 V and E anode = -0.76 V in electrochemistry'],
+  ['Electrochemistry · mass deposited','A current of 2 A passes for 30 min through copper solution — find mass deposited']
  ]
 };
 (function buildCourse(){
@@ -7984,6 +7999,328 @@ function transformerLesson(q){
 }
 
 /* live BoardBuddy solvers (balancing CHO order, pressure/density/lens physics, maths) — fallback */
+/* ---------- physics: gravitation ---------- */
+function sciNum(tok){
+  var t=String(tok||'').toLowerCase().replace(/×/g,'x').replace(/ /g,'');
+  var m=t.match(/^(-?\d+(?:\.\d+)?)(?:x10\^?([+-]?\d+)|e([+-]?\d+))$/);
+  if(m){ var exp=m[2]!==undefined?m[2]:m[3]; return parseFloat(m[1])*Math.pow(10,parseInt(exp,10)); }
+  var n=parseFloat(t); return isFinite(n)?n:null;
+}
+function normSci(s){
+  s=String(s||'').toLowerCase().replace(/×/g,'x').replace(/·/g,'x');
+  var sup={'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','⁻':'-'};
+  s=s.replace(/x10([⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+)/g,function(_,g){return 'x10^'+g.split('').map(function(c){return sup[c]||c;}).join('');});
+  s=s.replace(/(-?\d+(?:\.\d+)?)\s*x\s*10\s*\^?\s*([+-]?\d+)/g,'$1x10^$2');
+  return s;
+}
+function sciAfter(s,key){
+  var m=s.match(new RegExp(key+'[^;\\d]{0,32}?(-?\\d+(?:\\.\\d+)?(?:x10\\^?[+-]?\\d+)?)'));
+  return m?sciNum(m[1]):null;
+}
+function sciBefore(s,pat){
+  var m=s.match(new RegExp('(-?\\d+(?:\\.\\d+)?(?:x10\\^?[+-]?\\d+)?)\\s*(?:'+pat+')'));
+  return m?sciNum(m[1]):null;
+}
+function kgValues(s){
+  var out=[],re=/(-?\d+(?:\.\d+)?(?:x10\^?[+-]?\d+)?)\s*kg\b/g,m;
+  while((m=re.exec(s))){ var v=sciNum(m[1]); if(v!==null) out.push(v); }
+  return out;
+}
+function gravParse(q){
+  var s=normSci(q);
+  if(!/(gravit|escape velocity|orbital|satellite|planet|weight|weigh)/.test(s)) return null;
+  var G=6.67e-11, masses=kgValues(s), mass=masses.length?masses[0]:null;
+  var radius=sciAfter(s,'(?:radius|distance from (?:the )?cent(?:re|er))');
+  var sep=sciBefore(s,'(?:m|metres?|meters?)(?![a-z/0-9])');
+  if(radius===null) radius=sep;
+  var forceN=sciBefore(s,'(?:n|newtons?)\\b');
+  var mg=s.match(/g\s*=\s*(\d+(?:\.\d+)?)/); var g=mg?+mg[1]:9.8;
+  if(/weight|weigh/.test(s)){
+    if(/find (?:its |the )?mass|mass of/.test(s)&&forceN!==null) return {type:'mass_weight',force:forceN,g:g,answer:num(forceN/g)};
+    if(mass!==null) return {type:'weight',mass:mass,g:g,answer:num(mass*g)};
+    return null;
+  }
+  if(/escape/.test(s)){ if(mass===null||!radius) return null; return {type:'escape',mass:mass,radius:radius,answer:num(Math.sqrt(2*G*mass/radius))}; }
+  if(/orbital|satellite|orbit/.test(s)){
+    if(mass===null||!radius) return null;
+    if(/period/.test(s)) return {type:'period',mass:mass,radius:radius,answer:num(2*Math.PI*Math.sqrt(Math.pow(radius,3)/(G*mass)))};
+    return {type:'orbital',mass:mass,radius:radius,answer:num(Math.sqrt(G*mass/radius))};
+  }
+  if(/(gravitational field|field strength|value of g|\bg\b)/.test(s)&&mass!==null&&radius) return {type:'field',mass:mass,radius:radius,answer:num(G*mass/(radius*radius))};
+  if(masses.length>=2&&sep) return {type:'force',m1:masses[0],m2:masses[1],distance:sep,answer:num(G*masses[0]*masses[1]/(sep*sep))};
+  return null;
+}
+function gravLesson(q){
+  var p=gravParse(q); if(!p) return null;
+  var typ=p.type,ans=p.answer,aD=String(num(ans)),v=view([0,12],[0,8]),xl=0.6;
+  var formula,qask,unit,quizQ,why,diagram;
+  if(typ==='force'){
+    var m1D=String(num(p.m1)),m2D=String(num(p.m2)),rD=String(num(p.distance));
+    diagram=[{op:'polygon',points:circlePoints(3.1,4.4,0.55),fill:'#e8f0ff',color:'curve',width:2},
+      {op:'polygon',points:circlePoints(7.3,4.4,0.4),fill:'#ffe3d8',color:'accent',width:2},
+      T(2.9,4.35,'m₁',20,'ink',true),T(7.15,4.35,'m₂',20,'ink',true),
+      {op:'line',from:[3.65,4.4],to:[6.9,4.4],dash:true,color:'muted',width:1.4},
+      T(5.0,4.85,'r = '+rD+' m',18,'muted',true),T(1.5,6.7,'m₁ = '+m1D+' kg    m₂ = '+m2D+' kg',18,'ink',true)];
+    formula='F = G m₁m₂ / r² = 6.67×10⁻¹¹ × '+m1D+' × '+m2D+' / ('+rD+')² = '+aD+' N';
+    quizQ='Two masses of '+m1D+' kg and '+m2D+' kg are '+rD+' m apart. Find the gravitational force between them.';
+    qask='gravitational force'; unit='N'; why="Newton's law of gravitation uses the product of the masses and the square of the distance.";
+  } else if(typ==='weight'||typ==='mass_weight'){
+    var gD=String(num(p.g||9.8)),massD=String(num(p.mass));
+    diagram=[{op:'polygon',points:circlePoints(3.5,4.2,1.1),fill:'#dcecff',color:'curve',width:2},
+      {op:'line',from:[3.5,3.1],to:[3.5,1.4],color:'accent',width:2.6},T(3.7,2.2,'W = mg',22,'accent',true),T(3.1,4.15,'m',24,'ink',true)];
+    if(typ==='weight'){ formula='W = m g = '+massD+' × '+gD+' = '+aD+' N'; quizQ='Find the weight of a '+massD+' kg mass where g = '+gD+' m/s².'; qask='weight'; unit='N'; why='Weight is the gravitational force on a mass: W = mg.'; }
+    else { formula='m = W / g = '+String(num(p.force))+' / '+gD+' = '+aD+' kg'; quizQ='A body weighs '+String(num(p.force))+' N where g = '+gD+' m/s². Find its mass.'; qask='mass'; unit='kg'; why='Rearranging W = mg gives mass = weight ÷ g.'; }
+  } else {
+    var MD=String(num(p.mass)),rD=String(num(p.radius));
+    diagram=[{op:'polygon',points:circlePoints(3.4,4.2,1.5),fill:'#dcecff',color:'curve',width:2},
+      {op:'polygon',points:circlePoints(6.8,5.9,0.3),fill:'#ffe3d8',color:'accent',width:2},
+      {op:'line',from:[3.4,4.2],to:[6.62,5.74],dash:true,color:'muted',width:1.5},
+      T(4.65,5.15,'r',20,'accent',true),T(2.75,3.8,'M',22,'ink',true),T(1.4,6.9,'M = '+MD+' kg    r = '+rD+' m',16,'ink',true)];
+    if(typ==='escape'){ formula='vₑ = √(2GM/r) = '+aD+' m/s'; quizQ='Find the escape velocity from a planet of mass '+MD+' kg and radius '+rD+' m.'; qask='escape velocity'; unit='m/s'; why='Escape velocity is the speed needed to leave the planet without falling back.'; }
+    else if(typ==='orbital'){ formula='v = √(GM/r) = '+aD+' m/s'; quizQ='A satellite orbits at '+rD+' m from the centre of a planet of mass '+MD+' kg. Find its orbital speed.'; qask='orbital speed'; unit='m/s'; why='Gravity provides the centripetal force, so v² = GM/r.'; }
+    else if(typ==='period'){ formula='T = 2π √(r³/GM) = '+aD+' s'; quizQ='Find the period of a satellite orbiting at '+rD+' m from the centre of a planet of mass '+MD+' kg.'; qask='orbital period'; unit='s'; why="Kepler's third law links orbital period to radius."; }
+    else { formula='g = GM / r² = '+aD+' m/s²'; quizQ='Find the gravitational field strength on the surface of a planet of mass '+MD+' kg and radius '+rD+' m.'; qask='gravitational field'; unit='m/s²'; why='The field strength at a surface is g = GM/r².'; }
+  }
+  var beats=[
+    {dur:1800,say:'Gravity acts between every pair of masses. Let us find the '+qask+'.',sayHi:'Gravity har do masses ke darmiyan lagti hai. Chaliye '+qask+' nikalte hain.',why:'The inverse-square law makes distance the strongest factor.',ops:[T(xl,7.55,'Gravitation: '+qask,27,'ink',true)].concat(diagram).concat([T(7.0,2.1,'F = G m₁m₂ / r²',22,'curve',true),T(7.0,1.45,'G = 6.67×10⁻¹¹',17,'muted',true)])},
+    {dur:2100,say:'The '+qask+' is '+aD+' '+unit+'.',sayHi:qask+' '+aD+' '+unit+' hai.',why:why,ops:[{op:'readout',value:aD,label:qask+' ('+unit+')'},T(xl,1.2,formula,16,'green',true)]},
+    {dur:1600,say:'Your turn: keep masses in kilograms and square the distance.',sayHi:'Ab aap ki baari: masses kg mein rakhein aur distance ka square lein.',why:'Doubling the distance makes the force one quarter.',ops:[]}
+  ];
+  var practice=[];
+  for(var i=0;i<3;i++){
+    var k=['force','weight','field','orbital'][Math.floor(Math.random()*4)];
+    if(k==='force'){var m1=[2,5,10,20][Math.floor(Math.random()*4)],m2=[5,10,20,50][Math.floor(Math.random()*4)],rr=[1,2,5,10][Math.floor(Math.random()*4)]; practice.push({q:'Two masses of '+m1+' kg and '+m2+' kg are '+rr+' m apart. Find the gravitational force.',a:num(6.67e-11*m1*m2/(rr*rr))+' N',hint:'Use F = G m₁m₂ / r².'});}
+    else if(k==='weight'){var mm=[2,5,10,20][Math.floor(Math.random()*4)],gg=[1.6,3.7,9.8][Math.floor(Math.random()*4)]; practice.push({q:'Find the weight of a '+mm+' kg mass where g = '+gg+' m/s².',a:num(mm*gg)+' N',hint:'Use W = m g.'});}
+    else if(k==='field'){var M=[4,6,8][Math.floor(Math.random()*3)]*1e24,R=[4,5,6.4][Math.floor(Math.random()*3)]*1e6; practice.push({q:'Find g on a planet of mass '+M+' kg and radius '+R+' m.',a:num(6.67e-11*M/(R*R))+' m/s²',hint:'Use g = GM / r².'});}
+    else {var M2=6e24,rr2=[7,8,10][Math.floor(Math.random()*3)]*1e6; practice.push({q:'Find the orbital speed at '+rr2+' m from a planet of mass 6e24 kg.',a:num(Math.sqrt(6.67e-11*M2/rr2))+' m/s',hint:'Use v = √(GM/r).'});}
+  }
+  return {id:'client-gravitation',title:'Gravitation: '+qask,view:v,beats:beats,quizCheck:{kind:'gravitation',type:typ,m1:num(p.m1),m2:num(p.m2),mass:num(p.mass),distance:num(p.distance),radius:num(p.radius),g:num(p.g),force:num(p.force),answer:num(ans)},quiz:{q:quizQ,options:opts(ans),answer:num(ans),hint:'F = Gm₁m₂/r², g = GM/r², v = √(GM/r), vₑ = √(2GM/r).',good:'Correct — '+aD+' '+unit+'.',onCorrect:[T(xl,1.2,qask+' = '+aD+' '+unit+' ✓',22,'green',true)]},qa:[{q:'What is G?',match:'g|constant|6.67',a:'G = 6.67×10⁻¹¹ N·m²/kg², the universal gravitational constant.'},{q:'Why does distance matter so much?',match:'distance|r|square',a:'Force follows an inverse-square law, so doubling r cuts the force to one quarter.'}],practice:practice,fallback:'Try "Two masses of 10 kg and 20 kg are 2 m apart — find the gravitational force".',source:'client-smart'};
+}
+
+/* ---------- physics: SHM ---------- */
+function shmParse(q){
+  var s=String(q||'').toLowerCase().replace(/[−–]/g,'-');
+  if(!/(simple harmonic|\bshm\b|pendulum|oscillat|vibrat|spring)/.test(s)) return null;
+  var mass=numBefore(s,'(?:kg|kilograms?)\\b');
+  var k=numBefore(s,'(?:n/m|newtons? per met(?:re|er))\\b');
+  var m=s.match(/length\s*(?:of|=|is|:)?\s*(-?\d+(?:\.\d+)?)\s*(?:m|metres?|meters?)\b/);
+  var length=m?+m[1]:null; if(length===null){m=s.match(/pendulum[^.]{0,24}?(-?\d+(?:\.\d+)?)\s*(?:m|metres?|meters?)\b/); if(m) length=+m[1];}
+  var freq=numBefore(s,'(?:hz|hertz)\\b');
+  m=s.match(/(?:amplitude|displacement)\s*(?:of|=|is|:)?\s*(-?\d+(?:\.\d+)?)\s*(?:m|metres?|meters?)\b/); var amp=m?+m[1]:null;
+  var mg=s.match(/g\s*=\s*(\d+(?:\.\d+)?)/); var g=mg?+mg[1]:9.8;
+  var w=freq!==null?2*Math.PI*freq:null;
+  if(/pendulum/.test(s)&&length!==null) return {type:'pendulum_period',length:length,g:g,answer:num(2*Math.PI*Math.sqrt(length/g))};
+  if(/spring/.test(s)&&mass!==null&&k) return {type:'spring_period',mass:mass,k:k,answer:num(2*Math.PI*Math.sqrt(mass/k))};
+  if(w!==null&&amp!==null&&/accel/.test(s)) return {type:'amax',amplitude:amp,frequency:freq,answer:num(w*w*amp)};
+  if(w!==null&&amp!==null&&/speed|velocity/.test(s)) return {type:'vmax',amplitude:amp,frequency:freq,answer:num(w*amp)};
+  if(w!==null) return {type:'omega',frequency:freq,answer:num(w)};
+  return null;
+}
+function shmLesson(q){
+  var p=shmParse(q); if(!p) return null;
+  var typ=p.type,ans=p.answer,aD=String(num(ans)),v=view([0,12],[0,8]),xl=0.6;
+  var formula,qask,unit,quizQ,why,diagram=[];
+  if(typ==='spring_period'){
+    var massD=String(num(p.mass)),kD=String(num(p.k));
+    diagram=[{op:'line',from:[1.2,2.6],to:[1.2,6.2],color:'ink',width:3}];
+    for(var i=0;i<9;i++){var x0=1.25+i*0.42;diagram.push({op:'line',from:[x0,4.4+(i%2?0.32:-0.32)],to:[x0+0.42,4.4+(i%2?-0.32:0.32)],color:'accent',width:2});}
+    diagram.push({op:'polygon',points:[[5.0,3.55],[6.5,3.55],[6.5,5.25],[5.0,5.25]],fill:'#ffe3d8',color:'accent',width:2},T(5.35,4.3,'m',22,'ink',true),T(1.3,6.8,'spring: T = 2π√(m/k)',18,'curve',true));
+    formula='T = 2π √(m/k) = 2π √('+massD+'/'+kD+') = '+aD+' s'; quizQ='A mass of '+massD+' kg is attached to a spring of constant '+kD+' N/m. Find the period.'; qask='period'; unit='s'; why='A stiffer spring gives a shorter period; a larger mass gives a longer one.';
+  } else if(typ==='pendulum_period'){
+    var LD=String(num(p.length)),gD=String(num(p.g));
+    diagram=[{op:'line',from:[3.0,6.9],to:[5.05,3.05],color:'ink',width:2.2},{op:'polygon',points:circlePoints(5.05,3.05,0.36),fill:'#ffe3d8',color:'accent',width:2},{op:'line',from:[3.0,6.9],to:[3.0,3.05],dash:true,color:'muted',width:1.4},{op:'arc',at:[3.0,6.9],from:[3.0,3.05],to:[5.05,3.05],color:'curve'},T(3.85,4.55,'L',20,'accent',true),T(1.3,6.9,'pendulum: T = 2π√(L/g)',18,'curve',true)];
+    formula='T = 2π √(L/g) = 2π √('+LD+'/'+gD+') = '+aD+' s'; quizQ='A simple pendulum of length '+LD+' m is set into motion. Find its period (g = '+gD+' m/s²).'; qask='period'; unit='s'; why="A pendulum's period depends on length and g, not on the bob's mass.";
+  } else {
+    var freqD=String(num(p.frequency)),ampD=p.amplitude!==undefined?String(num(p.amplitude)):'';
+    var wave=[]; for(var i=0;i<=36;i++){var x=1.0+i*0.17,y=4.0+1.15*Math.sin(2*Math.PI*(i/18)); wave.push([Math.round(x*1000)/1000,Math.round(y*1000)/1000]);}
+    diagram=[{op:'line',from:[0.9,4.0],to:[7.3,4.0],color:'muted',width:1.4},{op:'line',from:[0.9,2.4],to:[0.9,5.7],color:'muted',width:1.4},{op:'polygon',points:wave,color:'curve',width:2.6},T(3.9,6.0,'x = A sin(ωt)',20,'curve',true)];
+    if(typ==='omega'){ formula='ω = 2πf = 2π × '+freqD+' = '+aD+' rad/s'; quizQ='An oscillator has a frequency of '+freqD+' Hz. Find its angular frequency.'; qask='angular frequency'; unit='rad/s'; why='Angular frequency converts cycles per second into radians per second.'; }
+    else if(typ==='vmax'){ formula='v(max) = ωA = 2π × '+freqD+' × '+ampD+' = '+aD+' m/s'; quizQ='An oscillator has amplitude '+ampD+' m and frequency '+freqD+' Hz. Find its maximum speed.'; qask='maximum speed'; unit='m/s'; why='Speed is maximum at the centre, where all the energy is kinetic.'; diagram.push(T(1.2,5.6,'A = '+ampD+' m',17,'accent',true)); }
+    else { formula='a(max) = ω²A = (2π × '+freqD+')² × '+ampD+' = '+aD+' m/s²'; quizQ='An oscillator has amplitude '+ampD+' m and frequency '+freqD+' Hz. Find its maximum acceleration.'; qask='maximum acceleration'; unit='m/s²'; why='Acceleration is maximum at the extremes, where the restoring force is largest.'; diagram.push(T(1.2,5.6,'A = '+ampD+' m',17,'accent',true)); }
+  }
+  var beats=[
+    {dur:1800,say:'Simple harmonic motion repeats around a centre point. Let us find the '+qask+'.',sayHi:'Simple harmonic motion centre ke around repeat hoti hai. Chaliye '+qask+' nikalte hain.',why:'The restoring force is proportional to displacement.',ops:[T(xl,7.55,'SHM: '+qask,27,'ink',true)].concat(diagram)},
+    {dur:2100,say:'The '+qask+' is '+aD+' '+unit+'.',sayHi:qask+' '+aD+' '+unit+' hai.',why:why,ops:[{op:'readout',value:aD,label:qask+' ('+unit+')'},T(xl,1.2,formula,17,'green',true)]},
+    {dur:1600,say:'Your turn: check whether the question gives frequency in Hz or angular frequency in rad/s.',sayHi:'Ab aap ki baari: dekhein sawal frequency Hz mein de raha hai ya angular frequency rad/s mein.',why:'ω = 2πf.',ops:[]}
+  ];
+  var practice=[];
+  for(var i=0;i<3;i++){
+    var k=['spring','pendulum','omega','vmax'][Math.floor(Math.random()*4)];
+    if(k==='spring'){var mm=[1,2,4][Math.floor(Math.random()*3)],kk=[50,100,200,400][Math.floor(Math.random()*4)]; practice.push({q:'A mass of '+mm+' kg is attached to a spring of constant '+kk+' N/m. Find the period.',a:num(2*Math.PI*Math.sqrt(mm/kk))+' s',hint:'Use T = 2π√(m/k).'});}
+    else if(k==='pendulum'){var LL=[0.5,1,2,4][Math.floor(Math.random()*4)]; practice.push({q:'A simple pendulum has length '+LL+' m. Find its period (g = 9.8 m/s²).',a:num(2*Math.PI*Math.sqrt(LL/9.8))+' s',hint:'Use T = 2π√(L/g).'});}
+    else if(k==='omega'){var ff=[1,2,4,5][Math.floor(Math.random()*4)]; practice.push({q:'An oscillator has frequency '+ff+' Hz. Find its angular frequency.',a:num(2*Math.PI*ff)+' rad/s',hint:'Use ω = 2πf.'});}
+    else {var ff2=[1,2,3][Math.floor(Math.random()*3)],AA=[0.05,0.1,0.2][Math.floor(Math.random()*3)]; practice.push({q:'An oscillator has amplitude '+AA+' m and frequency '+ff2+' Hz. Find its maximum speed.',a:num(2*Math.PI*ff2*AA)+' m/s',hint:'Use v = ωA.'});}
+  }
+  return {id:'client-shm',title:'Simple harmonic motion: '+qask,view:v,beats:beats,quizCheck:{kind:'shm',type:typ,length:num(p.length),g:num(p.g),mass:num(p.mass),k:num(p.k),frequency:num(p.frequency),amplitude:num(p.amplitude),answer:num(ans)},quiz:{q:quizQ,options:opts(ans),answer:num(ans),hint:'T = 2π√(m/k), T = 2π√(L/g), ω = 2πf, v = ωA, a = ω²A.',good:'Correct — '+aD+' '+unit+'.',onCorrect:[T(xl,1.2,qask+' = '+aD+' '+unit+' ✓',22,'green',true)]},qa:[{q:'What is SHM?',match:'shm|harmonic|what',a:'SHM is oscillation where the restoring force is directly proportional to displacement and points to the centre.'},{q:'Does the mass of a pendulum bob change its period?',match:'mass|bob|pendulum',a:"No. A simple pendulum's period depends only on its length and g."}],practice:practice,fallback:'Try "A mass of 2 kg is attached to a spring of constant 200 N/m — find the period".',source:'client-smart'};
+}
+
+/* ---------- physics: AC circuits ---------- */
+function acWave(x0,x1,y0,amp,n){n=n||45; var pts=[]; for(var i=0;i<=n;i++){var x=x0+(x1-x0)*i/n,y=y0+amp*Math.sin(4*Math.PI*i/n); pts.push([Math.round(x*1000)/1000,Math.round(y*1000)/1000]);} return pts;}
+function coilPoints(x0,y,loops,r){loops=loops||4;r=r||0.22; var pts=[[Math.round(x0*1000)/1000,Math.round(y*1000)/1000]]; for(var i=0;i<loops;i++){var cx=x0+r+i*2*r; for(var j=1;j<=8;j++){var a=Math.PI*j/8; pts.push([Math.round((cx-r*Math.cos(a))*1000)/1000,Math.round((y+r*Math.sin(a))*1000)/1000]);}} return pts;}
+function acParse(q){
+  var s=String(q||'').toLowerCase().replace(/[−–]/g,'-').replace(/μ/g,'µ');
+  if(!/(\bac\b|alternating|rms|reactance|impedance|resonan|inductor|capacitor|peak (?:voltage|current|value))/.test(s)) return null;
+  if(s.indexOf('transform')>=0) return null;
+  var peakV=null,m=s.match(/(?:peak|maximum|max)\s+(?:voltage|value)\s*(?:of|=|is|:)?\s*(-?\d+(?:\.\d+)?)\s*v\b/); if(m) peakV=+m[1];
+  var peakI=null;m=s.match(/(?:peak|maximum|max)\s+(?:current|value)\s*(?:of|=|is|:)?\s*(-?\d+(?:\.\d+)?)\s*a\b/); if(m) peakI=+m[1];
+  var vrms=null;m=s.match(/v\s*rms\s*(?:=|is|of|:)?\s*(-?\d+(?:\.\d+)?)\s*v\b/); if(m) vrms=+m[1];
+  var irms=null;m=s.match(/i\s*rms\s*(?:=|is|of|:)?\s*(-?\d+(?:\.\d+)?)\s*a\b/); if(m) irms=+m[1];
+  var freq=numBefore(s,'(?:hz|hertz)\\b'); var L=numBefore(s,'h\\b');
+  var C=null;m=s.match(/(-?\d+(?:\.\d+)?)\s*(?:µf|uf|microfarads?)\b/); if(m) C=+m[1]*1e-6;
+  var R=null;m=s.match(/\br\b\s*=\s*(-?\d+(?:\.\d+)?)/); if(m) R=+m[1]; if(R===null){m=s.match(/\br\b\s*=\s*(-?\d+(?:\.\d+)?)\s*(?:ohms?|Ω)\b/); if(m) R=+m[1];}
+  var XL=null;m=s.match(/\bx[_ ]?l\b\s*=\s*(-?\d+(?:\.\d+)?)/); if(m) XL=+m[1];
+  var XC=null;m=s.match(/\bxc\b\s*=\s*(-?\d+(?:\.\d+)?)/); if(m) XC=+m[1];
+  var pf=null;m=s.match(/power factor\s*(?:of|=|is|:)?\s*(-?\d+(?:\.\d+)?)/); if(m) pf=+m[1];
+  var asksRmsV=/rms\s+voltage|rms\s+value of (?:the )?voltage/.test(s);
+  var asksRmsI=/rms\s+current|rms\s+value of (?:the )?current/.test(s);
+  if(/resonan/.test(s)&&L&&C) return {type:'resonance',l:L,c:C,answer:num(1/(2*Math.PI*Math.sqrt(L*C)))};
+  if(R===null){m=s.match(/resistance\s*(?:of|=|is|:)?\s*(-?\d+(?:\.\d+)?)\s*(?:ohms?|Ω)\b/); if(m) R=+m[1];}
+  if(XL===null&&XC===null){m=s.match(/(?:^|\s)reactance\s*(?:of|=|is|:)?\s*(-?\d+(?:\.\d+)?)\s*(?:ohms?|Ω)\b/); if(m) XL=+m[1];}
+  if(/impedance/.test(s)&&R!==null){ var X=null; if(XL!==null&&XC!==null) X=XL-XC; else if(XL!==null) X=XL; else if(XC!==null) X=XC; if(X===null) return null; return {type:'impedance',r:R,xl:XL,xc:XC,answer:num(Math.sqrt(R*R+X*X))}; }
+  if(pf!==null&&vrms===null){m=s.match(/voltage\s*(?:of|=|is|:)?\s*(-?\d+(?:\.\d+)?)\s*v\b/); if(m) vrms=+m[1];}
+  if(pf!==null&&irms===null){m=s.match(/current\s*(?:of|=|is|:)?\s*(-?\d+(?:\.\d+)?)\s*a\b/); if(m) irms=+m[1];}
+  if(/\bpower\b/.test(s)&&vrms!==null&&irms!==null&&pf!==null) return {type:'power',vrms:vrms,irms:irms,pf:pf,answer:num(vrms*irms*pf)};
+  if(asksRmsV&&peakV!==null) return {type:'rms_v',peak:peakV,answer:num(peakV/Math.sqrt(2))};
+  if(asksRmsI&&peakI!==null) return {type:'rms_i',peak:peakI,answer:num(peakI/Math.sqrt(2))};
+  if(L!==null&&freq!==null&&/inductor|inductive|reactance/.test(s)) return {type:'xl',l:L,frequency:freq,answer:num(2*Math.PI*freq*L)};
+  if(C!==null&&freq!==null&&/capacitor|capacitive|reactance/.test(s)) return {type:'xc',c:C,frequency:freq,answer:num(1/(2*Math.PI*freq*C))};
+  return null;
+}
+function acLesson(q){
+  var p=acParse(q); if(!p) return null;
+  var typ=p.type,ans=p.answer,aD=String(num(ans)),v=view([0,12],[0,8]),xl=0.6;
+  var formula,qask,unit,quizQ,why,diagram=[];
+  if(typ==='impedance'){
+    var rD=String(num(p.r)),xD=String(num(p.xl!==undefined&&p.xl!==null?p.xl:p.xc));
+    diagram=[{op:'line',from:[2.0,2.2],to:[6.4,2.2],color:'curve',width:2.6},{op:'line',from:[6.4,2.2],to:[6.4,5.7],color:'accent',width:2.6},{op:'line',from:[2.0,2.2],to:[6.4,5.7],color:'green',width:2.6},T(4.0,1.65,'R = '+rD+' Ω',19,'curve',true),T(6.75,3.95,'X = '+xD+' Ω',19,'accent',true),T(3.45,4.35,'Z',24,'green',true),T(1.4,7.1,'Z² = R² + X²',19,'ink',true)];
+    formula='Z = √(R² + X²) = √('+rD+'² + '+xD+'²) = '+aD+' Ω'; quizQ='A series AC circuit has R = '+rD+' Ω and reactance '+xD+' Ω. Find its impedance.'; qask='impedance'; unit='Ω'; why='Impedance combines resistance and reactance like perpendicular sides of a triangle.';
+  } else {
+    diagram=[{op:'line',from:[0.9,4.2],to:[7.0,4.2],color:'muted',width:1.4},{op:'line',from:[0.9,2.3],to:[0.9,6.2],color:'muted',width:1.4},{op:'polygon',points:acWave(1.0,6.4,4.2,1.15),color:'curve',width:2.6},T(4.6,6.0,'V = V₀ sin ωt',20,'curve',true)];
+    if(typ==='rms_v'){var pk=String(num(p.peak)); formula='V(rms) = V₀ / √2 = '+pk+' / 1.414 = '+aD+' V'; quizQ='An AC supply has a peak voltage of '+pk+' V. Find its rms voltage.'; qask='rms voltage'; unit='V'; why='RMS voltage gives the same power as an equivalent DC supply.'; diagram.push({op:'line',from:[1.0,5.35],to:[6.4,5.35],dash:true,color:'accent',width:1.3},T(4.9,5.65,'peak',16,'accent',true),{op:'line',from:[1.0,3.39],to:[6.4,3.39],dash:true,color:'green',width:1.3},T(4.9,3.0,'rms',16,'green',true));}
+    else if(typ==='rms_i'){var pk2=String(num(p.peak)); formula='I(rms) = I₀ / √2 = '+pk2+' / 1.414 = '+aD+' A'; quizQ='An AC current has a peak value of '+pk2+' A. Find its rms current.'; qask='rms current'; unit='A'; why='RMS current is the effective current.';}
+    else if(typ==='xl'){var lD=String(num(p.l)),fD=String(num(p.frequency)); formula='X_L = 2πfL = 2π × '+fD+' × '+lD+' = '+aD+' Ω'; quizQ='An inductor of '+lD+' H is connected to a '+fD+' Hz supply. Find its reactance.'; qask='inductive reactance'; unit='Ω'; why='Inductive reactance rises with frequency and inductance.'; diagram.push({op:'polygon',points:coilPoints(7.4,4.2,4,0.2),color:'accent',width:2.4},T(8.0,5.0,'inductor',18,'accent',true));}
+    else if(typ==='xc'){var cD=String(num(p.c*1e6))+' µF',fD2=String(num(p.frequency)); formula='X_C = 1 / (2πfC) = '+aD+' Ω'; quizQ='A capacitor of '+cD+' is connected to a '+fD2+' Hz supply. Find its reactance.'; qask='capacitive reactance'; unit='Ω'; why='Capacitive reactance falls as frequency rises.'; diagram.push({op:'line',from:[7.6,3.2],to:[7.6,5.2],color:'accent',width:3},{op:'line',from:[8.1,3.2],to:[8.1,5.2],color:'accent',width:3},T(7.55,5.55,'capacitor',18,'accent',true));}
+    else if(typ==='resonance'){var l2=String(num(p.l)),c2=String(num(p.c*1e6))+' µF'; formula='f₀ = 1 / (2π√(LC)) = '+aD+' Hz'; quizQ='Find the resonant frequency of a circuit with L = '+l2+' H and C = '+c2+'.'; qask='resonant frequency'; unit='Hz'; why='At resonance the inductive and capacitive reactances cancel.';}
+    else {var vD=String(num(p.vrms)),iD=String(num(p.irms)),pfD=String(num(p.pf)); formula='P = V(rms) I(rms) cos φ = '+vD+' × '+iD+' × '+pfD+' = '+aD+' W'; quizQ='An AC circuit has V(rms) = '+vD+' V, I(rms) = '+iD+' A and power factor '+pfD+'. Find the power.'; qask='power'; unit='W'; why='Only the in-phase component of current delivers real power.';}
+  }
+  var beats=[
+    {dur:1800,say:'AC quantities alternate, so we use rms values and reactance. Let us find the '+qask+'.',sayHi:'AC quantities alternate karti hain, is liye rms values aur reactance use hoti hai. Chaliye '+qask+' nikalte hain.',why:'RMS values compare AC with DC; reactance plays the role of resistance.',ops:[T(xl,7.55,'AC circuits: '+qask,27,'ink',true)].concat(diagram)},
+    {dur:2100,say:'The '+qask+' is '+aD+' '+unit+'.',sayHi:qask+' '+aD+' '+unit+' hai.',why:why,ops:[{op:'readout',value:aD,label:qask+' ('+unit+')'},T(xl,1.2,formula,16,'green',true)]},
+    {dur:1600,say:'Your turn: convert microfarads to farads before calculating.',sayHi:'Ab aap ki baari: microfarads ko farads mein badlein.',why:'1 µF = 10⁻⁶ F.',ops:[]}
+  ];
+  var practice=[];
+  for(var i=0;i<3;i++){
+    var k=['rms_v','xl','xc','impedance','power'][Math.floor(Math.random()*5)];
+    if(k==='rms_v'){var pk=[100,200,340][Math.floor(Math.random()*3)]; practice.push({q:'An AC supply has a peak voltage of '+pk+' V. Find its rms voltage.',a:num(pk/Math.sqrt(2))+' V',hint:'Use V(rms) = V₀/√2.'});}
+    else if(k==='xl'){var LL=[0.2,0.5,1][Math.floor(Math.random()*3)],ff=[50,60,100][Math.floor(Math.random()*3)]; practice.push({q:'Find the reactance of a '+LL+' H inductor at '+ff+' Hz.',a:num(2*Math.PI*ff*LL)+' Ω',hint:'Use X_L = 2πfL.'});}
+    else if(k==='xc'){var CC=[10,20,50,100][Math.floor(Math.random()*4)],ff2=[50,60,100][Math.floor(Math.random()*3)]; practice.push({q:'Find the reactance of a '+CC+' µF capacitor at '+ff2+' Hz.',a:num(1/(2*Math.PI*ff2*CC*1e-6))+' Ω',hint:'Use X_C = 1/(2πfC).'});}
+    else if(k==='impedance'){var RR=[10,20,30,40][Math.floor(Math.random()*4)],XX=[10,20,40,50][Math.floor(Math.random()*4)]; practice.push({q:'A series circuit has R = '+RR+' Ω and X_L = '+XX+' Ω. Find its impedance.',a:num(Math.sqrt(RR*RR+XX*XX))+' Ω',hint:'Use Z = √(R² + X_L²).'});}
+    else {var vv=[110,220,240][Math.floor(Math.random()*3)],ii=[1,2,5][Math.floor(Math.random()*3)],pf=[0.6,0.8,1.0][Math.floor(Math.random()*3)]; practice.push({q:'An AC circuit has V(rms) = '+vv+' V, I(rms) = '+ii+' A and power factor '+pf+'. Find the power.',a:num(vv*ii*pf)+' W',hint:'Use P = V I cos φ.'});}
+  }
+  return {id:'client-ac',title:'AC circuits: '+qask,view:v,beats:beats,quizCheck:{kind:'ac',type:typ,peak:num(p.peak),frequency:num(p.frequency),l:num(p.l),c:num(p.c),r:num(p.r),xl:num(p.xl),xc:num(p.xc),vrms:num(p.vrms),irms:num(p.irms),pf:num(p.pf),answer:num(ans)},quiz:{q:quizQ,options:opts(ans),answer:num(ans),hint:'V(rms)=V₀/√2, X_L=2πfL, X_C=1/(2πfC), Z=√(R²+X²), f₀=1/(2π√LC), P=VIcosφ.',good:'Correct — '+aD+' '+unit+'.',onCorrect:[T(xl,1.2,qask+' = '+aD+' '+unit+' ✓',22,'green',true)]},qa:[{q:'Why use rms values?',match:'rms|why|effective',a:'RMS gives the DC value that would produce the same heating effect.'},{q:'What happens at resonance?',match:'resonan|resonance',a:'X_L equals X_C, impedance is minimum, and current is maximum.'}],practice:practice,fallback:'Try "An AC supply has a peak voltage of 340 V — find its rms voltage".',source:'client-smart'};
+}
+
+/* ---------- physics: electromagnetic induction ---------- */
+function emParse(q){
+  var s=String(q||'').toLowerCase().replace(/[−–]/g,'-');
+  if(!/(induc|faraday|flux|magnetic field|tesla|lenz|\bemf\b)/.test(s)) return null;
+  var flux=numBefore(s,'(?:wb|webers?)\\b');
+  var turns=null; var mt=s.match(/(-?\d+(?:\.\d+)?)\s*-?\s*turns?\b/); if(mt) turns=+mt[1];
+  var time=numBefore(s,'(?:seconds?|secs?|s)\\b');
+  var B=numBefore(s,'(?:t|tesla)\\b');
+  var area=null,m=s.match(/(-?\d+(?:\.\d+)?)\s*m\s*(?:2|²|\^2)\b/); if(m) area=+m[1];
+  var length=numBefore(s,'(?:m|metres?|meters?)(?![a-z/2^0-9])');
+  var speed=numBefore(s,'(?:m/s|metres? per second|meters? per second)\\b');
+  var rate=null;m=s.match(/(?:rate of change of flux|flux (?:changes?|change))[^0-9-]{0,24}(-?\d+(?:\.\d+)?)\s*wb(?:\/s)?/); if(m) rate=+m[1];
+  if(/motional|rod|conductor/.test(s)&&B!==null&&length!==null&&speed!==null) return {type:'motional',b:B,length:length,speed:speed,answer:num(B*length*speed)};
+  if(rate!==null&&(/wb\/s/.test(s)||/rate of change/.test(s))){ if(turns===null) turns=1; return {type:'faraday_rate',turns:turns,rate:rate,answer:num(Math.abs(turns*rate))}; }
+  if(flux!==null&&time!==null&&turns!==null&&/change|changes|changing|falls?|drops?|rises?|induced|emf/.test(s)) return {type:'faraday_flux',turns:turns,flux:flux,time:time,answer:num(Math.abs(turns*flux/time))};
+  if(B!==null&&area!==null&&time!==null&&turns!==null&&/induc|emf/.test(s)) return {type:'faraday_ba',turns:turns,b:B,area:area,time:time,answer:num(Math.abs(turns*B*area/time))};
+  if(B!==null&&area!==null&&!/emf|induced|voltage/.test(s)) return {type:'flux',b:B,area:area,answer:num(B*area)};
+  if(flux!==null&&time!==null&&!turns) return {type:'faraday_flux',turns:1,flux:flux,time:time,answer:num(Math.abs(flux/time))};
+  return null;
+}
+function emLesson(q){
+  var p=emParse(q); if(!p) return null;
+  var typ=p.type,ans=p.answer,aD=String(num(ans)),v=view([0,12],[0,8]),xl=0.6;
+  var formula,qask,unit,quizQ,why;
+  var loop=[{op:'polygon',points:[[1.8,2.2],[4.8,2.2],[4.8,5.2],[1.8,5.2]],fill:'#f6fbff',color:'curve',width:2.4},
+    {op:'line',from:[2.3,2.7],to:[2.3,4.7],color:'accent',width:1.6},{op:'line',from:[2.8,2.7],to:[2.8,4.7],color:'accent',width:1.6},{op:'line',from:[3.3,2.7],to:[3.3,4.7],color:'accent',width:1.6},{op:'line',from:[3.8,2.7],to:[3.8,4.7],color:'accent',width:1.6},{op:'line',from:[4.3,2.7],to:[4.3,4.7],color:'accent',width:1.6},T(2.0,5.65,'B (field)',17,'accent',true),T(3.0,1.75,'coil / loop',17,'curve',true)];
+  var diagram=loop;
+  if(typ==='motional'){var bD=String(num(p.b)),lD=String(num(p.length)),vD=String(num(p.speed)); diagram=[{op:'line',from:[2.0,2.0],to:[2.0,6.2],color:'muted',width:1.4},{op:'line',from:[3.5,2.0],to:[3.5,6.2],color:'muted',width:1.4},{op:'line',from:[5.0,2.0],to:[5.0,6.2],color:'muted',width:1.4},{op:'line',from:[2.5,4.2],to:[4.8,4.2],color:'ink',width:4},{op:'line',from:[3.7,4.2],to:[3.7,5.4],color:'accent',width:2.2},T(3.9,5.7,'v = '+vD+' m/s',18,'accent',true),T(4.3,3.7,'L = '+lD+' m',18,'ink',true),T(1.4,6.7,'B = '+bD+' T',17,'muted',true)]; formula='ε = B L v = '+bD+' × '+lD+' × '+vD+' = '+aD+' V'; quizQ='A '+lD+' m conductor moves at '+vD+' m/s perpendicular to a '+bD+' T field. Find the induced emf.'; qask='induced emf'; unit='V'; why='Charges in the moving conductor feel a magnetic force, creating a potential difference.';}
+  else if(typ==='flux'){var b2=String(num(p.b)),ar=String(num(p.area)); diagram=loop.concat([T(6.0,4.4,'Φ = B A',24,'curve',true)]); formula='Φ = B A = '+b2+' × '+ar+' = '+aD+' Wb'; quizQ='A magnetic field of '+b2+' T passes through an area of '+ar+' m². Find the magnetic flux.'; qask='magnetic flux'; unit='Wb'; why='Flux measures how much magnetic field passes through an area.';}
+  else if(typ==='faraday_rate'){var nD=String(num(p.turns)),rD=String(num(p.rate)); diagram=loop.concat([T(6.0,4.4,'ε = N ΔΦ/Δt',22,'curve',true)]); formula='ε = N (ΔΦ/Δt) = '+nD+' × '+rD+' = '+aD+' V'; quizQ='A '+nD+'-turn coil experiences a flux change of '+rD+' Wb/s. Find the induced emf.'; qask='induced emf'; unit='V'; why="Faraday's law: induced emf is proportional to the rate of change of flux.";}
+  else if(typ==='faraday_ba'){var n2=String(num(p.turns)),b3=String(num(p.b)),ar2=String(num(p.area)),t2=String(num(p.time)); diagram=loop.concat([T(6.0,4.4,'ΔΦ = B A',22,'curve',true)]); formula='ε = N B A / t = '+n2+' × '+b3+' × '+ar2+' / '+t2+' = '+aD+' V'; quizQ='A '+n2+'-turn coil of area '+ar2+' m² in a '+b3+' T field is removed in '+t2+' s. Find the induced emf.'; qask='induced emf'; unit='V'; why='Removing the coil changes the flux through it, so an emf is induced.';}
+  else {var n3=String(num(p.turns)),fD=String(num(p.flux)),tD=String(num(p.time)); diagram=loop.concat([T(6.0,4.4,'ε = N ΔΦ/Δt',22,'curve',true)]); formula='ε = N ΔΦ / Δt = '+n3+' × '+fD+' / '+tD+' = '+aD+' V'; quizQ='The flux through a '+n3+'-turn coil changes by '+fD+' Wb in '+tD+' s. Find the induced emf.'; qask='induced emf'; unit='V'; why='Faster flux changes create a larger induced emf.';}
+  var beats=[
+    {dur:1800,say:'A changing magnetic flux induces an emf. Let us find the '+qask+'.',sayHi:'Changing magnetic flux emf induce karta hai. Chaliye '+qask+' nikalte hain.',why:"Faraday's law links induced emf to how quickly flux changes.",ops:[T(xl,7.55,'Electromagnetic induction: '+qask,27,'ink',true)].concat(diagram)},
+    {dur:2100,say:'The '+qask+' is '+aD+' '+unit+'.',sayHi:qask+' '+aD+' '+unit+' hai.',why:why,ops:[{op:'readout',value:aD,label:qask+' ('+unit+')'},T(xl,1.2,formula,17,'green',true)]},
+    {dur:1600,say:'Your turn: keep time in seconds and flux in webers.',sayHi:'Ab aap ki baari: time seconds mein aur flux webers mein rakhein.',why:'A common exam trap is to leave time in milliseconds.',ops:[]}
+  ];
+  var practice=[];
+  for(var i=0;i<3;i++){
+    var k=['flux','faraday_flux','motional'][Math.floor(Math.random()*3)];
+    if(k==='flux'){var BB=[0.2,0.5,1,2][Math.floor(Math.random()*4)],AA=[0.1,0.2,0.5,1][Math.floor(Math.random()*4)]; practice.push({q:'A magnetic field of '+BB+' T passes through an area of '+AA+' m². Find the magnetic flux.',a:num(BB*AA)+' Wb',hint:'Use Φ = B A.'});}
+    else if(k==='faraday_flux'){var N=[50,100,200,500][Math.floor(Math.random()*4)],dphi=[0.01,0.02,0.05,0.1][Math.floor(Math.random()*4)],tt=[0.1,0.2,0.5,1][Math.floor(Math.random()*4)]; practice.push({q:'The flux through a '+N+'-turn coil changes by '+dphi+' Wb in '+tt+' s. Find the induced emf.',a:num(N*dphi/tt)+' V',hint:'Use ε = N ΔΦ/Δt.'});}
+    else {var BB2=[0.2,0.5,1,2][Math.floor(Math.random()*4)],LL=[0.2,0.5,1,2][Math.floor(Math.random()*4)],vv=[2,5,10][Math.floor(Math.random()*3)]; practice.push({q:'A '+LL+' m conductor moves at '+vv+' m/s perpendicular to a '+BB2+' T field. Find the induced emf.',a:num(BB2*LL*vv)+' V',hint:'Use ε = B L v.'});}
+  }
+  return {id:'client-em-induction',title:'Electromagnetic induction: '+qask,view:v,beats:beats,quizCheck:{kind:'em_induction',type:typ,turns:num(p.turns),flux:num(p.flux),rate:num(p.rate),time:num(p.time),b:num(p.b),area:num(p.area),length:num(p.length),speed:num(p.speed),answer:num(ans)},quiz:{q:quizQ,options:opts(ans),answer:num(ans),hint:'Φ = BA, ε = NΔΦ/Δt, motional ε = BLv.',good:'Correct — '+aD+' '+unit+'.',onCorrect:[T(xl,1.2,qask+' = '+aD+' '+unit+' ✓',22,'green',true)]},qa:[{q:"What does Faraday's law say?",match:'faraday|law|what',a:'The induced emf equals the rate of change of magnetic flux, multiplied by the number of turns.'},{q:"What is Lenz's law?",match:'lenz|direction|oppose',a:'The induced current flows in a direction that opposes the change in flux that produced it.'}],practice:practice,fallback:'Try "The flux through a 200-turn coil changes by 0.05 Wb in 0.1 s — find the induced emf".',source:'client-smart'};
+}
+
+/* ---------- chemistry: electrochemistry ---------- */
+function ecParse(q){
+  var s=String(q||'').toLowerCase().replace(/[−–]/g,'-');
+  var isEchem=/(electrochem|electrolysis|faraday|galvanic|cell potential|electrode|cathode|anode|deposited|electroplated)/.test(s);
+  var isChargeQ=/charge|coulomb/.test(s)&&/current|amp|flows/.test(s)&&/time|second|minute|hour|\b\d+\s*s\b/.test(s);
+  if(!isEchem&&!isChargeQ) return null;
+  if(/electric field|electrostatic|coulomb's|potential at|point charge/.test(s)) return null;
+  var F=96500;
+  var pots=[],re=/e(?:°|o)?\s*(?:\([a-z0-9+/]+\))?\s*=\s*([+-]?\d+(?:\.\d+)?)\s*v/g,m;
+  while((m=re.exec(s))) pots.push(+m[1]);
+  if(pots.length>=2&&/cell|emf|e\s*cell/.test(s)){
+    var cath=Math.max(pots[0],pots[1]), an=Math.min(pots[0],pots[1]);
+    var mc=s.match(/cathode[^.]{0,35}?e(?:°|o)?\s*(?:\([a-z0-9+/]+\))?\s*=\s*([+-]?\d+(?:\.\d+)?)\s*v/);
+    var ma=s.match(/anode[^.]{0,35}?e(?:°|o)?\s*(?:\([a-z0-9+/]+\))?\s*=\s*([+-]?\d+(?:\.\d+)?)\s*v/);
+    if(mc) cath=+mc[1]; if(ma) an=+ma[1];
+    return {type:'cell',cathode:cath,anode:an,answer:num(cath-an)};
+  }
+  var mcp=s.match(/cathode[^.]{0,20}?([+-]?\d+(?:\.\d+)?)\s*v\b/), map2=s.match(/anode[^.]{0,20}?([+-]?\d+(?:\.\d+)?)\s*v\b/);
+  if(mcp&&map2&&/cell|emf/.test(s)) return {type:'cell',cathode:+mcp[1],anode:+map2[1],answer:num(+mcp[1]-(+map2[1]))};
+  var mass=numBefore(s,'(?:g|grams?)\\b');
+  var current=numBefore(s,'(?:amps?|amperes?|a)\\b');
+  var time=null;m=s.match(/(-?\d+(?:\.\d+)?)\s*(?:hours?|hrs?)\b/); if(m) time=+m[1]*3600; else {m=s.match(/(-?\d+(?:\.\d+)?)\s*(?:minutes?|mins?)\b/); if(m) time=+m[1]*60; else time=numBefore(s,'(?:seconds?|secs?|s)\\b');}
+  var n=null;m=s.match(/\bn\s*=\s*(\d+)/); if(m) n=+m[1];
+  var metal=null,molar=null;
+  var map=[['copper','Cu',63.5,2],['silver','Ag',108,1],['aluminium','Al',27,3],['aluminum','Al',27,3],['zinc','Zn',65,2],['iron','Fe',56,2],['lead','Pb',207,2],['nickel','Ni',59,2]];
+  for(var i=0;i<map.length;i++){ if(s.indexOf(map[i][0])>=0){ metal=map[i][1]; molar=map[i][2]; if(n===null) n=map[i][3]; break; } }
+  if(molar===null){ m=s.match(/molar mass\s*(?:of|=|is|:)?\s*(-?\d+(?:\.\d+)?)/); if(m){ molar=+m[1]; if(n===null) n=1; } }
+  if(/deposit|electroplat|mass/.test(s)&&current!==null&&time!==null&&molar!==null&&n) return {type:'mass',current:current,time:time,molar:molar,n:n,metal:metal||'metal',answer:num(molar*current*time/(n*F))};
+  if(/charge|coulomb|\bq\b/.test(s)&&current!==null&&time!==null&&(!/mass|deposit/.test(s)||!(molar&&n))) return {type:'charge',current:current,time:time,answer:num(current*time)};
+  return null;
+}
+function ecLesson(q){
+  var p=ecParse(q); if(!p) return null;
+  var typ=p.type,ans=p.answer,aD=String(num(ans)),v=view([0,12],[0,8]),xl=0.6;
+  var cell=[{op:'polygon',points:[[1.4,1.8],[3.4,1.8],[3.4,5.2],[1.4,5.2]],fill:'#f6fbff',color:'curve',width:2},{op:'polygon',points:[[5.0,1.8],[7.0,1.8],[7.0,5.2],[5.0,5.2]],fill:'#fff6e8',color:'accent',width:2},{op:'line',from:[3.4,2.6],to:[5.0,2.6],color:'muted',width:2},{op:'line',from:[2.0,5.2],to:[2.0,6.3],color:'ink',width:2},{op:'line',from:[6.4,5.2],to:[6.4,6.3],color:'ink',width:2},{op:'line',from:[2.0,6.3],to:[6.4,6.3],color:'ink',width:2},T(2.0,4.2,'anode\n(-)',18,'curve',true),T(5.6,4.2,'cathode\n(+)',18,'accent',true)];
+  var formula,qask,unit,quizQ,why,diagram=cell;
+  if(typ==='cell'||typ==='cell_named'){var eC=String(num(p.cathode)),eA=String(num(p.anode)); formula='E°cell = E°cathode − E°anode = '+eC+' − ('+eA+') = '+aD+' V'; quizQ='The cathode potential is '+eC+' V and the anode potential is '+eA+' V. Find E°cell.'; qask='cell potential'; unit='V'; why='The cell potential is the difference between the reduction potentials of cathode and anode.'; diagram=cell.concat([T(1.6,1.35,'E°anode = '+eA+' V',16,'curve',true),T(5.1,1.35,'E°cathode = '+eC+' V',16,'accent',true),T(7.4,4.2,'E°cell = E°cath − E°anode',17,'green',true)]);}
+  else if(typ==='mass'){var iD=String(num(p.current)),tSec=String(num(p.time)),mD=String(num(p.molar)),nD=String(p.n),metal=p.metal||'metal'; formula='m = MIt/(nF) = '+mD+' × '+iD+' × '+tSec+' / ('+nD+' × 96500) = '+aD+' g'; quizQ='A current of '+iD+' A is passed for '+tSec+' s through a '+metal+' solution (M='+mD+', n='+nD+'). Find the mass deposited.'; qask='mass deposited'; unit='g'; why="Faraday's first law: the mass deposited is proportional to charge, molar mass, and inversely to valency."; diagram=cell.concat([T(7.4,4.8,'m = MIt/(nF)',20,'green',true),T(7.4,4.1,'F = 96500 C/mol',16,'muted',true),T(1.4,7.2,'I = '+iD+' A, t = '+tSec+' s',17,'ink',true)]);}
+  else {var i2=String(num(p.current)),t2=String(num(p.time)); formula='Q = I t = '+i2+' × '+t2+' = '+aD+' C'; quizQ='A current of '+i2+' A flows for '+t2+' s. Find the charge passed.'; qask='charge'; unit='C'; why='Charge is current multiplied by time.'; diagram=cell.concat([T(7.4,4.8,'Q = I t',24,'green',true)]);}
+  var beats=[
+    {dur:1800,say:'Electrochemistry links electricity with chemical change. Let us find the '+qask+'.',sayHi:'Electrochemistry bijli aur chemical change ko jorti hai. Chaliye '+qask+' nikalte hain.',why:'Cell potentials come from electrode differences; deposited mass comes from charge.',ops:[T(xl,7.55,'Electrochemistry: '+qask,27,'ink',true)].concat(diagram)},
+    {dur:2100,say:'The '+qask+' is '+aD+' '+unit+'.',sayHi:qask+' '+aD+' '+unit+' hai.',why:why,ops:[{op:'readout',value:aD,label:qask+' ('+unit+')'},T(xl,1.1,formula,16,'green',true)]},
+    {dur:1600,say:'Your turn: convert time to seconds and use F = 96500 C per mole of electrons.',sayHi:'Ab aap ki baari: time seconds mein badlein aur F = 96500 C/mol electrons use karein.',why:"Faraday's constant connects moles of electrons to coulombs.",ops:[]}
+  ];
+  var practice=[];
+  for(var i=0;i<3;i++){
+    var k=['cell','mass','charge'][Math.floor(Math.random()*3)];
+    if(k==='cell'){var pairs=[[-0.76,0.34],[-2.37,0.34],[-0.44,0.80],[-0.76,0.80]]; var pr=pairs[Math.floor(Math.random()*pairs.length)]; practice.push({q:'A cell has cathode E° = '+pr[1]+' V and anode E° = '+pr[0]+' V. Find E°cell.',a:num(pr[1]-pr[0])+' V',hint:'Use E°cell = E°cathode − E°anode.'});}
+    else if(k==='mass'){var I=[1,2,5][Math.floor(Math.random()*3)],tt=[600,1800,3600][Math.floor(Math.random()*3)],ms=[[63.5,2,'copper'],[108,1,'silver'],[65,2,'zinc']][Math.floor(Math.random()*3)]; practice.push({q:'A current of '+I+' A passes for '+(tt/60)+' min through '+ms[2]+' solution (M='+ms[0]+', n='+ms[1]+'). Find the mass deposited.',a:num(ms[0]*I*tt/(ms[1]*96500))+' g',hint:'Use m = MIt/(nF).'});}
+    else {var I2=[1,2,3,5][Math.floor(Math.random()*4)],tt2=[60,120,300,600][Math.floor(Math.random()*4)]; practice.push({q:'A current of '+I2+' A flows for '+tt2+' s. Find the charge passed.',a:num(I2*tt2)+' C',hint:'Use Q = I t.'});}
+  }
+  return {id:'client-electrochem',title:'Electrochemistry: '+qask,view:v,beats:beats,quizCheck:{kind:'electrochem',type:typ,cathode:num(p.cathode),anode:num(p.anode),current:num(p.current),time:num(p.time),molar:num(p.molar),n:num(p.n),answer:num(ans)},quiz:{q:quizQ,options:opts(ans),answer:num(ans),hint:'E°cell = E°cathode − E°anode, Q = It, m = MIt/(nF).',good:'Correct — '+aD+' '+unit+'.',onCorrect:[T(xl,1.1,qask+' = '+aD+' '+unit+' ✓',22,'green',true)]},qa:[{q:"What is Faraday's constant?",match:'faraday|constant|96500',a:'F = 96500 C/mol, the charge carried by one mole of electrons.'},{q:'Which electrode is the cathode in a galvanic cell?',match:'cathode|which|positive',a:'The cathode is where reduction happens; in a galvanic cell it is the positive electrode.'}],practice:practice,fallback:'Try "A current of 2 A passes for 30 min through copper solution (M=63.5, n=2) — find mass deposited".',source:'client-smart'};
+}
+
 var liveSolve=(function(){
 function normQ(q){
   var s=' '+String(q||'').toLowerCase().replace(/[−–]/g,'-').replace(/×/g,' x ').replace(/÷/g,' / ')
@@ -8505,7 +8842,7 @@ function solvePhysics(rawQ){
   return null;
 }
 function solveLocal(rawQ){
-  if(/torque|transformer|projectile|internal energy|molarity|angular|centripetal|moment of inertia|coulomb|electrostatic|thermodynamic/i.test(String(rawQ||''))) return null;
+  if(/torque|transformer|projectile|internal energy|molarity|angular|centripetal|moment of inertia|coulomb|electrostatic|thermodynamic|gravitation|gravitational|pendulum|simple harmonic|impedance|reactance|induced emf|magnetic flux|electrochem|cell potential|mass deposited|escape velocity|orbital/i.test(String(rawQ||''))) return null;
   var chem=solveChemistry(rawQ); if(chem) return chem;
   var phys=solvePhysics(rawQ); if(phys) return phys;
   var s=normQ(rawQ), m, a, b, c;
@@ -8676,7 +9013,7 @@ return solveLocal;
 
 
 window.ClientSmart=function(q){
-  var gens=[linear,derivative,percent,fraction,projectileLesson,rotationLesson,area,physicsKinematics,thermoLesson,coulombLesson,transformerLesson,newtonLesson,epowerLesson,ohmsLesson,wpeLesson,wavesLesson,lightLesson,pressureLesson,heatLesson,gasLesson,solutionLesson,chemistryBalance,acidsLesson,moleLesson,liveSolve];
+  var gens=[linear,derivative,percent,fraction,projectileLesson,rotationLesson,area,physicsKinematics,gravLesson,shmLesson,acLesson,emLesson,thermoLesson,coulombLesson,ecLesson,transformerLesson,newtonLesson,epowerLesson,ohmsLesson,wpeLesson,wavesLesson,lightLesson,pressureLesson,heatLesson,gasLesson,solutionLesson,chemistryBalance,acidsLesson,moleLesson,liveSolve];
   for(var i=0;i<gens.length;i++){ try{ var l=gens[i](q); if(l) return l; }catch(e){} }
   return null;
 };
