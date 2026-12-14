@@ -5807,8 +5807,16 @@ function exprPoly(ts){
   return dispPoly(ts).replace(/·/g,'*').replace(/−/g,'-');
 }
 function num(v){
-  if(!isFinite(v)) return 0;
-  return Math.abs(v-Math.round(v))<1e-9?Math.round(v):Math.round(v*10000)/10000;
+  if(v===null||v===undefined||!isFinite(v)) return 0;
+  v=Number(v);
+  var r=Math.abs(v-Math.round(v))<1e-9?Math.round(v):Math.round(v*10000)/10000;
+  if(r===0&&v!==0) return Number(v.toPrecision(3));
+  return r;
+}
+function sciDisp(v){
+  var n=num(v);
+  if(n!==0&&Math.abs(n)<0.0001){var e=n.toExponential(2).split('e');var sup={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};return e[0]+'×10'+e[1].replace(/./g,function(c){return sup[c]||c;});}
+  return String(n);
 }
 function ticks(lo,hi,target){
   var span=hi-lo, raw=span/(target||8), mag=Math.pow(10,Math.floor(Math.log(raw)/Math.LN10)), step=mag;
@@ -6290,7 +6298,7 @@ function ohmsParse(q){
 function ohmsLesson(q){
   var p=ohmsParse(q); if(!p) return null;
   var vv=p.v,ii=p.i,rr=p.r,ask=p.ask,ans=p.answer;
-  var vD=String(num(vv)),iD=String(num(ii)),rD=String(num(rr)),aD=String(num(ans));
+  var vD=String(num(vv)),iD=String(num(ii)),rD=String(num(rr)),aD=sciDisp(ans);
   var unit=ask==='v'?'V':(ask==='i'?'A':'Ω');
   var qask=ask==='v'?'voltage':(ask==='i'?'current':'resistance');
   var xmax=Math.max(1,ii*1.45),ymax=Math.max(1,vv*1.45,rr*xmax*1.02);
@@ -6557,7 +6565,7 @@ function wpeParse(q){
 function wpeLesson(q){
   var p=wpeParse(q); if(!p) return null;
   var typ=p.type, ans=p.answer, v=view([0,12],[0,8]), xl=0.6;
-  var aD=String(num(ans)), unit, qask, formula, quizQ, diagram, why;
+  var aD=sciDisp(ans), unit, qask, formula, quizQ, diagram, why;
   if(typ==='work'){
     var F=p.force,d=p.distance; unit='J'; qask='work done';
     formula='W = F × d = '+num(F)+' × '+num(d)+' = '+aD+' J';
@@ -6655,7 +6663,7 @@ function wavesParse(q){
 }
 function wavesLesson(q){
   var p=wavesParse(q); if(!p) return null;
-  var typ=p.type, ans=p.answer, aD=String(num(ans));
+  var typ=p.type, ans=p.answer, aD=sciDisp(ans);
   var unit={speed:'m/s',wavelength:'m',frequency:'Hz',period:'s',echo:'m'}[typ];
   var qask={speed:'wave speed',wavelength:'wavelength',frequency:'frequency',period:'time period',echo:'distance to the reflecting surface'}[typ];
   var v, diagram, formula, quizQ, why;
@@ -6764,7 +6772,7 @@ function lightParse(q){
 }
 function lightLesson(q){
   var p=lightParse(q); if(!p) return null;
-  var typ=p.type, ans=p.answer, aD=String(num(ans)), v=view([0,12],[0,8]);
+  var typ=p.type, ans=p.answer, aD=sciDisp(ans), v=view([0,12],[0,8]);
   var border=[{op:'line',from:[1.0,4.0],to:[11.0,4.0],color:'muted',width:1.5},
               {op:'line',from:[6.0,1.2],to:[6.0,6.8],dash:true,color:'muted',width:1.2}];
   var unit,qask,formula,quizQ,diagram,why;
@@ -7038,7 +7046,7 @@ function pressureParse(q){
 }
 function pressureLesson(q){
   var p=pressureParse(q); if(!p) return null;
-  var typ=p.type,ans=p.answer,aD=String(num(ans)),v=view([0,12],[0,8]),xl=0.6;
+  var typ=p.type,ans=p.answer,aD=sciDisp(ans),v=view([0,12],[0,8]),xl=0.6;
   var unit,qask,formula,quizQ,diagram,why;
   if(typ==='density'){
     unit='kg/m³'; qask='density';
@@ -7128,7 +7136,7 @@ function heatParse(q){
 }
 function heatLesson(q){
   var p=heatParse(q); if(!p) return null;
-  var ans=p.answer,aD=String(num(ans)),v=view([0,12],[0,8]),xl=0.6;
+  var ans=p.answer,aD=sciDisp(ans),v=view([0,12],[0,8]),xl=0.6;
   var formula='Q = m c ΔT = '+num(p.mass)+' × '+num(p.c)+' × '+num(p.dt)+' = '+aD+' J';
   var quizQ='How much heat is needed to raise '+num(p.mass)+' kg of a substance by '+num(p.dt)+' °C if its specific heat capacity is '+num(p.c)+' J/(kg·°C)?';
   var diagram=[{op:'polygon',points:[[1.8,1.8],[3.2,1.8],[3.2,6.1],[1.8,6.1]],fill:'#f6f1e7',color:'muted',width:1.8},
@@ -7189,7 +7197,7 @@ function epowerParse(q){
 }
 function epowerLesson(q){
   var p=epowerParse(q); if(!p) return null;
-  var typ=p.type,ans=p.answer,aD=String(num(ans)),v=view([0,12],[0,8]),xl=0.6;
+  var typ=p.type,ans=p.answer,aD=sciDisp(ans),v=view([0,12],[0,8]),xl=0.6;
   var circuit=[{op:'polygon',points:[[1.5,2.2],[4.9,2.2],[4.9,5.8],[1.5,5.8]],fill:'#f7f4ec',color:'ink',width:2},
     {op:'line',from:[4.9,3.1],to:[4.9,4.9],color:'green',width:4},
     {op:'line',from:[4.6,3.8],to:[5.2,3.8],color:'bg',width:2},
@@ -7281,7 +7289,7 @@ function gasParse(q){
 }
 function gasLesson(q){
   var p=gasParse(q); if(!p) return null;
-  var typ=p.type,ans=p.answer,aD=String(num(ans)),v=view([0,12],[0,8]),xl=0.6;
+  var typ=p.type,ans=p.answer,aD=sciDisp(ans),v=view([0,12],[0,8]),xl=0.6;
   var cylinder=[{op:'polygon',points:[[1.4,1.8],[4.8,1.8],[4.8,6.3],[1.4,6.3]],fill:'#eef4fb',color:'curve',width:2},
     {op:'polygon',points:[[1.55,1.95],[4.65,1.95],[4.65,4.6],[1.55,4.6]],fill:'#cfe1f5',color:'#cfe1f5',width:0.5},
     {op:'line',from:[1.4,4.6],to:[4.8,4.6],color:'ink',width:3},
@@ -7360,7 +7368,7 @@ function solutionParse(q){
 }
 function solutionLesson(q){
   var p=solutionParse(q); if(!p) return null;
-  var typ=p.type,ans=p.answer,aD=String(num(ans)),v=view([0,12],[0,8]),xl=0.6;
+  var typ=p.type,ans=p.answer,aD=sciDisp(ans),v=view([0,12],[0,8]),xl=0.6;
   var beaker=[{op:'polygon',points:[[1.4,1.9],[4.9,1.9],[4.9,6.1],[1.4,6.1]],fill:'#f6fbff',color:'curve',width:2},
     {op:'polygon',points:[[1.55,1.9],[4.75,1.9],[4.75,4.8],[1.55,4.8]],fill:'#d6ecfa',color:'#d6ecfa',width:0.5},
     {op:'line',from:[1.4,4.8],to:[4.9,4.8],color:'accent',width:1.2},
@@ -7473,7 +7481,7 @@ function projectileParse(q){
 function projectileLesson(q){
   var p=projectileParse(q); if(!p) return null;
   var u=p.u,ang=p.angle,g=p.g,typ=p.type,ans=p.answer;
-  var aD=String(num(ans)),uD=String(num(u)),gD=String(num(g));
+  var aD=sciDisp(ans),uD=String(num(u)),gD=String(num(g));
   var anD=ang===null?'45':String(num(ang));
   var v=view([0,10],[0,8]),xl=0.6;
   var traj=parabolaPoints(1.1,8.9,1.35,6.35);
@@ -7602,7 +7610,7 @@ function rotationParse(q){
 }
 function rotationLesson(q){
   var p=rotationParse(q); if(!p) return null;
-  var typ=p.type,ans=p.answer,aD=String(num(ans));
+  var typ=p.type,ans=p.answer,aD=sciDisp(ans);
   var v=view([0,12],[0,8]),xl=0.6;
   var disc=[
     {op:'polygon',points:circlePoints(3.3,4.1,2.25),color:'curve',width:2.6},
@@ -7716,7 +7724,7 @@ function thermoParse(q){
 }
 function thermoLesson(q){
   var p=thermoParse(q); if(!p) return null;
-  var typ=p.type,ans=p.answer,aD=String(num(ans));
+  var typ=p.type,ans=p.answer,aD=sciDisp(ans);
   var v=view([0,12],[0,8]),xl=0.6;
   var gas=[
     {op:'polygon',points:[[1.6,1.7],[4.7,1.7],[4.7,5.9],[1.6,5.9]],fill:'#eef6ff',color:'ink',width:2.2},
@@ -7799,7 +7807,7 @@ function coulombParse(q){
 }
 function coulombLesson(q){
   var p=coulombParse(q); if(!p) return null;
-  var typ=p.type,ans=p.answer,aD=String(num(ans));
+  var typ=p.type,ans=p.answer,aD=sciDisp(ans);
   var v=view([0,12],[0,8]),xl=0.6;
   var src=p.q1!==undefined?p.q1:p.charge;
   var ch1=num(src*1e6)+' µC',ch2=p.q2!==undefined?(num(p.q2*1e6)+' µC'):ch1;
@@ -7935,7 +7943,7 @@ function transformerParse(q){
 }
 function transformerLesson(q){
   var p=transformerParse(q); if(!p) return null;
-  var typ=p.type,ans=p.answer,aD=String(num(ans));
+  var typ=p.type,ans=p.answer,aD=sciDisp(ans);
   var v=view([0,12],[0,8]),xl=0.6;
   var diagram=[
     {op:'polygon',points:[[1.2,1.9],[4.1,1.9],[4.1,6.1],[1.2,6.1]],fill:'#fff6e8',color:'accent',width:2},
@@ -8052,7 +8060,7 @@ function gravParse(q){
 }
 function gravLesson(q){
   var p=gravParse(q); if(!p) return null;
-  var typ=p.type,ans=p.answer,aD=String(num(ans)),v=view([0,12],[0,8]),xl=0.6;
+  var typ=p.type,ans=p.answer,aD=sciDisp(ans),v=view([0,12],[0,8]),xl=0.6;
   var formula,qask,unit,quizQ,why,diagram;
   if(typ==='force'){
     var m1D=String(num(p.m1)),m2D=String(num(p.m2)),rD=String(num(p.distance));
@@ -8089,7 +8097,7 @@ function gravLesson(q){
   var practice=[];
   for(var i=0;i<3;i++){
     var k=['force','weight','field','orbital'][Math.floor(Math.random()*4)];
-    if(k==='force'){var m1=[2,5,10,20][Math.floor(Math.random()*4)],m2=[5,10,20,50][Math.floor(Math.random()*4)],rr=[1,2,5,10][Math.floor(Math.random()*4)]; practice.push({q:'Two masses of '+m1+' kg and '+m2+' kg are '+rr+' m apart. Find the gravitational force.',a:num(6.67e-11*m1*m2/(rr*rr))+' N',hint:'Use F = G m₁m₂ / r².'});}
+    if(k==='force'){var m1=[2,5,10,20][Math.floor(Math.random()*4)],m2=[5,10,20,50][Math.floor(Math.random()*4)],rr=[1,2,5,10][Math.floor(Math.random()*4)]; practice.push({q:'Two masses of '+m1+' kg and '+m2+' kg are '+rr+' m apart. Find the gravitational force.',a:sciDisp(6.67e-11*m1*m2/(rr*rr))+' N',hint:'Use F = G m₁m₂ / r².'});}
     else if(k==='weight'){var mm=[2,5,10,20][Math.floor(Math.random()*4)],gg=[1.6,3.7,9.8][Math.floor(Math.random()*4)]; practice.push({q:'Find the weight of a '+mm+' kg mass where g = '+gg+' m/s².',a:num(mm*gg)+' N',hint:'Use W = m g.'});}
     else if(k==='field'){var M=[4,6,8][Math.floor(Math.random()*3)]*1e24,R=[4,5,6.4][Math.floor(Math.random()*3)]*1e6; practice.push({q:'Find g on a planet of mass '+M+' kg and radius '+R+' m.',a:num(6.67e-11*M/(R*R))+' m/s²',hint:'Use g = GM / r².'});}
     else {var M2=6e24,rr2=[7,8,10][Math.floor(Math.random()*3)]*1e6; practice.push({q:'Find the orbital speed at '+rr2+' m from a planet of mass 6e24 kg.',a:num(Math.sqrt(6.67e-11*M2/rr2))+' m/s',hint:'Use v = √(GM/r).'});}
@@ -8118,7 +8126,7 @@ function shmParse(q){
 }
 function shmLesson(q){
   var p=shmParse(q); if(!p) return null;
-  var typ=p.type,ans=p.answer,aD=String(num(ans)),v=view([0,12],[0,8]),xl=0.6;
+  var typ=p.type,ans=p.answer,aD=sciDisp(ans),v=view([0,12],[0,8]),xl=0.6;
   var formula,qask,unit,quizQ,why,diagram=[];
   if(typ==='spring_period'){
     var massD=String(num(p.mass)),kD=String(num(p.k));
@@ -8188,7 +8196,7 @@ function acParse(q){
 }
 function acLesson(q){
   var p=acParse(q); if(!p) return null;
-  var typ=p.type,ans=p.answer,aD=String(num(ans)),v=view([0,12],[0,8]),xl=0.6;
+  var typ=p.type,ans=p.answer,aD=sciDisp(ans),v=view([0,12],[0,8]),xl=0.6;
   var formula,qask,unit,quizQ,why,diagram=[];
   if(typ==='impedance'){
     var rD=String(num(p.r)),xD=String(num(p.xl!==undefined&&p.xl!==null?p.xl:p.xc));
@@ -8242,7 +8250,7 @@ function emParse(q){
 }
 function emLesson(q){
   var p=emParse(q); if(!p) return null;
-  var typ=p.type,ans=p.answer,aD=String(num(ans)),v=view([0,12],[0,8]),xl=0.6;
+  var typ=p.type,ans=p.answer,aD=sciDisp(ans),v=view([0,12],[0,8]),xl=0.6;
   var formula,qask,unit,quizQ,why;
   var loop=[{op:'polygon',points:[[1.8,2.2],[4.8,2.2],[4.8,5.2],[1.8,5.2]],fill:'#f6fbff',color:'curve',width:2.4},
     {op:'line',from:[2.3,2.7],to:[2.3,4.7],color:'accent',width:1.6},{op:'line',from:[2.8,2.7],to:[2.8,4.7],color:'accent',width:1.6},{op:'line',from:[3.3,2.7],to:[3.3,4.7],color:'accent',width:1.6},{op:'line',from:[3.8,2.7],to:[3.8,4.7],color:'accent',width:1.6},{op:'line',from:[4.3,2.7],to:[4.3,4.7],color:'accent',width:1.6},T(2.0,5.65,'B (field)',17,'accent',true),T(3.0,1.75,'coil / loop',17,'curve',true)];
@@ -8300,7 +8308,7 @@ function ecParse(q){
 }
 function ecLesson(q){
   var p=ecParse(q); if(!p) return null;
-  var typ=p.type,ans=p.answer,aD=String(num(ans)),v=view([0,12],[0,8]),xl=0.6;
+  var typ=p.type,ans=p.answer,aD=sciDisp(ans),v=view([0,12],[0,8]),xl=0.6;
   var cell=[{op:'polygon',points:[[1.4,1.8],[3.4,1.8],[3.4,5.2],[1.4,5.2]],fill:'#f6fbff',color:'curve',width:2},{op:'polygon',points:[[5.0,1.8],[7.0,1.8],[7.0,5.2],[5.0,5.2]],fill:'#fff6e8',color:'accent',width:2},{op:'line',from:[3.4,2.6],to:[5.0,2.6],color:'muted',width:2},{op:'line',from:[2.0,5.2],to:[2.0,6.3],color:'ink',width:2},{op:'line',from:[6.4,5.2],to:[6.4,6.3],color:'ink',width:2},{op:'line',from:[2.0,6.3],to:[6.4,6.3],color:'ink',width:2},T(2.0,4.2,'anode\n(-)',18,'curve',true),T(5.6,4.2,'cathode\n(+)',18,'accent',true)];
   var formula,qask,unit,quizQ,why,diagram=cell;
   if(typ==='cell'||typ==='cell_named'){var eC=String(num(p.cathode)),eA=String(num(p.anode)); formula='E°cell = E°cathode − E°anode = '+eC+' − ('+eA+') = '+aD+' V'; quizQ='The cathode potential is '+eC+' V and the anode potential is '+eA+' V. Find E°cell.'; qask='cell potential'; unit='V'; why='The cell potential is the difference between the reduction potentials of cathode and anode.'; diagram=cell.concat([T(1.6,1.35,'E°anode = '+eA+' V',16,'curve',true),T(5.1,1.35,'E°cathode = '+eC+' V',16,'accent',true),T(7.4,4.2,'E°cell = E°cath − E°anode',17,'green',true)]);}
@@ -8336,6 +8344,7 @@ function normQ(q){
 function fmt(n){
   if(!isFinite(n)) return String(n);
   var r=Math.round(n*10000)/10000;
+  if(r===0&&n!==0){var e=n.toExponential(2).split('e');var sup={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};return e[0]+'×10'+e[1].replace(/./g,function(c){return sup[c]||c;});}
   return String(r);
 }
 function nums(s){ return (s.match(/-?\d+(?:\.\d+)?/g)||[]).map(Number); }
