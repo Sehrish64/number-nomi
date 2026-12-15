@@ -4421,6 +4421,10 @@ var EXAMPLES=[
   'An AC supply has a peak voltage of 340 V — find rms voltage',
   'The flux through a 200-turn coil changes by 0.05 Wb in 0.1 s — find induced emf',
   'A current of 2 A passes for 30 min through copper solution — find mass deposited',
+  'A wire of length 0.5 m carrying current 2 A in magnetic field 0.4 T — find force on wire',
+  'A capacitor of 10 µF is charged to 12 V — find energy stored',
+  'Light of wavelength 500 nm — find photon energy',
+  'AND gate with inputs 1 and 0 — find output',
   'Brainstorm an app idea for students'
 ];
 
@@ -4869,7 +4873,19 @@ var COURSE1112={
   ['AC Circuits · resonance','Find the resonance frequency of an LC circuit with L = 0.1 H and C = 100 µF'],
   ['EM Induction · induced emf','The flux through a 200-turn coil changes by 0.05 Wb in 0.1 s — find induced emf'],
   ['Electrochemistry · cell potential','Find the cell potential when E cathode = 0.34 V and E anode = -0.76 V in electrochemistry'],
-  ['Electrochemistry · mass deposited','A current of 2 A passes for 30 min through copper solution — find mass deposited']
+  ['Electrochemistry · mass deposited','A current of 2 A passes for 30 min through copper solution — find mass deposited'],
+  ['Magnetism · force on wire','A wire of length 0.5 m carrying current 2 A in magnetic field 0.4 T — find force on wire'],
+  ['Magnetism · solenoid field','A solenoid has 1000 turns, length 0.5 m, current 2 A — find magnetic field'],
+  ['Capacitance · energy stored','A capacitor of 10 µF is charged to 12 V — find energy stored'],
+  ['Capacitance · series','Two capacitors of 4 µF and 6 µF in series — find total capacitance'],
+  ['Modern Physics · photon energy','Light of wavelength 500 nm — find photon energy'],
+  ['Modern Physics · photoelectric','Photoelectric effect: frequency 8x10^14 Hz, work function 2 eV — find maximum kinetic energy'],
+  ['Nuclear · half-life','A radioactive sample has half-life 5 years, initial mass 80 g, after 15 years — find remaining mass'],
+  ['Stoichiometry · gas at STP','How many moles in 44.8 dm3 of gas at STP'],
+  ['Stoichiometry · percentage yield','Find percentage yield when actual yield is 8 g and theoretical yield is 10 g'],
+  ['Logic Gates · AND','AND gate with inputs 1 and 0 — find output'],
+  ['Transistor · collector current','Transistor beta = 100, IB = 0.02 A — find collector current'],
+  ['AC Circuits · power factor','AC power factor when R = 30 and Z = 50']
  ]
 };
 (function buildCourse(){
@@ -8329,6 +8345,369 @@ function ecLesson(q){
   return {id:'client-electrochem',title:'Electrochemistry: '+qask,view:v,beats:beats,quizCheck:{kind:'electrochem',type:typ,cathode:num(p.cathode),anode:num(p.anode),current:num(p.current),time:num(p.time),molar:num(p.molar),n:num(p.n),answer:num(ans)},quiz:{q:quizQ,options:opts(ans),answer:num(ans),hint:'E°cell = E°cathode − E°anode, Q = It, m = MIt/(nF).',good:'Correct — '+aD+' '+unit+'.',onCorrect:[T(xl,1.1,qask+' = '+aD+' '+unit+' ✓',22,'green',true)]},qa:[{q:"What is Faraday's constant?",match:'faraday|constant|96500',a:'F = 96500 C/mol, the charge carried by one mole of electrons.'},{q:'Which electrode is the cathode in a galvanic cell?',match:'cathode|which|positive',a:'The cathode is where reduction happens; in a galvanic cell it is the positive electrode.'}],practice:practice,fallback:'Try "A current of 2 A passes for 30 min through copper solution (M=63.5, n=2) — find mass deposited".',source:'client-smart'};
 }
 
+function numAfter(s,label,min){
+  var re=new RegExp(label.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'[^0-9\\-]*(-?\\d+(?:\\.\\d+)?(?:e[+\\-]?\\d+)?)','i');
+  var m=s.match(re); if(!m) return null; var v=parseFloat(m[1]); if(!isFinite(v)) return null; return v;
+}
+
+function pfLesson(q){
+  var s=q.toLowerCase().replace(/−/g,'-').replace(/μ/g,'µ'); if(!/power factor|phase angle|apparent power/.test(s)||/transform/.test(s)) return null;
+  var peakV=numAfter(s,'peak voltage',1), peakI=numAfter(s,'peak current',1), f=numAfter(s,'frequency',0.0001);
+  var L=null, C=null, R=numAfter(s,'resistance',0.0001);
+  var mL=s.match(/(-?\d+(?:\.\d+)?)\s*h\b/); if(mL) L=parseFloat(mL[1]);
+  var mC=s.match(/(-?\d+(?:\.\d+)?)\s*(?:µf|uf|microfarad)/); if(mC) C=parseFloat(mC[1])*1e-6;
+  var mZ=s.match(/\bz\b\s*=\s*(-?\d+(?:\.\d+)?)/); var Z=mZ?parseFloat(mZ[1]):null;
+  var mR=s.match(/\br\b\s*=\s*(-?\d+(?:\.\d+)?)/); if(mR) R=parseFloat(mR[1]);
+  var mPf=s.match(/power factor\s*(?:of|=|is|:)?\s*(-?\d+(?:\.\d+)?)/); var pf=mPf?parseFloat(mPf[1]):null;
+  var mAng=s.match(/(?:phase angle|angle)[^0-9-]{0,40}?(-?\d+(?:\.\d+)?)\s*(?:degrees?|°)/); var ang=mAng?parseFloat(mAng[1]):null;
+  var mP=s.match(/(?:real power|true power|power)\s*(?:of|=|is|:)?\s*(-?\d+(?:\.\d+)?)\s*w\b/); var P=mP?parseFloat(mP[1]):null;
+  var mS=s.match(/(?:apparent power)\s*(?:of|=|is|:)?\s*(-?\d+(?:\.\d+)?)\s*(?:va|w)\b/); var Sva=mS?parseFloat(mS[1]):null;
+  var mVr=s.match(/v\s*rms\s*(?:=|is|of|:)?\s*(-?\d+(?:\.\d+)?)\s*v\b/); var Vr=mVr?parseFloat(mVr[1]):null;
+  var mIr=s.match(/i\s*rms\s*(?:=|is|of|:)?\s*(-?\d+(?:\.\d+)?)\s*a\b/); var Ir=mIr?parseFloat(mIr[1]):null;
+  var ans=null, title='', law='', explain='', formula='', quizQ='', hint='', xp=26, type='rms_v';
+  if(/power factor/.test(s) && R && Z && /\bz\b|impedance/.test(s)){ ans=R/Z; title='AC: power factor'; law='cos φ = R/Z'; explain='Power factor is resistance divided by impedance.'; formula='cos φ = R/Z = '+num(R)+' / '+num(Z)+' = '+num(ans); quizQ='If R=30 Ω and Z=50 Ω, find power factor.'; hint='Use cos φ = R/Z.'; type='power_factor_rz'; }
+  else if(/power factor/.test(s) && P!=null && Sva!=null && Sva!==0){ ans=P/Sva; title='AC: power factor'; law='cos φ = P/S'; explain='Power factor is real power divided by apparent power.'; formula='cos φ = P/S = '+num(P)+' / '+num(Sva)+' = '+num(ans); quizQ='Real power 800 W, apparent power 1000 VA. Find power factor.'; hint='Use cos φ = P/S.'; type='power_factor_ps'; }
+  else if(/power factor/.test(s) && Vr!=null && Ir!=null && P!=null && (Vr*Ir)!==0){ ans=P/(Vr*Ir); title='AC: power factor'; law='cos φ = P/(VI)'; explain='Power factor relates real power to Vrms×Irms.'; formula='cos φ = '+num(P)+' / ('+num(Vr)+'×'+num(Ir)+') = '+num(ans); quizQ='Find power factor from P, V and I.'; hint='Use cos φ = P/(VI).'; type='power_factor_vip'; }
+  else if((/power factor|phase angle/.test(s)) && ang!=null){ ans=Math.cos(ang*Math.PI/180); title='AC: power factor'; law='cos φ'; explain='Power factor is cosine of phase angle.'; formula='cos φ = cos('+num(ang)+'°) = '+num(ans); quizQ='Phase angle is 60°. Find power factor.'; hint='Take cosine of the angle.'; type='power_factor_angle'; }
+  else if(/rms voltage/.test(s) && peakV){ ans=peakV/Math.sqrt(2); title='AC: rms voltage'; law='Vrms = V₀/√2'; explain='RMS voltage is peak voltage divided by root two.'; formula='V(rms) = '+num(peakV)+' / √2 = '+num(ans)+' V'; quizQ='If peak voltage is 340 V, what is rms voltage?'; hint='Divide by √2.'; type='rms_v'; }
+  else if(/rms current/.test(s) && peakI){ ans=peakI/Math.sqrt(2); title='AC: rms current'; law='Irms = I₀/√2'; explain='RMS current is peak current divided by root two.'; formula='I(rms) = '+num(peakI)+' / √2 = '+num(ans)+' A'; quizQ='If peak current is 10 A, what is rms current?'; hint='Divide by √2.'; type='rms_i'; }
+  else if(L && f && /inductor|inductive|reactance/.test(s)){ ans=2*Math.PI*f*L; title='AC: inductive reactance'; law='XL = 2πfL'; explain='Inductive reactance increases with frequency and inductance.'; formula='XL = 2π × '+num(f)+' × '+num(L)+' = '+num(ans)+' Ω'; quizQ='Find reactance of a 0.5 H inductor at 50 Hz.'; hint='Use XL = 2πfL.'; type='xl'; }
+  else if(C && f && /capacitor|capacitive|reactance/.test(s)){ ans=1/(2*Math.PI*f*C); title='AC: capacitive reactance'; law='XC = 1/(2πfC)'; explain='Capacitive reactance decreases as frequency rises.'; formula='XC = 1 / (2π × '+num(f)+' × '+num(C*1e6)+' µF) = '+num(ans)+' Ω'; quizQ='Find reactance of a 100 µF capacitor at 50 Hz.'; hint='Use XC = 1/(2πfC).'; type='xc'; }
+  else if(/resonan/.test(s) && L && C){ ans=1/(2*Math.PI*Math.sqrt(L*C)); title='AC: resonance'; law='f₀ = 1/(2π√(LC))'; explain='At resonance inductive and capacitive reactances cancel.'; formula='f₀ = 1 / (2π√('+num(L)+' × '+num(C*1e6)+' µF)) = '+num(ans)+' Hz'; quizQ='Find resonant frequency for L=1 H and C=100 µF.'; hint='Use f₀ = 1/(2π√(LC)).'; type='resonance'; }
+  else if(R && /impedance/.test(s)){
+    var XL=L&&f?2*Math.PI*f*L:null; var XC=C&&f?1/(2*Math.PI*f*C):null;
+    var X = (XL||0)-(XC||0); if(XL===null && XC===null) return null;
+    ans=Math.sqrt(R*R+X*X); title='AC: impedance'; law='Z = √(R² + X²)'; explain='Impedance combines resistance and reactance.'; formula='Z = √('+num(R)+'² + '+num(X)+'²) = '+num(ans)+' Ω'; quizQ='Find impedance when R=30 Ω and XL=40 Ω.'; hint='Use Z = √(R² + XL²).'; type='impedance';
+  }
+  else if(Vr!=null && Ir!=null && pf!=null && /power/.test(s)){ ans=Vr*Ir*pf; title='AC: power'; law='P = VI cos φ'; explain='Real AC power uses the power factor.'; formula='P = '+num(Vr)+' × '+num(Ir)+' × '+num(pf)+' = '+num(ans)+' W'; quizQ='Find power when V=220V, I=5A, pf=0.8.'; hint='Use P=VIcosφ.'; type='power'; }
+  if(ans===null && pf!=null && /power/.test(s)){ var mv=s.match(/voltage\s*(?:of|=|is|:)?\s*(-?\d+(?:\.\d+)?)\s*v\b/), mi=s.match(/current\s*(?:of|=|is|:)?\s*(-?\d+(?:\.\d+)?)\s*a\b/); if(mv&&mi){ ans=(+mv[1])*(+mi[1])*pf; title='AC: power'; law='P = VI cos φ'; explain='Real AC power uses the power factor.'; formula='P = '+mv[1]+' × '+mi[1]+' × '+num(pf)+' = '+num(ans)+' W'; quizQ='Find power when V=220V, I=2A, pf=0.8.'; hint='Use P=VIcosφ.'; type='power'; } }
+  if(ans===null) return null;
+  ans=num(ans);
+  var quizCheck={kind:'ac',type:type,peak:peakV||peakI,l:L,c:C,frequency:f,r:R,z:Z,vrms:Vr,irms:Ir,pf:pf,p:P,s:Sva,angle:ang,answer:ans};
+  if(type==='impedance'){ quizCheck.xl=L&&f?num(2*Math.PI*f*L):null; quizCheck.xc=C&&f?num(1/(2*Math.PI*f*C)):null; }
+  return {id:'smart-ac',title:title,subtitle:'alternating current circuits',prompt:q,summary:title+' = '+ans+'.',explain:explain,law:law,concepts:['AC','rms','reactance'],xp:xp,quizCheck:quizCheck,quiz:{q:quizQ,options:opts(ans),answer:ans,hint:hint,solution:formula},practice:[
+    {q:'An AC supply has peak voltage 340 V. Find Vrms.',a:num(340/Math.sqrt(2))+' V',hint:'Vrms = V0/sqrt(2).'},
+    {q:'Find power factor when R=30 Ω and Z=50 Ω.',a:'0.6',hint:'cosφ=R/Z.'},
+    {q:'Phase angle is 60°. Find power factor.',a:'0.5',hint:'cos 60° = 0.5.'}
+  ],beats:[
+    {dur:1800,say:'AC values change with time, so we use rms and reactance.',sayHi:'AC values time ke saath badalti hain, is liye rms aur reactance use karte hain.',ops:[{op:'text',at:[0.6,7.5],text:title,size:28,color:'ink',hand:true},{op:'line',from:[1.0,4.2],to:[7.0,4.2],color:'muted',width:1.4},{op:'polygon',points:[[1.0,4.2],[1.5,5.4],[2.0,4.2],[2.5,3.0],[3.0,4.2],[3.5,5.4],[4.0,4.2],[4.5,3.0],[5.0,4.2],[5.5,5.4],[6.0,4.2],[6.5,3.0],[7.0,4.2]],color:'curve',width:2.4}]},
+    {dur:2100,say:'The answer is '+ans+'.',sayHi:'Jawab '+ans+' hai.',ops:[{op:'readout',value:ans,label:title},{op:'text',at:[0.7,1.2],text:formula,size:17,color:'green',hand:true}]},
+    {dur:1400,say:'Use SI units and AC formulas carefully.',sayHi:'SI units aur AC formulas dhyan se use karein.',ops:[]}
+  ]};
+}
+
+
+function logicLesson(q){
+  var s=q.toLowerCase();
+  if(!/\b(and|or|not|nand|nor|xor|xnor|logic gate|truth table|boolean)\b/.test(s)) return null;
+  var bits=(s.match(/\b([01])\b/g)||[]).map(function(x){return parseInt(x,10);});
+  var gate=null;
+  var m=s.match(/\b(xnor|nand|nor|xor|and|or|not)\s+gate\b/);
+  if(m) gate=m[1];
+  if(!gate){ m=s.match(/\b(?:output of|find|calculate|what is)\s+(?:a|an|the)?\s*\b(xnor|nand|nor|xor|and|or|not)\b/); if(m) gate=m[1]; }
+  if(!gate){ m=s.match(/\b(xnor|nand|nor|xor|not)\b/); if(m) gate=m[1]; }
+  if(!gate && /\b(and|or)\b/.test(s) && /gate|truth|boolean/.test(s)){ m=s.match(/\b(and|or)\b/); gate=m?m[1]:null; }
+  if(!gate) return null;
+  var a=bits.length>0?bits[0]:null, b=bits.length>1?bits[1]:null, ans=null;
+  if(gate==='not'){ if(a===null) return null; ans=1-a; }
+  else { if(a===null||b===null) return null;
+    if(gate==='and') ans=(a&&b)?1:0;
+    else if(gate==='or') ans=(a||b)?1:0;
+    else if(gate==='nand') ans=(a&&b)?0:1;
+    else if(gate==='nor') ans=(a||b)?0:1;
+    else if(gate==='xor') ans=(a!==b)?1:0;
+    else if(gate==='xnor') ans=(a===b)?1:0;
+  }
+  if(ans===null) return null;
+  var G=gate.toUpperCase();
+  var formula = gate==='not' ? ('NOT '+a+' = '+ans) : (a+' '+G+' '+b+' = '+ans);
+  var quizQ = gate==='not' ? ('What is the output of a NOT gate when input is '+a+'?') : ('What is the output of a '+G+' gate when A='+a+' and B='+b+'?');
+  return {id:'smart-logic',title:'Logic gate: '+G,subtitle:'digital electronics basics',prompt:q,summary:G+' output = '+ans+'.',explain:'Use the '+G+' truth table.',law:formula,concepts:['logic gate','truth table','digital'],xp:18,
+    quizCheck:{kind:'logic',gate:gate,a:a,b:b,answer:ans},
+    quiz:{q:quizQ,options:[0,1],answer:ans,hint:'Use the '+G+' truth table.',solution:formula},
+    practice:[{q:'Output of AND gate for A=1,B=0?',a:'0',hint:'AND needs both 1.'},{q:'Output of OR gate for A=0,B=1?',a:'1',hint:'OR needs any 1.'},{q:'Output of NOT gate for input 1?',a:'0',hint:'NOT inverts.'}],
+    beats:[
+      {dur:1600,say:G+' gate ka output truth table se milta hai.',sayHi:G+' gate ka output truth table se milta hai.',ops:[{op:'text',at:[0.6,7.5],text:'Logic gate: '+G,size:28,color:'ink',hand:true},{op:'text',at:[1.2,5.2],text:'A = '+a,size:22,color:'blue',hand:true}].concat(b===null?[]:[{op:'text',at:[1.2,4.4],text:'B = '+b,size:22,color:'blue',hand:true}]).concat([{op:'text',at:[4.0,4.8],text:G,size:30,color:'accent',hand:true}])},
+      {dur:1800,say:'Output '+ans+' hai.',sayHi:'Output '+ans+' hai.',ops:[{op:'readout',value:ans,label:G+' output'},{op:'text',at:[0.7,1.2],text:formula,size:24,color:'green',hand:true}]},
+      {dur:1200,say:'Truth table row match karein.',sayHi:'Truth table row match karein.',ops:[]}
+    ]};
+}
+
+function transistorLesson(q){
+  var s=q.toLowerCase().replace(/μ/g,'u').replace(/µ/g,'u');
+  if(!/transistor|\bbeta\b|current gain|collector current|base current|emitter current|\bib\b|\bic\b|\bie\b/.test(s) || /logic gate/.test(s)) return null;
+  function getCurr(sym){ var m=s.match(new RegExp('\\b'+sym+'\\b\\s*(?:=|is|of)?\\s*(-?\\d+(?:\\.\\d+)?)\\s*(ma|ua|a)\\b')); if(!m) return null; var v=parseFloat(m[1]), u=m[2]; return v*(u==='ma'?1e-3:(u==='ua'?1e-6:1)); }
+  function fmtCurr(a){ if(a==null) return ''; var aa=Math.abs(a); if(aa>=1) return num(a)+' A'; if(aa>=1e-3) return num(a*1000)+' mA'; return num(a*1e6)+' µA'; }
+  var ib=getCurr('ib'), ic=getCurr('ic'), ie=getCurr('ie');
+  var mB=s.match(/(?:beta|current gain|hfe)\s*(?:=|is|of)?\s*(-?\d+(?:\.\d+)?)/); var beta=mB?parseFloat(mB[1]):null;
+  var mA=s.match(/(?:alpha)\s*(?:=|is|of)?\s*(-?\d+(?:\.\d+)?)/); var alpha=mA?parseFloat(mA[1]):null;
+  var ask=null;
+  if(/collector current|find\s+ic\b|\bic\s*\?/.test(s)) ask='ic';
+  else if(/emitter current|find\s+ie\b|\bie\s*\?/.test(s)) ask='ie';
+  else if(/base current|find\s+ib\b|\bib\s*\?/.test(s)) ask='ib';
+  else if(/current gain|find\s+beta/.test(s)) ask='beta';
+  else if(/alpha/.test(s) && alpha===null) ask='alpha';
+  if(!ask){ if(beta && ib && !ic) ask='ic'; else if(beta && ic && !ib) ask='ib'; else if(ic!=null && ib!=null && beta==null) ask='beta'; else if(ic!=null && ie!=null && alpha==null) ask='alpha'; else if(ic!=null && ib!=null) ask='ie'; }
+  var ans=null,type=ask,formula='',quizQ='',label='';
+  if(ask==='ic' && beta && ib){ ans=beta*ib; formula='IC = β×IB = '+num(beta)+'×'+fmtCurr(ib)+' = '+fmtCurr(ans); quizQ='Find IC when β='+num(beta)+' and IB='+fmtCurr(ib)+'.'; label='collector current'; }
+  else if(ask==='ie' && ic!=null && ib!=null){ ans=ic+ib; formula='IE = IC + IB = '+fmtCurr(ic)+' + '+fmtCurr(ib)+' = '+fmtCurr(ans); quizQ='Find IE when IC='+fmtCurr(ic)+' and IB='+fmtCurr(ib)+'.'; label='emitter current'; }
+  else if(ask==='ie' && beta && ib){ var icv=beta*ib; ans=icv+ib; formula='IC=βIB='+fmtCurr(icv)+', IE=IC+IB='+fmtCurr(ans); quizQ='Find IE when β='+num(beta)+' and IB='+fmtCurr(ib)+'.'; label='emitter current'; type='ie_beta'; }
+  else if(ask==='ib' && beta && ic){ ans=ic/beta; formula='IB = IC/β = '+fmtCurr(ic)+'/'+num(beta)+' = '+fmtCurr(ans); quizQ='Find IB when IC='+fmtCurr(ic)+' and β='+num(beta)+'.'; label='base current'; }
+  else if(ask==='beta' && ic!=null && ib!=null && ib!==0){ ans=ic/ib; formula='β = IC/IB = '+fmtCurr(ic)+'/'+fmtCurr(ib)+' = '+num(ans); quizQ='Find current gain β.'; label='current gain'; }
+  else if(ask==='alpha' && ic!=null && ie!=null && ie!==0){ ans=ic/ie; formula='α = IC/IE = '+fmtCurr(ic)+'/'+fmtCurr(ie)+' = '+num(ans); quizQ='Find α.'; label='alpha'; }
+  else if(ask==='ic' && alpha && ie){ ans=alpha*ie; formula='IC = α×IE = '+num(alpha)+'×'+fmtCurr(ie)+' = '+fmtCurr(ans); quizQ='Find IC.'; label='collector current'; type='ic_alpha'; }
+  else return null;
+  var ansNum=num(ans);
+  var disp = (type==='beta'||type==='alpha') ? (ansNum+'') : fmtCurr(ans);
+  return {id:'smart-transistor',title:'Transistor: '+label,subtitle:'BJT current relations',prompt:q,summary:label+' = '+disp+'.',explain:'Use IE = IB + IC and IC = βIB.',law:formula,concepts:['transistor','BJT','current gain'],xp:24,
+    quizCheck:{kind:'transistor',type:type,beta:beta,ib:ib,ic:ic,ie:ie,alpha:alpha,answer:ansNum},
+    quiz:{q:quizQ,options:opts(ansNum),answer:ansNum,hint:'Use IC=βIB and IE=IC+IB.',solution:formula},
+    practice:[{q:'β=100, IB=20 µA. Find IC.',a:'2 mA',hint:'IC=βIB.'},{q:'IC=5 mA, IB=50 µA. Find β.',a:'100',hint:'β=IC/IB.'},{q:'IC=2 mA, IB=0.02 mA. Find IE.',a:'2.02 mA',hint:'IE=IC+IB.'}],
+    beats:[
+      {dur:1700,say:'BJT mein IE, IC aur IB ka relation use hota hai.',sayHi:'BJT mein IE, IC aur IB ka relation use hota hai.',ops:[{op:'text',at:[0.6,7.5],text:'Transistor: '+label,size:28,color:'ink',hand:true},{op:'line',from:[4.0,2.0],to:[4.0,6.0],color:'ink',width:2.5},{op:'line',from:[2.4,4.0],to:[4.0,4.0],color:'blue',width:2.2},{op:'line',from:[4.0,4.8],to:[5.6,6.0],color:'accent',width:2.2},{op:'line',from:[4.0,3.2],to:[5.6,2.0],color:'green',width:2.2},{op:'text',at:[1.2,4.1],text:'IB',size:18,color:'blue',hand:true},{op:'text',at:[5.8,6.2],text:'IC',size:18,color:'accent',hand:true},{op:'text',at:[5.8,1.7],text:'IE',size:18,color:'green',hand:true}]},
+      {dur:2000,say:'Jawab '+disp+' hai.',sayHi:'Jawab '+disp+' hai.',ops:[{op:'readout',value:ansNum,label:label},{op:'text',at:[0.6,1.2],text:formula,size:16,color:'green',hand:true}]},
+      {dur:1200,say:'IE sab se bara aur IB sab se chota hota hai.',sayHi:'IE sab se bara aur IB sab se chota hota hai.',ops:[]}
+    ]};
+}
+
+  function magnetismLesson(q){
+    var s=q.toLowerCase();
+    if(!/(magnet|magnetic field|solenoid|flux density|tesla\b|right hand|force on a wire|force on the wire|moving charge)/.test(s)) return null;
+    var MU0=4*Math.PI*1e-7, E=1.6e-19;
+    var nums=[], m, re=/(-?\d+(?:\.\d+)?(?:\s*[x×]\s*10\s*\^?\s*[+\-]?\d+)?)/g;
+    while((m=re.exec(s))!==null){ nums.push(parseFloat(m[1].replace(/\s*[x×]\s*10\s*\^?\s*/,'e').replace(/\s/g,''))); }
+    function has(u){ return new RegExp('\\b'+u).test(s); }
+    function get(u){ var r=new RegExp('(-?\\d+(?:\\.\\d+)?(?:\\s*[x×]\\s*10\\s*\\^?\\s*[+\\-]?\\d+)?)\\s*'+u); var mm=s.match(r); return mm?parseFloat(mm[1].replace(/\s*[x×]\s*10\s*\^?\s*/,'e').replace(/\s/g,'')):null; }
+    var B=get('t(?:esla)?\\b'); var I=get('a\\b'); var L=get('m\\b'); var v=get('m\\s*/\\s*s\\b'); var F=get('n\\b');
+    var qch=get('c\\b');
+    // radius case
+    var isProton=/proton/.test(s), isElectron=/electron/.test(s);
+    var mass = get('kg\\b') || (isProton?1.67e-27:(isElectron?9.11e-31:null));
+    var charge = qch || (isProton?E:(isElectron?E:null));
+    var want, label, formula, unit, title, quizQ, why;
+    if(/radius|circular path/.test(s) && mass && v && charge && B){
+      want = mass*v/(charge*B); label='radius'; unit='m'; title='Magnetism: radius';
+      formula='r = m v / (q B) = '+num(want)+' m';
+      quizQ='A particle moves perpendicular to a magnetic field. Find the radius of its circular path.'; why='Magnetic force provides centripetal force: qvB = mv²/r.';
+    } else if(/solenoid|turn/.test(s) && I!=null && L!=null){
+      var turns=get('turns?\\b')||get('turn\\b');
+      if(!turns){ var tm=s.match(/(\d+)\s*turn/); turns=tm?parseFloat(tm[1]):null; }
+      if(!turns){ turns = nums.find(function(n){ return n>10; }) || 500; }
+      want = MU0*turns*I/L; label='magnetic field'; unit='T'; title='Magnetism: solenoid';
+      formula='B = μ₀ N I / L = '+num(want)+' T'; quizQ='A solenoid has '+turns+' turns over '+L+' m carrying '+I+' A. Find B inside it.';
+      why='Each turn adds field, so B grows with N and I and falls with solenoid length.';
+    } else if((/force/.test(s)||/thrust/.test(s)) && F==null && /charge|electron|proton/.test(s) && v && B && charge){
+      want = charge*v*B; label='magnetic force'; unit='N'; title='Magnetism: moving charge';
+      formula='F = q v B = '+num(want)+' N'; quizQ='Find the force on a moving charge in a magnetic field.'; why='A moving charge feels F=qvB when perpendicular to the field.';
+    } else if((/flux density|magnetic field/.test(s)) && F!=null && I!=null && L!=null){
+      want = F/(I*L); label='magnetic field'; unit='T'; title='Magnetism: field from force';
+      formula='B = F / (I L) = '+num(want)+' T'; quizQ='Find the magnetic flux density B from force on a current-carrying wire.'; why='Rearranging F=BIL gives B=F/(IL).';
+    } else if(B!=null && I!=null && L!=null){
+      want = B*I*L; label='force'; unit='N'; title='Magnetism: force on wire';
+      formula='F = B I L = '+num(want)+' N'; quizQ='A wire carries current in a magnetic field. Find the force.'; why='Force is maximum when the wire is perpendicular to the field.';
+    } else return null;
+    var ans = num(want);
+    return {id:'smart-magnetism',title:title,subtitle:'magnetic force / field',prompt:q,summary:label+' = '+ans+' '+unit+'.',explain:'Use F=BIL for a current-carrying wire, F=qvB for a moving charge, and B=μ₀NI/L for a solenoid.',law:formula,concepts:['magnetic field','force','tesla'],xp:22,quizCheck:{kind:'magnetism',type:(/radius/.test(title)?'radius':(/solenoid/.test(title)?'solenoid':(/moving charge/.test(title)?'force_charge':(/field from/.test(title)?'field_from_force':'force_wire')))),b:B,current:I,length:L,charge:charge,speed:v,force:F,mass:mass,turns:(get('turns\\b')||null),answer:ans},quiz:{q:quizQ,options:opts(ans),answer:ans,hint:'Use SI units: tesla, ampere, metre, coulomb.',solution:formula},practice:[
+      {q:'A wire of length 0.5 m carries 2 A perpendicular to a 0.4 T field. Find the force.',a:'0.4 N',hint:'F=BIL'},
+      {q:'A solenoid has 500 turns over 0.25 m and carries 2 A. Find B.',a:(MU0*500*2/0.25).toExponential(4)+' T',hint:'B=μ₀NI/L'},
+      {q:'An electron moves at 2e6 m/s perpendicular to 0.5 T. Find the force.',a:(E*2e6*0.5).toExponential(4)+' N',hint:'F=qvB'}],
+    beats:[
+      {dur:1800,say:'Magnetism links current, motion, and magnetic field.',sayHi:'Magnetism current, motion aur magnetic field ko jorti hai.',ops:[{op:'text',at:[0.6,7.5],text:title,size:28,color:'ink',hand:true},{op:'line',from:[1.2,2.2],to:[6.8,2.2],color:'muted',width:1.2},{op:'line',from:[1.2,3.2],to:[6.8,3.2],color:'muted',width:1.2},{op:'line',from:[1.2,4.2],to:[6.8,4.2],color:'muted',width:1.2},{op:'text',at:[6.9,3.2],text:'B',size:20,color:'blue',hand:true}]},
+      {dur:2100,say:'The answer is '+ans+' '+unit+'.',sayHi:'Jawab '+ans+' '+unit+' hai.',ops:[{op:'readout',value:ans,label:label+' ('+unit+')'},{op:'text',at:[0.7,1.2],text:formula,size:17,color:'green',hand:true}]},
+      {dur:1400,say:'Use SI units and keep the field perpendicular for maximum effect.',sayHi:'SI units use karein aur perpendicular case mein effect maximum hota hai.',ops:[]}
+    ]};
+  }
+
+  function capacitanceLesson(q){
+    var s=q.toLowerCase();
+    if(!/(capacitor|capacitance|\bfarad\b|\bµf\b|\buf\b|\bpf\b|\bnf\b|dielectric|plate area|parallel plate)/.test(s)) return null;
+    function parseCap(){
+      var m=s.match(/(-?\d+(?:\.\d+)?)\s*(pf|nf|µf|uf|mf|f)\b/); if(!m) return null;
+      var v=parseFloat(m[1]), u=m[2]; var mul={pf:1e-12,nf:1e-9,'µf':1e-6,uf:1e-6,mf:1e-3,f:1}[u]; return v*mul;
+    }
+    function get(u){ var r=new RegExp('(-?\\d+(?:\\.\\d+)?)\\s*'+u); var mm=s.match(r); return mm?parseFloat(mm[1]):null; }
+    var C=parseCap(); var V=get('v\\b'); var Q=get('c\\b');
+    var c1=null,c2=null; var caps=[]; var re2=/(-?\d+(?:\.\d+)?)\s*(pf|nf|µf|uf|mf|f)\b/g, mm;
+    while((mm=re2.exec(s))!==null){ var mul={pf:1e-12,nf:1e-9,'µf':1e-6,uf:1e-6,mf:1e-3,f:1}[mm[2]]; caps.push(parseFloat(mm[1])*mul); }
+    if(caps.length>=2){ c1=caps[0]; c2=caps[1]; }
+    var area=get('m2\\b')||get('m²\\b')||get('m\\^2\\b'); var dmm=get('mm\\b'); var d = dmm? dmm/1000 : get('m\\b');
+    var want, label, formula, unit, title, quizQ, why, type;
+    if(/parallel plate|plate area|separation/.test(s) && area && dmm){
+      want = 8.85e-12*area/(dmm/1000)*1e12; label='capacitance'; unit='pF'; title='Capacitance: parallel plate'; type='plate';
+      formula='C = ε₀A/d = '+num(want)+' pF'; quizQ='Find the capacitance of a parallel plate capacitor.'; why='Capacitance increases with plate area and decreases with separation.';
+    } else if(/series/.test(s) && c1 && c2){
+      want = (c1*c2/(c1+c2))*1e6; label='equivalent capacitance'; unit='µF'; title='Capacitance: series'; type='series';
+      formula='1/C = 1/C1 + 1/C2, so C = '+num(want)+' µF'; quizQ='Find equivalent capacitance of two capacitors in series.'; why='In series, reciprocal capacitances add.';
+    } else if(/parallel/.test(s) && c1 && c2){
+      want = (c1+c2)*1e6; label='equivalent capacitance'; unit='µF'; title='Capacitance: parallel'; type='parallel';
+      formula='C = C1 + C2 = '+num(want)+' µF'; quizQ='Find equivalent capacitance of two capacitors in parallel.'; why='In parallel, capacitances add directly.';
+    } else if(/energy/.test(s) && C && V){
+      want = 0.5*C*V*V; label='energy stored'; unit='J'; title='Capacitance: energy'; type='energy';
+      formula='U = 1/2 C V² = '+num(want)+' J'; quizQ='Find the energy stored in a capacitor.'; why='A charged capacitor stores electrical potential energy.';
+    } else if(/voltage|potential difference/.test(s) && Q!=null && C){
+      want = Q/C; label='voltage'; unit='V'; title='Capacitance: voltage'; type='voltage';
+      formula='V = Q/C = '+num(want)+' V'; quizQ='Find the voltage across a capacitor.'; why='Voltage is charge per unit capacitance.';
+    } else if((/capacitance|how much capacitance|find its capacitance/.test(s)) && Q!=null && V!=null){
+      want = Q/V*1e6; label='capacitance'; unit='µF'; title='Capacitance: find C'; type='capacitance';
+      formula='C = Q/V = '+num(want)+' µF'; quizQ='Find the capacitance of a capacitor.'; why='Capacitance is charge stored per volt.';
+    } else if(/charge/.test(s) && C && V){
+      want = C*V; label='charge stored'; unit='C'; title='Capacitance: charge'; type='charge';
+      formula='Q = C V = '+num(want)+' C'; quizQ='Find the charge stored in a capacitor.'; why='Charge stored is proportional to capacitance and voltage.';
+    } else if(C && V && /stored/.test(s)){
+      want = C*V; label='charge stored'; unit='C'; title='Capacitance: charge'; type='charge';
+      formula='Q = C V = '+num(want)+' C'; quizQ='Find the charge stored in a capacitor.'; why='Charge stored is proportional to capacitance and voltage.';
+    } else return null;
+    var ans = num(want);
+    return {id:'smart-capacitance',title:title,subtitle:'capacitors and charge storage',prompt:q,summary:label+' = '+ans+' '+unit+'.',explain:'Use Q=CV, U=1/2CV², series/parallel combinations, and C=ε₀A/d for plate capacitors.',law:formula,concepts:['capacitance','charge','voltage'],xp:22,quizCheck:{kind:'capacitance',type:type,c:C,v:V,q:Q,c1:c1,c2:c2,area:area,distance:(dmm?dmm/1000:null),answer:ans},quiz:{q:quizQ,options:opts(ans),answer:ans,hint:'Keep units consistent (F, V, C, J).',solution:formula},practice:[
+      {q:'A 10 µF capacitor is charged to 100 V. Find the charge.',a:'0.001 C',hint:'Q=CV'},
+      {q:'Two capacitors 4 µF and 6 µF are in series. Find equivalent capacitance.',a:'2.4 µF',hint:'1/C=1/C1+1/C2'},
+      {q:'Find energy stored in a 10 µF capacitor at 100 V.',a:'0.05 J',hint:'U=1/2 CV²'}],
+    beats:[
+      {dur:1800,say:'A capacitor stores charge and energy in an electric field.',sayHi:'Capacitor electric field mein charge aur energy store karta hai.',ops:[{op:'text',at:[0.6,7.5],text:title,size:28,color:'ink',hand:true},{op:'line',from:[2.2,3.0],to:[2.2,5.2],color:'accent',width:3},{op:'line',from:[3.0,3.0],to:[3.0,5.2],color:'accent',width:3},{op:'line',from:[1.2,4.1],to:[2.2,4.1],color:'ink',width:2},{op:'line',from:[3.0,4.1],to:[4.0,4.1],color:'ink',width:2},{op:'text',at:[2.35,2.5],text:'C',size:20,color:'blue',hand:true}]},
+      {dur:2100,say:'The answer is '+ans+' '+unit+'.',sayHi:'Jawab '+ans+' '+unit+' hai.',ops:[{op:'readout',value:ans,label:label+' ('+unit+')'},{op:'text',at:[0.7,1.2],text:formula,size:17,color:'green',hand:true}]},
+      {dur:1400,say:'Convert microfarad to farad before calculating when needed.',sayHi:'Zarurat ho to microfarad ko farad mein convert karein.',ops:[]}
+    ]};
+  }
+
+  function photoelectricLesson(q){
+    var s=q.toLowerCase();
+    if(!/(photon|photoelectric|work function|threshold frequency|stopping potential|planck|photoelectron)/.test(s)) return null;
+    var H=6.63e-34, C=3e8, EC=1.6e-19;
+    function getSci(unitRe){ var r=new RegExp('(-?\\d+(?:\\.\\d+)?(?:\\s*[x×]\\s*10\\s*\\^?\\s*[+\\-]?\\d+)?)\\s*(?:'+unitRe+')','i'); var m=s.match(r); if(!m||m[1]===undefined) return null; return parseFloat(String(m[1]).replace(/\s*[x×]\s*10\s*\^?\s*/,'e').replace(/\s/g,'')); }
+    var f=getSci('hz\\b'); var phi=getSci('ev\\b'); var lamNm=getSci('nm\\b'); var lamM=null;
+    if(!lamNm){ var lm=s.match(/(-?\d+(?:\.\d+)?(?:\s*[x×]\s*10\s*\^?\s*[+\-]?\d+)?)\s*m\b/); if(lm && /wavelength|light of/.test(s)){ lamM=parseFloat(lm[1].replace(/\s*[x×]\s*10\s*\^?\s*/,'e').replace(/\s/g,'')); } }
+    var lam = lamNm? lamNm*1e-9 : lamM;
+    var want,label,formula,unit,title,quizQ,why,type,phiE=phi;
+    if(/threshold frequency/.test(s) && phi!=null){
+      want = phi*EC/H; label='threshold frequency'; unit='Hz'; title='Photoelectric: threshold frequency'; type='threshold';
+      formula='f₀ = φ/h = '+want.toExponential(4)+' Hz'; quizQ='Find the threshold frequency for a metal of work function '+phi+' eV.'; why='Threshold frequency is the minimum frequency needed to eject electrons.';
+    } else if(/work function/.test(s) && /maximum kinetic energy|kinetic energy|kmax/.test(s) && (f||lam)){
+      var Eph = lam? H*C/(lam*EC) : H*f/EC; var ke=getSci('ev\\b'); // may pick wrong; handle below
+      // find kmax as the other ev value
+      var evs=[]; var re3=/(-?\d+(?:\.\d+)?(?:\s*[x×]\s*10\s*\^?\s*[+\-]?\d+)?)\s*ev\b/g, mm;
+      while((mm=re3.exec(s))!==null){ evs.push(parseFloat(mm[1].replace(/\s*[x×]\s*10\s*\^?\s*/,'e').replace(/\s/g,''))); }
+      var kmax = evs.length>=1? evs[evs.length-1] : 0.5;
+      // if question asks for work function and gives kmax, answer is Eph-kmax
+      if(/find the work function/.test(s)){
+        want = Eph-kmax; label='work function'; unit='eV'; title='Photoelectric: work function'; type='work_function'; phiE=want;
+        formula='φ = E − Kmax = '+want.toFixed(4)+' eV'; quizQ='Find the work function.'; why='Work function is photon energy minus maximum kinetic energy.';
+      } else {
+        want = Eph-(phi||0); label='maximum kinetic energy'; unit='eV'; title='Photoelectric: Kmax'; type='kmax';
+        formula='Kmax = hf − φ = '+want.toFixed(4)+' eV'; quizQ='Find Kmax of photoelectrons.'; why='Photon energy above work function becomes electron kinetic energy.';
+      }
+    } else if(/stopping potential/.test(s) && phi!=null && (f||lam)){
+      var Eph2 = lam? H*C/(lam*EC) : H*f/EC; want = Eph2-phi; label='stopping potential'; unit='V'; title='Photoelectric: stopping potential'; type='stopping';
+      formula='Vs = (E − φ)/e = '+want.toFixed(4)+' V'; quizQ='Find the stopping potential.'; why='Stopping potential is Kmax in electron-volts expressed as volts.';
+    } else if(/photon energy|energy of a photon|find the energy/.test(s) && (f||lam)){
+      want = lam? H*C/(lam*EC) : H*f/EC; label='photon energy'; unit='eV'; title='Photoelectric: photon energy'; type='photon_energy';
+      formula = lam? 'E = hc/λ = '+want.toFixed(4)+' eV' : 'E = hf = '+want.toFixed(4)+' eV';
+      quizQ='Find the energy of a photon.'; why='Photon energy depends on frequency (or wavelength).';
+    } else if((f||lam) && phi!=null){
+      var Eph3 = lam? H*C/(lam*EC) : H*f/EC; want = Eph3-phi; label='maximum kinetic energy'; unit='eV'; title='Photoelectric: Kmax'; type='kmax';
+      formula='Kmax = E − φ = '+want.toFixed(4)+' eV'; quizQ='Find Kmax of photoelectrons.'; why='Leftover photon energy becomes kinetic energy.';
+    } else return null;
+    var ans = num(want);
+    return {id:'smart-photoelectric',title:title,subtitle:'photons and photoelectric effect',prompt:q,summary:label+' = '+ans+' '+unit+'.',explain:'Use E=hf=hc/λ and Einstein equation Kmax=hf−φ. 1 eV = 1.6×10⁻¹⁹ J.',law:formula,concepts:['photon','work function','photoelectric effect'],xp:24,quizCheck:{kind:'photoelectric',type:type,wavelength:lam,frequency:f,work:phiE,kmax:(type==='work_function'?getSci('ev\\b'):null),answer:ans},quiz:{q:quizQ,options:opts(ans),answer:ans,hint:'Convert wavelength to metres and use eV consistently.',solution:formula},practice:[
+      {q:'Find energy of a photon of wavelength 500 nm.',a:'2.4862 eV',hint:'E=hc/λ'},
+      {q:'Light of frequency 6e14 Hz falls on metal with work function 2 eV. Find Kmax.',a:'0.4862 eV',hint:'Kmax=hf−φ'},
+      {q:'Find threshold frequency for work function 2.5 eV.',a:'6.0332e+14 Hz',hint:'f0=φ/h'}],
+    beats:[
+      {dur:1800,say:'In the photoelectric effect, a photon gives energy to an electron.',sayHi:'Photoelectric effect mein photon electron ko energy deta hai.',ops:[{op:'text',at:[0.6,7.5],text:title,size:28,color:'ink',hand:true},{op:'line',from:[1.0,3.0],to:[7.0,3.0],color:'ink',width:2},{op:'arc',cx:2.4,cy:4.2,r:0.25,color:'accent',width:2},{op:'text',at:[2.8,4.3],text:'photon',size:16,color:'accent',hand:true},{op:'text',at:[4.8,2.4],text:'metal',size:16,color:'muted',hand:true}]},
+      {dur:2100,say:'The answer is '+ans+' '+unit+'.',sayHi:'Jawab '+ans+' '+unit+' hai.',ops:[{op:'readout',value:ans,label:label+' ('+unit+')'},{op:'text',at:[0.7,1.2],text:formula,size:16,color:'green',hand:true}]},
+      {dur:1400,say:'Use h, c, and electron charge carefully with units.',sayHi:'h, c aur electron charge units ke saath carefully use karein.',ops:[]}
+    ]};
+  }
+
+  function nuclearLesson(q){
+    var s=q.toLowerCase();
+    if(!/(half[\s-]?life|radioactive|decay constant|nuclei remain|becquerel|activity|mass defect|binding energy|e\s*=\s*m\s*c)/.test(s)) return null;
+    function getSci(unitRe){ var r=new RegExp('(-?\\d+(?:\\.\\d+)?(?:\\s*[x×]\\s*10\\s*\\^?\\s*[+\\-]?\\d+)?)\\s*(?:'+unitRe+')','i'); var m=s.match(r); if(!m||m[1]===undefined) return null; return parseFloat(String(m[1]).replace(/\s*[x×]\s*10\s*\^?\s*/,'e').replace(/\s/g,'')); }
+    function getTime(unitRe){ var m=s.match(new RegExp('(?:half[\\s-]?life(?:\\s+of)?|in|after|for)\\s+(-?\\d+(?:\\.\\d+)?(?:\\s*[x×]\\s*10\\s*\\^?\\s*[+\\-]?\\d+)?)\\s*'+unitRe)); if(!m) return null; return parseFloat(m[1].replace(/\s*[x×]\s*10\s*\^?\s*/,'e').replace(/\s/g,'')); }
+    var n0=getSci('g\\b')||getSci('kg\\b')||getSci('nuclei\\b'); var tHalf=getTime('(years?|days?|hours?|minutes?|mins?|seconds?|s)\\b'); var t=getSci('(years?|days?|hours?|minutes?|mins?|seconds?|s)\\b');
+    // better parse
+    var tm=s.match(/half[\s-]?life(?:\s+of)?\s+(-?\d+(?:\.\d+)?)\s*(years?|days?|hours?|minutes?|mins?|seconds?|s)\b/);
+    if(tm){ tHalf=parseFloat(tm[1]); var tUnit=tm[2]; }
+    var am=s.match(/(?:after|in|for)\s+(-?\d+(?:\.\d+)?)\s*(years?|days?|hours?|minutes?|mins?|seconds?|s)\b/);
+    if(am){ t=parseFloat(am[1]); }
+    var Nn=s.match(/(-?\d+(?:\.\d+)?(?:\s*[x×]\s*10\s*\^?\s*[+\-]?\d+)?)\s*nuclei\b/);
+    var nuclei = Nn? parseFloat(Nn[1].replace(/\s*[x×]\s*10\s*\^?\s*/,'e').replace(/\s/g,'')) : null;
+    var massKg=null; var mm=s.match(/(-?\d+(?:\.\d+)?(?:\s*[x×]\s*10\s*\^?\s*[+\-]?\d+)?)\s*kg\b/); if(mm && /energy|converted|e\s*=/.test(s)) massKg=parseFloat(mm[1].replace(/\s*[x×]\s*10\s*\^?\s*/,'e').replace(/\s/g,''));
+    var want,label,formula,unit,title,quizQ,why,type,unitName=tUnit||'units';
+    if(/how many half/.test(s) && tHalf && t){
+      want=t/tHalf; label='number of half-lives'; unit=''; title='Nuclear: half-lives count'; type='half_lives';
+      formula='n = t/T½ = '+num(want); quizQ='How many half-lives pass in '+t+' '+unitName+'?'; why='Each half-life reduces the quantity by half.';
+    } else if(/decay constant/.test(s) && tHalf){
+      want=Math.log(2)/tHalf; label='decay constant'; unit='per '+unitName.replace(/s$/,''); title='Nuclear: decay constant'; type='decay_constant';
+      formula='λ = ln(2)/T½ = '+num(want); quizQ='Find the decay constant.'; why='Decay constant and half-life are inversely related.';
+    } else if(/activity|becquerel/.test(s) && nuclei && tHalf){
+      var secMul={year:31536000,years:31536000,day:86400,days:86400,hour:3600,hours:3600,minute:60,minutes:60,min:60,mins:60,second:1,seconds:1,s:1}[unitName]||1;
+      want=Math.log(2)/(tHalf*secMul)*nuclei; label='activity'; unit='Bq'; title='Nuclear: activity'; type='activity';
+      formula='A = λN = ln(2)/T½ × N = '+want.toExponential(4)+' Bq'; quizQ='Find the activity of the sample.'; why='Activity is the decay rate: decays per second.';
+    } else if(/energy released|converted into energy|e\s*=\s*m\s*c/.test(s) && massKg){
+      want=massKg*9e16; label='energy released'; unit='J'; title='Nuclear: mass-energy'; type='energy';
+      formula='E = mc² = '+massKg+' × (3×10^8)² = '+want.toExponential(4)+' J'; quizQ='Find the energy released from mass.'; why='Mass can convert into energy by E=mc².';
+    } else if(/fraction remains|what fraction/.test(s) && tHalf && t){
+      want=Math.pow(0.5,t/tHalf); label='fraction remaining'; unit=''; title='Nuclear: fraction remaining'; type='fraction';
+      formula='N/N₀ = (1/2)^(t/T½) = '+num(want); quizQ='What fraction remains after '+t+' '+unitName+'?'; why='After n half-lives, fraction remaining is (1/2)^n.';
+    } else if((/remain|left|how much/.test(s)) && n0 && tHalf && t){
+      want=n0*Math.pow(0.5,t/tHalf); label='amount remaining'; unit='g'; title='Nuclear: remaining amount'; type='remaining';
+      formula='N = N₀ (1/2)^(t/T½) = '+num(want)+' g'; quizQ='How much remains after '+t+' '+unitName+'?'; why='Radioactive decay halves the amount after each half-life.';
+    } else return null;
+    var ans = num(want);
+    if(String(ans).indexOf('e')===-1 && Math.abs(ans - Math.round(ans))<1e-9) ans=Math.round(ans);
+    return {id:'smart-nuclear',title:title,subtitle:'radioactivity and nuclear energy',prompt:q,summary:label+' = '+ans+' '+(unit||''),explain:'Use half-life relation N=N₀(1/2)^(t/T½), λ=ln2/T½, A=λN, and E=mc².',law:formula,concepts:['half-life','radioactivity','nuclear decay'],xp:24,quizCheck:{kind:'nuclear',type:type,initial:n0,half:tHalf,time:t,unit:unitName,nuclei:nuclei,mass:massKg,answer:ans},quiz:{q:quizQ,options:opts(ans),answer:ans,hint:'Count half-lives first when possible.',solution:formula},practice:[
+      {q:'A 80 g sample has half-life 5 years. How much remains after 15 years?',a:'10 g',hint:'15 years = 3 half-lives'},
+      {q:'A radioactive isotope has half-life 10 days. Find decay constant.',a:(Math.log(2)/10).toFixed(4)+' per day',hint:'λ=ln2/T½'},
+      {q:'Find energy released when 0.002 kg mass is converted.',a:'1.8e+14 J',hint:'E=mc²'}],
+    beats:[
+      {dur:1800,say:'Nuclear questions use half-life, decay constant, or mass-energy relation.',sayHi:'Nuclear sawalat half-life, decay constant, ya mass-energy relation use karte hain.',ops:[{op:'text',at:[0.6,7.5],text:title,size:28,color:'ink',hand:true},{op:'text',at:[1.2,5.8],text:'N0',size:22,color:'blue',hand:true},{op:'line',from:[1.8,5.7],to:[3.0,4.8],color:'muted',width:1.6},{op:'text',at:[3.1,4.7],text:'N0/2',size:20,color:'accent',hand:true},{op:'line',from:[4.0,4.6],to:[5.2,3.8],color:'muted',width:1.6},{op:'text',at:[5.3,3.7],text:'N0/4',size:20,color:'green',hand:true}]},
+      {dur:2100,say:'The answer is '+ans+' '+(unit||'')+'.',sayHi:'Jawab '+ans+' '+(unit||'')+' hai.',ops:[{op:'readout',value:ans,label:label+(unit?' ('+unit+')':'')},{op:'text',at:[0.7,1.2],text:formula,size:16,color:'green',hand:true}]},
+      {dur:1400,say:'Keep time units consistent with half-life.',sayHi:'Time units half-life ke saath same rakhein.',ops:[]}
+    ]};
+  }
+
+  function stoichLesson(q){
+    var s=q.toLowerCase();
+    if(!(/stp|molar volume|22\.4|\bdm3\b|dm³|percentage yield|percent yield|theoretical yield|actual yield/.test(s))) return null;
+    function getSci(unitRe){ var r=new RegExp('(-?\\d+(?:\\.\\d+)?(?:\\s*[x×]\\s*10\\s*\\^?\\s*[+\\-]?\\d+)?)\\s*(?:'+unitRe+')','i'); var m=s.match(r); if(!m||m[1]===undefined) return null; return parseFloat(String(m[1]).replace(/\s*[x×]\s*10\s*\^?\s*/,'e').replace(/\s/g,'')); }
+    function molarMass(f){
+      var masses={H:1,O:16,C:12,N:14,Na:23,Cl:35.5,S:32,Ca:40,K:39,Fe:56,Cu:63.5,Zn:65,Ag:108,Mg:24,Al:27,P:31};
+      var re=/([A-Z][a-z]?)(\d*)/g,mm,tot=0,ok=false; while((mm=re.exec(f))!==null){ if(!masses[mm[1]]) return null; tot+=masses[mm[1]]*(mm[2]?parseInt(mm[2],10):1); ok=true; } return ok?tot:null;
+    }
+    var MV=22.4; var want,label,formula,unit,title,quizQ,why,type;
+    var vol=getSci('dm3\\b|dm³|litres?\\b|liters?\\b|l\\b'); var n=getSci('mol(?:es?)?\\b'); var g=getSci('g\\b');
+    // formula token
+    var fmm=s.match(/\bof\s+([A-Z][A-Za-z0-9()]+)\b/); var form=fmm?fmm[1]:null; var M=form?molarMass(form):null;
+    if(/yield|theoretical|actual/.test(s)){
+      var pct=getSci('%|percent'); var mAct=s.match(/actual yield(?:\s+is|\s+of)?\s*(-?\d+(?:\.\d+)?)\s*g/); var mTh=s.match(/theoretical yield(?:\s+is|\s+of)?\s*(-?\d+(?:\.\d+)?)\s*g/);
+      var act=mAct?parseFloat(mAct[1]):null; var th=mTh?parseFloat(mTh[1]):null;
+      if(act!=null && th!=null){ want=act/th*100; label='percentage yield'; unit='%'; title='Stoichiometry: percentage yield'; type='yield'; formula='% yield = actual/theoretical × 100 = '+num(want)+'%'; quizQ='Find the percentage yield.'; why='Percentage yield compares actual product with theoretical product.'; }
+      else return null;
+    } else if(g!=null && M && /volume|dm3|dm³|litre|liter|\bl\b|stp|22\.4/.test(s)){
+      var n1=g/M; want=n1*MV; label='volume at STP'; unit='dm³'; title='Stoichiometry: mass to gas volume'; type='mass_to_volume';
+      formula='n = m/M = '+num(n1)+' mol, V = n×22.4 = '+num(want)+' dm³'; quizQ='Find the volume of '+g+' g of '+form+' at STP.'; why='Convert mass to moles, then moles to gas volume at STP.';
+    } else if(vol!=null && M && /mass|gram|\bg\b/.test(s)){
+      var n2=vol/MV; want=n2*M; label='mass'; unit='g'; title='Stoichiometry: gas volume to mass'; type='volume_to_mass';
+      formula='n = V/22.4 = '+num(n2)+' mol, m = n×M = '+num(want)+' g'; quizQ='Find the mass of '+vol+' dm³ of '+form+' at STP.'; why='Convert gas volume to moles, then moles to mass.';
+    } else if(/moles?|how many moles/.test(s) && vol!=null){
+      want=vol/MV; label='moles'; unit='mol'; title='Stoichiometry: volume to moles'; type='moles_from_volume';
+      formula='n = V/22.4 = '+num(want)+' mol'; quizQ='Find the number of moles in '+vol+' dm³ of gas at STP.'; why='At STP, 1 mole of gas occupies 22.4 dm³.';
+    } else if((/volume|occupied|dm3|dm³|litre|liter|\bl\b/.test(s)) && n!=null){
+      want=n*MV; label='volume at STP'; unit='dm³'; title='Stoichiometry: molar gas volume'; type='molar_volume';
+      formula='V = n × 22.4 = '+num(want)+' dm³'; quizQ='Find the volume occupied by '+n+' mol of gas at STP.'; why='At STP, each mole occupies 22.4 dm³.';
+    } else return null;
+    var ans=num(want);
+    return {id:'smart-stoich',title:title,subtitle:'molar volume and yield',prompt:q,summary:label+' = '+ans+' '+unit+'.',explain:'At STP 1 mole gas = 22.4 dm³. Use mole ratios, molar mass, and % yield = actual/theoretical × 100.',law:formula,concepts:['molar volume','STP','stoichiometry'],xp:24,quizCheck:{kind:'stoich',type:type,moles:n,volume:vol,mass:g,molar:M,theoretical:(/yield/.test(type)?parseFloat((s.match(/theoretical yield(?:\s+is|\s+of)?\s*(-?\d+(?:\.\d+)?)\s*g/)||[])[1]):null),actual:(/yield/.test(type)?parseFloat((s.match(/actual yield(?:\s+is|\s+of)?\s*(-?\d+(?:\.\d+)?)\s*g/)||[])[1]):null),answer:ans},quiz:{q:quizQ,options:opts(ans),answer:ans,hint:'Use 22.4 dm³ per mole at STP.',solution:formula},practice:[
+      {q:'Find the volume occupied by 0.5 mol of gas at STP.',a:'11.2 dm³',hint:'V=n×22.4'},
+      {q:'Find moles in 44.8 dm3 of gas at STP.',a:'2 mol',hint:'n=V/22.4'},
+      {q:'Theoretical yield 50 g, actual yield 40 g. Find % yield.',a:'80 %',hint:'actual/theoretical×100'}],
+    beats:[
+      {dur:1800,say:'Stoichiometry connects moles, mass, and gas volume.',sayHi:'Stoichiometry moles, mass aur gas volume ko connect karti hai.',ops:[{op:'text',at:[0.6,7.5],text:title,size:28,color:'ink',hand:true},{op:'text',at:[1.5,5.2],text:'mass',size:20,color:'blue',hand:true},{op:'line',from:[2.5,5.2],to:[3.6,5.2],color:'muted',width:1.6},{op:'text',at:[3.8,5.2],text:'moles',size:20,color:'accent',hand:true},{op:'line',from:[4.9,5.2],to:[6.0,5.2],color:'muted',width:1.6},{op:'text',at:[6.2,5.2],text:'volume',size:20,color:'green',hand:true}]},
+      {dur:2100,say:'The answer is '+ans+' '+unit+'.',sayHi:'Jawab '+ans+' '+unit+' hai.',ops:[{op:'readout',value:ans,label:label+' ('+unit+')'},{op:'text',at:[0.7,1.2],text:formula,size:16,color:'green',hand:true}]},
+      {dur:1400,say:'At STP, one mole of any gas occupies 22.4 dm³.',sayHi:'STP par kisi bhi gas ka ek mole 22.4 dm³ leta hai.',ops:[]}
+    ]};
+  }
+
 var liveSolve=(function(){
 function normQ(q){
   var s=' '+String(q||'').toLowerCase().replace(/[−–]/g,'-').replace(/×/g,' x ').replace(/÷/g,' / ')
@@ -8851,7 +9230,7 @@ function solvePhysics(rawQ){
   return null;
 }
 function solveLocal(rawQ){
-  if(/torque|transformer|projectile|internal energy|molarity|angular|centripetal|moment of inertia|coulomb|electrostatic|thermodynamic|gravitation|gravitational|pendulum|simple harmonic|impedance|reactance|induced emf|magnetic flux|electrochem|cell potential|mass deposited|escape velocity|orbital/i.test(String(rawQ||''))) return null;
+  if(/torque|transformer|projectile|internal energy|molarity|angular|centripetal|moment of inertia|coulomb|electrostatic|thermodynamic|gravitation|gravitational|pendulum|simple harmonic|impedance|reactance|induced emf|magnetic flux|electrochem|cell potential|mass deposited|escape velocity|orbital|magnetism|solenoid|capacitor|capacitance|photon|photoelectric|half-life|radioactive|logic gate|transistor|power factor|stoichiometry|percentage yield/i.test(String(rawQ||''))) return null;
   var chem=solveChemistry(rawQ); if(chem) return chem;
   var phys=solvePhysics(rawQ); if(phys) return phys;
   var s=normQ(rawQ), m, a, b, c;
@@ -9022,7 +9401,7 @@ return solveLocal;
 
 
 window.ClientSmart=function(q){
-  var gens=[linear,derivative,percent,fraction,projectileLesson,rotationLesson,area,physicsKinematics,gravLesson,shmLesson,acLesson,emLesson,thermoLesson,coulombLesson,ecLesson,transformerLesson,newtonLesson,epowerLesson,ohmsLesson,wpeLesson,wavesLesson,lightLesson,pressureLesson,heatLesson,gasLesson,solutionLesson,chemistryBalance,acidsLesson,moleLesson,liveSolve];
+  var gens=[linear,derivative,percent,fraction,projectileLesson,rotationLesson,area,physicsKinematics,gravLesson,shmLesson,pfLesson,acLesson,emLesson,magnetismLesson,capacitanceLesson,photoelectricLesson,nuclearLesson,stoichLesson,thermoLesson,coulombLesson,ecLesson,logicLesson,transistorLesson,transformerLesson,newtonLesson,epowerLesson,ohmsLesson,wpeLesson,wavesLesson,lightLesson,pressureLesson,heatLesson,gasLesson,solutionLesson,chemistryBalance,acidsLesson,moleLesson,liveSolve];
   for(var i=0;i<gens.length;i++){ try{ var l=gens[i](q); if(l) return l; }catch(e){} }
   return null;
 };
