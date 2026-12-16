@@ -163,6 +163,31 @@
 /* ---------- toggles ---------- */
 body.darkboard .boardwrap{background:#0b1320;box-shadow:0 26px 60px rgba(0,0,0,.7),0 0 0 1px #ffffff14}
 body.darkboard #board{filter:invert(1) hue-rotate(180deg)}
+/* light theme: poora page light (board pehle se light hai) */
+body.light{background:radial-gradient(900px 480px at 50% -12%,#ffffff,#eef2f8 62%);color:#1c2942}
+body.light .tag{color:#5a6c8c;border-color:#d3dcee;background:#fff}
+body.light .vbtn{color:#41557a;border-color:#d3dcee;background:#fff}
+body.light .vbtn.on{color:#0d6b4a;border-color:#1f8a63;background:#e4f5ec}
+body.light .modes{background:#fff;border-color:#d3dcee}
+body.light .mode{color:#5a6c8c}
+body.light .caption,body.light .quiz,body.light .ask,body.light .planner,body.light .course,body.light .boardapp{background:#fff;border-color:#dbe3f0;color:#33456b}
+body.light .qtitle,body.light .course h3{color:#1c2942}
+body.light button{background:#f2f5fb;border-color:#d3dcee;color:#24365c}
+body.light button:hover{background:#e6edf9}
+body.light .play,body.light .promptrow button,body.light .coursetabs button.on,body.light .mode.on{background:#2f6bff;border-color:#2f6bff;color:#fff}
+body.light .chip,body.light .examples .chip,body.light .attachbtn,body.light .extracthead button,body.light .pshow{background:#eef3fc;border-color:#d3dcee;color:#24365c}
+body.light .inputrow input,body.light .promptrow input,body.light .extract textarea,body.light select,body.light .tbeat textarea,body.light .tquiz input{background:#f7f9fd;border-color:#d3dcee;color:#1c2942}
+body.light .ai{background:#f2f5fb;border-color:#dbe3f0;color:#33456b}
+body.light .pcard{background:#f7f9fd;border-color:#dbe3f0}
+body.light .pq{color:#33456b}
+body.light #qmsg,body.light .attachrow,body.light .statusrow,body.light .coursenote,body.light .extracthead{color:#5a6c8c}
+body.light .src{color:#5a6c8c;border-color:#d3dcee}
+body.light .dot{background:#c9d5ea}
+body.light .dot.on{background:#5b8cff}
+body.light .chapters button.on{background:#e3ecfd;border-color:#2f6bff}
+body.light .boardwrap{background:#fbf8f1;box-shadow:0 18px 44px rgba(28,41,66,.16),0 0 0 1px #e3ddcf}
+body.light #board{filter:none}
+body.light #cap .w.hl{color:#10234d;background:rgba(91,140,255,.28)}
 body.bigtext #cap{font-size:19px;line-height:1.55}
 body.bigtext .qtitle{font-size:18px}
 body.bigtext .pq,body.bigtext .pans{font-size:15px}
@@ -229,6 +254,57 @@ body.bigtext .bnote textarea{font-size:14px}
   .courseex:empty{display:none}
   .coursenote{font-size:12.5px;color:#93a4c4;margin-top:8px}
 
+/* ===== premium pass (damdaar UI) ===== */
+:root{--acc:#2f6bff;--acc2:#7c4dff;--gold:#f5b83d;--ring:0 0 0 3px rgba(91,140,255,.35)}
+body{background:radial-gradient(1000px 520px at 85% -10%,rgba(124,77,255,.28),transparent 60%),radial-gradient(900px 480px at 10% -12%,rgba(47,107,255,.32),transparent 62%),#0a0e16}
+body.light{background:radial-gradient(1000px 520px at 85% -10%,rgba(124,77,255,.14),transparent 60%),radial-gradient(900px 480px at 10% -12%,rgba(47,107,255,.16),transparent 62%),#eef2f8}
+.logo{font-size:20px}
+.logo b{background:linear-gradient(90deg,#5b8cff,#a37bff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.top{gap:8px}
+.vbtn{padding:7px 13px;font-weight:600;transition:transform .15s,box-shadow .15s,background .15s}
+.vbtn:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(0,0,0,.28)}
+.modes{padding:4px;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.mode{font-weight:700;padding:6px 13px}
+.mode.on{background:linear-gradient(135deg,var(--acc),var(--acc2));box-shadow:0 6px 16px rgba(47,107,255,.45)}
+.boardwrap{border-radius:24px;box-shadow:0 30px 70px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.09),0 0 44px rgba(91,140,255,.18)}
+body.light .boardwrap{box-shadow:0 24px 54px rgba(28,41,66,.18),0 0 0 1px #e3ddcf,0 0 34px rgba(91,140,255,.14)}
+.caption{border-radius:16px;border-left:4px solid var(--gold);font-size:15.5px;box-shadow:0 12px 30px rgba(0,0,0,.28)}
+body.light .caption{box-shadow:0 12px 30px rgba(28,41,66,.10)}
+.controls{gap:9px}
+.controls button{border-radius:14px;font-weight:600}
+.play{background:linear-gradient(135deg,var(--acc),var(--acc2));border:0;box-shadow:0 10px 24px rgba(47,107,255,.5);width:56px;height:46px}
+.play:hover{background:linear-gradient(135deg,#3d78ff,#8a5cff)}
+.icon{box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.planner,.course,.quiz,.ask{border-radius:20px;box-shadow:0 18px 44px rgba(0,0,0,.34)}
+body.light .planner,body.light .course,body.light .quiz,body.light .ask{box-shadow:0 16px 40px rgba(28,41,66,.10)}
+.planner{position:relative;overflow:hidden}
+.planner::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,var(--acc),var(--acc2),var(--gold))}
+.promptrow input{border-radius:14px;padding:13px 15px}
+.promptrow button{background:linear-gradient(135deg,var(--acc),var(--acc2));border:0;border-radius:14px;padding:12px 18px;box-shadow:0 10px 24px rgba(47,107,255,.45)}
+.chip,.examples .chip{padding:8px 14px;font-weight:600;transition:transform .15s,box-shadow .15s,background .15s,border-color .15s}
+.chip:hover,.examples .chip:hover{transform:translateY(-2px);border-color:var(--acc);box-shadow:0 10px 22px rgba(47,107,255,.35)}
+.chip:active,.examples .chip:active{transform:scale(.97)}
+.course h3{font-size:16px;letter-spacing:-.01em}
+.coursetabs button{font-weight:700;padding:8px 15px}
+.coursetabs button.on{background:linear-gradient(135deg,var(--acc),var(--acc2));border:0;box-shadow:0 8px 20px rgba(47,107,255,.45)}
+.chapters{gap:8px}
+.chapters button{position:relative;border-radius:14px;padding:12px 38px 12px 15px;font-weight:600;transition:transform .15s,border-color .15s,box-shadow .15s}
+.chapters button::after{content:"›";position:absolute;right:15px;top:50%;transform:translateY(-50%);font-size:19px;opacity:.55}
+.chapters button:hover{transform:translateX(3px);border-color:var(--acc);box-shadow:0 10px 24px rgba(47,107,255,.28)}
+.courseex .chip{background:linear-gradient(135deg,rgba(47,107,255,.20),rgba(124,77,255,.20));border-color:rgba(91,140,255,.45)}
+body.light .courseex .chip{background:linear-gradient(135deg,#e3ecfd,#efe7ff);border-color:#b9ccf5}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:none;box-shadow:var(--ring)}
+@media(max-width:560px){
+  body{padding:12px 9px 30px}
+  .logo{font-size:18px}
+  .boardwrap{border-radius:18px}
+  .caption{font-size:15px;padding:11px 12px}
+  .controls button{padding:9px 11px}
+  .chip,.examples .chip{padding:9px 13px}
+  .chapters button{padding:13px 36px 13px 14px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -254,36 +330,6 @@ body.bigtext .bnote textarea{font-size:14px}
     <button id="recordBtn" class="vbtn rec" type="button" title="Record this tab as WebM (with voice + captions)">⏺</button>
     <div class="spacer"></div>
     <div class="tag" id="lessonTag">ask a question</div>
-  </div>
-
-  <div class="planner">
-    <div class="promptrow">
-      <input id="q" value="Why is the derivative of x² equal to 2x?" autocomplete="off"
-             placeholder="Ask a maths question or brainstorm an idea…">
-      <button id="go" type="button">Teach me</button>
-    </div>
-    <div class="attachrow">
-      <label class="attachbtn" for="file">📎 Photo / PDF</label>
-      <input id="file" type="file" accept=".txt,.md,.pdf,image/*">
-      <span class="fileinfo" id="fileInfo">text-layer PDFs are free; images use local OCR if installed</span>
-      <button id="clearFile" class="clearfile" type="button" hidden>clear</button>
-    </div>
-    <div class="extract" id="extractWrap">
-      <div class="extracthead">
-        <span>Extracted text — edit if needed</span>
-        <button id="useText" type="button">Use as question</button>
-      </div>
-      <textarea id="extracted" rows="3" placeholder="Text from your photo or PDF appears here…"></textarea>
-    </div>
-    <div class="examples" id="examples"></div>
-    <div class="course" id="course"></div>
-    <div class="statusrow">
-      <span id="dot" class="sdot"></span>
-      <span id="status">ready</span>
-      <button id="exportJson" class="clearfile" type="button" style="margin-left:auto">Export JSON</button>
-      <span class="src" id="source"></span>
-    </div>
-    <div class="checks" id="checks"></div>
   </div>
 
   <div class="boardwrap">
@@ -358,6 +404,36 @@ body.bigtext .bnote textarea{font-size:14px}
       <option value="1.5">1.5×</option>
       <option value="2">2×</option>
     </select>
+  </div>
+
+  <div class="planner">
+    <div class="promptrow">
+      <input id="q" value="Why is the derivative of x² equal to 2x?" autocomplete="off"
+             placeholder="Ask a maths question or brainstorm an idea…">
+      <button id="go" type="button">Teach me</button>
+    </div>
+    <div class="attachrow">
+      <label class="attachbtn" for="file">📎 Photo / PDF</label>
+      <input id="file" type="file" accept=".txt,.md,.pdf,image/*">
+      <span class="fileinfo" id="fileInfo">text-layer PDFs are free; images use local OCR if installed</span>
+      <button id="clearFile" class="clearfile" type="button" hidden>clear</button>
+    </div>
+    <div class="extract" id="extractWrap">
+      <div class="extracthead">
+        <span>Extracted text — edit if needed</span>
+        <button id="useText" type="button">Use as question</button>
+      </div>
+      <textarea id="extracted" rows="3" placeholder="Text from your photo or PDF appears here…"></textarea>
+    </div>
+    <div class="examples" id="examples"></div>
+    <div class="course" id="course"></div>
+    <div class="statusrow">
+      <span id="dot" class="sdot"></span>
+      <span id="status">ready</span>
+      <button id="exportJson" class="clearfile" type="button" style="margin-left:auto">Export JSON</button>
+      <span class="src" id="source"></span>
+    </div>
+    <div class="checks" id="checks"></div>
   </div>
 
   <div class="why" id="whyPanel"></div>
@@ -3776,15 +3852,55 @@ var voice={on:false,supported:false,blocked:false,started:false,v:null,busy:fals
 var capWords=[], capTarget='', capChars=0, captionLang='en';
 try{ voice.supported=!!(window.speechSynthesis && window.SpeechSynthesisUtterance); }catch(e){}
 
+/* English voice quality score: natural/neural network voices first,
+   old local SAPI/eSpeak-style voices last. (Urdu/Hindi selection below
+   is unchanged — this scoring is English-only.) */
+function enVoiceScore(v){
+  var L=(v.lang||'').replace(/_/g,'-').toLowerCase();
+  if(L.indexOf('en')!==0) return -Infinity;
+  var n=(v.name||'').toLowerCase(), s=0;
+  if(L==='en-us') s+=50;
+  else if(L==='en-gb') s+=38;
+  else if(L==='en-au') s+=30;
+  else if(L==='en-ca') s+=28;
+  else if(L==='en-ie') s+=25;
+  else if(L==='en-nz') s+=22;
+  else if(L==='en-in') s+=5;            /* was picked FIRST before — robotic */
+  else s+=10;
+  if(/natural|neural/.test(n)) s+=120;  /* Microsoft Aria/Jenny (Natural) etc. */
+  if(n.indexOf('google us english')>=0) s+=110;
+  else if(n.indexOf('google uk english female')>=0) s+=90;
+  else if(n.indexOf('google uk english male')>=0) s+=85;
+  else if(n.indexOf('google')>=0) s+=70;
+  if(/microsoft (aria|jenny|guy|ana|christopher|eric|michelle|roger|steffan)/.test(n)) s+=100;
+  if(/\b(samantha|alex)\b/.test(n)) s+=95;
+  else if(/\b(karen|daniel|moira|tessa|serena|fiona|catherine|allison|ava|susan|tom)\b/.test(n)) s+=80;
+  if(v.localService===false) s+=15;     /* network voices sound far more natural */
+  if(/espeak|festival|pico/.test(n)) s-=200;
+  if(/compact|eloquence/.test(n)) s-=60;
+  if(/microsoft (david|zira|hazel|george|susan desktop)/.test(n)) s-=40; /* old robotic SAPI */
+  return s;
+}
 function pickVoice(){
   if(!voice.supported) return;
   var vs=[]; try{ vs=speechSynthesis.getVoices()||[]; }catch(e){ return; }
   if(!vs.length) return;
+  if(captionLang==='en'){
+    /* Re-score EVERY call: Chrome/Android first list only local robotic
+       voices, natural Google/Microsoft voices arrive later via
+       voiceschanged — the old code kept the first voice forever. */
+    var best=null, bestScore=-Infinity;
+    for(var k=0;k<vs.length;k++){
+      var sc=enVoiceScore(vs[k]);
+      if(sc>bestScore){ bestScore=sc; best=vs[k]; }
+    }
+    if(best){ voice.v=best; voice.vScore=bestScore; }
+    return;
+  }
+  if(voice.v) return;
   var langs=(captionLang==='ur')
     ? ['ur-PK','ur-IN','hi-IN','en-IN','en-GB','en-US','en']
-    : (captionLang==='hi')
-    ? ['hi-IN','hi','en-IN','en-GB','en-US','en']
-    : ['en-IN','en-GB','en-US','en-AU','en'], i,j;
+    : ['hi-IN','hi','en-IN','en-GB','en-US','en'], i,j;
   for(i=0;i<langs.length && !voice.v;i++){
     for(j=0;j<vs.length;j++){
       var L=(vs[j].lang||'').replace('_','-');
@@ -3792,7 +3908,13 @@ function pickVoice(){
     }
   }
 }
-if(voice.supported){ pickVoice(); try{ speechSynthesis.onvoiceschanged=pickVoice; }catch(e){} }
+if(voice.supported){
+  pickVoice();
+  try{
+    if(speechSynthesis.addEventListener) speechSynthesis.addEventListener('voiceschanged',pickVoice);
+    else speechSynthesis.onvoiceschanged=pickVoice;
+  }catch(e){}
+}
 
 function buildCaption(t){
   var cap=document.getElementById('cap'), re=/\S+/g, m, last=0;
@@ -3819,24 +3941,36 @@ function highlightAt(idx){
 }
 function nextChunk(){
   if(!voice.queue.length){ voice.busy=false; voice.utt=null; clearHL(); return; }
+  if(captionLang==='en') pickVoice(); /* upgrade if natural voice loaded late */
   var c=voice.queue.shift();
-  var u=new SpeechSynthesisUtterance(c.t);
+  var txt=c.t;
+  if(!/[.!?,;:]$/.test(txt)) txt+=(c.pause>=200?'.':','); /* natural intonation fall */
+  var u=new SpeechSynthesisUtterance(txt);
   if(voice.v) u.voice=voice.v;
   u.onstart=function(){ voice.started=true; };
   u.lang=(voice.v&&voice.v.lang)||'en-US';
-  u.rate=1.0; u.pitch=1.02; u.volume=1;
+  if(captionLang==='en'){ u.rate=0.97; u.pitch=1.0; }
+  else { u.rate=1.0; u.pitch=1.02; }
+  u.volume=1;
   u.onboundary=function(ev){ if(typeof ev.charIndex==='number') highlightAt(c.start+ev.charIndex); };
-  u.onend=function(){ if(voice.utt===u) nextChunk(); };
-  u.onerror=function(){
-    voice.fails++;
+  u.onend=function(){
     if(voice.utt!==u) return;
-    if(voice.fails>3){ voice.busy=false; voice.queue=[]; }
+    if(voice.queue.length && c.pause) voice.timer=setTimeout(nextChunk,c.pause);
+    else nextChunk();
+  };
+  u.onerror=function(ev){
+    if(voice.utt!==u) return;
+    var err=(ev&&ev.error)||'';
+    if(err==='canceled' || err==='interrupted') return; /* our own cancel(), not a failure */
+    voice.fails++;
+    if(voice.fails>3){ voice.busy=false; voice.queue=[]; clearHL(); }
     else nextChunk();
   };
   voice.utt=u;
   try{ speechSynthesis.speak(u); }catch(e){ voice.busy=false; voice.queue=[]; }
 }
 function stopSpeech(){
+  if(voice.timer){ clearTimeout(voice.timer); voice.timer=null; }
   voice.queue=[]; voice.utt=null; voice.busy=false;
   if(voice.supported){ try{ speechSynthesis.cancel(); }catch(e){} }
   clearHL();
@@ -3844,21 +3978,65 @@ function stopSpeech(){
 function speak(text){
   if(!voice.on || !voice.supported) return;
   stopSpeech();
-  var q=[], re=/[^.!?]+[.!?]*/g, m;
-  while((m=re.exec(text))){ var t=m[0]; if(t.trim()) q.push({t:t.trim(), start:m.index}); }
+  if(captionLang==='en') pickVoice();
+  /* Split into sentences (decimals like 0.5 are NOT sentence ends),
+     then cap each chunk at ~140 chars, preferring a comma/semicolon
+     break: long utterances stall on Chrome (esp. Android). Each chunk
+     carries a natural pause before the next one starts. */
+  var sentences=[], sStart=0;
+  for(var si=0;si<text.length;si++){
+    var ch=text[si];
+    if((ch==='.'||ch==='!'||ch==='?') &&
+       !(ch==='.' && /\d/.test(text[si-1]||'') && /\d/.test(text[si+1]||'')) &&
+       (si+1>=text.length || /\s/.test(text[si+1]))){
+      sentences.push({t:text.slice(sStart,si+1), start:sStart});
+      sStart=si+1;
+    }
+  }
+  if(sStart<text.length) sentences.push({t:text.slice(sStart), start:sStart});
+  var q=[];
+  sentences.forEach(function(sent){
+    var raw=sent.t, lead=raw.length-raw.replace(/^\s+/,'').length;
+    var t=raw.trim(), base=sent.start+lead;
+    while(t.length>140){
+      var cut=-1, pause=60;
+      var pc=Math.max(t.lastIndexOf(', ',140),t.lastIndexOf('; ',140),t.lastIndexOf(': ',140));
+      if(pc>=40){ cut=pc+1; pause=150; }        /* keep the comma, breathe there */
+      else { cut=t.lastIndexOf(' ',140); if(cut<40) cut=140; }
+      q.push({t:t.slice(0,cut).trim(), start:base, pause:pause});
+      var rest=t.slice(cut), rlead=rest.length-rest.replace(/^\s+/,'').length;
+      base+=cut+rlead; t=rest.trim();
+    }
+    if(t) q.push({t:t, start:base, pause:280}); /* sentence breath */
+  });
   if(!q.length) return;
+  var orig=q.slice();
   voice.queue=q; voice.fails=0; voice.busy=true; voice.started=false; voice.startedAt=Date.now();
   highlightAt(q[0].start);
   setTimeout(nextChunk,70);
+  /* watchdog: if speech never starts (slow voice load / dropped after
+     cancel), retry the same text once instead of killing voice for good */
+  var stamp=voice.startedAt;
   setTimeout(function(){
-    if(voice.busy && !voice.started && voice.utt){
-      voice.blocked=true; voice.on=false; voice.busy=false; voice.queue=[];
-      try{ speechSynthesis.cancel(); }catch(e){}
-      voiceUI();
-      capChars=capTarget.length; applyChars(capChars);
-    }
-  },1800);
+    if(voice.startedAt!==stamp || !voice.busy || voice.started || !voice.on) return;
+    try{ speechSynthesis.cancel(); }catch(e){}
+    try{ speechSynthesis.resume(); }catch(e){}
+    voice.queue=orig.slice(); voice.utt=null; voice.busy=true;
+    setTimeout(nextChunk,120);
+    setTimeout(function(){
+      if(voice.startedAt!==stamp || voice.started) return;
+      /* still silent: show the caption, keep voice ON for the next beat */
+      voice.busy=false; voice.queue=[]; voice.utt=null;
+      capChars=capTarget.length; applyChars(capChars); clearHL();
+    },3000);
+  },2500);
 }
+/* Chrome pauses long speech after ~15s; nudge resume while speaking */
+setInterval(function(){
+  if(voice.supported && voice.on && voice.busy && state.playing){
+    try{ if(speechSynthesis.paused) speechSynthesis.resume(); }catch(e){}
+  }
+},8000);
 function setCaption(t){
   capTarget=t; capChars=voice.on?t.length:0; buildCaption(t); applyChars(capChars);
   if(voice.on) speak(t); else clearHL();
@@ -3867,7 +4045,7 @@ function setCaption(t){
 function voiceUI(){
   var vbtn=document.getElementById('voice'), vtxt=document.getElementById('vtxt');
   if(!vbtn) return;
-  if(voice.blocked){ vbtn.classList.remove('plead','on'); vbtn.textContent='🔇 voice blocked'; vbtn.disabled=true; return; }
+  if(voice.blocked){ vbtn.classList.remove('on'); vbtn.classList.add('plead'); vbtn.disabled=false; }
   if(!voice.supported){ vbtn.classList.remove('plead'); vbtn.textContent='🔇 voice unavailable'; vbtn.disabled=true; return; }
   vbtn.classList.toggle('on',voice.on);
   vbtn.classList.toggle('plead',!voice.on);
@@ -3875,11 +4053,29 @@ function voiceUI(){
   vbtn.firstChild.nodeValue = voice.on?'🔊 ':'🔇 ';
 }
 function enableVoice(){
-  if(!voice.supported || voice.blocked || voice.on) return;
-  voice.on=true; if(!voice.v) pickVoice();
+  if(!voice.supported || voice.on) return;
+  voice.on=true; voice.blocked=false; pickVoice();
+  try{ speechSynthesis.resume(); }catch(e){}
   capChars=capTarget.length; applyChars(capChars);
-  speak(capTarget);
+  /* speak inside the tap gesture so the browser unlocks speech;
+     if no caption yet, a short word primes it for the first beat */
+  speak(capTarget && capTarget.trim() ? capTarget : 'Ready.');
   voiceUI();
+}
+/* topic click: voice teaching auto-start — unlock speech inside the tap
+   gesture (silent prime), first beat caption then speaks on its own */
+function primeVoice(){
+  if(!voice.supported) return;
+  voice.blocked=false;
+  if(!voice.on){ voice.on=true; pickVoice(); voiceUI(); }
+  try{ speechSynthesis.resume(); }catch(e){}
+  try{
+    var u=new SpeechSynthesisUtterance(' ');
+    if(voice.v) u.voice=voice.v;
+    u.lang=(voice.v&&voice.v.lang)||'en-US';
+    u.volume=0; u.rate=2;
+    speechSynthesis.speak(u);
+  }catch(e){}
 }
 
 /* ---------- player state ---------- */
@@ -4363,6 +4559,7 @@ window.TutorApp={
   goTo:goTo,
   currentBeat:currentBeat,
   setCaptionLang:setCaptionLang,
+  primeVoice:primeVoice,
   romanUrdu:toRomanUrdu,
   state:state,
   debug:function(){ return {beat:state.beat,p:state.p,playing:state.playing,hold:state.hold,
@@ -4425,6 +4622,8 @@ var EXAMPLES=[
   'A capacitor of 10 µF is charged to 12 V — find energy stored',
   'Light of wavelength 500 nm — find photon energy',
   'AND gate with inputs 1 and 0 — find output',
+  'Find the oxidation number of S in H2SO4',
+  'Find the oxidation number of Mn in KMnO4',
   'Brainstorm an app idea for students'
 ];
 
@@ -4676,10 +4875,20 @@ function local(q,my,reason){
   }
   timer=setTimeout(next,300);
 }
+/* topic/chip click par board foran samne lao; page-load auto-run par nahi */
+var lastGestureAt=0;
+['pointerdown','keydown','touchstart'].forEach(function(ev){
+  document.addEventListener(ev,function(){ lastGestureAt=Date.now(); },{passive:true,capture:true});
+});
+function scrollToBoard(){
+  var bw=document.querySelector('.boardwrap')||document.getElementById('board');
+  if(bw && bw.scrollIntoView) bw.scrollIntoView({behavior:'smooth',block:'start'});
+}
 function run(q){
   q=(q||'').trim();
   if(!q) return;
   qIn.value=q;
+  if(Date.now()-lastGestureAt<1500){ scrollToBoard(); if(window.TutorApp&&TutorApp.primeVoice) TutorApp.primeVoice(); }
   var my=newRun();
   hint.classList.remove('hidden');
   hint.innerHTML='The board is getting ready…<small>ask a question, learn it on the board</small>';
@@ -4885,7 +5094,10 @@ var COURSE1112={
   ['Stoichiometry · percentage yield','Find percentage yield when actual yield is 8 g and theoretical yield is 10 g'],
   ['Logic Gates · AND','AND gate with inputs 1 and 0 — find output'],
   ['Transistor · collector current','Transistor beta = 100, IB = 0.02 A — find collector current'],
-  ['AC Circuits · power factor','AC power factor when R = 30 and Z = 50']
+  ['AC Circuits · power factor','AC power factor when R = 30 and Z = 50'],
+  ['Redox · oxidation number','Find the oxidation number of S in H2SO4'],
+  ['Redox · KMnO4','Find the oxidation number of Mn in KMnO4'],
+  ['Electrochemistry · moles of electrons','How many moles of electrons are carried by 96500 C of charge?']
  ]
 };
 (function buildCourse(){
@@ -5658,10 +5870,16 @@ function init(){
   if(l) l.onclick=function(){ setMode('library'); };
 
   var theme=E('themeBtn');
+  function applyTheme(light){
+    document.body.classList.toggle('light',!!light);
+    document.body.classList.remove('darkboard');
+    if(theme) theme.textContent=light?'☀':'🌙';
+    storeSet('ahaboard.theme',light?'light':'dark');
+  }
   if(theme) theme.onclick=function(){
-    document.body.classList.toggle('darkboard');
-    theme.textContent=document.body.classList.contains('darkboard')?'☀':'🌙';
+    applyTheme(!document.body.classList.contains('light'));
   };
+  applyTheme(storeGet('ahaboard.theme','dark')==='light');
   var big=E('bigBtn');
   if(big) big.onclick=function(){
     document.body.classList.toggle('bigtext');
@@ -8294,7 +8512,7 @@ function emLesson(q){
 /* ---------- chemistry: electrochemistry ---------- */
 function ecParse(q){
   var s=String(q||'').toLowerCase().replace(/[−–]/g,'-');
-  var isEchem=/(electrochem|electrolysis|faraday|galvanic|cell potential|electrode|cathode|anode|deposited|electroplated)/.test(s);
+  var isEchem=/(electrochem|electrolysis|faraday|galvanic|cell potential|electrode|cathode|anode|deposited|electroplated|deposit|moles? of electrons?)/.test(s);
   var isChargeQ=/charge|coulomb/.test(s)&&/current|amp|flows/.test(s)&&/time|second|minute|hour|\b\d+\s*s\b/.test(s);
   if(!isEchem&&!isChargeQ) return null;
   if(/electric field|electrostatic|coulomb's|potential at|point charge/.test(s)) return null;
@@ -8318,6 +8536,11 @@ function ecParse(q){
   var map=[['copper','Cu',63.5,2],['silver','Ag',108,1],['aluminium','Al',27,3],['aluminum','Al',27,3],['zinc','Zn',65,2],['iron','Fe',56,2],['lead','Pb',207,2],['nickel','Ni',59,2]];
   for(var i=0;i<map.length;i++){ if(s.indexOf(map[i][0])>=0){ metal=map[i][1]; molar=map[i][2]; if(n===null) n=map[i][3]; break; } }
   if(molar===null){ m=s.match(/molar mass\s*(?:of|=|is|:)?\s*(-?\d+(?:\.\d+)?)/); if(m){ molar=+m[1]; if(n===null) n=1; } }
+  var charge=null; m=s.match(/(-?\d+(?:\.\d+)?)\s*(?:c|coulombs?)\b/); if(m&&/charge|coulomb|\bq\b/.test(s)) charge=+m[1];
+  if(/moles? of electrons?/.test(s)&&(charge!==null||(current!==null&&time!==null))){ var qv=charge!==null?charge:current*time; return {type:'moles_e',charge:qv,answer:num(qv/F)}; }
+  if(/deposit|electroplat|mass/.test(s)&&charge!==null&&molar!==null&&n&&current===null) return {type:'mass_charge',charge:charge,molar:molar,n:n,metal:metal||'metal',answer:num(molar*charge/(n*F))};
+  if(/time|how long/.test(s)&&/deposit|electroplat/.test(s)&&mass!==null&&current!==null&&molar!==null&&n&&current!==0) return {type:'time',mass:mass,current:current,molar:molar,n:n,metal:metal||'metal',answer:num(mass*n*F/(molar*current))};
+  if(/current|amp/.test(s)&&/deposit|electroplat/.test(s)&&mass!==null&&time!==null&&molar!==null&&n&&time!==0) return {type:'current',mass:mass,time:time,molar:molar,n:n,metal:metal||'metal',answer:num(mass*n*F/(molar*time))};
   if(/deposit|electroplat|mass/.test(s)&&current!==null&&time!==null&&molar!==null&&n) return {type:'mass',current:current,time:time,molar:molar,n:n,metal:metal||'metal',answer:num(molar*current*time/(n*F))};
   if(/charge|coulomb|\bq\b/.test(s)&&current!==null&&time!==null&&(!/mass|deposit/.test(s)||!(molar&&n))) return {type:'charge',current:current,time:time,answer:num(current*time)};
   return null;
@@ -8329,6 +8552,10 @@ function ecLesson(q){
   var formula,qask,unit,quizQ,why,diagram=cell;
   if(typ==='cell'||typ==='cell_named'){var eC=String(num(p.cathode)),eA=String(num(p.anode)); formula='E°cell = E°cathode − E°anode = '+eC+' − ('+eA+') = '+aD+' V'; quizQ='The cathode potential is '+eC+' V and the anode potential is '+eA+' V. Find E°cell.'; qask='cell potential'; unit='V'; why='The cell potential is the difference between the reduction potentials of cathode and anode.'; diagram=cell.concat([T(1.6,1.35,'E°anode = '+eA+' V',16,'curve',true),T(5.1,1.35,'E°cathode = '+eC+' V',16,'accent',true),T(7.4,4.2,'E°cell = E°cath − E°anode',17,'green',true)]);}
   else if(typ==='mass'){var iD=String(num(p.current)),tSec=String(num(p.time)),mD=String(num(p.molar)),nD=String(p.n),metal=p.metal||'metal'; formula='m = MIt/(nF) = '+mD+' × '+iD+' × '+tSec+' / ('+nD+' × 96500) = '+aD+' g'; quizQ='A current of '+iD+' A is passed for '+tSec+' s through a '+metal+' solution (M='+mD+', n='+nD+'). Find the mass deposited.'; qask='mass deposited'; unit='g'; why="Faraday's first law: the mass deposited is proportional to charge, molar mass, and inversely to valency."; diagram=cell.concat([T(7.4,4.8,'m = MIt/(nF)',20,'green',true),T(7.4,4.1,'F = 96500 C/mol',16,'muted',true),T(1.4,7.2,'I = '+iD+' A, t = '+tSec+' s',17,'ink',true)]);}
+  else if(typ==='mass_charge'){var qD=String(num(p.charge)),mD2=String(num(p.molar)),nD2=String(p.n),metal2=p.metal||'metal'; formula='m = MQ/(nF) = '+mD2+' × '+qD+' / ('+nD2+' × 96500) = '+aD+' g'; quizQ='A charge of '+qD+' C deposits '+metal2+' (M='+mD2+', n='+nD2+'). Find the mass deposited.'; qask='mass deposited'; unit='g'; why="Use Faraday's law with charge Q directly."; diagram=cell.concat([T(7.4,4.8,'m = MQ/(nF)',20,'green',true)]);}
+  else if(typ==='time'){var md=String(num(p.mass)),iT=String(num(p.current)),mM=String(num(p.molar)),nT=String(p.n),metalT=p.metal||'metal'; formula='t = mnF/(MI) = '+md+'×'+nT+'×96500 / ('+mM+'×'+iT+') = '+aD+' s'; quizQ='How long will '+iT+' A take to deposit '+md+' g of '+metalT+'? (M='+mM+', n='+nT+')'; qask='time'; unit='s'; why="Rearrange Faraday's law to solve for time."; diagram=cell.concat([T(7.4,4.8,'t = mnF/(MI)',20,'green',true)]);}
+  else if(typ==='current'){var mc=String(num(p.mass)),tc=String(num(p.time)),mMc=String(num(p.molar)),nC=String(p.n),metalC=p.metal||'metal'; formula='I = mnF/(Mt) = '+mc+'×'+nC+'×96500 / ('+mMc+'×'+tc+') = '+aD+' A'; quizQ='What current deposits '+mc+' g of '+metalC+' in '+tc+' s? (M='+mMc+', n='+nC+')'; qask='current'; unit='A'; why="Rearrange Faraday's law to solve for current."; diagram=cell.concat([T(7.4,4.8,'I = mnF/(Mt)',20,'green',true)]);}
+  else if(typ==='moles_e'){var qE=String(num(p.charge)); formula='n(e-) = Q/F = '+qE+' / 96500 = '+aD+' mol'; quizQ='How many moles of electrons are carried by '+qE+' C of charge?'; qask='moles of electrons'; unit='mol'; why='One Faraday (96500 C) is the charge of one mole of electrons.'; diagram=cell.concat([T(7.4,4.8,'n(e-) = Q/F',22,'green',true)]);}
   else {var i2=String(num(p.current)),t2=String(num(p.time)); formula='Q = I t = '+i2+' × '+t2+' = '+aD+' C'; quizQ='A current of '+i2+' A flows for '+t2+' s. Find the charge passed.'; qask='charge'; unit='C'; why='Charge is current multiplied by time.'; diagram=cell.concat([T(7.4,4.8,'Q = I t',24,'green',true)]);}
   var beats=[
     {dur:1800,say:'Electrochemistry links electricity with chemical change. Let us find the '+qask+'.',sayHi:'Electrochemistry bijli aur chemical change ko jorti hai. Chaliye '+qask+' nikalte hain.',why:'Cell potentials come from electrode differences; deposited mass comes from charge.',ops:[T(xl,7.55,'Electrochemistry: '+qask,27,'ink',true)].concat(diagram)},
@@ -8707,6 +8934,130 @@ function transistorLesson(q){
       {dur:1400,say:'At STP, one mole of any gas occupies 22.4 dm³.',sayHi:'STP par kisi bhi gas ka ek mole 22.4 dm³ leta hai.',ops:[]}
     ]};
   }
+
+function redoxLesson(q){
+  var s=String(q||''); var sl=s.toLowerCase();
+  if(!/oxidation (?:number|state)|oxidation number of|oxidation state of/.test(sl)) return null;
+  var m=sl.match(/oxidation (?:number|state) of\s+([a-z][a-z]?)/); if(!m) m=sl.match(/find (?:the )?oxidation (?:number|state) of\s+([a-z][a-z]?)/);
+  if(!m) return null;
+  var elem=m[1]; var elemSym=elem.charAt(0).toUpperCase()+elem.slice(1);
+  var formula=null; var fm=s.match(/\bin\s+([A-Z][A-Za-z0-9()^+\-]+)/); if(fm) formula=fm[1].replace(/[.,?;:]+$/,'');
+  if(!formula){
+    var cands=s.match(/\b([A-Z][A-Za-z0-9()^+\-]{1,20})\b/g)||[];
+    for(var i=0;i<cands.length;i++){ var c=cands[i]; if(c.length<=elemSym.length) continue; if(parseFormula(c) && hasElem(parseFormula(c),elem)) { formula=c.replace(/[.,?;:]+$/,''); break; } }
+  }
+  if(!formula) return null;
+  var charge=0; var fclean=formula.replace(/\s+/g,'');
+  var cm2=fclean.match(/(?:\^)?(\d*)([+-])$/); if(cm2 && (/\^/.test(fclean) || /\d[+-]$/.test(fclean))){ var nn=parseInt(cm2[1]||'1',10); charge=(cm2[2]==='+')?nn:-nn; formula=fclean.replace(/(?:\^)?\d*[+-]$/,''); }
+  var counts=parseFormula(formula); if(!counts || !hasElem(counts,elem)) return null;
+  for(var k in counts){ if(k.toLowerCase()===elem.toLowerCase()) { elemSym=k; break; } }
+  function hasElem(map,e){ for(var k in map){ if(k.toLowerCase()===e.toLowerCase()) return true; } return false; }
+  function parseFormula(f){
+    f=String(f||'').trim().replace(/[\u2080-\u2089]/g,function(d){return String(d.charCodeAt(0)-0x2080);});
+    f=f.replace(/\s+/g,'').replace(/^\d+/,'').replace(/\^.*$/,'');
+    var i=0; function readNum(){ var j=i; while(i<f.length && /[0-9]/.test(f[i])) i++; return j<i?parseInt(f.slice(j,i),10):1; }
+    function group(){ var out={}; while(i<f.length){ var ch=f[i]; if(ch==='('){ i++; var sub=group(); if(f[i]===')') i++; var n=readNum(); for(var k in sub) out[k]=(out[k]||0)+sub[k]*n; }
+      else if(ch===')'){ break; }
+      else if(/[A-Z]/.test(ch)){ var sym=ch; i++; while(i<f.length && /[a-z]/.test(f[i])){ sym+=f[i]; i++; } var n2=readNum(); out[sym]=(out[sym]||0)+n2; }
+      else { i++; } } return out; }
+    try{ var r=group(); return Object.keys(r).length?r:null; }catch(e){ return null; }
+  }
+  var fixed={F:-1,Li:1,Na:1,K:1,Rb:1,Cs:1,Be:2,Mg:2,Ca:2,Sr:2,Ba:2,Al:3,Zn:2,Ag:1};
+  var ox={}, unknowns=[];
+  for(var el in counts){ if(el==='O') ox[el]=-2; else if(el==='H') ox[el]=1; else if(fixed.hasOwnProperty(el)) ox[el]=fixed[el]; else unknowns.push(el); }
+  if(unknowns.length!==1 || unknowns[0]!==elemSym) return null;
+  var knownSum=0; for(var el2 in counts){ knownSum += (ox.hasOwnProperty(el2)?ox[el2]:0)*counts[el2]; }
+  var ans=(charge-knownSum)/counts[elemSym]; if(Math.abs(ans-Math.round(ans))<1e-9) ans=Math.round(ans); else ans=num(ans);
+  var parts=[]; for(var el3 in counts){ if(el3===elemSym) parts.push(counts[el3]+'(x)'); else { var v=ox[el3]; parts.push(counts[el3]+'('+(v>=0?'+':'')+v+')'); } }
+  var eqn=parts.join(' + ')+' = '+charge+'  => x = '+ans;
+  return {id:'smart-redox',title:'Redox: oxidation number of '+elemSym,subtitle:'oxidation state calculation',prompt:q,summary:'Oxidation number of '+elemSym+' in '+formula+' = '+ans+'.',explain:'Use known oxidation states (O=-2, H=+1) and sum = overall charge.',law:eqn,concepts:['redox','oxidation number'],xp:20,
+    quizCheck:{kind:'redox',formula:formula,element:elemSym,charge:charge,answer:ans},
+    quiz:{q:'What is the oxidation number of '+elemSym+' in '+formula+'?',options:opts(ans),answer:ans,hint:'Use O=-2, H=+1, sum = overall charge.',solution:eqn},
+    practice:[
+      {q:'Find the oxidation number of S in H2SO4.',a:'6',hint:'2(+1)+S+4(-2)=0.'},
+      {q:'Find the oxidation number of Mn in KMnO4.',a:'7',hint:'1+Mn+4(-2)=0.'},
+      {q:'Find the oxidation number of Cr in K2Cr2O7.',a:'6',hint:'2(+1)+2Cr+7(-2)=0.'}
+    ],
+    beats:[
+      {dur:1700,say:elemSym+' ka oxidation number '+formula+' mein nikalte hain.',sayHi:elemSym+' ka oxidation number '+formula+' mein nikalte hain.',ops:[{op:'text',at:[0.6,7.5],text:'Oxidation number: '+elemSym+' in '+formula,size:28,color:'ink',hand:true},{op:'text',at:[1.2,5.2],text:formula,size:40,color:'accent',hand:true},{op:'text',at:[1.0,3.8],text:'Rules: O = -2, H = +1, sum = charge',size:18,color:'muted',hand:true}]},
+      {dur:2000,say:'Oxidation number '+ans+' hai.',sayHi:'Oxidation number '+ans+' hai.',ops:[{op:'readout',value:ans,label:'oxidation state of '+elemSym},{op:'text',at:[0.6,1.2],text:eqn,size:18,color:'green',hand:true}]},
+      {dur:1200,say:'Unknown ko x maan kar sum rule lagayein.',sayHi:'Unknown ko x maan kar sum rule lagayein.',ops:[]}
+    ]};
+}
+
+function logicLesson(q){
+  var s=q.toLowerCase();
+  if(!/\b(and|or|not|nand|nor|xor|xnor|logic gate|truth table|boolean)\b/.test(s)) return null;
+  var bits=(s.match(/\b([01])\b/g)||[]).map(function(x){return parseInt(x,10);});
+  var gate=null;
+  var m=s.match(/\b(xnor|nand|nor|xor|and|or|not)\s+gate\b/);
+  if(m) gate=m[1];
+  if(!gate){ m=s.match(/\b(?:output of|find|calculate|what is)\s+(?:a|an|the)?\s*\b(xnor|nand|nor|xor|and|or|not)\b/); if(m) gate=m[1]; }
+  if(!gate){ m=s.match(/\b(xnor|nand|nor|xor|not)\b/); if(m) gate=m[1]; }
+  if(!gate && /\b(and|or)\b/.test(s) && /gate|truth|boolean/.test(s)){ m=s.match(/\b(and|or)\b/); gate=m?m[1]:null; }
+  if(!gate) return null;
+  var a=bits.length>0?bits[0]:null, b=bits.length>1?bits[1]:null, ans=null;
+  if(gate==='not'){ if(a===null) return null; ans=1-a; }
+  else { if(a===null||b===null) return null;
+    if(gate==='and') ans=(a&&b)?1:0;
+    else if(gate==='or') ans=(a||b)?1:0;
+    else if(gate==='nand') ans=(a&&b)?0:1;
+    else if(gate==='nor') ans=(a||b)?0:1;
+    else if(gate==='xor') ans=(a!==b)?1:0;
+    else if(gate==='xnor') ans=(a===b)?1:0;
+  }
+  if(ans===null) return null;
+  var G=gate.toUpperCase();
+  var formula = gate==='not' ? ('NOT '+a+' = '+ans) : (a+' '+G+' '+b+' = '+ans);
+  var quizQ = gate==='not' ? ('What is the output of a NOT gate when input is '+a+'?') : ('What is the output of a '+G+' gate when A='+a+' and B='+b+'?');
+  return {id:'smart-logic',title:'Logic gate: '+G,subtitle:'digital electronics basics',prompt:q,summary:G+' output = '+ans+'.',explain:'Use the '+G+' truth table.',law:formula,concepts:['logic gate','truth table','digital'],xp:18,
+    quizCheck:{kind:'logic',gate:gate,a:a,b:b,answer:ans},
+    quiz:{q:quizQ,options:[0,1],answer:ans,hint:'Use the '+G+' truth table.',solution:formula},
+    practice:[{q:'Output of AND gate for A=1,B=0?',a:'0',hint:'AND needs both 1.'},{q:'Output of OR gate for A=0,B=1?',a:'1',hint:'OR needs any 1.'},{q:'Output of NOT gate for input 1?',a:'0',hint:'NOT inverts.'}],
+    beats:[
+      {dur:1600,say:G+' gate ka output truth table se milta hai.',sayHi:G+' gate ka output truth table se milta hai.',ops:[{op:'text',at:[0.6,7.5],text:'Logic gate: '+G,size:28,color:'ink',hand:true},{op:'text',at:[1.2,5.2],text:'A = '+a,size:22,color:'blue',hand:true}].concat(b===null?[]:[{op:'text',at:[1.2,4.4],text:'B = '+b,size:22,color:'blue',hand:true}]).concat([{op:'text',at:[4.0,4.8],text:G,size:30,color:'accent',hand:true}])},
+      {dur:1800,say:'Output '+ans+' hai.',sayHi:'Output '+ans+' hai.',ops:[{op:'readout',value:ans,label:G+' output'},{op:'text',at:[0.7,1.2],text:formula,size:24,color:'green',hand:true}]},
+      {dur:1200,say:'Truth table row match karein.',sayHi:'Truth table row match karein.',ops:[]}
+    ]};
+}
+
+function transistorLesson(q){
+  var s=q.toLowerCase().replace(/μ/g,'u').replace(/µ/g,'u');
+  if(!/transistor|\bbeta\b|current gain|collector current|base current|emitter current|\bib\b|\bic\b|\bie\b/.test(s) || /logic gate/.test(s)) return null;
+  function getCurr(sym){ var m=s.match(new RegExp('\\b'+sym+'\\b\\s*(?:=|is|of)?\\s*(-?\\d+(?:\\.\\d+)?)\\s*(ma|ua|a)\\b')); if(!m) return null; var v=parseFloat(m[1]), u=m[2]; return v*(u==='ma'?1e-3:(u==='ua'?1e-6:1)); }
+  function fmtCurr(a){ if(a==null) return ''; var aa=Math.abs(a); if(aa>=1) return num(a)+' A'; if(aa>=1e-3) return num(a*1000)+' mA'; return num(a*1e6)+' µA'; }
+  var ib=getCurr('ib'), ic=getCurr('ic'), ie=getCurr('ie');
+  var mB=s.match(/(?:beta|current gain|hfe)\s*(?:=|is|of)?\s*(-?\d+(?:\.\d+)?)/); var beta=mB?parseFloat(mB[1]):null;
+  var mA=s.match(/(?:alpha)\s*(?:=|is|of)?\s*(-?\d+(?:\.\d+)?)/); var alpha=mA?parseFloat(mA[1]):null;
+  var ask=null;
+  if(/collector current|find\s+ic\b|\bic\s*\?/.test(s)) ask='ic';
+  else if(/emitter current|find\s+ie\b|\bie\s*\?/.test(s)) ask='ie';
+  else if(/base current|find\s+ib\b|\bib\s*\?/.test(s)) ask='ib';
+  else if(/current gain|find\s+beta/.test(s)) ask='beta';
+  else if(/alpha/.test(s) && alpha===null) ask='alpha';
+  if(!ask){ if(beta && ib && !ic) ask='ic'; else if(beta && ic && !ib) ask='ib'; else if(ic!=null && ib!=null && beta==null) ask='beta'; else if(ic!=null && ie!=null && alpha==null) ask='alpha'; else if(ic!=null && ib!=null) ask='ie'; }
+  var ans=null,type=ask,formula='',quizQ='',label='';
+  if(ask==='ic' && beta && ib){ ans=beta*ib; formula='IC = β×IB = '+num(beta)+'×'+fmtCurr(ib)+' = '+fmtCurr(ans); quizQ='Find IC when β='+num(beta)+' and IB='+fmtCurr(ib)+'.'; label='collector current'; }
+  else if(ask==='ie' && ic!=null && ib!=null){ ans=ic+ib; formula='IE = IC + IB = '+fmtCurr(ic)+' + '+fmtCurr(ib)+' = '+fmtCurr(ans); quizQ='Find IE when IC='+fmtCurr(ic)+' and IB='+fmtCurr(ib)+'.'; label='emitter current'; }
+  else if(ask==='ie' && beta && ib){ var icv=beta*ib; ans=icv+ib; formula='IC=βIB='+fmtCurr(icv)+', IE=IC+IB='+fmtCurr(ans); quizQ='Find IE when β='+num(beta)+' and IB='+fmtCurr(ib)+'.'; label='emitter current'; type='ie_beta'; }
+  else if(ask==='ib' && beta && ic){ ans=ic/beta; formula='IB = IC/β = '+fmtCurr(ic)+'/'+num(beta)+' = '+fmtCurr(ans); quizQ='Find IB when IC='+fmtCurr(ic)+' and β='+num(beta)+'.'; label='base current'; }
+  else if(ask==='beta' && ic!=null && ib!=null && ib!==0){ ans=ic/ib; formula='β = IC/IB = '+fmtCurr(ic)+'/'+fmtCurr(ib)+' = '+num(ans); quizQ='Find current gain β.'; label='current gain'; }
+  else if(ask==='alpha' && ic!=null && ie!=null && ie!==0){ ans=ic/ie; formula='α = IC/IE = '+fmtCurr(ic)+'/'+fmtCurr(ie)+' = '+num(ans); quizQ='Find α.'; label='alpha'; }
+  else if(ask==='ic' && alpha && ie){ ans=alpha*ie; formula='IC = α×IE = '+num(alpha)+'×'+fmtCurr(ie)+' = '+fmtCurr(ans); quizQ='Find IC.'; label='collector current'; type='ic_alpha'; }
+  else return null;
+  var ansNum=num(ans);
+  var disp = (type==='beta'||type==='alpha') ? (ansNum+'') : fmtCurr(ans);
+  return {id:'smart-transistor',title:'Transistor: '+label,subtitle:'BJT current relations',prompt:q,summary:label+' = '+disp+'.',explain:'Use IE = IB + IC and IC = βIB.',law:formula,concepts:['transistor','BJT','current gain'],xp:24,
+    quizCheck:{kind:'transistor',type:type,beta:beta,ib:ib,ic:ic,ie:ie,alpha:alpha,answer:ansNum},
+    quiz:{q:quizQ,options:opts(ansNum),answer:ansNum,hint:'Use IC=βIB and IE=IC+IB.',solution:formula},
+    practice:[{q:'β=100, IB=20 µA. Find IC.',a:'2 mA',hint:'IC=βIB.'},{q:'IC=5 mA, IB=50 µA. Find β.',a:'100',hint:'β=IC/IB.'},{q:'IC=2 mA, IB=0.02 mA. Find IE.',a:'2.02 mA',hint:'IE=IC+IB.'}],
+    beats:[
+      {dur:1700,say:'BJT mein IE, IC aur IB ka relation use hota hai.',sayHi:'BJT mein IE, IC aur IB ka relation use hota hai.',ops:[{op:'text',at:[0.6,7.5],text:'Transistor: '+label,size:28,color:'ink',hand:true},{op:'line',from:[4.0,2.0],to:[4.0,6.0],color:'ink',width:2.5},{op:'line',from:[2.4,4.0],to:[4.0,4.0],color:'blue',width:2.2},{op:'line',from:[4.0,4.8],to:[5.6,6.0],color:'accent',width:2.2},{op:'line',from:[4.0,3.2],to:[5.6,2.0],color:'green',width:2.2},{op:'text',at:[1.2,4.1],text:'IB',size:18,color:'blue',hand:true},{op:'text',at:[5.8,6.2],text:'IC',size:18,color:'accent',hand:true},{op:'text',at:[5.8,1.7],text:'IE',size:18,color:'green',hand:true}]},
+      {dur:2000,say:'Jawab '+disp+' hai.',sayHi:'Jawab '+disp+' hai.',ops:[{op:'readout',value:ansNum,label:label},{op:'text',at:[0.6,1.2],text:formula,size:16,color:'green',hand:true}]},
+      {dur:1200,say:'IE sab se bara aur IB sab se chota hota hai.',sayHi:'IE sab se bara aur IB sab se chota hota hai.',ops:[]}
+    ]};
+}
+
 
 var liveSolve=(function(){
 function normQ(q){
@@ -9401,7 +9752,7 @@ return solveLocal;
 
 
 window.ClientSmart=function(q){
-  var gens=[linear,derivative,percent,fraction,projectileLesson,rotationLesson,area,physicsKinematics,gravLesson,shmLesson,pfLesson,acLesson,emLesson,magnetismLesson,capacitanceLesson,photoelectricLesson,nuclearLesson,stoichLesson,thermoLesson,coulombLesson,ecLesson,logicLesson,transistorLesson,transformerLesson,newtonLesson,epowerLesson,ohmsLesson,wpeLesson,wavesLesson,lightLesson,pressureLesson,heatLesson,gasLesson,solutionLesson,chemistryBalance,acidsLesson,moleLesson,liveSolve];
+  var gens=[linear,derivative,percent,fraction,projectileLesson,rotationLesson,area,physicsKinematics,gravLesson,shmLesson,pfLesson,acLesson,emLesson,magnetismLesson,capacitanceLesson,photoelectricLesson,nuclearLesson,stoichLesson,thermoLesson,coulombLesson,ecLesson,redoxLesson,logicLesson,transistorLesson,transformerLesson,newtonLesson,epowerLesson,ohmsLesson,wpeLesson,wavesLesson,lightLesson,pressureLesson,heatLesson,gasLesson,solutionLesson,chemistryBalance,acidsLesson,moleLesson,liveSolve];
   for(var i=0;i<gens.length;i++){ try{ var l=gens[i](q); if(l) return l; }catch(e){} }
   return null;
 };
