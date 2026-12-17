@@ -324,7 +324,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:none;box-s
       <button id="modeLibrary" class="mode" type="button">Library</button>
     </div>
     <button id="voice" class="vbtn plead" type="button">🔇 <span id="vtxt">Voice off</span></button>
-    <button id="langBtn" class="vbtn" type="button" title="Captions: English → Hinglish → Roman Urdu">EN</button>
+    <button id="langBtn" class="vbtn" type="button" title="Roman Urdu captions">UR</button>
     <button id="themeBtn" class="vbtn" type="button" title="Dark / light board">🌙</button>
     <button id="bigBtn" class="vbtn" type="button" title="Bigger text">A+</button>
     <button id="recordBtn" class="vbtn rec" type="button" title="Record this tab as WebM (with voice + captions)">⏺</button>
@@ -509,6 +509,7 @@ window.LESSONS = {
       {
         "dur": 1500,
         "say": "Let's start from an empty board. Two axes — x across, y up. Everything else gets built on these.",
+        "sayUr": "Chaliye khaali board se shuru karte hain. Do mehwar hain, x daayein taraf aur y oopar. Baqi sab kuch inhi par banta hai.",
         "ops": [
           {
             "op": "axes"
@@ -518,6 +519,7 @@ window.LESSONS = {
       {
         "dur": 2100,
         "say": "This is the curve y = x². It isn't a straight line — every single point on it has its own steepness.",
+        "sayUr": "Ye curve y barabar x square hai. Ye seedhi line nahi hai, har nuqte par is ki dhalan alag hai.",
         "ops": [
           {
             "op": "plot",
@@ -540,6 +542,7 @@ window.LESSONS = {
       {
         "dur": 1800,
         "say": "Pick a point on it. Say x = 2. The height is 2² = 4 — so A sits at (2, 4). Read up, then across.",
+        "sayUr": "Is par ek nuqta lein, x barabar 2. Unchai 2 square barabar 4 hai, to A (2, 4) par aata hai.",
         "ops": [
           {
             "op": "guide",
@@ -581,6 +584,7 @@ window.LESSONS = {
       {
         "dur": 2100,
         "say": "To measure steepness, take a second point B and join them. Slope = rise ÷ run. Here that's 5.5.",
+        "sayUr": "Dhalan naapne ke liye doosra nuqta B lein aur dono ko mila dein. Dhalan barabar unchai taqseem faasla. Yahan ye 5.5 hai.",
         "ops": [
           {
             "op": "secant",
@@ -602,6 +606,7 @@ window.LESSONS = {
       {
         "dur": 3400,
         "say": "Now slide B toward A. 5.5 … 4.5 … 4.05 … the average slope is settling on one number: 4.",
+        "sayUr": "Ab B ko A ki taraf sarakayein. 5.5, phir 4.5, phir 4.05. Ausat dhalan ek hi number ki taraf ja rahi hai: 4.",
         "ops": [
           {
             "op": "secant",
@@ -628,6 +633,7 @@ window.LESSONS = {
       {
         "dur": 2100,
         "say": "At the limit the line just grazes the curve at A. That's the tangent — slope 4 — and that number is the derivative at x = 2.",
+        "sayUr": "Limit par line curve ko A par chhooti hai. Ye tangent hai, is ki dhalan 4 hai, aur yehi number x barabar 2 par derivative hai.",
         "ops": [
           {
             "op": "tangent",
@@ -658,6 +664,7 @@ window.LESSONS = {
       {
         "dur": 1800,
         "say": "Do that at every x and a pattern appears: f prime of x equals 2x. At x = 2 the slope is 4. At x = 3 it's 6.",
+        "sayUr": "Har x par yehi karein to ek usool milta hai: f prime of x barabar 2x. x barabar 2 par dhalan 4, x barabar 3 par dhalan 6.",
         "ops": [
           {
             "op": "text",
@@ -685,6 +692,7 @@ window.LESSONS = {
       {
         "dur": 900,
         "say": "Your turn — no free answer. What's the slope of y = x² at x = 3?",
+        "sayUr": "Ab aap ki baari. y barabar x square ki dhalan x barabar 3 par kitni hai?",
         "ops": []
       }
     ],
@@ -764,6 +772,7 @@ window.LESSONS = {
       {
         "dur": 2000,
         "say": "Start with a right triangle. The two short sides are 3 and 4 — and this corner has to be exactly 90 degrees.",
+        "sayUr": "Right triangle se shuru karein. Do chhoti sides 3 aur 4 hain, aur is kone ka zawiya bilkul 90 degree hona chahiye.",
         "ops": [
           {
             "op": "polygon",
@@ -826,6 +835,7 @@ window.LESSONS = {
       {
         "dur": 2000,
         "say": "Build a square on the 3-side. Three by three — area 9.",
+        "sayUr": "3 wali side par square banayein. Teen zarb teen, raqba 9.",
         "ops": [
           {
             "op": "polygon",
@@ -874,6 +884,7 @@ window.LESSONS = {
       {
         "dur": 2000,
         "say": "Now the 4-side. Four by four — area 16.",
+        "sayUr": "Ab 4 wali side par square banayein. Chaar zarb chaar, raqba 16.",
         "ops": [
           {
             "op": "polygon",
@@ -922,6 +933,7 @@ window.LESSONS = {
       {
         "dur": 2200,
         "say": "And on the long side? That side is 5 long, so its square holds 25.",
+        "sayUr": "Aur lambi side par? Ye side 5 lambi hai, is ke square ka raqba 25 hai.",
         "ops": [
           {
             "op": "polygon",
@@ -970,6 +982,7 @@ window.LESSONS = {
       {
         "dur": 2200,
         "say": "Nine plus sixteen is twenty five. The two small squares add up to exactly the big one.",
+        "sayUr": "9 aur 16 ka majmooa 25 hai. Do chhote square mil kar bade square ke barabar ho jate hain.",
         "ops": [
           {
             "op": "text",
@@ -986,6 +999,7 @@ window.LESSONS = {
       {
         "dur": 2200,
         "say": "So for any right triangle: a squared plus b squared equals c squared. The squares always fit.",
+        "sayUr": "To har right triangle ke liye: a square jama b square barabar c square. Square hamesha isi tarah fit hote hain.",
         "ops": [
           {
             "op": "text",
@@ -1100,6 +1114,7 @@ window.LESSONS = {
       {
         "dur": 1600,
         "say": "A linear equation is a balance. Whatever we do to one side, we must do to the other.",
+        "sayUr": "Linear equation ek taraazu ki tarah hai. Jo kuch ek taraf karein, wahi doosri taraf bhi karna zaroori hai.",
         "ops": [
           {
             "op": "axes"
@@ -1109,6 +1124,7 @@ window.LESSONS = {
       {
         "dur": 2100,
         "say": "The left side is y = 2x + 3. Every x gives a height on this line.",
+        "sayUr": "Baayein taraf y barabar 2x jama 3 hai. Har x is line par ek unchai deta hai.",
         "ops": [
           {
             "op": "plot",
@@ -1131,6 +1147,7 @@ window.LESSONS = {
       {
         "dur": 2100,
         "say": "We want the height to be 11. Draw y = 11 and find where the line meets it: at x = 4.",
+        "sayUr": "Hum chahte hain ke unchai 11 ho. y barabar 11 ki line khainchein, dono linein x barabar 4 par milti hain.",
         "ops": [
           {
             "op": "line",
@@ -1176,6 +1193,7 @@ window.LESSONS = {
       {
         "dur": 2600,
         "say": "Algebra does the same job without the picture. Subtract 3, divide by 2, and x is 4.",
+        "sayUr": "Algebra tasveer ke baghair bhi wahi kaam karta hai. 3 minus karein, 2 se taqseem karein, aur x barabar 4 mil jata hai.",
         "ops": [
           {
             "op": "polygon",
@@ -1236,6 +1254,7 @@ window.LESSONS = {
       {
         "dur": 1900,
         "say": "Check it: 2 times 4 plus 3 is 11. A solution is just the x that makes the equation true.",
+        "sayUr": "Jaanch lein: 2 zarb 4 jama 3 barabar 11. Hal wahi x hai jo equation ko durust banata hai.",
         "ops": [
           {
             "op": "text",
@@ -1263,6 +1282,7 @@ window.LESSONS = {
       {
         "dur": 900,
         "say": "Your turn: solve 3x + 2 = 11.",
+        "sayUr": "Ab aap ki baari: 3x jama 2 barabar 11 ko hal karein.",
         "ops": []
       }
     ],
@@ -1354,6 +1374,7 @@ window.LESSONS = {
       {
         "dur": 1600,
         "say": "A quadratic is a curve with one bend — a parabola.",
+        "sayUr": "Quadratic ek aisi curve hai jis mein ek mor hota hai, isay parabola kehte hain.",
         "ops": [
           {
             "op": "axes"
@@ -1374,6 +1395,7 @@ window.LESSONS = {
       {
         "dur": 2200,
         "say": "This one opens upward: y equals x squared minus 4x plus 3.",
+        "sayUr": "Ye oopar ki taraf khulti hai: y barabar x square minus 4x jama 3.",
         "ops": [
           {
             "op": "plot",
@@ -1396,6 +1418,7 @@ window.LESSONS = {
       {
         "dur": 1900,
         "say": "Its lowest point is the vertex: x equals 2, y equals minus 1.",
+        "sayUr": "Is ka sab se neeche wala nuqta vertex hai: x barabar 2, y barabar minus 1.",
         "ops": [
           {
             "op": "point",
@@ -1416,6 +1439,7 @@ window.LESSONS = {
       {
         "dur": 2100,
         "say": "The curve crosses the x-axis at two places. Those x-values are the roots.",
+        "sayUr": "Curve x mehwar ko do jagah kaat-ti hai. Woh x ki qeematein roots kehlati hain.",
         "ops": [
           {
             "op": "point",
@@ -1450,6 +1474,7 @@ window.LESSONS = {
       {
         "dur": 2300,
         "say": "Factor it: x minus 1 times x minus 3 equals zero.",
+        "sayUr": "Factor karein: x minus 1 zarb x minus 3 barabar zero.",
         "ops": [
           {
             "op": "text",
@@ -1477,6 +1502,7 @@ window.LESSONS = {
       {
         "dur": 2000,
         "say": "The vertex sits on the axis of symmetry, halfway between the roots.",
+        "sayUr": "Vertex symmetry wali line par hota hai, dono roots ke darmiyan.",
         "ops": [
           {
             "op": "line",
@@ -1507,6 +1533,7 @@ window.LESSONS = {
       {
         "dur": 1800,
         "say": "Two roots, one vertex — that is the whole story of this parabola.",
+        "sayUr": "Do roots aur ek vertex, yehi parabola ki poori kahani hai.",
         "ops": [
           {
             "op": "text",
@@ -1533,6 +1560,7 @@ window.LESSONS = {
       {
         "dur": 900,
         "say": "Your turn: what are the roots?",
+        "sayUr": "Ab aap ki baari: roots kya hain?",
         "ops": []
       }
     ],
@@ -1631,6 +1659,7 @@ window.LESSONS = {
       {
         "dur": 1500,
         "say": "Area is the amount of flat space inside a shape.",
+        "sayUr": "Raqba kisi shakal ke andar ki hamwaar jagah ki miqdaar hai.",
         "ops": [
           {
             "op": "axes"
@@ -1651,6 +1680,7 @@ window.LESSONS = {
       {
         "dur": 2200,
         "say": "Take a triangle with base 8 and height 5.",
+        "sayUr": "Base 8 aur unchai 5 wala triangle lein.",
         "ops": [
           {
             "op": "polygon",
@@ -1705,6 +1735,7 @@ window.LESSONS = {
       {
         "dur": 2100,
         "say": "The height is measured straight up from the base: 5.",
+        "sayUr": "Unchai base se seedha oopar naapi jati hai: 5.",
         "ops": [
           {
             "op": "guide",
@@ -1732,6 +1763,7 @@ window.LESSONS = {
       {
         "dur": 2300,
         "say": "A triangle is half of a rectangle with the same base and height, so the area is one half times base times height.",
+        "sayUr": "Triangle us rectangle ka aadha hota hai jis ka base aur unchai wohi hon, is liye raqba barabar aadha zarb base zarb unchai.",
         "ops": [
           {
             "op": "text",
@@ -1769,6 +1801,7 @@ window.LESSONS = {
       {
         "dur": 900,
         "say": "Your turn: find the area of a triangle with base 8 and height 6.",
+        "sayUr": "Ab aap ki baari: base 8 aur unchai 6 wale triangle ka raqba kitna hai?",
         "ops": []
       }
     ],
@@ -1843,6 +1876,7 @@ window.LESSONS = {
       {
         "dur": 1500,
         "say": "Percent means per hundred. The whole is split into one hundred equal parts.",
+        "sayUr": "Percent ka matlab hai har sau mein se. Poori cheez sau barabar hisson mein bant-ti hai.",
         "ops": [
           {
             "op": "text",
@@ -1860,6 +1894,7 @@ window.LESSONS = {
       {
         "dur": 2600,
         "say": "Here is a hundred-square grid. Each small square is one percent.",
+        "sayUr": "Ye sau khaanon wala grid hai. Har chhota khaana ek percent hai.",
         "ops": [
           {
             "op": "polygon",
@@ -2186,6 +2221,7 @@ window.LESSONS = {
       {
         "dur": 2100,
         "say": "Twenty shaded squares means 20 out of 100 — that is 20 percent.",
+        "sayUr": "Bees rangay hue khaanon ka matlab hai sau mein se 20, yani 20 percent.",
         "ops": [
           {
             "op": "text",
@@ -2202,6 +2238,7 @@ window.LESSONS = {
       {
         "dur": 2400,
         "say": "To take 20 percent of 150, turn the percent into a decimal and multiply: 0.20 times 150 is 30.",
+        "sayUr": "150 ka 20 percent nikaalne ke liye percent ko decimal mein badal kar zarb dein: 0.20 zarb 150 barabar 30.",
         "ops": [
           {
             "op": "text",
@@ -2229,6 +2266,7 @@ window.LESSONS = {
       {
         "dur": 900,
         "say": "Your turn: what is 25 percent of 80?",
+        "sayUr": "Ab aap ki baari: 80 ka 25 percent kitna hai?",
         "ops": []
       }
     ],
@@ -2303,6 +2341,7 @@ window.LESSONS = {
       {
         "dur": 1500,
         "say": "A fraction is a part of a whole. The bottom number tells how many equal parts the whole is cut into.",
+        "sayUr": "Fraction kisi mukammal cheez ka hissa hai. Neeche wala number batata hai ke mukammal cheez kitne barabar hisson mein kati hai.",
         "ops": [
           {
             "op": "text",
@@ -2320,6 +2359,7 @@ window.LESSONS = {
       {
         "dur": 2200,
         "say": "Take one whole bar. Shade one half — that is 1 out of 2 equal parts.",
+        "sayUr": "Ek poori patti lein aur aadha hissa rang dein. Ye 2 barabar hisson mein se 1 hissa hai.",
         "ops": [
           {
             "op": "polygon",
@@ -2409,6 +2449,7 @@ window.LESSONS = {
       {
         "dur": 2200,
         "say": "Now cut the same whole into four equal parts. One quarter is 1 out of 4.",
+        "sayUr": "Ab wohi patti chaar barabar hisson mein kaatein. Ek chauthai, 4 hisson mein se 1 hai.",
         "ops": [
           {
             "op": "polygon",
@@ -2546,6 +2587,7 @@ window.LESSONS = {
       {
         "dur": 2400,
         "say": "To add them, use the same size pieces. One half is the same as two quarters.",
+        "sayUr": "Jama karne ke liye ek jitne bade hisse istemaal karein. Ek aadha, do chauthaiyon ke barabar hai.",
         "ops": [
           {
             "op": "text",
@@ -2573,6 +2615,7 @@ window.LESSONS = {
       {
         "dur": 2200,
         "say": "So 2 quarters plus 1 quarter makes 3 quarters.",
+        "sayUr": "To 2 chauthai jama 1 chauthai barabar 3 chauthai.",
         "ops": [
           {
             "op": "text",
@@ -2590,6 +2633,7 @@ window.LESSONS = {
       {
         "dur": 900,
         "say": "Your turn: what is 1/2 plus 1/4?",
+        "sayUr": "Ab aap ki baari: 1/2 jama 1/4 kitna hai?",
         "ops": []
       }
     ],
@@ -2658,6 +2702,7 @@ window.LESSONS = {
       {
         "dur": 1500,
         "say": "A circle is every point the same distance from the center. That distance is the radius.",
+        "sayUr": "Circle ke har nuqte ka markaz se faasla ek jitna hota hai. Wohi faasla radius kehlata hai.",
         "ops": [
           {
             "op": "text",
@@ -2675,6 +2720,7 @@ window.LESSONS = {
       {
         "dur": 2200,
         "say": "Draw a circle with radius r. Here r is 2.",
+        "sayUr": "Radius r wala circle banayein. Yahan r barabar 2 hai.",
         "ops": [
           {
             "op": "arc",
@@ -2735,6 +2781,7 @@ window.LESSONS = {
       {
         "dur": 2300,
         "say": "The distance around the circle is the circumference: 2 pi r.",
+        "sayUr": "Circle ke gird ka faasla circumference hai: 2 pi r.",
         "ops": [
           {
             "op": "text",
@@ -2751,6 +2798,7 @@ window.LESSONS = {
       {
         "dur": 2600,
         "say": "Slice the circle into thin wedges and rearrange them. They form an almost-rectangle: height r, width pi r.",
+        "sayUr": "Circle ko patle tukron mein kaat kar dobara jor dein. Ye taqreeban rectangle ban jata hai: unchai r, chorai pi r.",
         "ops": [
           {
             "op": "polygon",
@@ -2803,6 +2851,7 @@ window.LESSONS = {
       {
         "dur": 2200,
         "say": "So the area is pi r squared. For r equals 2, that is 4 pi, about 12.57.",
+        "sayUr": "To raqba pi r square hai. r barabar 2 ke liye ye 4 pi, taqreeban 12.57 hai.",
         "ops": [
           {
             "op": "text",
@@ -2820,6 +2869,7 @@ window.LESSONS = {
       {
         "dur": 900,
         "say": "Your turn: what is the area when r is 3? Use pi as 3.14.",
+        "sayUr": "Ab aap ki baari: r barabar 3 par raqba kitna hai? Pi ki qeemat 3.14 lein.",
         "ops": []
       }
     ],
@@ -2889,6 +2939,7 @@ window.LESSONS = {
       {
         "dur": 1500,
         "say": "An exponent tells you how many times to multiply the same number.",
+        "sayUr": "Exponent batata hai ke ek hi number ko kitni baar zarb dena hai.",
         "ops": [
           {
             "op": "text",
@@ -2906,6 +2957,7 @@ window.LESSONS = {
       {
         "dur": 2100,
         "say": "Two to the power of three means 2 times 2 times 2.",
+        "sayUr": "2 ki power 3 ka matlab hai 2 zarb 2 zarb 2.",
         "ops": [
           {
             "op": "text",
@@ -2933,6 +2985,7 @@ window.LESSONS = {
       {
         "dur": 2000,
         "say": "Multiply step by step: 2 times 2 is 4, and 4 times 2 is 8.",
+        "sayUr": "Qadam ba qadam zarb dein: 2 zarb 2 barabar 4, aur 4 zarb 2 barabar 8.",
         "ops": [
           {
             "op": "text",
@@ -2959,6 +3012,7 @@ window.LESSONS = {
       {
         "dur": 2200,
         "say": "So 2 cubed is 8, not 6. The exponent means repeated multiplication, not multiplying by 3.",
+        "sayUr": "To 2 ki power 3 barabar 8 hai, 6 nahi. Exponent ka matlab hai wohi number baar baar zarb dena, sirf 3 se zarb dena nahi.",
         "ops": [
           {
             "op": "text",
@@ -2986,6 +3040,7 @@ window.LESSONS = {
       {
         "dur": 900,
         "say": "Your turn: what is 2 to the power of 4?",
+        "sayUr": "Ab aap ki baari: 2 ki power 4 kitna hai?",
         "ops": []
       }
     ],
@@ -3053,6 +3108,7 @@ window.LESSONS = {
       {
         "dur": 1500,
         "say": "Brainstorming starts messy. The board makes it visible so you can shape it.",
+        "sayUr": "Brainstorming be-tarteebi se shuru hoti hai. Board usay saamne la kar shakal dene mein madad karta hai.",
         "ops": [
           {
             "op": "text",
@@ -3070,6 +3126,7 @@ window.LESSONS = {
       {
         "dur": 2200,
         "say": "Put the core idea in the center. Everything else connects to it.",
+        "sayUr": "Asal khayaal ko markaz mein rakhein. Baqi sab kuch usi se jurta hai.",
         "ops": [
           {
             "op": "polygon",
@@ -3111,6 +3168,7 @@ window.LESSONS = {
       {
         "dur": 2200,
         "say": "Ask three questions: who is it for, what problem hurts, and what is the smallest useful version?",
+        "sayUr": "Teen sawal poochein: isay kaun istemaal karega, masla kya hai, aur sab se chhota kaam ka version kya hai?",
         "ops": [
           {
             "op": "line",
@@ -3261,6 +3319,7 @@ window.LESSONS = {
       {
         "dur": 2200,
         "say": "Then turn it into actions: one thing to build, one thing to test, one thing to measure.",
+        "sayUr": "Phir isay amli qadmon mein badlein: ek cheez banani hai, ek cheez aazmani hai, ek cheez naapni hai.",
         "ops": [
           {
             "op": "line",
@@ -3411,6 +3470,7 @@ window.LESSONS = {
       {
         "dur": 2000,
         "say": "A good brainstorm ends with one next step you can do today.",
+        "sayUr": "Achi brainstorming ke aakhir mein ek agla qadam hota hai jo aaj hi uthaya ja sakta hai.",
         "ops": [
           {
             "op": "text",
@@ -3429,6 +3489,7 @@ window.LESSONS = {
       {
         "dur": 900,
         "say": "Your turn: what matters most before building big?",
+        "sayUr": "Ab aap ki baari: bada kaam shuru karne se pehle sab se zaroori cheez kya hai?",
         "ops": []
       }
     ],
@@ -3849,7 +3910,7 @@ function buildBeatInst(beat,ctx){
 
 /* ---------- caption / voice ---------- */
 var voice={on:false,supported:false,blocked:false,started:false,v:null,busy:false,queue:[],utt:null,startedAt:0,fails:0};
-var capWords=[], capTarget='', capChars=0, captionLang='en';
+var capWords=[], capTarget='', capChars=0, captionLang='ur';
 try{ voice.supported=!!(window.speechSynthesis && window.SpeechSynthesisUtterance); }catch(e){}
 
 /* English voice quality score: natural/neural network voices first,
@@ -3897,16 +3958,20 @@ function pickVoice(){
     if(best){ voice.v=best; voice.vScore=bestScore; }
     return;
   }
-  if(voice.v) return;
+  /* Re-pick EVERY call (English fix jaisa): Android par Urdu voice der se
+     load hoti hai — pehle English pakar liya to voiceschanged par Urdu
+     voice par upgrade hona chahiye, purani voice par atka nahi rehna. */
   var langs=(captionLang==='ur')
     ? ['ur-PK','ur-IN','hi-IN','en-IN','en-GB','en-US','en']
     : ['hi-IN','hi','en-IN','en-GB','en-US','en'], i,j;
-  for(i=0;i<langs.length && !voice.v;i++){
+  var picked=null;
+  for(i=0;i<langs.length && !picked;i++){
     for(j=0;j<vs.length;j++){
       var L=(vs[j].lang||'').replace('_','-');
-      if(L===langs[i] || L.indexOf(langs[i]+'-')===0 || (langs[i]==='en' && L.indexOf('en')===0)){ voice.v=vs[j]; break; }
+      if(L===langs[i] || L.indexOf(langs[i]+'-')===0 || (langs[i]==='en' && L.indexOf('en')===0)){ picked=vs[j]; break; }
     }
   }
+  if(picked) voice.v=picked;
 }
 if(voice.supported){
   pickVoice();
@@ -3941,7 +4006,7 @@ function highlightAt(idx){
 }
 function nextChunk(){
   if(!voice.queue.length){ voice.busy=false; voice.utt=null; clearHL(); return; }
-  if(captionLang==='en') pickVoice(); /* upgrade if natural voice loaded late */
+  pickVoice(); /* upgrade if a better/Urdu voice loaded late */
   var c=voice.queue.shift();
   var txt=c.t;
   if(!/[.!?,;:]$/.test(txt)) txt+=(c.pause>=200?'.':','); /* natural intonation fall */
@@ -3978,7 +4043,7 @@ function stopSpeech(){
 function speak(text){
   if(!voice.on || !voice.supported) return;
   stopSpeech();
-  if(captionLang==='en') pickVoice();
+  pickVoice();
   /* Split into sentences (decimals like 0.5 are NOT sentence ends),
      then cap each chunk at ~140 chars, preferring a comma/semicolon
      break: long utterances stall on Chrome (esp. Android). Each chunk
@@ -4167,9 +4232,74 @@ var _lastCapBeat=-1;
 /* Free, offline Roman Urdu pass over the Roman Hinglish caption.
    It keeps numbers/English maths words and only polite-ifies common verbs. */
 var UR_RULES=[
+  /* phrase-level saaf Roman Urdu (students ke liye), technical board terms rehne diye */
+  [/\bAb tumhari baari\b/gi,'Ab aap ki baari'],
   [/\btumhari baari\b/gi,'aap ki baari'],
+  [/\bAap ki turn\b/gi,'Ab aap ki baari'],
+  [/\bStep one\b/gi,'Pehla qadam'],
+  [/\bStep two\b/gi,'Doosra qadam'],
+  [/\bshape ke andar ki flat jagah\b/gi,'shakal ke andar ki hamwaar jagah'],
+  [/\bFraction whole ka ek part hai\. Neeche wala number batata hai kitne parts\b/gi,'Fraction ek mukammal cheez ka hissa hai. Neeche wala number batata hai ke mukammal cheez kitne barabar hisson mein kati hai'],
+  [/\bparts me kaato\b/gi,'hisson mein kaatein'],
+  [/\bparts mein kaato\b/gi,'hisson mein kaatein'],
+  [/\bdivided by\b/gi,'taqseem'],
+  [/\bcounts abhi match nahi karte\b/gi,'gintee abhi barabar nahi hai'],
+  [/\bmatch karein\b/gi,'mila kar dekhein'],
+  [/\bdono side same hai\b/gi,'dono taraf barabar hai'],
+  [/\bstraight line\b/gi,'seedhi line'],
+  [/\bkaunsi quantity missing hai\b/gi,'kaun si miqdaar maujood nahi hai'],
+  [/\bcounting unit\b/gi,'ginne ki ikai'],
+  [/\bparticles\b/gi,'zarraat'],
+  [/\bknown quantities\b/gi,'maloom miqdaarein'],
+  [/\bsubstitute karne se pehle\b/gi,'values rakhne se pehle'],
+  [/\bsubstitute karein\b/gi,'values rakhein'],
+  [/\bboard par diya data\b/gi,'board par di gayi maloomat'],
+  [/\bcircuit ke data se\b/gi,'circuit ki maloomat se'],
+  [/\bpar depend karti hai\b/gi,'par munhasir hai'],
+  [/\bmatching form\b/gi,'munasib form'],
+  [/\bdo states\b/gi,'do halatein'],
+  [/\bdono states\b/gi,'dono halaton'],
+  [/\bkya constant hai\b/gi,'kya sabit hai'],
+  [/\bhorizontal speed constant\b/gi,'horizontal raftaar sabit'],
+  [/\bseedhi line wali motion jaisay\b/gi,'seedhi line wali harkat jaise'],
+  [/\benergy track karti hai\b/gi,'energy ka hisaab rakhti hai'],
+  [/\bsign fix karein\b/gi,'sign tay karein'],
+  [/\bdecide karein\b/gi,'tay karein'],
+  [/\bvoltage up karta hai ya down\b/gi,'voltage badhata hai ya ghatata hai'],
+  [/\bbalance banata hai\b/gi,'tawazun banata hai'],
+  [/\bcentre ke around repeat hoti hai\b/gi,'markaz ke gird dohraati hai'],
+  [/\bAC quantities alternate karti hain\b/gi,'AC miqdaarein badalti rehti hain'],
+  [/\bChanging magnetic flux emf induce karta hai\b/gi,'Badalta hua magnetic flux emf paida karta hai'],
+  [/\bbijli aur chemical change ko jorti hai\b/gi,'bijli ko chemical tabdeeli se jodti hai'],
+  [/\bperpendicular case mein effect maximum hota hai\b/gi,'perpendicular halat mein asar sab se zyada hota hai'],
+  [/\bcharge aur energy store karta hai\b/gi,'charge aur energy zakheera karta hai'],
+  [/\bmotion aur magnetic field ko jorti hai\b/gi,'harkat aur magnetic field ko jodti hai'],
+  [/\bconnect karti hai\b/gi,'jodti hai'],
+  [/\brelation use hota hai\b/gi,'taalluq istemaal hota hai'],
+  [/\bUnknown ko\b/gi,'Na-maloom ko'],
+  [/\buse karte hain\b/gi,'istemaal karte hain'],
+  [/\buse karti hai\b/gi,'istemaal karti hai'],
+  [/\buse hoti hai\b/gi,'istemaal hoti hai'],
+  [/\buse hota hai\b/gi,'istemaal hota hai'],
+  [/\buse karein\b/gi,'istemaal karein'],
+  [/\buse karo\b/gi,'istemaal karein'],
+  [/\bconvert karein\b/gi,'badlein'],
+  [/\bcarefully\b/gi,'ehtiyaat se'],
+  [/\bdhyan se\b/gi,'dhyaan se'],
+  [/\bZarurat\b/g,'Zaroorat'],
+  [/\bjaisay\b/gi,'jaise'],
+  [/\bsab se bara\b/gi,'sab se bada'],
+  [/\bsab se chota\b/gi,'sab se chhota'],
+  [/\bnikalain\b/gi,'nikalein'],
+  [/\bbadayein\b/gi,'badhayein'],
+  [/\bisliye\b/gi,'is liye'],
+  [/\bjayega\b/gi,'jaye ga'],
+  [/\bToh\b/g,'To'],
+  [/\banswer\b/gi,'jawab'],
+  [/\bequals\b/gi,'barabar'],
   [/\btumhara\b/gi,'aap ka'],
   [/\btumhari\b/gi,'aap ki'],
+  [/\btumhare\b/gi,'aap ke'],
   [/\btumhein?\b/gi,'aap ko'],
   [/\btumne\b/gi,'aap ne'],
   [/\btum\b/gi,'aap'],
@@ -4184,8 +4314,11 @@ var UR_RULES=[
   [/\bsamjho\b/gi,'samjhein'],
   [/\brakho\b/gi,'rakhein'],
   [/\bnikalo\b/gi,'nikalein'],
+  [/\bbadlo\b/gi,'badlein'],
+  [/\bpocho\b/gi,'poochein'],
   [/\blo\b/gi,'lein'],
-  [/\bpe\b/gi,'par']
+  [/\bpe\b/gi,'par'],
+  [/\bme\b/gi,'mein']
 ];
 function matchCase(src,out){
   if(src && src.charAt(0)===src.charAt(0).toUpperCase()) return out.charAt(0).toUpperCase()+out.slice(1);
@@ -4820,25 +4953,25 @@ function buildBrainstorm(q){
     view:{x:[0,12],y:[0,8],pad:{l:40,r:40,t:30,b:30}},
     quizCheck:{kind:'idea',answer:'smallest useful version'},
     beats:[
-      {dur:1500,say:"Let's turn this idea into a clear plan on the board.",
+      {dur:1500,say:"Let's turn this idea into a clear plan on the board.",sayUr:'Chaliye is khayaal ko board par ek saaf mansoobay ki shakal dete hain.',
        ops:[{op:'text',at:[0.6,7.4],text:'Idea → Plan → First test',size:32,color:'ink',hand:true}]},
-      {dur:2200,say:'Put the core idea in the center so every decision connects to it.',
+      {dur:2200,say:'Put the core idea in the center so every decision connects to it.',sayUr:'Asal khayaal ko markaz mein rakhein taake har faisla usi se jure.',
        ops:[{op:'polygon',points:[[3.8,3.1],[8.2,3.1],[8.2,4.9],[3.8,4.9]],fill:'#eef3ff',color:'curve',width:2.2},
             {op:'text',at:[6.0,4.2],text:clip(idea,28),size:22,color:'curve',anchor:'middle'},
             {op:'text',at:[6.0,3.6],text:'core idea',size:14,color:'muted',anchor:'middle'}]},
-      {dur:2400,say:'Define who it is for, what problem hurts, and the smallest useful version.',
+      {dur:2400,say:'Define who it is for, what problem hurts, and the smallest useful version.',sayUr:'Tay karein ye kis ke liye hai, masla kya hai, aur sab se chhota kaam ka version kya hai.',
        ops:[{op:'line',from:[4.2,4.7],to:[2.2,5.8],color:'muted',width:2},{op:'line',from:[6.0,4.9],to:[6.0,6.2],color:'muted',width:2},{op:'line',from:[7.8,4.7],to:[9.8,5.8],color:'muted',width:2},
             {op:'polygon',points:[[0.5,5.8],[3.9,5.8],[3.9,7.0],[0.5,7.0]],fill:'#fff7e8',color:'accent',width:1.8},{op:'text',at:[2.2,6.55],text:'Who is it for?',size:19,color:'accent',anchor:'middle'},{op:'text',at:[2.2,6.1],text:'specific user',size:14,color:'muted',anchor:'middle'},
             {op:'polygon',points:[[4.3,6.2],[7.7,6.2],[7.7,7.4],[4.3,7.4]],fill:'#fff7e8',color:'accent',width:1.8},{op:'text',at:[6.0,6.95],text:'What problem hurts?',size:18,color:'accent',anchor:'middle'},{op:'text',at:[6.0,6.5],text:'real pain',size:14,color:'muted',anchor:'middle'},
             {op:'polygon',points:[[8.1,5.8],[11.5,5.8],[11.5,7.0],[8.1,7.0]],fill:'#fff7e8',color:'accent',width:1.8},{op:'text',at:[9.8,6.55],text:'Smallest useful version',size:17,color:'accent',anchor:'middle'},{op:'text',at:[9.8,6.1],text:'one-day test',size:14,color:'muted',anchor:'middle'}]},
-      {dur:2400,say:'Now make it real: build one thing, test with one person, measure one signal.',
+      {dur:2400,say:'Now make it real: build one thing, test with one person, measure one signal.',sayUr:'Ab isay asal shakal dein: ek cheez banayein, ek shakhs par aazmayein, ek nateeja naapein.',
        ops:[{op:'line',from:[4.2,3.5],to:[2.2,2.0],color:'muted',width:2},{op:'line',from:[6.0,3.1],to:[6.0,1.5],color:'muted',width:2},{op:'line',from:[7.8,3.5],to:[9.8,2.0],color:'muted',width:2},
             {op:'polygon',points:[[0.6,1.0],[3.8,1.0],[3.8,2.1],[0.6,2.1]],fill:'#eaf7ef',color:'green',width:1.8},{op:'text',at:[2.2,1.7],text:'Build',size:22,color:'green',anchor:'middle'},{op:'text',at:[2.2,1.25],text:'one feature',size:14,color:'muted',anchor:'middle'},
             {op:'polygon',points:[[4.4,0.4],[7.6,0.4],[7.6,1.5],[4.4,1.5]],fill:'#eaf7ef',color:'green',width:1.8},{op:'text',at:[6.0,1.1],text:'Test',size:22,color:'green',anchor:'middle'},{op:'text',at:[6.0,0.65],text:'one real user',size:14,color:'muted',anchor:'middle'},
             {op:'polygon',points:[[8.2,1.0],[11.4,1.0],[11.4,2.1],[8.2,2.1]],fill:'#eaf7ef',color:'green',width:1.8},{op:'text',at:[9.8,1.7],text:'Measure',size:22,color:'green',anchor:'middle'},{op:'text',at:[9.8,1.25],text:'one signal',size:14,color:'muted',anchor:'middle'}]},
-      {dur:2000,say:'A good brainstorm ends with a next step you can do today.',
+      {dur:2000,say:'A good brainstorm ends with a next step you can do today.',sayUr:'Achi brainstorming ke aakhir mein ek agla qadam hota hai jo aaj hi uthaya ja sakta hai.',
        ops:[{op:'text',at:[6.0,2.5],text:'Next step: ship one tiny test today',size:21,color:'ink',anchor:'middle',hand:true}]},
-      {dur:900,say:'Your turn: what is the smallest useful version of this idea?',ops:[]}
+      {dur:900,say:'Your turn: what is the smallest useful version of this idea?',sayUr:'Ab aap ki baari: is khayaal ka sab se chhota kaam ka version kya hai?',ops:[]}
     ],
     quiz:{q:'For this idea, what should you define first?',options:['the smallest useful version','a perfect logo','100 features'],answer:'the smallest useful version',hint:'Reduce risk before building big.',good:'Yes. The smallest useful version lets you test the idea fast.',onCorrect:[{op:'text',at:[6.0,2.0],text:'start small → learn fast',size:22,color:'green',anchor:'middle'}]},
     qa:[{q:'How do I pick the user?',match:'user|who|audience',a:"Pick one specific person with the pain right now. 'Everyone' is too vague to test."},{q:'What should I measure?',match:'measure|metric|signal',a:'Measure one behavior: did they try it, finish it, come back, or pay? Pick the signal closest to the problem.'},{q:'Give next steps',match:'next|step|build|how',a:'Write the problem in one line, mock one screen, show it to one real user, and watch where they get stuck.'}],
@@ -5729,7 +5862,7 @@ function openTeacher(){
   var lesson=window.TutorApp && TutorApp.state && TutorApp.state.lesson;
   if(!lesson||!lesson.beats){ status('Ask a lesson first.','bad'); return; }
   teacherLes=JSON.parse(JSON.stringify(lesson));
-  teacherBeats=teacherLes.beats.map(function(b){ return {dur:b.dur,say:b.say,sayHi:b.sayHi,why:b.why,ops:b.ops}; });
+  teacherBeats=teacherLes.beats.map(function(b){ return {dur:b.dur,say:b.say,sayHi:b.sayHi,sayUr:toRomanUrdu(b.sayHi),why:b.why,ops:b.ops}; });
   var q=E('tq'), o=E('topts'), a=E('tans');
   if(q) q.value=(lesson.quiz&&lesson.quiz.q)||'';
   if(o) o.value=((lesson.quiz&&lesson.quiz.options)||[]).join(', ');
@@ -5757,7 +5890,7 @@ function renderTeacher(){
 }
 function applyTeacher(){
   if(!teacherLes) return;
-  teacherLes.beats=teacherBeats.map(function(b){ return {dur:b.dur||1800,say:b.say||'',sayHi:b.sayHi,why:b.why,ops:b.ops||[]}; });
+  teacherLes.beats=teacherBeats.map(function(b){ return {dur:b.dur||1800,say:b.say||'',sayHi:b.sayHi,sayUr:toRomanUrdu(b.sayHi),why:b.why,ops:b.ops||[]}; });
   var q=E('tq'), o=E('topts'), a=E('tans');
   var opts=(o&&o.value||'').split(',').map(function(s){ return s.trim(); }).filter(Boolean);
   var ansRaw=a&&a.value.trim();
@@ -5898,11 +6031,11 @@ function init(){
   }
   if(lang){
     lang.onclick=function(){
-      var cur=(window.TutorApp && TutorApp.debug && TutorApp.debug().lang) || storeGet('ahaboard.captionLang','en');
+      var cur=(window.TutorApp && TutorApp.debug && TutorApp.debug().lang) || storeGet('ahaboard.captionLang','ur');
       var next=CAP_ORDER[(CAP_ORDER.indexOf(cur)+1)%CAP_ORDER.length];
       applyCaption(next,true);
     };
-    applyCaption(storeGet('ahaboard.captionLang','en'),false);
+    applyCaption(storeGet('ahaboard.captionLang','ur'),false);
   }
 
   // board buttons
@@ -6114,23 +6247,23 @@ function linear(q){
   var xl=v.x[0]+0.35, xr=v.x[1]-0.35, top=v.y[1]-(v.y[1]-v.y[0])*0.05;
   var ld=dispPoly(L), rd=dispPoly(R), xd=String(ans);
   var beats=[
-    {dur:1600,say:'Let\'s solve '+ld+' equals '+rd+'. Keep both sides balanced.',sayHi:'Chalo '+ld+' barabar '+rd+' solve karte hain. Dono side balance rakho.',why:'The solution is the x where both sides have the same value.',ops:[{op:'axes'},T(xl,top,ld+' = '+rd,28,'ink',true)]},
-    {dur:2100,say:'Plot the left side as y equals '+ld+'.',sayHi:'Left side ko y equals '+ld+' plot karo.',why:'A line turns the equation into a picture.',ops:[{op:'plot',fn:exprPoly(L),from:xl,to:xr,color:'curve',label:{text:'y = '+ld,at:[xl+(xr-xl)*0.56,evalPoly(L,xl+(xr-xl)*0.56)+(v.y[1]-v.y[0])*0.1],size:20,color:'curve'}}]},
+    {dur:1600,say:'Let\'s solve '+ld+' equals '+rd+'. Keep both sides balanced.',sayHi:'Chalo '+ld+' barabar '+rd+' solve karte hain. Dono side balance rakho.',sayUr:toRomanUrdu('Chalo '+ld+' barabar '+rd+' solve karte hain. Dono side balance rakho.'),why:'The solution is the x where both sides have the same value.',ops:[{op:'axes'},T(xl,top,ld+' = '+rd,28,'ink',true)]},
+    {dur:2100,say:'Plot the left side as y equals '+ld+'.',sayHi:'Left side ko y equals '+ld+' plot karo.',sayUr:toRomanUrdu('Left side ko y equals '+ld+' plot karo.'),why:'A line turns the equation into a picture.',ops:[{op:'plot',fn:exprPoly(L),from:xl,to:xr,color:'curve',label:{text:'y = '+ld,at:[xl+(xr-xl)*0.56,evalPoly(L,xl+(xr-xl)*0.56)+(v.y[1]-v.y[0])*0.1],size:20,color:'curve'}}]},
   ];
   if(deg(R)===0){
-    beats.push({dur:1900,say:'The right side is '+rhsVal+', so draw a flat line there.',sayHi:'Right side '+rhsVal+' hai, wahan flat line banao.',why:'A constant side does not change with x.',ops:[{op:'line',from:[xl,rhsVal],to:[xr,rhsVal],dash:true,color:'accent',width:2.2},T(xl,rhsVal+(v.y[1]-v.y[0])*0.05,'y = '+rhsVal,18,'accent',false)]});
+    beats.push({dur:1900,say:'The right side is '+rhsVal+', so draw a flat line there.',sayHi:'Right side '+rhsVal+' hai, wahan flat line banao.',sayUr:toRomanUrdu('Right side '+rhsVal+' hai, wahan flat line banao.'),why:'A constant side does not change with x.',ops:[{op:'line',from:[xl,rhsVal],to:[xr,rhsVal],dash:true,color:'accent',width:2.2},T(xl,rhsVal+(v.y[1]-v.y[0])*0.05,'y = '+rhsVal,18,'accent',false)]});
   }else{
-    beats.push({dur:1900,say:'Plot the right side too: y equals '+rd+'.',sayHi:'Right side bhi plot karo: y equals '+rd+'.',why:'The crossing point is the solution.',ops:[{op:'plot',fn:exprPoly(R),from:xl,to:xr,color:'accent',label:{text:'y = '+rd,at:[xl+(xr-xl)*0.3,evalPoly(R,xl+(xr-xl)*0.3)+(v.y[1]-v.y[0])*0.1],size:20,color:'accent'}}]});
+    beats.push({dur:1900,say:'Plot the right side too: y equals '+rd+'.',sayHi:'Right side bhi plot karo: y equals '+rd+'.',sayUr:toRomanUrdu('Right side bhi plot karo: y equals '+rd+'.'),why:'The crossing point is the solution.',ops:[{op:'plot',fn:exprPoly(R),from:xl,to:xr,color:'accent',label:{text:'y = '+rd,at:[xl+(xr-xl)*0.3,evalPoly(R,xl+(xr-xl)*0.3)+(v.y[1]-v.y[0])*0.1],size:20,color:'accent'}}]});
   }
-  beats.push({dur:2000,say:'They meet at x equals '+xd+'. That is the solution.',sayHi:'Dono x equals '+xd+' pe milte hain. Wahi solution hai.',why:'At the meeting point both expressions are equal.',ops:[{op:'guide',from:[ans,0],to:[ans,rhsVal]},{op:'point',at:[ans,rhsVal],color:'green',label:'x = '+xd,labelAt:[ans+(xr-xl)*0.05,rhsVal+(v.y[1]-v.y[0])*0.07],size:24}]});
+  beats.push({dur:2000,say:'They meet at x equals '+xd+'. That is the solution.',sayHi:'Dono x equals '+xd+' pe milte hain. Wahi solution hai.',sayUr:toRomanUrdu('Dono x equals '+xd+' pe milte hain. Wahi solution hai.'),why:'At the meeting point both expressions are equal.',ops:[{op:'guide',from:[ans,0],to:[ans,rhsVal]},{op:'point',at:[ans,rhsVal],color:'green',label:'x = '+xd,labelAt:[ans+(xr-xl)*0.05,rhsVal+(v.y[1]-v.y[0])*0.07],size:24}]});
   var steps=[ld+' = '+rd];
   if(Math.abs(constant)>1e-9) steps.push(dispPoly([[coef,1]])+' = '+num(-constant));
   steps.push('x = '+xd);
   var px=v.x[0]+(v.x[1]-v.x[0])*0.58, pt=v.y[1]-(v.y[1]-v.y[0])*0.12, ph=0.9*steps.length+0.9;
   var ops=[{op:'polygon',points:[[px,pt-ph],[v.x[1]-0.2,pt-ph],[v.x[1]-0.2,pt],[px,pt]],fill:'#eef3ff',color:'muted',width:1.4}];
   steps.forEach(function(st,i){ ops.push(T(px+0.18,pt-0.55-i*0.9,st,20,i===steps.length-1?'green':'ink',true)); });
-  beats.push({dur:2300,say:'Same thing with algebra: move the constant, then divide.',sayHi:'Algebra se bhi same: constant move karo, phir divide karo.',why:'Isolating x is the algebraic version of finding the crossing.',ops:ops});
-  beats.push({dur:900,say:'Your turn: solve a similar equation.',sayHi:'Ab tumhari baari: aisa hi equation solve karo.',why:'A new equation checks the method, not the answer.',ops:[]});
+  beats.push({dur:2300,say:'Same thing with algebra: move the constant, then divide.',sayHi:'Algebra se bhi same: constant move karo, phir divide karo.',sayUr:toRomanUrdu('Algebra se bhi same: constant move karo, phir divide karo.'),why:'Isolating x is the algebraic version of finding the crossing.',ops:ops});
+  beats.push({dur:900,say:'Your turn: solve a similar equation.',sayHi:'Ab tumhari baari: aisa hi equation solve karo.',sayUr:toRomanUrdu('Ab tumhari baari: aisa hi equation solve karo.'),why:'A new equation checks the method, not the answer.',ops:[]});
   var practice=[];
   for(var j=0;j<3;j++){ var aa=2+Math.floor(Math.random()*4), xx=2+Math.floor(Math.random()*7), bb=1+Math.floor(Math.random()*8), cc=aa*xx-bb; practice.push({q:'Solve: '+aa+'x - '+bb+' = '+cc,a:'x = '+xx,hint:'Add '+bb+', then divide by '+aa+'.'}); }
   return {id:'client-linear',title:'Solve: '+ld+' = '+rd,view:v,axes:ax,expr:exprPoly(L),beats:beats,
@@ -6159,14 +6292,14 @@ function derivative(q){
   var fd=dispPoly(f), dd=dispPoly(df);
   function ev(ts,x){ return num(evalPoly(ts,x)); }
   var beats=[
-    {dur:1500,say:'Let\'s find the derivative of '+fd+'.',sayHi:'Chalo '+fd+' ka derivative nikalte hain.',why:'A derivative is a slope, so a graph helps.',ops:[{op:'axes'}]},
-    {dur:2100,say:'This is y equals '+fd+'. The derivative gives its slope at every x.',sayHi:'Yeh y equals '+fd+' hai. Derivative har x pe slope deta hai.',why:'The curve is not the derivative; the derivative describes steepness.',ops:[{op:'plot',fn:exprPoly(f),from:xl,to:xr,color:'curve',label:{text:'y = '+fd,at:[xl+(xr-xl)*0.56,v.y[1]-span*0.12],size:21,color:'curve'}}]},
-    {dur:1700,say:'Pick point A at x equals '+a+'. Here y equals '+y+'.',sayHi:'Point A x equals '+a+' pe lo. Yahan y equals '+y+' hai.',why:'We zoom in on one point first.',ops:[{op:'point',at:[a,y],color:'ink',label:'A ('+a+', '+y+')',labelAt:[a+(xr-xl)*0.04,y+span*0.06],size:21}]},
-    {dur:2000,say:'Take a nearby point B and draw the secant. Its slope is the average rate.',sayHi:'Paas ka point B lo aur secant banao. Iska slope average rate hai.',why:'A secant uses two points, so it is an average.',ops:[{op:'secant',a:[a,y],b:[b,yb],bLabel:'B',readout:{label:'average slope'}}]},
-    {dur:2400,say:'Slide B toward A. The secant becomes the tangent, and the slope settles at '+sl+'.',sayHi:'B ko A ki taraf slide karo. Secant tangent ban jayega, slope '+sl+' pe settle hoga.',why:'The limit of average slopes is the instantaneous slope.',ops:[{op:'secant',a:[a,y],b:[b,yb],slide:[a+0.05,ev(f,a+0.05)],bLabel:'B',readout:{label:'slope → tangent'},replace:true}]},
-    {dur:2100,say:'So the tangent slope at x equals '+a+' is '+sl+'.',sayHi:'Toh x equals '+a+' pe tangent ka slope '+sl+' hai.',why:'The tangent touches at one point; its slope is f prime.',ops:[{op:'tangent',at:[a,y],slope:sl,len:Math.max(0.8,(xr-xl)*0.16),color:'green',label:{text:'slope '+sl,at:[a+(xr-xl)*0.1,y-sl*0.25-span*0.06],size:19,color:'green'}},{op:'readout',value:String(sl),label:'slope at x='+a}]},
-    {dur:2200,say:'The derivative formula is f prime of x equals '+dd+'.',sayHi:'Derivative formula f prime of x equals '+dd+' hai.',why:'Power rule: x^n becomes n·x^(n−1).',ops:[T(xl,v.y[0]+span*0.2,'f′(x) = '+dd,26,'curve',true)]},
-    {dur:900,say:'Your turn: what is the slope at x equals '+qx+'?',sayHi:'Ab tumhari baari: x equals '+qx+' pe slope kya hai?',why:'Using the formula on a new x checks understanding.',ops:[]}
+    {dur:1500,say:'Let\'s find the derivative of '+fd+'.',sayHi:'Chalo '+fd+' ka derivative nikalte hain.',sayUr:toRomanUrdu('Chalo '+fd+' ka derivative nikalte hain.'),why:'A derivative is a slope, so a graph helps.',ops:[{op:'axes'}]},
+    {dur:2100,say:'This is y equals '+fd+'. The derivative gives its slope at every x.',sayHi:'Yeh y equals '+fd+' hai. Derivative har x pe slope deta hai.',sayUr:toRomanUrdu('Yeh y equals '+fd+' hai. Derivative har x pe slope deta hai.'),why:'The curve is not the derivative; the derivative describes steepness.',ops:[{op:'plot',fn:exprPoly(f),from:xl,to:xr,color:'curve',label:{text:'y = '+fd,at:[xl+(xr-xl)*0.56,v.y[1]-span*0.12],size:21,color:'curve'}}]},
+    {dur:1700,say:'Pick point A at x equals '+a+'. Here y equals '+y+'.',sayHi:'Point A x equals '+a+' pe lo. Yahan y equals '+y+' hai.',sayUr:toRomanUrdu('Point A x equals '+a+' pe lo. Yahan y equals '+y+' hai.'),why:'We zoom in on one point first.',ops:[{op:'point',at:[a,y],color:'ink',label:'A ('+a+', '+y+')',labelAt:[a+(xr-xl)*0.04,y+span*0.06],size:21}]},
+    {dur:2000,say:'Take a nearby point B and draw the secant. Its slope is the average rate.',sayHi:'Paas ka point B lo aur secant banao. Iska slope average rate hai.',sayUr:toRomanUrdu('Paas ka point B lo aur secant banao. Iska slope average rate hai.'),why:'A secant uses two points, so it is an average.',ops:[{op:'secant',a:[a,y],b:[b,yb],bLabel:'B',readout:{label:'average slope'}}]},
+    {dur:2400,say:'Slide B toward A. The secant becomes the tangent, and the slope settles at '+sl+'.',sayHi:'B ko A ki taraf slide karo. Secant tangent ban jayega, slope '+sl+' pe settle hoga.',sayUr:toRomanUrdu('B ko A ki taraf slide karo. Secant tangent ban jayega, slope '+sl+' pe settle hoga.'),why:'The limit of average slopes is the instantaneous slope.',ops:[{op:'secant',a:[a,y],b:[b,yb],slide:[a+0.05,ev(f,a+0.05)],bLabel:'B',readout:{label:'slope → tangent'},replace:true}]},
+    {dur:2100,say:'So the tangent slope at x equals '+a+' is '+sl+'.',sayHi:'Toh x equals '+a+' pe tangent ka slope '+sl+' hai.',sayUr:toRomanUrdu('Toh x equals '+a+' pe tangent ka slope '+sl+' hai.'),why:'The tangent touches at one point; its slope is f prime.',ops:[{op:'tangent',at:[a,y],slope:sl,len:Math.max(0.8,(xr-xl)*0.16),color:'green',label:{text:'slope '+sl,at:[a+(xr-xl)*0.1,y-sl*0.25-span*0.06],size:19,color:'green'}},{op:'readout',value:String(sl),label:'slope at x='+a}]},
+    {dur:2200,say:'The derivative formula is f prime of x equals '+dd+'.',sayHi:'Derivative formula f prime of x equals '+dd+' hai.',sayUr:toRomanUrdu('Derivative formula f prime of x equals '+dd+' hai.'),why:'Power rule: x^n becomes n·x^(n−1).',ops:[T(xl,v.y[0]+span*0.2,'f′(x) = '+dd,26,'curve',true)]},
+    {dur:900,say:'Your turn: what is the slope at x equals '+qx+'?',sayHi:'Ab tumhari baari: x equals '+qx+' pe slope kya hai?',sayUr:toRomanUrdu('Ab tumhari baari: x equals '+qx+' pe slope kya hai?'),why:'Using the formula on a new x checks understanding.',ops:[]}
   ];
   var practice=[];
   for(var j=0;j<3;j++){ var xx=[-2,-1,0,1,3,4][Math.floor(Math.random()*6)]; practice.push({q:'For f(x) = '+fd+', find f′('+xx+').',a:String(ev(df,xx)),hint:'Use f′(x) = '+dd+'.'}); }
@@ -6200,11 +6333,11 @@ function percent(q){
   var practice=[];
   for(var j=0;j<3;j++){ var pp=[10,15,20,25,30,40,50,60,75][Math.floor(Math.random()*9)], ww=[40,60,80,120,150,200,240,300][Math.floor(Math.random()*8)]; practice.push({q:'What is '+pp+'% of '+ww+'?',a:String(num(pp/100*ww)),hint:'Turn '+pp+'% into '+pp+'/100, then multiply by '+ww+'.'}); }
   return {id:'client-percent',title:quizQ,view:v,beats:[
-    {dur:1500,say:'Percent means per hundred. One whole is one hundred equal squares.',sayHi:'Percent ka matlab per hundred. Ek whole sau barabar squares hai.',why:'The grid makes percentages visible.',ops:[T(1,12.8,'Percent means per 100',30,'ink',true)]},
-    {dur:2200,say:'Shade '+shade+' squares to show '+num(pct)+' percent.',sayHi:shade+' squares shade karo — yeh '+num(pct)+' percent hai.',why:'Each square is one percent.',ops:ops},
-    {dur:2100,say:step1,sayHi:'Step one: '+step1,why:'A percent is a fraction with denominator 100.',ops:[T(1,0.6,step1,24,'curve',true)]},
-    {dur:2100,say:step2+'. So '+display+'.',sayHi:'Step two: '+step2+'. Toh '+display+'.',why:'Multiplying by the whole gives the actual amount.',ops:[T(1,-0.4,step2,24,'ink',true),T(1,-1.5,display,25,'green',true)]},
-    {dur:900,say:'Your turn: use the same two steps.',sayHi:'Ab tumhari baari: wahi do steps lagao.',why:'The method transfers to new numbers.',ops:[]}
+    {dur:1500,say:'Percent means per hundred. One whole is one hundred equal squares.',sayHi:'Percent ka matlab per hundred. Ek whole sau barabar squares hai.',sayUr:toRomanUrdu('Percent ka matlab per hundred. Ek whole sau barabar squares hai.'),why:'The grid makes percentages visible.',ops:[T(1,12.8,'Percent means per 100',30,'ink',true)]},
+    {dur:2200,say:'Shade '+shade+' squares to show '+num(pct)+' percent.',sayHi:shade+' squares shade karo — yeh '+num(pct)+' percent hai.',sayUr:toRomanUrdu(shade+' squares shade karo — yeh '+num(pct)+' percent hai.'),why:'Each square is one percent.',ops:ops},
+    {dur:2100,say:step1,sayHi:'Step one: '+step1,sayUr:toRomanUrdu('Step one: '+step1),why:'A percent is a fraction with denominator 100.',ops:[T(1,0.6,step1,24,'curve',true)]},
+    {dur:2100,say:step2+'. So '+display+'.',sayHi:'Step two: '+step2+'. Toh '+display+'.',sayUr:toRomanUrdu('Step two: '+step2+'. Toh '+display+'.'),why:'Multiplying by the whole gives the actual amount.',ops:[T(1,-0.4,step2,24,'ink',true),T(1,-1.5,display,25,'green',true)]},
+    {dur:900,say:'Your turn: use the same two steps.',sayHi:'Ab tumhari baari: wahi do steps lagao.',sayUr:toRomanUrdu('Ab tumhari baari: wahi do steps lagao.'),why:'The method transfers to new numbers.',ops:[]}
   ],quizCheck:{kind:mode==='off'?'percent_off':mode==='what'?'percent_what':(mode==='increase'||mode==='raise'||mode==='decrease'||mode==='reduce')?'percent_change':'percent',percent:pct,of:whole,part:part,whole:whole,mode:mode,answer:num(ans)},quiz:{q:quizQ,options:opts(ans),answer:num(ans),hint:step1+'. Then '+step2+'.',good:'Correct — '+display+'.',onCorrect:[T(5.5,1.2,display,24,'green',true)]},qa:[{q:'Why divide by 100?',match:'why|divide|hundred',a:'Percent literally means per hundred, so 25% is 25/100 = 0.25.'},{q:'Show a shortcut',match:'shortcut|quick',a:'25% is one quarter, 50% is one half, 10% is one tenth.'}],practice:practice,fallback:'Try "25% of 80".',source:'client-smart'};
 }
 
@@ -6237,10 +6370,10 @@ function area(q){
   var practice=[];
   for(var j=0;j<3;j++){ if(shape==='circle'){ var rr=[2,3,4,5,6][Math.floor(Math.random()*5)]; practice.push({q:'A circle has radius '+rr+'. What is its area? (π ≈ 3.14)',a:String(num(3.14*rr*rr)),hint:'Square the radius, then multiply by 3.14.'}); } else if(shape==='triangle'){ var b2=[4,6,8,10,12][Math.floor(Math.random()*5)], h5=[3,5,6,7,9][Math.floor(Math.random()*5)]; practice.push({q:'A triangle has base '+b2+' and height '+h5+'. What is its area?',a:String(num(.5*b2*h5)),hint:'Use ½ × base × height.'}); } else { var w3=[3,4,5,6,8,10][Math.floor(Math.random()*6)], h6=[2,3,4,5,7][Math.floor(Math.random()*5)]; practice.push({q:'A rectangle has width '+w3+' and height '+h6+'. What is its area?',a:String(w3*h6),hint:'Multiply width by height.'}); } }
   return {id:'client-area',title:'Area of a '+shape,view:v,beats:[
-    {dur:1500,say:'Area is the amount of flat space inside a shape.',sayHi:'Area ka matlab shape ke andar ki flat jagah.',why:'Area is measured in square units.',ops:[T(v.x[0]+.3,v.y[1]-.35,'Area of a '+shape,30,'ink',true)]},
-    {dur:2100,say:'Here is the '+shape+' with your measurements.',sayHi:'Yeh '+shape+' hai, tumhare measurements ke saath.',why:'Drawing the measurements prevents mix-ups.',ops:ops},
-    {dur:2200,say:'The formula is '+short+'. Put the numbers in: '+formula+'.',sayHi:'Formula hai '+short+'. Numbers daalo: '+formula+'.',why:'The formula is a shortcut for counting unit squares.',ops:[T(v.x[0]+.3,v.y[0]+.9,short,24,'ink',true),T(v.x[0]+.3,v.y[0]+.1,formula,23,'green',true)]},
-    {dur:900,say:'Your turn: same formula, new numbers.',sayHi:'Ab tumhari baari: same formula, naye numbers.',why:'Changing numbers checks the method.',ops:[]}
+    {dur:1500,say:'Area is the amount of flat space inside a shape.',sayHi:'Area ka matlab shape ke andar ki flat jagah.',sayUr:toRomanUrdu('Area ka matlab shape ke andar ki flat jagah.'),why:'Area is measured in square units.',ops:[T(v.x[0]+.3,v.y[1]-.35,'Area of a '+shape,30,'ink',true)]},
+    {dur:2100,say:'Here is the '+shape+' with your measurements.',sayHi:'Yeh '+shape+' hai, tumhare measurements ke saath.',sayUr:toRomanUrdu('Yeh '+shape+' hai, tumhare measurements ke saath.'),why:'Drawing the measurements prevents mix-ups.',ops:ops},
+    {dur:2200,say:'The formula is '+short+'. Put the numbers in: '+formula+'.',sayHi:'Formula hai '+short+'. Numbers daalo: '+formula+'.',sayUr:toRomanUrdu('Formula hai '+short+'. Numbers daalo: '+formula+'.'),why:'The formula is a shortcut for counting unit squares.',ops:[T(v.x[0]+.3,v.y[0]+.9,short,24,'ink',true),T(v.x[0]+.3,v.y[0]+.1,formula,23,'green',true)]},
+    {dur:900,say:'Your turn: same formula, new numbers.',sayHi:'Ab tumhari baari: same formula, naye numbers.',sayUr:toRomanUrdu('Ab tumhari baari: same formula, naye numbers.'),why:'Changing numbers checks the method.',ops:[]}
   ],quizCheck:shape==='circle'?{kind:'circle_area',r:dims[0],answer:num(ans)}:{kind:'area',shape:shape==='triangle'?'triangle':'rectangle',dims:dims,answer:num(ans)},quiz:{q:quizQ,options:opts(ans),answer:num(ans),hint:'Use '+short+'.',good:'Correct — '+formula+'.',onCorrect:[T(v.x[0]+.3,v.y[0]+.1,num(ans)+' ✓',24,'green',true)]},qa:[{q:'Why this formula?',match:'why|formula|derive',a:short+' comes from counting unit squares.'},{q:'What units?',match:'unit|cm|m|square',a:'Area is in square units, such as cm² or m².'}],practice:practice,fallback:'Try "area of a triangle base 8 height 6".',source:'client-smart'};
 }
 
@@ -6257,12 +6390,12 @@ function fraction(q){
   var v=view([.2,10.5],[-1.2,7.2]), bx=.8,bw=8.6,bh=1.05;
   function bar(y,dd,sh,color,label){ var ops=[{op:'polygon',points:[[bx,y],[bx+bw,y],[bx+bw,y+bh],[bx,y+bh]],fill:'#f6f1e7',color:'ink',width:2}], st=bw/dd; if(sh) ops.push({op:'polygon',points:[[bx,y],[bx+st*sh,y],[bx+st*sh,y+bh],[bx,y+bh]],fill:color==='accent'?'#ffe6d6':'#dce8ff',color:color,width:1.4}); for(var i=1;i<dd;i++) ops.push({op:'line',from:[bx+st*i,y],to:[bx+st*i,y+bh],color:'ink',width:1.2}); if(label) ops.push(T(bx+bw+.18,y+bh*.68,label,20,color,true)); return ops; }
   var beats=[
-    {dur:1500,say:'A fraction is a part of a whole. The bottom number tells how many equal parts.',sayHi:'Fraction whole ka ek part hai. Neeche wala number batata hai kitne parts.',why:'The denominator defines piece size; the numerator counts pieces.',ops:[T(.4,6.6,'Fractions = equal parts of a whole',29,'ink',true)]},
-    {dur:2100,say:'Draw a bar cut into '+b+' parts and shade '+Math.abs(a)+'.',sayHi:'Bar ko '+b+' parts me kaato aur '+Math.abs(a)+' shade karo.',why:'The bar makes the fraction concrete.',ops:bar(4.9,b,Math.abs(a),'curve',a+'/'+b)},
-    {dur:2100,say:'Draw another bar cut into '+d+' parts and shade '+Math.abs(c)+'.',sayHi:'Dusri bar '+d+' parts me kaato aur '+Math.abs(c)+' shade karo.',why:'Different denominators mean different piece sizes.',ops:bar(3.1,d,Math.abs(c),'accent',c+'/'+d)},
-    {dur:2200,say:'Use a common denominator, '+commonDen+': '+n1+'/'+commonDen+' '+op+' '+n2+'/'+commonDen+'.',sayHi:'Common denominator '+commonDen+' use karo: '+n1+'/'+commonDen+' '+op+' '+n2+'/'+commonDen+'.',why:'You can only add equal-sized pieces.',ops:[T(.5,2.1,a+'/'+b+' = '+n1+'/'+commonDen,23,'curve',true),T(.5,1.25,c+'/'+d+' = '+n2+'/'+commonDen,23,'accent',true),T(4.8,1.7,'common denominator = '+commonDen,19,'muted',false)]},
-    {dur:2200,say:'So the answer is '+num+'/'+den+'.',sayHi:'Toh answer '+ans+' hai.',why:'Simplifying divides top and bottom by their common factor.',ops:bar(0,den,Math.abs(num),'green',ans)},
-    {dur:900,say:'Your turn: use a common denominator.',sayHi:'Ab tumhari baari: common denominator use karo.',why:'The method stays the same.',ops:[]}
+    {dur:1500,say:'A fraction is a part of a whole. The bottom number tells how many equal parts.',sayHi:'Fraction whole ka ek part hai. Neeche wala number batata hai kitne parts.',sayUr:toRomanUrdu('Fraction whole ka ek part hai. Neeche wala number batata hai kitne parts.'),why:'The denominator defines piece size; the numerator counts pieces.',ops:[T(.4,6.6,'Fractions = equal parts of a whole',29,'ink',true)]},
+    {dur:2100,say:'Draw a bar cut into '+b+' parts and shade '+Math.abs(a)+'.',sayHi:'Bar ko '+b+' parts me kaato aur '+Math.abs(a)+' shade karo.',sayUr:toRomanUrdu('Bar ko '+b+' parts me kaato aur '+Math.abs(a)+' shade karo.'),why:'The bar makes the fraction concrete.',ops:bar(4.9,b,Math.abs(a),'curve',a+'/'+b)},
+    {dur:2100,say:'Draw another bar cut into '+d+' parts and shade '+Math.abs(c)+'.',sayHi:'Dusri bar '+d+' parts me kaato aur '+Math.abs(c)+' shade karo.',sayUr:toRomanUrdu('Dusri bar '+d+' parts me kaato aur '+Math.abs(c)+' shade karo.'),why:'Different denominators mean different piece sizes.',ops:bar(3.1,d,Math.abs(c),'accent',c+'/'+d)},
+    {dur:2200,say:'Use a common denominator, '+commonDen+': '+n1+'/'+commonDen+' '+op+' '+n2+'/'+commonDen+'.',sayHi:'Common denominator '+commonDen+' use karo: '+n1+'/'+commonDen+' '+op+' '+n2+'/'+commonDen+'.',sayUr:toRomanUrdu('Common denominator '+commonDen+' use karo: '+n1+'/'+commonDen+' '+op+' '+n2+'/'+commonDen+'.'),why:'You can only add equal-sized pieces.',ops:[T(.5,2.1,a+'/'+b+' = '+n1+'/'+commonDen,23,'curve',true),T(.5,1.25,c+'/'+d+' = '+n2+'/'+commonDen,23,'accent',true),T(4.8,1.7,'common denominator = '+commonDen,19,'muted',false)]},
+    {dur:2200,say:'So the answer is '+num+'/'+den+'.',sayHi:'Toh answer '+ans+' hai.',sayUr:toRomanUrdu('Toh answer '+ans+' hai.'),why:'Simplifying divides top and bottom by their common factor.',ops:bar(0,den,Math.abs(num),'green',ans)},
+    {dur:900,say:'Your turn: use a common denominator.',sayHi:'Ab tumhari baari: common denominator use karo.',sayUr:toRomanUrdu('Ab tumhari baari: common denominator use karo.'),why:'The method stays the same.',ops:[]}
   ];
   var practice=[];
   for(var j=0;j<3;j++){ var b1=[2,3,4,6][Math.floor(Math.random()*4)], d1=[2,3,4,6][Math.floor(Math.random()*4)], a1=1+Math.floor(Math.random()*(b1-1)), c1=1+Math.floor(Math.random()*(d1-1)), op1=Math.random()<.5?'+':'-'; var rr={p:a1,b:b1,c:c1,d:d1,op:op1}; var dd2=b1*d1/gcd(b1,d1), nn=a1*(dd2/b1)+(op1==='+'?c1*(dd2/d1):-c1*(dd2/d1)), gg=gcd(nn,dd2); practice.push({q:'What is '+a1+'/'+b1+' '+op1+' '+c1+'/'+d1+'?',a:(nn/gg)+'/'+(dd2/gg),hint:'Use a common denominator of '+dd2+'.'}); }
@@ -6305,34 +6438,34 @@ function physicsKinematics(q){
     : 'A vehicle goes from '+num(u)+' m/s to '+num(vv)+' m/s in '+num(t)+' s. How far does it travel?';
   var beats=[
     {dur:1600,say:'A vehicle changes velocity from '+num(u)+' metres per second to '+num(vv)+' metres per second in '+num(t)+' seconds. Let us draw the velocity-time graph.',
-     sayHi:'Ek vehicle ki velocity '+num(u)+' m/s se '+num(vv)+' m/s ho jati hai, '+num(t)+' second me. Velocity-time graph banate hain.',
+     sayHi:'Ek vehicle ki velocity '+num(u)+' m/s se '+num(vv)+' m/s ho jati hai, '+num(t)+' second me. Velocity-time graph banate hain.',sayUr:toRomanUrdu('Ek vehicle ki velocity '+num(u)+' m/s se '+num(vv)+' m/s ho jati hai, '+num(t)+' second me. Velocity-time graph banate hain.'),
      why:'On a v-t graph, slope is acceleration and area under the line is distance.',
      ops:[{op:'axes'},T(xl,yhi-span*0.08,'Velocity vs time',30,'ink',true),T(xl,yhi-span*0.22,eq,19,'muted',true)]},
     {dur:2100,say:'Plot the starting point at time zero, velocity '+num(u)+', and the end point at '+num(t)+' seconds, velocity '+num(vv)+'.',
-     sayHi:'Time zero par velocity '+num(u)+' ka point lagao, aur '+num(t)+' second par velocity '+num(vv)+' ka point.',
+     sayHi:'Time zero par velocity '+num(u)+' ka point lagao, aur '+num(t)+' second par velocity '+num(vv)+' ka point.',sayUr:toRomanUrdu('Time zero par velocity '+num(u)+' ka point lagao, aur '+num(t)+' second par velocity '+num(vv)+' ka point.'),
      why:'Two points from the data fix the whole motion line.',
      ops:[{op:'line',from:[0,u],to:[t,vv],color:'curve',width:3},
           {op:'point',at:[0,u],color:'ink',label:'0 s, '+num(u)+' m/s',labelAt:[0.15,u+span*0.08],size:18},
           {op:'point',at:[t,vv],color:'ink',label:num(t)+' s, '+num(vv)+' m/s',labelAt:[t-0.1,vv+span*0.09],size:18}]},
     {dur:2200,say:'Acceleration is the slope: change in velocity divided by time. That gives '+aDisp+' metres per second squared.',
-     sayHi:'Acceleration slope hai: velocity ka change divided by time. Yeh '+aDisp+' m/s² aata hai.',
+     sayHi:'Acceleration slope hai: velocity ka change divided by time. Yeh '+aDisp+' m/s² aata hai.',sayUr:toRomanUrdu('Acceleration slope hai: velocity ka change divided by time. Yeh '+aDisp+' m/s² aata hai.'),
      why:'Slope = rise over run = (v−u)/t.',
      ops:[{op:'line',from:[0,u],to:[t,u],dash:true,color:'muted',width:1.6},
           {op:'line',from:[t,u],to:[t,vv],dash:true,color:'muted',width:1.6},
           {op:'readout',value:aDisp,label:'acceleration (m/s²)'},
           T(xl,ylo+span*0.16,'a = (v − u) / t = ('+num(vv)+' − '+num(u)+') / '+num(t)+' = '+aDisp+' m/s²',18,'accent',true)]},
     {dur:2200,say:'Distance is the area under the line. The trapezium has average velocity times time, so the distance is '+sDisp+' metres.',
-     sayHi:'Distance line ke neeche ka area hai. Average velocity × time se distance '+sDisp+' metre aata hai.',
+     sayHi:'Distance line ke neeche ka area hai. Average velocity × time se distance '+sDisp+' metre aata hai.',sayUr:toRomanUrdu('Distance line ke neeche ka area hai. Average velocity × time se distance '+sDisp+' metre aata hai.'),
      why:'The area of a trapezium is ½(u+v)t.',
      ops:[{op:'polygon',points:[[0,0],[0,u],[t,vv],[t,0]],fill:'#dce8ff',color:'curve',width:1.6},
           T(xl,mid,'area = distance',21,'curve',true),
           T(xl,ylo+span*0.08,'s = ½(u + v)t = ½('+num(u)+' + '+num(vv)+') × '+num(t)+' = '+sDisp+' m',18,'green',true)]},
     {dur:1700,say:'So the acceleration is '+aDisp+' metres per second squared and the distance travelled is '+sDisp+' metres.',
-     sayHi:'Toh acceleration '+aDisp+' m/s² hai aur distance '+sDisp+' metre hai.',
+     sayHi:'Toh acceleration '+aDisp+' m/s² hai aur distance '+sDisp+' metre hai.',sayUr:toRomanUrdu('Toh acceleration '+aDisp+' m/s² hai aur distance '+sDisp+' metre hai.'),
      why:'Both answers come from the same straight v-t line: slope and area.',
      ops:[{op:'readout',value:sDisp,label:'distance (m)'},T(xl,yhi-span*0.34,'a = '+aDisp+' m/s²     s = '+sDisp+' m',25,'green',true)]},
     {dur:900,say:'Your turn: use the same slope and area idea on new numbers.',
-     sayHi:'Ab aap ki baari: naye numbers par wahi slope aur area idea use karein.',
+     sayHi:'Ab aap ki baari: naye numbers par wahi slope aur area idea use karein.',sayUr:toRomanUrdu('Ab aap ki baari: naye numbers par wahi slope aur area idea use karein.'),
      why:'Changing numbers checks the method, not memory.',ops:[]}
   ];
   var practice=[];
@@ -6455,23 +6588,23 @@ function chemistryBalance(q){
   });
   var beats=[
     {dur:1600,say:'Balance the equation '+unbalanced+'. Count every atom before changing anything.',
-     sayHi:'Equation '+unbalanced+' ko balance karna hai. Pehle har atom count karein, phir coefficient badayein.',
+     sayHi:'Equation '+unbalanced+' ko balance karna hai. Pehle har atom count karein, phir coefficient badayein.',sayUr:toRomanUrdu('Equation '+unbalanced+' ko balance karna hai. Pehle har atom count karein, phir coefficient badayein.'),
      why:'Atoms are conserved, so the number on the left must equal the number on the right.',
      ops:[T(0.6,7.5,'Balance the equation',31,'ink',true),T(0.6,6.9,unbalanced,26,'accent',true),T(0.6,6.35,'Unbalanced — count the atoms:',17,'muted',true)].concat(rowOps)},
     {dur:2200,say:'The counts do not match yet. A subscript belongs to the formula; only the coefficient in front can change.',
-     sayHi:'Counts abhi match nahi karte. Subscript formula ka hissa hai; sirf aage wala coefficient badal sakte hain.',
+     sayHi:'Counts abhi match nahi karte. Subscript formula ka hissa hai; sirf aage wala coefficient badal sakte hain.',sayUr:toRomanUrdu('Counts abhi match nahi karte. Subscript formula ka hissa hai; sirf aage wala coefficient badal sakte hain.'),
      why:'Changing a subscript changes the substance; changing a coefficient changes only how many particles react.',
      ops:[T(0.6,7.5,'Only coefficients may change',28,'ink',true),T(0.6,6.9,unbalanced,25,'accent',true)].concat(rowOps)},
     {dur:2300,say:'Use coefficients to make each element equal. The balanced equation is '+balanced+'.',
-     sayHi:'Coefficients se har element barabar karein. Balanced equation hai '+balanced+'.',
+     sayHi:'Coefficients se har element barabar karein. Balanced equation hai '+balanced+'.',sayUr:toRomanUrdu('Coefficients se har element barabar karein. Balanced equation hai '+balanced+'.'),
      why:'The smallest whole-number coefficients give the simplest balanced equation.',
      ops:[T(0.6,7.5,'Balanced equation',28,'ink',true),T(0.6,6.65,balanced,25,'green',true)].concat(checkOps)},
     {dur:1900,say:'Check the table: every element has the same count on both sides, so mass is conserved.',
-     sayHi:'Table check karein: har element ka count dono side same hai, isliye mass conserved hai.',
+     sayHi:'Table check karein: har element ka count dono side same hai, isliye mass conserved hai.',sayUr:toRomanUrdu('Table check karein: har element ka count dono side same hai, isliye mass conserved hai.'),
      why:'A balanced equation is an atom-count proof, not a guess.',
      ops:[T(0.6,7.5,'Atom check',28,'ink',true),T(0.6,6.65,balanced,24,'green',true),T(0.6,1.15,'Same atoms on both sides → mass is conserved.',19,'muted',true)].concat(checkOps)},
     {dur:900,say:'Your turn: balance a similar equation and count one element.',
-     sayHi:'Ab aap ki baari: aisa hi equation balance karein aur ek element count karein.',
+     sayHi:'Ab aap ki baari: aisa hi equation balance karein aur ek element count karein.',sayUr:toRomanUrdu('Ab aap ki baari: aisa hi equation balance karein aur ek element count karein.'),
      why:'The atom-count method works for every equation.',ops:[]}
   ];
   var pool=[
@@ -6545,27 +6678,27 @@ function ohmsLesson(q){
     : 'A '+vD+' V supply drives '+iD+' A. What is the resistance?';
   var beats=[
     {dur:1600,say:"Ohm's law connects voltage, current and resistance. Here the resistance is "+rD+' ohms and the current is '+iD+' amperes.',
-     sayHi:"Ohm's law voltage, current aur resistance ko jodta hai. Yahan resistance "+rD+' ohm aur current '+iD+' ampere hai.',
+     sayHi:"Ohm's law voltage, current aur resistance ko jodta hai. Yahan resistance "+rD+' ohm aur current '+iD+' ampere hai.',sayUr:toRomanUrdu("Ohm's law voltage, current aur resistance ko jodta hai. Yahan resistance "+rD+' ohm aur current '+iD+' ampere hai.'),
      why:"Ohm's law says V = I × R for a conductor at constant temperature.",
      ops:[{op:'axes'},T(xl,yhi-span*0.08,"Ohm's law: V = I × R",30,'ink',true),T(xl,yhi-span*0.22,'R = '+rD+' Ω    I = '+iD+' A',19,'muted',true)]},
     {dur:2100,say:'Plot current on the x-axis and voltage on the y-axis. The straight line has slope equal to the resistance, '+rD+' ohms.',
-     sayHi:'Current ko x-axis par aur voltage ko y-axis par plot karein. Straight line ka slope resistance ke barabar hai, '+rD+' ohm.',
+     sayHi:'Current ko x-axis par aur voltage ko y-axis par plot karein. Straight line ka slope resistance ke barabar hai, '+rD+' ohm.',sayUr:toRomanUrdu('Current ko x-axis par aur voltage ko y-axis par plot karein. Straight line ka slope resistance ke barabar hai, '+rD+' ohm.'),
      why:'For a fixed resistance, V is directly proportional to I.',
      ops:[{op:'line',from:[0,0],to:[xmax,rr*xmax],color:'curve',width:3},
           {op:'point',at:[ii,vv],color:'ink',label:iD+' A, '+vD+' V',labelAt:[ii+xmax*0.04,vv+span*0.09],size:18},
           T(xl,span*0.14,'slope = R',20,'curve',true)]},
     {dur:2100,say:'Drop a vertical line from the point to the current axis and a horizontal line to the voltage axis.',
-     sayHi:'Point se current axis par vertical line aur voltage axis par horizontal line lagayein.',
+     sayHi:'Point se current axis par vertical line aur voltage axis par horizontal line lagayein.',sayUr:toRomanUrdu('Point se current axis par vertical line aur voltage axis par horizontal line lagayein.'),
      why:'The two coordinates of the point are the current and voltage.',
      ops:[{op:'line',from:[ii,0],to:[ii,vv],dash:true,color:'muted',width:1.6},
           {op:'line',from:[0,vv],to:[ii,vv],dash:true,color:'muted',width:1.6}]},
     {dur:2200,say:'Use V equals I times R. That gives '+aD+' '+unit+' for the '+qask+'.',
-     sayHi:'V = I × R use karein. '+qask+' ke liye '+aD+' '+unit+' aata hai.',
+     sayHi:'V = I × R use karein. '+qask+' ke liye '+aD+' '+unit+' aata hai.',sayUr:toRomanUrdu('V = I × R use karein. '+qask+' ke liye '+aD+' '+unit+' aata hai.'),
      why:'Rearrange the same equation to isolate the unknown quantity.',
      ops:[T(xl,span*0.32,'V = I × R = '+iD+' × '+rD+' = '+vD+' V',23,'ink',true),
           {op:'readout',value:aD,label:qask+' ('+unit+')'}]},
     {dur:900,say:'Your turn: use V = I R and keep the units consistent.',
-     sayHi:'Ab aap ki baari: V = I R use karein aur units consistent rakhein.',
+     sayHi:'Ab aap ki baari: V = I R use karein aur units consistent rakhein.',sayUr:toRomanUrdu('Ab aap ki baari: V = I R use karein aur units consistent rakhein.'),
      why:'The same triangle works for every Ohm\'s-law numerical.',ops:[]}
   ];
   var practice=[];
@@ -6627,25 +6760,25 @@ function newtonLesson(q){
     : 'A force of '+fD+' N produces an acceleration of '+aD+' m/s². What is the mass?';
   var beats=[
     {dur:1600,say:"Newton's second law says force equals mass times acceleration. Here the mass is "+mD+' kilograms and the force is '+fD+' newtons.',
-     sayHi:'Newton ka second law kehta hai force mass × acceleration hai. Yahan mass '+mD+' kg aur force '+fD+' N hai.',
+     sayHi:'Newton ka second law kehta hai force mass × acceleration hai. Yahan mass '+mD+' kg aur force '+fD+' N hai.',sayUr:toRomanUrdu('Newton ka second law kehta hai force mass × acceleration hai. Yahan mass '+mD+' kg aur force '+fD+' N hai.'),
      why:'F = m a connects the cause (force) with the response (acceleration).',
      ops:[{op:'axes'},T(xl,yhi-span*0.08,"Newton's second law: F = m a",29,'ink',true),T(xl,yhi-span*0.22,'m = '+mD+' kg    F = '+fD+' N',19,'muted',true)]},
     {dur:2100,say:'Plot acceleration on the x-axis and force on the y-axis. The slope is the mass, '+mD+' kilograms.',
-     sayHi:'Acceleration ko x-axis par aur force ko y-axis par plot karein. Slope mass ke barabar hai, '+mD+' kg.',
+     sayHi:'Acceleration ko x-axis par aur force ko y-axis par plot karein. Slope mass ke barabar hai, '+mD+' kg.',sayUr:toRomanUrdu('Acceleration ko x-axis par aur force ko y-axis par plot karein. Slope mass ke barabar hai, '+mD+' kg.'),
      why:'For a fixed mass, force is directly proportional to acceleration.',
      ops:[{op:'line',from:[0,0],to:[xmax,mm*xmax],color:'curve',width:3},
           {op:'point',at:[aa,ff],color:'ink',label:aD+' m/s², '+fD+' N',labelAt:[aa+xmax*0.04,ff+span*0.09],size:18},
           T(xl,span*0.14,'slope = m',20,'curve',true)]},
     {dur:2100,say:'The same force on a larger mass gives a smaller acceleration, so mass measures inertia.',
-     sayHi:'Same force bade mass par chhoti acceleration deta hai, isliye mass inertia ka measure hai.',
+     sayHi:'Same force bade mass par chhoti acceleration deta hai, isliye mass inertia ka measure hai.',sayUr:toRomanUrdu('Same force bade mass par chhoti acceleration deta hai, isliye mass inertia ka measure hai.'),
      why:'a = F/m: mass and acceleration are inversely related for a fixed force.',
      ops:[{op:'readout',value:ansD,label:qask+' ('+unit+')'}]},
     {dur:2100,say:'Rearrange F equals m a for the unknown. That gives '+ansD+' '+unit+' for the '+qask+'.',
-     sayHi:'F = m a ko unknown ke liye rearrange karein. '+qask+' ke liye '+ansD+' '+unit+' aata hai.',
+     sayHi:'F = m a ko unknown ke liye rearrange karein. '+qask+' ke liye '+ansD+' '+unit+' aata hai.',sayUr:toRomanUrdu('F = m a ko unknown ke liye rearrange karein. '+qask+' ke liye '+ansD+' '+unit+' aata hai.'),
      why:'The equation is a balance: force, mass and acceleration are linked.',
      ops:[T(xl,span*0.32,'F = m a = '+mD+' × '+aD+' = '+fD+' N',23,'ink',true)]},
     {dur:900,say:'Your turn: decide which quantity is missing, then rearrange F = m a.',
-     sayHi:'Ab aap ki baari: dekhein kaunsi quantity missing hai, phir F = m a rearrange karein.',
+     sayHi:'Ab aap ki baari: dekhein kaunsi quantity missing hai, phir F = m a rearrange karein.',sayUr:toRomanUrdu('Ab aap ki baari: dekhein kaunsi quantity missing hai, phir F = m a rearrange karein.'),
      why:'The method is the same for every numerical.',ops:[]}
   ];
   var practice=[];
@@ -6721,23 +6854,23 @@ function moleLesson(q){
     : 'What is the molar mass of '+fD+'?';
   var beats=[
     {dur:1600,say:"The mole is a counting unit. One mole contains Avogadro's number of particles. Let us find the "+qask+' of '+fD+'.',
-     sayHi:'Mole ek counting unit hai. Ek mole me Avogadro number ke particles hote hain. '+fD+' ka '+qask+' nikalte hain.',
+     sayHi:'Mole ek counting unit hai. Ek mole me Avogadro number ke particles hote hain. '+fD+' ka '+qask+' nikalte hain.',sayUr:toRomanUrdu('Mole ek counting unit hai. Ek mole me Avogadro number ke particles hote hain. '+fD+' ka '+qask+' nikalte hain.'),
      why:'Moles convert a visible mass into a countable number of particles.',
      ops:[T(xl,7.35,'Mole concept',31,'ink',true),T(xl,6.75,'Formula: '+fD,25,'accent',true),T(xl,6.15,'1 mol = 6.022 × 10²³ particles',19,'muted',true)]},
     {dur:2200,say:'First find the molar mass. Add the atomic masses: '+breakdown+'. That gives '+MD+' grams per mole for '+fD+'.',
-     sayHi:'Pehle molar mass nikalte hain. Atomic masses add karein: '+breakdown+'. '+fD+' ka molar mass '+MD+' g/mol aata hai.',
+     sayHi:'Pehle molar mass nikalte hain. Atomic masses add karein: '+breakdown+'. '+fD+' ka molar mass '+MD+' g/mol aata hai.',sayUr:toRomanUrdu('Pehle molar mass nikalte hain. Atomic masses add karein: '+breakdown+'. '+fD+' ka molar mass '+MD+' g/mol aata hai.'),
      why:'Molar mass turns grams into moles: n = mass ÷ molar mass.',
      ops:[T(xl,7.35,'Molar mass',29,'ink',true),T(xl,6.65,'M('+fD+') = '+breakdown,19,'ink',true),T(xl,5.95,'M = '+MD+' g/mol',24,'green',true)]},
     {dur:2200,say:'Use the bridge: mass divided by molar mass gives moles; moles multiplied by molar mass gives mass.',
-     sayHi:'Bridge use karein: mass ÷ molar mass se moles milte hain; moles × molar mass se mass milta hai.',
+     sayHi:'Bridge use karein: mass ÷ molar mass se moles milte hain; moles × molar mass se mass milta hai.',sayUr:toRomanUrdu('Bridge use karein: mass ÷ molar mass se moles milte hain; moles × molar mass se mass milta hai.'),
      why:'The mole is the bridge between the balance (grams) and the particle count.',
      ops:[T(xl,7.35,'Mass ↔ Moles ↔ Particles',27,'ink',true),T(xl,6.65,'n = m / M',26,'curve',true),T(xl,5.95,'m = n × M',26,'accent',true),T(xl,5.2,'N = n × 6.022 × 10²³',21,'muted',true)]},
     {dur:2200,say:'Put in the values: the '+qask+' is '+ansD+' '+unit+'.',
-     sayHi:'Values daalein: '+qask+' '+ansD+' '+unit+' hai.',
+     sayHi:'Values daalein: '+qask+' '+ansD+' '+unit+' hai.',sayUr:toRomanUrdu('Values daalein: '+qask+' '+ansD+' '+unit+' hai.'),
      why:'Always keep the units: grams cancel to leave moles, or moles cancel to leave grams.',
      ops:[T(xl,7.35,'Working',29,'ink',true),T(xl,6.65,'m = '+massD+' g    n = '+nD+' mol',21,'ink',true),{op:'readout',value:ansD,label:qask+' ('+unit+')'}]},
     {dur:900,say:'Your turn: find the molar mass first, then use the mass–mole bridge.',
-     sayHi:'Ab aap ki baari: pehle molar mass nikalain, phir mass–mole bridge use karein.',
+     sayHi:'Ab aap ki baari: pehle molar mass nikalain, phir mass–mole bridge use karein.',sayUr:toRomanUrdu('Ab aap ki baari: pehle molar mass nikalain, phir mass–mole bridge use karein.'),
      why:'The same two-step method works for every mole numerical.',ops:[]}
   ];
   var pool=[['H2O',[18,36,90]],['CO2',[44,22,88]],['NaCl',[58.5,117,29.25]],['CaCO3',[100,50,200]],['H2SO4',[98,49,196]],['NaOH',[40,20,80]],['MgO',[40,20,80]]];
@@ -6848,14 +6981,14 @@ function wpeLesson(q){
   }
   var beats=[
     {dur:1600,say:'Let us solve a '+qask+' numerical. Write the formula first, then put in the values.',
-     sayHi:'Chaliye '+qask+' ka numerical solve karte hain. Pehle formula likhein, phir values daalein.',
+     sayHi:'Chaliye '+qask+' ka numerical solve karte hain. Pehle formula likhein, phir values daalein.',sayUr:toRomanUrdu('Chaliye '+qask+' ka numerical solve karte hain. Pehle formula likhein, phir values daalein.'),
      why:'The formula tells you which quantities are needed before any calculation.',
      ops:[T(xl,7.35,typ.charAt(0).toUpperCase()+typ.slice(1),31,'ink',true),T(xl,6.75,formula,22,'ink',true)].concat(diagram)},
     {dur:2200,say:'The values give '+aD+' '+unit+'. Always write the unit with the answer.',
-     sayHi:'Values se '+aD+' '+unit+' aata hai. Answer ke saath unit zaroor likhein.',
+     sayHi:'Values se '+aD+' '+unit+' aata hai. Answer ke saath unit zaroor likhein.',sayUr:toRomanUrdu('Values se '+aD+' '+unit+' aata hai. Answer ke saath unit zaroor likhein.'),
      why:why,ops:[{op:'readout',value:aD,label:qask+' ('+unit+')'},T(xl,1.1,formula,20,'green',true)]},
     {dur:1700,say:'Your turn: identify the known quantities, choose the formula, then substitute.',
-     sayHi:'Ab aap ki baari: known quantities dekhein, formula chunein, phir substitute karein.',
+     sayHi:'Ab aap ki baari: known quantities dekhein, formula chunein, phir substitute karein.',sayUr:toRomanUrdu('Ab aap ki baari: known quantities dekhein, formula chunein, phir substitute karein.'),
      why:'The same three-step method works for every work-energy numerical.',ops:[]}
   ];
   var practice=[];
@@ -6934,13 +7067,13 @@ function wavesLesson(q){
   }
   var beats=[
     {dur:1600,say:'Let us work out the '+qask+'. Start with the wave equation and the data on the board.',
-     sayHi:'Chaliye '+qask+' nikalte hain. Wave equation aur board par diya data se shuru karein.',
+     sayHi:'Chaliye '+qask+' nikalte hain. Wave equation aur board par diya data se shuru karein.',sayUr:toRomanUrdu('Chaliye '+qask+' nikalte hain. Wave equation aur board par diya data se shuru karein.'),
      why:'A wave transfers energy without transferring matter.',
      ops:[T(0.6,7.35,'Waves and sound: '+qask,30,'ink',true)].concat(diagram)},
-    {dur:2200,say:'The '+qask+' is '+aD+' '+unit+'.',sayHi:qask+' '+aD+' '+unit+' hai.',why:why,
+    {dur:2200,say:'The '+qask+' is '+aD+' '+unit+'.',sayHi:qask+' '+aD+' '+unit+' hai.',sayUr:toRomanUrdu(qask+' '+aD+' '+unit+' hai.'),why:why,
      ops:[{op:'readout',value:aD,label:qask+' ('+unit+')'},T(0.6,1.0,formula,19,'green',true)]},
     {dur:1700,say:'Your turn: choose the right rearrangement of v = f λ.',
-     sayHi:'Ab aap ki baari: v = f λ ki sahi rearrangement chunein.',
+     sayHi:'Ab aap ki baari: v = f λ ki sahi rearrangement chunein.',sayUr:toRomanUrdu('Ab aap ki baari: v = f λ ki sahi rearrangement chunein.'),
      why:'Frequency is the number of waves per second; wavelength is the length of one wave.',ops:[]}
   ];
   var practice=[];
@@ -7053,13 +7186,13 @@ function lightLesson(q){
   }
   var beats=[
     {dur:1600,say:'Let us find the '+qask+'. Mark the normal and the boundary first.',
-     sayHi:'Chaliye '+qask+' nikalte hain. Pehle normal aur boundary mark karein.',
+     sayHi:'Chaliye '+qask+' nikalte hain. Pehle normal aur boundary mark karein.',sayUr:toRomanUrdu('Chaliye '+qask+' nikalte hain. Pehle normal aur boundary mark karein.'),
      why:'Angles in optics are always measured from the normal, not from the surface.',
      ops:[T(0.6,7.35,'Light: '+qask,30,'ink',true)].concat(diagram)},
-    {dur:2200,say:'The '+qask+' is '+aD+' '+unit+'.',sayHi:qask+' '+aD+' '+unit+' hai.',why:why,
+    {dur:2200,say:'The '+qask+' is '+aD+' '+unit+'.',sayHi:qask+' '+aD+' '+unit+' hai.',sayUr:toRomanUrdu(qask+' '+aD+' '+unit+' hai.'),why:why,
      ops:[{op:'readout',value:aD,label:qask+' ('+unit+')'},T(0.6,1.0,formula,19,'green',true)]},
     {dur:1700,say:'Your turn: identify the two media and use the correct formula.',
-     sayHi:'Ab aap ki baari: dono media identify karein aur sahi formula use karein.',
+     sayHi:'Ab aap ki baari: dono media identify karein aur sahi formula use karein.',sayUr:toRomanUrdu('Ab aap ki baari: dono media identify karein aur sahi formula use karein.'),
      why:'Refraction happens because light changes speed when it enters a new medium.',ops:[]}
   ];
   var practice=[];
@@ -7175,23 +7308,23 @@ function acidsLesson(q){
     var ans=coeff[target], targetDisp=chemSub(rs.concat(ps)[target]);
     var beats=[
       {dur:1700,say:'When an acid reacts with a base, hydrogen ions and hydroxide ions join to form water. '+acidName+' reacts with '+baseName+'.',
-       sayHi:'Jab acid aur base milte hain to H+ aur OH- milkar paani banate hain. '+acidName+' '+baseName+' ke saath react karta hai.',
+       sayHi:'Jab acid aur base milte hain to H+ aur OH- milkar paani banate hain. '+acidName+' '+baseName+' ke saath react karta hai.',sayUr:toRomanUrdu('Jab acid aur base milte hain to H+ aur OH- milkar paani banate hain. '+acidName+' '+baseName+' ke saath react karta hai.'),
        why:'Neutralisation is H⁺ + OH⁻ → H₂O; the remaining ions form a salt.',
        ops:[T(xl,7.4,'Acid + base → salt + water',29,'ink',true),
          T(xl,6.8,'Acid: '+acidName+' ('+chemSub(rs[0])+')',20,'accent',true),
          T(xl,6.3,'Base: '+baseName+' ('+chemSub(rs[1])+')',20,'curve',true),
          T(xl,5.7,'Salt formed: '+saltDisp,21,'green',true)]},
       {dur:2300,say:'Balance the equation. Count every atom, then change only the coefficients. The balanced equation is '+balanced+'.',
-       sayHi:'Equation balance karein. Har atom count karein, sirf coefficients badlein. Balanced equation hai '+balanced+'.',
+       sayHi:'Equation balance karein. Har atom count karein, sirf coefficients badlein. Balanced equation hai '+balanced+'.',sayUr:toRomanUrdu('Equation balance karein. Har atom count karein, sirf coefficients badlein. Balanced equation hai '+balanced+'.'),
        why:'Atoms are conserved in a chemical reaction, so both sides must match.',
        ops:[T(xl,7.4,'Balance the equation',29,'ink',true),T(xl,6.8,unbalanced,24,'accent',true),
          T(xl,5.9,balanced,23,'green',true),T(xl,1.6,'Only coefficients change — never the subscripts.',18,'muted',true)]},
       {dur:2100,say:'The salt is neutral when the acid and base cancel each other. On the pH scale, neutral is pH 7.',
-       sayHi:'Jab acid aur base ek doosre ko cancel karte hain to salt neutral hota hai. pH scale par neutral pH 7 hota hai.',
+       sayHi:'Jab acid aur base ek doosre ko cancel karte hain to salt neutral hota hai. pH scale par neutral pH 7 hota hai.',sayUr:toRomanUrdu('Jab acid aur base ek doosre ko cancel karte hain to salt neutral hota hai. pH scale par neutral pH 7 hota hai.'),
        why:'A strong acid and a strong base neutralise to a solution close to pH 7.',
        ops:[T(xl,7.4,'Neutral solution: pH 7',28,'ink',true)].concat(phScaleOps(7))},
       {dur:1500,say:'Your turn: balance the neutralisation equation and name the salt.',
-       sayHi:'Ab aap ki baari: neutralisation equation balance karein aur salt ka naam batayein.',
+       sayHi:'Ab aap ki baari: neutralisation equation balance karein aur salt ka naam batayein.',sayUr:toRomanUrdu('Ab aap ki baari: neutralisation equation balance karein aur salt ka naam batayein.'),
        why:'Salt is made from the metal of the base and the acid radical.',ops:[]}
     ];
     return {id:'client-acids',title:'Acids, bases and salts: '+saltDisp,view:v,beats:beats,
@@ -7226,15 +7359,15 @@ function acidsLesson(q){
   else optsList=opts(answer);
   var beats=[
     {dur:1700,say:'The pH scale runs from 0 to 14. Values below 7 are acidic, 7 is neutral, and above 7 is basic. Let us find the '+qask+'.',
-     sayHi:'pH scale 0 se 14 tak hota hai. 7 se kam acidic, 7 neutral, aur 7 se zyada basic hai. Chaliye '+qask+' nikalte hain.',
+     sayHi:'pH scale 0 se 14 tak hota hai. 7 se kam acidic, 7 neutral, aur 7 se zyada basic hai. Chaliye '+qask+' nikalte hain.',sayUr:toRomanUrdu('pH scale 0 se 14 tak hota hai. 7 se kam acidic, 7 neutral, aur 7 se zyada basic hai. Chaliye '+qask+' nikalte hain.'),
      why:'pH measures the hydrogen ion concentration: pH = −log[H⁺].',
      ops:[T(xl,7.35,'Acids, bases and salts',31,'ink',true),T(xl,6.75,formula,21,'ink',true)]},
     {dur:2100,say:'The '+qask+' is '+aD+(unit?' '+unit:'')+'. Mark it on the pH scale.',
-     sayHi:qask+' '+aD+(unit?' '+unit:'')+' hai. Isay pH scale par mark karein.',
+     sayHi:qask+' '+aD+(unit?' '+unit:'')+' hai. Isay pH scale par mark karein.',sayUr:toRomanUrdu(qask+' '+aD+(unit?' '+unit:'')+' hai. Isay pH scale par mark karein.'),
      why:'Each step of 1 on the pH scale means a tenfold change in hydrogen ion concentration.',
      ops:[{op:'readout',value:aD,label:qask}].concat(phScaleOps(marker))},
     {dur:1600,say:'Your turn: use pH = −log[H⁺], or rearrange it to find the concentration.',
-     sayHi:'Ab aap ki baari: pH = −log[H⁺] use karein, ya rearrange karke concentration nikalain.',
+     sayHi:'Ab aap ki baari: pH = −log[H⁺] use karein, ya rearrange karke concentration nikalain.',sayUr:toRomanUrdu('Ab aap ki baari: pH = −log[H⁺] use karein, ya rearrange karke concentration nikalain.'),
      why:'A logarithmic scale turns very small concentrations into easy numbers from 0 to 14.',
      ops:[T(xl,1.6,'pH = −log[H⁺]    pH + pOH = 14',22,'curve',true)]}
   ];
@@ -7328,14 +7461,14 @@ function pressureLesson(q){
   }
   var beats=[
     {dur:1700,say:'Let us work out the '+qask+'. First look at the data drawn on the board.',
-     sayHi:'Chaliye '+qask+' nikalte hain. Pehle board par diya data dekhein.',
+     sayHi:'Chaliye '+qask+' nikalte hain. Pehle board par diya data dekhein.',sayUr:toRomanUrdu('Chaliye '+qask+' nikalte hain. Pehle board par diya data dekhein.'),
      why:'Write the known quantities before choosing a formula.',
      ops:[T(xl,7.35,qask.charAt(0).toUpperCase()+qask.slice(1),30,'ink',true)].concat(diagram)},
     {dur:2100,say:'Substitute the values: the '+qask+' is '+aD+' '+unit+'.',
-     sayHi:'Values daalein: '+qask+' '+aD+' '+unit+' hai.',why:why,
+     sayHi:'Values daalein: '+qask+' '+aD+' '+unit+' hai.',sayUr:toRomanUrdu('Values daalein: '+qask+' '+aD+' '+unit+' hai.'),why:why,
      ops:[{op:'readout',value:aD,label:qask+' ('+unit+')'},T(xl,1.3,formula,19,'green',true)]},
     {dur:1600,say:'Your turn: check the units, then substitute into the same formula.',
-     sayHi:'Ab aap ki baari: units check karein, phir wahi formula use karein.',
+     sayHi:'Ab aap ki baari: units check karein, phir wahi formula use karein.',sayUr:toRomanUrdu('Ab aap ki baari: units check karein, phir wahi formula use karein.'),
      why:'The method stays the same when the numbers change.',ops:[]}
   ];
   return {id:'client-pressure',title:'Density and pressure: '+qask,view:v,beats:beats,
@@ -7387,14 +7520,14 @@ function heatLesson(q){
   }
   var beats=[
     {dur:1700,say:'Heat needed depends on mass, the material, and the temperature rise. Here the rise is '+num(p.dt)+' degree Celsius.',
-     sayHi:'Zaroori heat mass, material aur temperature rise par depend karti hai. Yahan rise '+num(p.dt)+' degree Celsius hai.',
+     sayHi:'Zaroori heat mass, material aur temperature rise par depend karti hai. Yahan rise '+num(p.dt)+' degree Celsius hai.',sayUr:toRomanUrdu('Zaroori heat mass, material aur temperature rise par depend karti hai. Yahan rise '+num(p.dt)+' degree Celsius hai.'),
      why:'Q = mcΔT multiplies the mass, the specific heat and the temperature change.',
      ops:[T(xl,7.6,'Heat and specific heat capacity',29,'ink',true)].concat(diagram)},
-    {dur:2100,say:'Substitute the values to get '+aD+' joules.',sayHi:'Values daalne par '+aD+' joule aate hain.',
+    {dur:2100,say:'Substitute the values to get '+aD+' joules.',sayHi:'Values daalne par '+aD+' joule aate hain.',sayUr:toRomanUrdu('Values daalne par '+aD+' joule aate hain.'),
      why:'Specific heat capacity is the energy needed to raise 1 kg by 1 °C.',
      ops:[{op:'readout',value:aD,label:'heat (J)'},T(xl,1.4,formula,19,'green',true)]},
     {dur:1600,say:'Your turn: find the temperature rise for the same heat on a different mass.',
-     sayHi:'Ab aap ki baari: usi heat se doosri mass ka temperature rise nikalain.',
+     sayHi:'Ab aap ki baari: usi heat se doosri mass ka temperature rise nikalain.',sayUr:toRomanUrdu('Ab aap ki baari: usi heat se doosri mass ka temperature rise nikalain.'),
      why:'Rearranging Q = mcΔT gives ΔT = Q/(mc).',ops:[]}
   ];
   return {id:'client-heat',title:'Heat: specific heat capacity',view:v,beats:beats,
@@ -7481,13 +7614,13 @@ function epowerLesson(q){
       practice.push({q:'A '+P2+' W appliance runs for '+t+' s. Find the energy used.',a:(P2*t)+' J',hint:'Use E = P t.'}); }
   }
   var beats=[
-    {dur:1700,say:'Let us find the '+qask+' from the circuit data.',sayHi:'Chaliye circuit ke data se '+qask+' nikalte hain.',
+    {dur:1700,say:'Let us find the '+qask+' from the circuit data.',sayHi:'Chaliye circuit ke data se '+qask+' nikalte hain.',sayUr:toRomanUrdu('Chaliye circuit ke data se '+qask+' nikalte hain.'),
      why:'Write the known V, I, R or power and time before choosing the formula.',
      ops:[T(xl,7.35,qask.charAt(0).toUpperCase()+qask.slice(1),30,'ink',true)].concat(diagram)},
-    {dur:2100,say:'The '+qask+' is '+aD+' '+unit+'.',sayHi:qask+' '+aD+' '+unit+' hai.',why:why,
+    {dur:2100,say:'The '+qask+' is '+aD+' '+unit+'.',sayHi:qask+' '+aD+' '+unit+' hai.',sayUr:toRomanUrdu(qask+' '+aD+' '+unit+' hai.'),why:why,
      ops:[{op:'readout',value:aD,label:qask+' ('+unit+')'},T(xl,1.35,formula,19,'green',true)]},
     {dur:1600,say:'Your turn: check which two quantities you have, then pick the matching form of the power formula.',
-     sayHi:'Ab aap ki baari: dekhein kaunsi do quantities hain, phir power formula ka matching form chunein.',
+     sayHi:'Ab aap ki baari: dekhein kaunsi do quantities hain, phir power formula ka matching form chunein.',sayUr:toRomanUrdu('Ab aap ki baari: dekhein kaunsi do quantities hain, phir power formula ka matching form chunein.'),
      why:'P = VI, P = I²R, E = Pt and I = P/V are the same family of relationships.',ops:[]}
   ];
   return {id:'client-epower',title:'Electric power: '+qask,view:v,beats:beats,
@@ -7560,14 +7693,14 @@ function gasLesson(q){
   }
   var beats=[
     {dur:1700,say:'A gas law problem: list the two states, then decide what stays constant.',
-     sayHi:'Gas law ka sawal: do states likhein, phir dekhein kya constant hai.',
+     sayHi:'Gas law ka sawal: do states likhein, phir dekhein kya constant hai.',sayUr:toRomanUrdu('Gas law ka sawal: do states likhein, phir dekhein kya constant hai.'),
      why:"Boyle's law keeps temperature constant; Charles' law keeps pressure constant.",
      ops:[T(xl,7.4,'Gas laws',30,'ink',true)].concat(diagram)},
     {dur:2100,say:('The '+qask+' is '+aD+' '+unit+'.').replace(/\s+/g,' '),
-     sayHi:(qask+' '+aD+' '+unit+' hai.').replace(/\s+/g,' '),why:why,
+     sayHi:(qask+' '+aD+' '+unit+' hai.').replace(/\s+/g,' '),sayUr:toRomanUrdu((qask+' '+aD+' '+unit+' hai.').replace(/\s+/g,' ')),why:why,
      ops:[{op:'readout',value:aD,label:qask},T(xl,1.35,formula,18,'green',true)]},
     {dur:1600,say:'Your turn: temperatures must be in kelvin, and the two states must use the same units.',
-     sayHi:'Ab aap ki baari: temperature kelvin mein ho, aur dono states ki units same hon.',
+     sayHi:'Ab aap ki baari: temperature kelvin mein ho, aur dono states ki units same hon.',sayUr:toRomanUrdu('Ab aap ki baari: temperature kelvin mein ho, aur dono states ki units same hon.'),
      why:'Gas-law ratios only work with absolute temperature and matching units.',ops:[]}
   ];
   return {id:'client-gas',title:'Gas laws: '+qask,view:v,beats:beats,
@@ -7648,14 +7781,14 @@ function solutionLesson(q){
   }
   var beats=[
     {dur:1700,say:'Let us find the '+qask+' using the mole and volume data.',
-     sayHi:'Chaliye mole aur volume ke data se '+qask+' nikalte hain.',
+     sayHi:'Chaliye mole aur volume ke data se '+qask+' nikalte hain.',sayUr:toRomanUrdu('Chaliye mole aur volume ke data se '+qask+' nikalte hain.'),
      why:'Molarity links moles of solute to litres of solution.',
      ops:[T(xl,7.35,qask.charAt(0).toUpperCase()+qask.slice(1),30,'ink',true)].concat(diagram)},
     {dur:2100,say:('The '+qask+' is '+aD+' '+unit+'.').replace(/\s+/g,' '),
-     sayHi:(qask+' '+aD+' '+unit+' hai.').replace(/\s+/g,' '),why:why,
+     sayHi:(qask+' '+aD+' '+unit+' hai.').replace(/\s+/g,' '),sayUr:toRomanUrdu((qask+' '+aD+' '+unit+' hai.').replace(/\s+/g,' ')),why:why,
      ops:[{op:'readout',value:aD,label:qask+' ('+unit+')'},T(xl,1.35,formula,18,'green',true)]},
     {dur:1600,say:'Your turn: convert millilitres to litres before substituting.',
-     sayHi:'Ab aap ki baari: substitute karne se pehle millilitres ko litres mein badlein.',
+     sayHi:'Ab aap ki baari: substitute karne se pehle millilitres ko litres mein badlein.',sayUr:toRomanUrdu('Ab aap ki baari: substitute karne se pehle millilitres ko litres mein badlein.'),
      why:'Molarity uses litres, so 500 mL is 0.5 L.',ops:[]}
   ];
   return {id:'client-solution',title:'Solutions: '+qask,view:v,beats:beats,
@@ -7777,15 +7910,15 @@ function projectileLesson(q){
   }
   var beats=[
     {dur:1800,say:'Projectile motion has two independent parts: constant horizontal speed and vertical acceleration g. Let us find the '+qask+'.',
-     sayHi:'Projectile motion ke do hisse hote hain: horizontal speed constant aur vertical acceleration g. Chaliye '+qask+' nikalte hain.',
+     sayHi:'Projectile motion ke do hisse hote hain: horizontal speed constant aur vertical acceleration g. Chaliye '+qask+' nikalte hain.',sayUr:toRomanUrdu('Projectile motion ke do hisse hote hain: horizontal speed constant aur vertical acceleration g. Chaliye '+qask+' nikalte hain.'),
      why:'Resolve the initial velocity into horizontal u cosθ and vertical u sinθ.',
      ops:[T(xl,7.55,'Projectile motion: '+qask,27,'ink',true)].concat(diagram)},
     {dur:2200,say:'Substituting gives '+aD+'. '+sayFormula,
-     sayHi:'Values daalne par '+aD+' aata hai. '+sayFormula,
+     sayHi:'Values daalne par '+aD+' aata hai. '+sayFormula,sayUr:toRomanUrdu('Values daalne par '+aD+' aata hai. '+sayFormula),
      why:'The horizontal and vertical motions share the same time, which links the formulas.',
      ops:[{op:'readout',value:aD,label:qask},T(xl,1.25,formula,18,'green',true)]},
     {dur:1600,say:'Your turn: keep the same angle and change the speed, then watch how the range scales.',
-     sayHi:'Ab aap ki baari: wahi angle rakhein aur speed badlein, phir dekhein range kaise badalti hai.',
+     sayHi:'Ab aap ki baari: wahi angle rakhein aur speed badlein, phir dekhein range kaise badalti hai.',sayUr:toRomanUrdu('Ab aap ki baari: wahi angle rakhein aur speed badlein, phir dekhein range kaise badalti hai.'),
      why:'Range depends on u squared, so doubling the speed gives four times the range.',ops:[]}
   ];
   return {id:'client-projectile',title:'Projectile motion: '+qask,view:v,beats:beats,
@@ -7897,14 +8030,14 @@ function rotationLesson(q){
   }
   var beats=[
     {dur:1700,say:'Rotation problems use the same ideas as straight-line motion. Let us find the '+qask+'.',
-     sayHi:'Rotation ke sawal seedhi line wali motion jaisay hote hain. Chaliye '+qask+' nikalte hain.',
+     sayHi:'Rotation ke sawal seedhi line wali motion jaisay hote hain. Chaliye '+qask+' nikalte hain.',sayUr:toRomanUrdu('Rotation ke sawal seedhi line wali motion jaisay hote hain. Chaliye '+qask+' nikalte hain.'),
      why:'Angular quantities replace distance, velocity and acceleration; torque replaces force.',
      ops:[T(xl,7.55,'Rotational motion: '+qask,27,'ink',true)].concat(disc).concat([
        T(7.0,4.6,'τ = I α',26,'curve',true),T(7.0,3.9,'ω = ω₀ + αt',20,'muted',true)])},
-    {dur:2100,say:'The '+qask+' is '+aD+' '+unit+'.',sayHi:qask+' '+aD+' '+unit+' hai.',why:why,
+    {dur:2100,say:'The '+qask+' is '+aD+' '+unit+'.',sayHi:qask+' '+aD+' '+unit+' hai.',sayUr:toRomanUrdu(qask+' '+aD+' '+unit+' hai.'),why:why,
      ops:[{op:'readout',value:aD,label:qask+' ('+unit+')'},T(xl,1.25,formula,18,'green',true)]},
     {dur:1600,say:'Your turn: check whether the distance is from the axis before multiplying.',
-     sayHi:'Ab aap ki baari: multiply karne se pehle dekhein distance axis se hai ya nahi.',
+     sayHi:'Ab aap ki baari: multiply karne se pehle dekhein distance axis se hai ya nahi.',sayUr:toRomanUrdu('Ab aap ki baari: multiply karne se pehle dekhein distance axis se hai ya nahi.'),
      why:'Only the perpendicular distance from the axis contributes to torque.',ops:[]}
   ];
   return {id:'client-rotation',title:'Rotational motion: '+qask,view:v,beats:beats,
@@ -7995,13 +8128,13 @@ function thermoLesson(q){
   }
   var beats=[
     {dur:1800,say:'Thermodynamics tracks energy: heat in, work out, and the change in internal energy. Let us find the '+qask+'.',
-     sayHi:'Thermodynamics energy track karti hai: heat andar, work bahar, aur internal energy ka change. Chaliye '+qask+' nikalte hain.',
+     sayHi:'Thermodynamics energy track karti hai: heat andar, work bahar, aur internal energy ka change. Chaliye '+qask+' nikalte hain.',sayUr:toRomanUrdu('Thermodynamics energy track karti hai: heat andar, work bahar, aur internal energy ka change. Chaliye '+qask+' nikalte hain.'),
      why:'The first law is energy conservation for a gas: ΔU = Q − W.',
      ops:[T(xl,7.55,'Thermodynamics: '+qask,27,'ink',true)].concat(gas).concat([T(6.6,5.9,'ΔU = Q − W',26,'curve',true)])},
-    {dur:2100,say:'The '+qask+' is '+aD+' '+unit+'.',sayHi:qask+' '+aD+' '+unit+' hai.',why:why,
+    {dur:2100,say:'The '+qask+' is '+aD+' '+unit+'.',sayHi:qask+' '+aD+' '+unit+' hai.',sayUr:toRomanUrdu(qask+' '+aD+' '+unit+' hai.'),why:why,
      ops:[{op:'readout',value:aD,label:qask+' ('+unit+')'},T(xl,1.25,formula,18,'green',true)]},
     {dur:1600,say:'Your turn: fix the sign of work first — work done by the gas is positive.',
-     sayHi:'Ab aap ki baari: pehle work ka sign fix karein — gas ka kiya hua work positive hai.',
+     sayHi:'Ab aap ki baari: pehle work ka sign fix karein — gas ka kiya hua work positive hai.',sayUr:toRomanUrdu('Ab aap ki baari: pehle work ka sign fix karein — gas ka kiya hua work positive hai.'),
      why:'A sign mistake is the most common error in first-law numericals.',ops:[]}
   ];
   return {id:'client-thermo',title:'Thermodynamics: '+qask,view:v,beats:beats,
@@ -8097,14 +8230,14 @@ function coulombLesson(q){
   }
   var beats=[
     {dur:1800,say:'Electric charges exert forces through their fields. Let us find the '+qask+'.',
-     sayHi:'Electric charges apne field ke zariye force lagate hain. Chaliye '+qask+' nikalte hain.',
+     sayHi:'Electric charges apne field ke zariye force lagate hain. Chaliye '+qask+' nikalte hain.',sayUr:toRomanUrdu('Electric charges apne field ke zariye force lagate hain. Chaliye '+qask+' nikalte hain.'),
      why:"Coulomb's law uses the product of the charges and the square of the separation.",
      ops:[T(xl,7.55,'Electrostatics: '+qask,27,'ink',true)].concat(diagram).concat([
        T(7.3,5.0,'F = k q₁q₂ / r²',23,'curve',true),T(7.3,4.3,'k = 9×10⁹ N·m²/C²',17,'muted',true)])},
-    {dur:2100,say:'The '+qask+' is '+aD+' '+unit+'.',sayHi:qask+' '+aD+' '+unit+' hai.',why:why,
+    {dur:2100,say:'The '+qask+' is '+aD+' '+unit+'.',sayHi:qask+' '+aD+' '+unit+' hai.',sayUr:toRomanUrdu(qask+' '+aD+' '+unit+' hai.'),why:why,
      ops:[{op:'readout',value:aD,label:qask+' ('+unit+')'},T(xl,1.25,formula,17,'green',true)]},
     {dur:1600,say:'Your turn: convert microcoulombs to coulombs before substituting.',
-     sayHi:'Ab aap ki baari: substitute karne se pehle microcoulombs ko coulombs mein badlein.',
+     sayHi:'Ab aap ki baari: substitute karne se pehle microcoulombs ko coulombs mein badlein.',sayUr:toRomanUrdu('Ab aap ki baari: substitute karne se pehle microcoulombs ko coulombs mein badlein.'),
      why:'1 µC = 10⁻⁶ C, and forgetting this makes the answer a million times too large.',ops:[]}
   ];
   return {id:'client-coulomb',title:'Electrostatics: '+qask,view:v,beats:beats,
@@ -8220,13 +8353,13 @@ function transformerLesson(q){
   }
   var beats=[
     {dur:1800,say:'A transformer trades voltage for current using two coils on one core. Let us find the '+qask+'.',
-     sayHi:'Transformer do coils aur ek core se voltage aur current ka balance banata hai. Chaliye '+qask+' nikalte hain.',
+     sayHi:'Transformer do coils aur ek core se voltage aur current ka balance banata hai. Chaliye '+qask+' nikalte hain.',sayUr:toRomanUrdu('Transformer do coils aur ek core se voltage aur current ka balance banata hai. Chaliye '+qask+' nikalte hain.'),
      why:'The changing magnetic flux links both coils, so voltage ratio equals turns ratio.',
      ops:[T(xl,7.55,'Transformer: '+qask,27,'ink',true)].concat(diagram).concat([T(6.5,1.35,'V₁ / V₂ = N₁ / N₂',21,'curve',true)])},
-    {dur:2100,say:'The '+qask+' is '+aD+' '+unit+'.',sayHi:qask+' '+aD+' '+unit+' hai.',why:why,
+    {dur:2100,say:'The '+qask+' is '+aD+' '+unit+'.',sayHi:qask+' '+aD+' '+unit+' hai.',sayUr:toRomanUrdu(qask+' '+aD+' '+unit+' hai.'),why:why,
      ops:[{op:'readout',value:aD,label:qask+' ('+unit+')'},T(xl,1.25,formula,17,'green',true)]},
     {dur:1600,say:'Your turn: decide first whether the transformer steps voltage up or down.',
-     sayHi:'Ab aap ki baari: pehle decide karein transformer voltage up karta hai ya down.',
+     sayHi:'Ab aap ki baari: pehle decide karein transformer voltage up karta hai ya down.',sayUr:toRomanUrdu('Ab aap ki baari: pehle decide karein transformer voltage up karta hai ya down.'),
      why:'Step-up means more secondary turns; step-down means fewer.',ops:[]}
   ];
   return {id:'client-transformer',title:'Transformer: '+qask,view:v,beats:beats,
@@ -8324,9 +8457,9 @@ function gravLesson(q){
     else { formula='g = GM / r² = '+aD+' m/s²'; quizQ='Find the gravitational field strength on the surface of a planet of mass '+MD+' kg and radius '+rD+' m.'; qask='gravitational field'; unit='m/s²'; why='The field strength at a surface is g = GM/r².'; }
   }
   var beats=[
-    {dur:1800,say:'Gravity acts between every pair of masses. Let us find the '+qask+'.',sayHi:'Gravity har do masses ke darmiyan lagti hai. Chaliye '+qask+' nikalte hain.',why:'The inverse-square law makes distance the strongest factor.',ops:[T(xl,7.55,'Gravitation: '+qask,27,'ink',true)].concat(diagram).concat([T(7.0,2.1,'F = G m₁m₂ / r²',22,'curve',true),T(7.0,1.45,'G = 6.67×10⁻¹¹',17,'muted',true)])},
-    {dur:2100,say:'The '+qask+' is '+aD+' '+unit+'.',sayHi:qask+' '+aD+' '+unit+' hai.',why:why,ops:[{op:'readout',value:aD,label:qask+' ('+unit+')'},T(xl,1.2,formula,16,'green',true)]},
-    {dur:1600,say:'Your turn: keep masses in kilograms and square the distance.',sayHi:'Ab aap ki baari: masses kg mein rakhein aur distance ka square lein.',why:'Doubling the distance makes the force one quarter.',ops:[]}
+    {dur:1800,say:'Gravity acts between every pair of masses. Let us find the '+qask+'.',sayHi:'Gravity har do masses ke darmiyan lagti hai. Chaliye '+qask+' nikalte hain.',sayUr:toRomanUrdu('Gravity har do masses ke darmiyan lagti hai. Chaliye '+qask+' nikalte hain.'),why:'The inverse-square law makes distance the strongest factor.',ops:[T(xl,7.55,'Gravitation: '+qask,27,'ink',true)].concat(diagram).concat([T(7.0,2.1,'F = G m₁m₂ / r²',22,'curve',true),T(7.0,1.45,'G = 6.67×10⁻¹¹',17,'muted',true)])},
+    {dur:2100,say:'The '+qask+' is '+aD+' '+unit+'.',sayHi:qask+' '+aD+' '+unit+' hai.',sayUr:toRomanUrdu(qask+' '+aD+' '+unit+' hai.'),why:why,ops:[{op:'readout',value:aD,label:qask+' ('+unit+')'},T(xl,1.2,formula,16,'green',true)]},
+    {dur:1600,say:'Your turn: keep masses in kilograms and square the distance.',sayHi:'Ab aap ki baari: masses kg mein rakhein aur distance ka square lein.',sayUr:toRomanUrdu('Ab aap ki baari: masses kg mein rakhein aur distance ka square lein.'),why:'Doubling the distance makes the force one quarter.',ops:[]}
   ];
   var practice=[];
   for(var i=0;i<3;i++){
@@ -8381,9 +8514,9 @@ function shmLesson(q){
     else { formula='a(max) = ω²A = (2π × '+freqD+')² × '+ampD+' = '+aD+' m/s²'; quizQ='An oscillator has amplitude '+ampD+' m and frequency '+freqD+' Hz. Find its maximum acceleration.'; qask='maximum acceleration'; unit='m/s²'; why='Acceleration is maximum at the extremes, where the restoring force is largest.'; diagram.push(T(1.2,5.6,'A = '+ampD+' m',17,'accent',true)); }
   }
   var beats=[
-    {dur:1800,say:'Simple harmonic motion repeats around a centre point. Let us find the '+qask+'.',sayHi:'Simple harmonic motion centre ke around repeat hoti hai. Chaliye '+qask+' nikalte hain.',why:'The restoring force is proportional to displacement.',ops:[T(xl,7.55,'SHM: '+qask,27,'ink',true)].concat(diagram)},
-    {dur:2100,say:'The '+qask+' is '+aD+' '+unit+'.',sayHi:qask+' '+aD+' '+unit+' hai.',why:why,ops:[{op:'readout',value:aD,label:qask+' ('+unit+')'},T(xl,1.2,formula,17,'green',true)]},
-    {dur:1600,say:'Your turn: check whether the question gives frequency in Hz or angular frequency in rad/s.',sayHi:'Ab aap ki baari: dekhein sawal frequency Hz mein de raha hai ya angular frequency rad/s mein.',why:'ω = 2πf.',ops:[]}
+    {dur:1800,say:'Simple harmonic motion repeats around a centre point. Let us find the '+qask+'.',sayHi:'Simple harmonic motion centre ke around repeat hoti hai. Chaliye '+qask+' nikalte hain.',sayUr:toRomanUrdu('Simple harmonic motion centre ke around repeat hoti hai. Chaliye '+qask+' nikalte hain.'),why:'The restoring force is proportional to displacement.',ops:[T(xl,7.55,'SHM: '+qask,27,'ink',true)].concat(diagram)},
+    {dur:2100,say:'The '+qask+' is '+aD+' '+unit+'.',sayHi:qask+' '+aD+' '+unit+' hai.',sayUr:toRomanUrdu(qask+' '+aD+' '+unit+' hai.'),why:why,ops:[{op:'readout',value:aD,label:qask+' ('+unit+')'},T(xl,1.2,formula,17,'green',true)]},
+    {dur:1600,say:'Your turn: check whether the question gives frequency in Hz or angular frequency in rad/s.',sayHi:'Ab aap ki baari: dekhein sawal frequency Hz mein de raha hai ya angular frequency rad/s mein.',sayUr:toRomanUrdu('Ab aap ki baari: dekhein sawal frequency Hz mein de raha hai ya angular frequency rad/s mein.'),why:'ω = 2πf.',ops:[]}
   ];
   var practice=[];
   for(var i=0;i<3;i++){
@@ -8446,9 +8579,9 @@ function acLesson(q){
     else {var vD=String(num(p.vrms)),iD=String(num(p.irms)),pfD=String(num(p.pf)); formula='P = V(rms) I(rms) cos φ = '+vD+' × '+iD+' × '+pfD+' = '+aD+' W'; quizQ='An AC circuit has V(rms) = '+vD+' V, I(rms) = '+iD+' A and power factor '+pfD+'. Find the power.'; qask='power'; unit='W'; why='Only the in-phase component of current delivers real power.';}
   }
   var beats=[
-    {dur:1800,say:'AC quantities alternate, so we use rms values and reactance. Let us find the '+qask+'.',sayHi:'AC quantities alternate karti hain, is liye rms values aur reactance use hoti hai. Chaliye '+qask+' nikalte hain.',why:'RMS values compare AC with DC; reactance plays the role of resistance.',ops:[T(xl,7.55,'AC circuits: '+qask,27,'ink',true)].concat(diagram)},
-    {dur:2100,say:'The '+qask+' is '+aD+' '+unit+'.',sayHi:qask+' '+aD+' '+unit+' hai.',why:why,ops:[{op:'readout',value:aD,label:qask+' ('+unit+')'},T(xl,1.2,formula,16,'green',true)]},
-    {dur:1600,say:'Your turn: convert microfarads to farads before calculating.',sayHi:'Ab aap ki baari: microfarads ko farads mein badlein.',why:'1 µF = 10⁻⁶ F.',ops:[]}
+    {dur:1800,say:'AC quantities alternate, so we use rms values and reactance. Let us find the '+qask+'.',sayHi:'AC quantities alternate karti hain, is liye rms values aur reactance use hoti hai. Chaliye '+qask+' nikalte hain.',sayUr:toRomanUrdu('AC quantities alternate karti hain, is liye rms values aur reactance use hoti hai. Chaliye '+qask+' nikalte hain.'),why:'RMS values compare AC with DC; reactance plays the role of resistance.',ops:[T(xl,7.55,'AC circuits: '+qask,27,'ink',true)].concat(diagram)},
+    {dur:2100,say:'The '+qask+' is '+aD+' '+unit+'.',sayHi:qask+' '+aD+' '+unit+' hai.',sayUr:toRomanUrdu(qask+' '+aD+' '+unit+' hai.'),why:why,ops:[{op:'readout',value:aD,label:qask+' ('+unit+')'},T(xl,1.2,formula,16,'green',true)]},
+    {dur:1600,say:'Your turn: convert microfarads to farads before calculating.',sayHi:'Ab aap ki baari: microfarads ko farads mein badlein.',sayUr:toRomanUrdu('Ab aap ki baari: microfarads ko farads mein badlein.'),why:'1 µF = 10⁻⁶ F.',ops:[]}
   ];
   var practice=[];
   for(var i=0;i<3;i++){
@@ -8495,9 +8628,9 @@ function emLesson(q){
   else if(typ==='faraday_ba'){var n2=String(num(p.turns)),b3=String(num(p.b)),ar2=String(num(p.area)),t2=String(num(p.time)); diagram=loop.concat([T(6.0,4.4,'ΔΦ = B A',22,'curve',true)]); formula='ε = N B A / t = '+n2+' × '+b3+' × '+ar2+' / '+t2+' = '+aD+' V'; quizQ='A '+n2+'-turn coil of area '+ar2+' m² in a '+b3+' T field is removed in '+t2+' s. Find the induced emf.'; qask='induced emf'; unit='V'; why='Removing the coil changes the flux through it, so an emf is induced.';}
   else {var n3=String(num(p.turns)),fD=String(num(p.flux)),tD=String(num(p.time)); diagram=loop.concat([T(6.0,4.4,'ε = N ΔΦ/Δt',22,'curve',true)]); formula='ε = N ΔΦ / Δt = '+n3+' × '+fD+' / '+tD+' = '+aD+' V'; quizQ='The flux through a '+n3+'-turn coil changes by '+fD+' Wb in '+tD+' s. Find the induced emf.'; qask='induced emf'; unit='V'; why='Faster flux changes create a larger induced emf.';}
   var beats=[
-    {dur:1800,say:'A changing magnetic flux induces an emf. Let us find the '+qask+'.',sayHi:'Changing magnetic flux emf induce karta hai. Chaliye '+qask+' nikalte hain.',why:"Faraday's law links induced emf to how quickly flux changes.",ops:[T(xl,7.55,'Electromagnetic induction: '+qask,27,'ink',true)].concat(diagram)},
-    {dur:2100,say:'The '+qask+' is '+aD+' '+unit+'.',sayHi:qask+' '+aD+' '+unit+' hai.',why:why,ops:[{op:'readout',value:aD,label:qask+' ('+unit+')'},T(xl,1.2,formula,17,'green',true)]},
-    {dur:1600,say:'Your turn: keep time in seconds and flux in webers.',sayHi:'Ab aap ki baari: time seconds mein aur flux webers mein rakhein.',why:'A common exam trap is to leave time in milliseconds.',ops:[]}
+    {dur:1800,say:'A changing magnetic flux induces an emf. Let us find the '+qask+'.',sayHi:'Changing magnetic flux emf induce karta hai. Chaliye '+qask+' nikalte hain.',sayUr:toRomanUrdu('Changing magnetic flux emf induce karta hai. Chaliye '+qask+' nikalte hain.'),why:"Faraday's law links induced emf to how quickly flux changes.",ops:[T(xl,7.55,'Electromagnetic induction: '+qask,27,'ink',true)].concat(diagram)},
+    {dur:2100,say:'The '+qask+' is '+aD+' '+unit+'.',sayHi:qask+' '+aD+' '+unit+' hai.',sayUr:toRomanUrdu(qask+' '+aD+' '+unit+' hai.'),why:why,ops:[{op:'readout',value:aD,label:qask+' ('+unit+')'},T(xl,1.2,formula,17,'green',true)]},
+    {dur:1600,say:'Your turn: keep time in seconds and flux in webers.',sayHi:'Ab aap ki baari: time seconds mein aur flux webers mein rakhein.',sayUr:toRomanUrdu('Ab aap ki baari: time seconds mein aur flux webers mein rakhein.'),why:'A common exam trap is to leave time in milliseconds.',ops:[]}
   ];
   var practice=[];
   for(var i=0;i<3;i++){
@@ -8558,9 +8691,9 @@ function ecLesson(q){
   else if(typ==='moles_e'){var qE=String(num(p.charge)); formula='n(e-) = Q/F = '+qE+' / 96500 = '+aD+' mol'; quizQ='How many moles of electrons are carried by '+qE+' C of charge?'; qask='moles of electrons'; unit='mol'; why='One Faraday (96500 C) is the charge of one mole of electrons.'; diagram=cell.concat([T(7.4,4.8,'n(e-) = Q/F',22,'green',true)]);}
   else {var i2=String(num(p.current)),t2=String(num(p.time)); formula='Q = I t = '+i2+' × '+t2+' = '+aD+' C'; quizQ='A current of '+i2+' A flows for '+t2+' s. Find the charge passed.'; qask='charge'; unit='C'; why='Charge is current multiplied by time.'; diagram=cell.concat([T(7.4,4.8,'Q = I t',24,'green',true)]);}
   var beats=[
-    {dur:1800,say:'Electrochemistry links electricity with chemical change. Let us find the '+qask+'.',sayHi:'Electrochemistry bijli aur chemical change ko jorti hai. Chaliye '+qask+' nikalte hain.',why:'Cell potentials come from electrode differences; deposited mass comes from charge.',ops:[T(xl,7.55,'Electrochemistry: '+qask,27,'ink',true)].concat(diagram)},
-    {dur:2100,say:'The '+qask+' is '+aD+' '+unit+'.',sayHi:qask+' '+aD+' '+unit+' hai.',why:why,ops:[{op:'readout',value:aD,label:qask+' ('+unit+')'},T(xl,1.1,formula,16,'green',true)]},
-    {dur:1600,say:'Your turn: convert time to seconds and use F = 96500 C per mole of electrons.',sayHi:'Ab aap ki baari: time seconds mein badlein aur F = 96500 C/mol electrons use karein.',why:"Faraday's constant connects moles of electrons to coulombs.",ops:[]}
+    {dur:1800,say:'Electrochemistry links electricity with chemical change. Let us find the '+qask+'.',sayHi:'Electrochemistry bijli aur chemical change ko jorti hai. Chaliye '+qask+' nikalte hain.',sayUr:toRomanUrdu('Electrochemistry bijli aur chemical change ko jorti hai. Chaliye '+qask+' nikalte hain.'),why:'Cell potentials come from electrode differences; deposited mass comes from charge.',ops:[T(xl,7.55,'Electrochemistry: '+qask,27,'ink',true)].concat(diagram)},
+    {dur:2100,say:'The '+qask+' is '+aD+' '+unit+'.',sayHi:qask+' '+aD+' '+unit+' hai.',sayUr:toRomanUrdu(qask+' '+aD+' '+unit+' hai.'),why:why,ops:[{op:'readout',value:aD,label:qask+' ('+unit+')'},T(xl,1.1,formula,16,'green',true)]},
+    {dur:1600,say:'Your turn: convert time to seconds and use F = 96500 C per mole of electrons.',sayHi:'Ab aap ki baari: time seconds mein badlein aur F = 96500 C/mol electrons use karein.',sayUr:toRomanUrdu('Ab aap ki baari: time seconds mein badlein aur F = 96500 C/mol electrons use karein.'),why:"Faraday's constant connects moles of electrons to coulombs.",ops:[]}
   ];
   var practice=[];
   for(var i=0;i<3;i++){
@@ -8617,9 +8750,9 @@ function pfLesson(q){
     {q:'Find power factor when R=30 Ω and Z=50 Ω.',a:'0.6',hint:'cosφ=R/Z.'},
     {q:'Phase angle is 60°. Find power factor.',a:'0.5',hint:'cos 60° = 0.5.'}
   ],beats:[
-    {dur:1800,say:'AC values change with time, so we use rms and reactance.',sayHi:'AC values time ke saath badalti hain, is liye rms aur reactance use karte hain.',ops:[{op:'text',at:[0.6,7.5],text:title,size:28,color:'ink',hand:true},{op:'line',from:[1.0,4.2],to:[7.0,4.2],color:'muted',width:1.4},{op:'polygon',points:[[1.0,4.2],[1.5,5.4],[2.0,4.2],[2.5,3.0],[3.0,4.2],[3.5,5.4],[4.0,4.2],[4.5,3.0],[5.0,4.2],[5.5,5.4],[6.0,4.2],[6.5,3.0],[7.0,4.2]],color:'curve',width:2.4}]},
-    {dur:2100,say:'The answer is '+ans+'.',sayHi:'Jawab '+ans+' hai.',ops:[{op:'readout',value:ans,label:title},{op:'text',at:[0.7,1.2],text:formula,size:17,color:'green',hand:true}]},
-    {dur:1400,say:'Use SI units and AC formulas carefully.',sayHi:'SI units aur AC formulas dhyan se use karein.',ops:[]}
+    {dur:1800,say:'AC values change with time, so we use rms and reactance.',sayHi:'AC values time ke saath badalti hain, is liye rms aur reactance use karte hain.',sayUr:toRomanUrdu('AC values time ke saath badalti hain, is liye rms aur reactance use karte hain.'),ops:[{op:'text',at:[0.6,7.5],text:title,size:28,color:'ink',hand:true},{op:'line',from:[1.0,4.2],to:[7.0,4.2],color:'muted',width:1.4},{op:'polygon',points:[[1.0,4.2],[1.5,5.4],[2.0,4.2],[2.5,3.0],[3.0,4.2],[3.5,5.4],[4.0,4.2],[4.5,3.0],[5.0,4.2],[5.5,5.4],[6.0,4.2],[6.5,3.0],[7.0,4.2]],color:'curve',width:2.4}]},
+    {dur:2100,say:'The answer is '+ans+'.',sayHi:'Jawab '+ans+' hai.',sayUr:toRomanUrdu('Jawab '+ans+' hai.'),ops:[{op:'readout',value:ans,label:title},{op:'text',at:[0.7,1.2],text:formula,size:17,color:'green',hand:true}]},
+    {dur:1400,say:'Use SI units and AC formulas carefully.',sayHi:'SI units aur AC formulas dhyan se use karein.',sayUr:toRomanUrdu('SI units aur AC formulas dhyan se use karein.'),ops:[]}
   ]};
 }
 
@@ -8654,9 +8787,9 @@ function logicLesson(q){
     quiz:{q:quizQ,options:[0,1],answer:ans,hint:'Use the '+G+' truth table.',solution:formula},
     practice:[{q:'Output of AND gate for A=1,B=0?',a:'0',hint:'AND needs both 1.'},{q:'Output of OR gate for A=0,B=1?',a:'1',hint:'OR needs any 1.'},{q:'Output of NOT gate for input 1?',a:'0',hint:'NOT inverts.'}],
     beats:[
-      {dur:1600,say:G+' gate ka output truth table se milta hai.',sayHi:G+' gate ka output truth table se milta hai.',ops:[{op:'text',at:[0.6,7.5],text:'Logic gate: '+G,size:28,color:'ink',hand:true},{op:'text',at:[1.2,5.2],text:'A = '+a,size:22,color:'blue',hand:true}].concat(b===null?[]:[{op:'text',at:[1.2,4.4],text:'B = '+b,size:22,color:'blue',hand:true}]).concat([{op:'text',at:[4.0,4.8],text:G,size:30,color:'accent',hand:true}])},
-      {dur:1800,say:'Output '+ans+' hai.',sayHi:'Output '+ans+' hai.',ops:[{op:'readout',value:ans,label:G+' output'},{op:'text',at:[0.7,1.2],text:formula,size:24,color:'green',hand:true}]},
-      {dur:1200,say:'Truth table row match karein.',sayHi:'Truth table row match karein.',ops:[]}
+      {dur:1600,say:G+' gate ka output truth table se milta hai.',sayHi:G+' gate ka output truth table se milta hai.',sayUr:toRomanUrdu(G+' gate ka output truth table se milta hai.'),ops:[{op:'text',at:[0.6,7.5],text:'Logic gate: '+G,size:28,color:'ink',hand:true},{op:'text',at:[1.2,5.2],text:'A = '+a,size:22,color:'blue',hand:true}].concat(b===null?[]:[{op:'text',at:[1.2,4.4],text:'B = '+b,size:22,color:'blue',hand:true}]).concat([{op:'text',at:[4.0,4.8],text:G,size:30,color:'accent',hand:true}])},
+      {dur:1800,say:'Output '+ans+' hai.',sayHi:'Output '+ans+' hai.',sayUr:toRomanUrdu('Output '+ans+' hai.'),ops:[{op:'readout',value:ans,label:G+' output'},{op:'text',at:[0.7,1.2],text:formula,size:24,color:'green',hand:true}]},
+      {dur:1200,say:'Truth table row match karein.',sayHi:'Truth table row match karein.',sayUr:toRomanUrdu('Truth table row match karein.'),ops:[]}
     ]};
 }
 
@@ -8691,9 +8824,9 @@ function transistorLesson(q){
     quiz:{q:quizQ,options:opts(ansNum),answer:ansNum,hint:'Use IC=βIB and IE=IC+IB.',solution:formula},
     practice:[{q:'β=100, IB=20 µA. Find IC.',a:'2 mA',hint:'IC=βIB.'},{q:'IC=5 mA, IB=50 µA. Find β.',a:'100',hint:'β=IC/IB.'},{q:'IC=2 mA, IB=0.02 mA. Find IE.',a:'2.02 mA',hint:'IE=IC+IB.'}],
     beats:[
-      {dur:1700,say:'BJT mein IE, IC aur IB ka relation use hota hai.',sayHi:'BJT mein IE, IC aur IB ka relation use hota hai.',ops:[{op:'text',at:[0.6,7.5],text:'Transistor: '+label,size:28,color:'ink',hand:true},{op:'line',from:[4.0,2.0],to:[4.0,6.0],color:'ink',width:2.5},{op:'line',from:[2.4,4.0],to:[4.0,4.0],color:'blue',width:2.2},{op:'line',from:[4.0,4.8],to:[5.6,6.0],color:'accent',width:2.2},{op:'line',from:[4.0,3.2],to:[5.6,2.0],color:'green',width:2.2},{op:'text',at:[1.2,4.1],text:'IB',size:18,color:'blue',hand:true},{op:'text',at:[5.8,6.2],text:'IC',size:18,color:'accent',hand:true},{op:'text',at:[5.8,1.7],text:'IE',size:18,color:'green',hand:true}]},
-      {dur:2000,say:'Jawab '+disp+' hai.',sayHi:'Jawab '+disp+' hai.',ops:[{op:'readout',value:ansNum,label:label},{op:'text',at:[0.6,1.2],text:formula,size:16,color:'green',hand:true}]},
-      {dur:1200,say:'IE sab se bara aur IB sab se chota hota hai.',sayHi:'IE sab se bara aur IB sab se chota hota hai.',ops:[]}
+      {dur:1700,say:'BJT mein IE, IC aur IB ka relation use hota hai.',sayHi:'BJT mein IE, IC aur IB ka relation use hota hai.',sayUr:toRomanUrdu('BJT mein IE, IC aur IB ka relation use hota hai.'),ops:[{op:'text',at:[0.6,7.5],text:'Transistor: '+label,size:28,color:'ink',hand:true},{op:'line',from:[4.0,2.0],to:[4.0,6.0],color:'ink',width:2.5},{op:'line',from:[2.4,4.0],to:[4.0,4.0],color:'blue',width:2.2},{op:'line',from:[4.0,4.8],to:[5.6,6.0],color:'accent',width:2.2},{op:'line',from:[4.0,3.2],to:[5.6,2.0],color:'green',width:2.2},{op:'text',at:[1.2,4.1],text:'IB',size:18,color:'blue',hand:true},{op:'text',at:[5.8,6.2],text:'IC',size:18,color:'accent',hand:true},{op:'text',at:[5.8,1.7],text:'IE',size:18,color:'green',hand:true}]},
+      {dur:2000,say:'Jawab '+disp+' hai.',sayHi:'Jawab '+disp+' hai.',sayUr:toRomanUrdu('Jawab '+disp+' hai.'),ops:[{op:'readout',value:ansNum,label:label},{op:'text',at:[0.6,1.2],text:formula,size:16,color:'green',hand:true}]},
+      {dur:1200,say:'IE sab se bara aur IB sab se chota hota hai.',sayHi:'IE sab se bara aur IB sab se chota hota hai.',sayUr:toRomanUrdu('IE sab se bara aur IB sab se chota hota hai.'),ops:[]}
     ]};
 }
 
@@ -8739,9 +8872,9 @@ function transistorLesson(q){
       {q:'A solenoid has 500 turns over 0.25 m and carries 2 A. Find B.',a:(MU0*500*2/0.25).toExponential(4)+' T',hint:'B=μ₀NI/L'},
       {q:'An electron moves at 2e6 m/s perpendicular to 0.5 T. Find the force.',a:(E*2e6*0.5).toExponential(4)+' N',hint:'F=qvB'}],
     beats:[
-      {dur:1800,say:'Magnetism links current, motion, and magnetic field.',sayHi:'Magnetism current, motion aur magnetic field ko jorti hai.',ops:[{op:'text',at:[0.6,7.5],text:title,size:28,color:'ink',hand:true},{op:'line',from:[1.2,2.2],to:[6.8,2.2],color:'muted',width:1.2},{op:'line',from:[1.2,3.2],to:[6.8,3.2],color:'muted',width:1.2},{op:'line',from:[1.2,4.2],to:[6.8,4.2],color:'muted',width:1.2},{op:'text',at:[6.9,3.2],text:'B',size:20,color:'blue',hand:true}]},
-      {dur:2100,say:'The answer is '+ans+' '+unit+'.',sayHi:'Jawab '+ans+' '+unit+' hai.',ops:[{op:'readout',value:ans,label:label+' ('+unit+')'},{op:'text',at:[0.7,1.2],text:formula,size:17,color:'green',hand:true}]},
-      {dur:1400,say:'Use SI units and keep the field perpendicular for maximum effect.',sayHi:'SI units use karein aur perpendicular case mein effect maximum hota hai.',ops:[]}
+      {dur:1800,say:'Magnetism links current, motion, and magnetic field.',sayHi:'Magnetism current, motion aur magnetic field ko jorti hai.',sayUr:toRomanUrdu('Magnetism current, motion aur magnetic field ko jorti hai.'),ops:[{op:'text',at:[0.6,7.5],text:title,size:28,color:'ink',hand:true},{op:'line',from:[1.2,2.2],to:[6.8,2.2],color:'muted',width:1.2},{op:'line',from:[1.2,3.2],to:[6.8,3.2],color:'muted',width:1.2},{op:'line',from:[1.2,4.2],to:[6.8,4.2],color:'muted',width:1.2},{op:'text',at:[6.9,3.2],text:'B',size:20,color:'blue',hand:true}]},
+      {dur:2100,say:'The answer is '+ans+' '+unit+'.',sayHi:'Jawab '+ans+' '+unit+' hai.',sayUr:toRomanUrdu('Jawab '+ans+' '+unit+' hai.'),ops:[{op:'readout',value:ans,label:label+' ('+unit+')'},{op:'text',at:[0.7,1.2],text:formula,size:17,color:'green',hand:true}]},
+      {dur:1400,say:'Use SI units and keep the field perpendicular for maximum effect.',sayHi:'SI units use karein aur perpendicular case mein effect maximum hota hai.',sayUr:toRomanUrdu('SI units use karein aur perpendicular case mein effect maximum hota hai.'),ops:[]}
     ]};
   }
 
@@ -8790,9 +8923,9 @@ function transistorLesson(q){
       {q:'Two capacitors 4 µF and 6 µF are in series. Find equivalent capacitance.',a:'2.4 µF',hint:'1/C=1/C1+1/C2'},
       {q:'Find energy stored in a 10 µF capacitor at 100 V.',a:'0.05 J',hint:'U=1/2 CV²'}],
     beats:[
-      {dur:1800,say:'A capacitor stores charge and energy in an electric field.',sayHi:'Capacitor electric field mein charge aur energy store karta hai.',ops:[{op:'text',at:[0.6,7.5],text:title,size:28,color:'ink',hand:true},{op:'line',from:[2.2,3.0],to:[2.2,5.2],color:'accent',width:3},{op:'line',from:[3.0,3.0],to:[3.0,5.2],color:'accent',width:3},{op:'line',from:[1.2,4.1],to:[2.2,4.1],color:'ink',width:2},{op:'line',from:[3.0,4.1],to:[4.0,4.1],color:'ink',width:2},{op:'text',at:[2.35,2.5],text:'C',size:20,color:'blue',hand:true}]},
-      {dur:2100,say:'The answer is '+ans+' '+unit+'.',sayHi:'Jawab '+ans+' '+unit+' hai.',ops:[{op:'readout',value:ans,label:label+' ('+unit+')'},{op:'text',at:[0.7,1.2],text:formula,size:17,color:'green',hand:true}]},
-      {dur:1400,say:'Convert microfarad to farad before calculating when needed.',sayHi:'Zarurat ho to microfarad ko farad mein convert karein.',ops:[]}
+      {dur:1800,say:'A capacitor stores charge and energy in an electric field.',sayHi:'Capacitor electric field mein charge aur energy store karta hai.',sayUr:toRomanUrdu('Capacitor electric field mein charge aur energy store karta hai.'),ops:[{op:'text',at:[0.6,7.5],text:title,size:28,color:'ink',hand:true},{op:'line',from:[2.2,3.0],to:[2.2,5.2],color:'accent',width:3},{op:'line',from:[3.0,3.0],to:[3.0,5.2],color:'accent',width:3},{op:'line',from:[1.2,4.1],to:[2.2,4.1],color:'ink',width:2},{op:'line',from:[3.0,4.1],to:[4.0,4.1],color:'ink',width:2},{op:'text',at:[2.35,2.5],text:'C',size:20,color:'blue',hand:true}]},
+      {dur:2100,say:'The answer is '+ans+' '+unit+'.',sayHi:'Jawab '+ans+' '+unit+' hai.',sayUr:toRomanUrdu('Jawab '+ans+' '+unit+' hai.'),ops:[{op:'readout',value:ans,label:label+' ('+unit+')'},{op:'text',at:[0.7,1.2],text:formula,size:17,color:'green',hand:true}]},
+      {dur:1400,say:'Convert microfarad to farad before calculating when needed.',sayHi:'Zarurat ho to microfarad ko farad mein convert karein.',sayUr:toRomanUrdu('Zarurat ho to microfarad ko farad mein convert karein.'),ops:[]}
     ]};
   }
 
@@ -8839,9 +8972,9 @@ function transistorLesson(q){
       {q:'Light of frequency 6e14 Hz falls on metal with work function 2 eV. Find Kmax.',a:'0.4862 eV',hint:'Kmax=hf−φ'},
       {q:'Find threshold frequency for work function 2.5 eV.',a:'6.0332e+14 Hz',hint:'f0=φ/h'}],
     beats:[
-      {dur:1800,say:'In the photoelectric effect, a photon gives energy to an electron.',sayHi:'Photoelectric effect mein photon electron ko energy deta hai.',ops:[{op:'text',at:[0.6,7.5],text:title,size:28,color:'ink',hand:true},{op:'line',from:[1.0,3.0],to:[7.0,3.0],color:'ink',width:2},{op:'arc',cx:2.4,cy:4.2,r:0.25,color:'accent',width:2},{op:'text',at:[2.8,4.3],text:'photon',size:16,color:'accent',hand:true},{op:'text',at:[4.8,2.4],text:'metal',size:16,color:'muted',hand:true}]},
-      {dur:2100,say:'The answer is '+ans+' '+unit+'.',sayHi:'Jawab '+ans+' '+unit+' hai.',ops:[{op:'readout',value:ans,label:label+' ('+unit+')'},{op:'text',at:[0.7,1.2],text:formula,size:16,color:'green',hand:true}]},
-      {dur:1400,say:'Use h, c, and electron charge carefully with units.',sayHi:'h, c aur electron charge units ke saath carefully use karein.',ops:[]}
+      {dur:1800,say:'In the photoelectric effect, a photon gives energy to an electron.',sayHi:'Photoelectric effect mein photon electron ko energy deta hai.',sayUr:toRomanUrdu('Photoelectric effect mein photon electron ko energy deta hai.'),ops:[{op:'text',at:[0.6,7.5],text:title,size:28,color:'ink',hand:true},{op:'line',from:[1.0,3.0],to:[7.0,3.0],color:'ink',width:2},{op:'arc',cx:2.4,cy:4.2,r:0.25,color:'accent',width:2},{op:'text',at:[2.8,4.3],text:'photon',size:16,color:'accent',hand:true},{op:'text',at:[4.8,2.4],text:'metal',size:16,color:'muted',hand:true}]},
+      {dur:2100,say:'The answer is '+ans+' '+unit+'.',sayHi:'Jawab '+ans+' '+unit+' hai.',sayUr:toRomanUrdu('Jawab '+ans+' '+unit+' hai.'),ops:[{op:'readout',value:ans,label:label+' ('+unit+')'},{op:'text',at:[0.7,1.2],text:formula,size:16,color:'green',hand:true}]},
+      {dur:1400,say:'Use h, c, and electron charge carefully with units.',sayHi:'h, c aur electron charge units ke saath carefully use karein.',sayUr:toRomanUrdu('h, c aur electron charge units ke saath carefully use karein.'),ops:[]}
     ]};
   }
 
@@ -8887,9 +9020,9 @@ function transistorLesson(q){
       {q:'A radioactive isotope has half-life 10 days. Find decay constant.',a:(Math.log(2)/10).toFixed(4)+' per day',hint:'λ=ln2/T½'},
       {q:'Find energy released when 0.002 kg mass is converted.',a:'1.8e+14 J',hint:'E=mc²'}],
     beats:[
-      {dur:1800,say:'Nuclear questions use half-life, decay constant, or mass-energy relation.',sayHi:'Nuclear sawalat half-life, decay constant, ya mass-energy relation use karte hain.',ops:[{op:'text',at:[0.6,7.5],text:title,size:28,color:'ink',hand:true},{op:'text',at:[1.2,5.8],text:'N0',size:22,color:'blue',hand:true},{op:'line',from:[1.8,5.7],to:[3.0,4.8],color:'muted',width:1.6},{op:'text',at:[3.1,4.7],text:'N0/2',size:20,color:'accent',hand:true},{op:'line',from:[4.0,4.6],to:[5.2,3.8],color:'muted',width:1.6},{op:'text',at:[5.3,3.7],text:'N0/4',size:20,color:'green',hand:true}]},
-      {dur:2100,say:'The answer is '+ans+' '+(unit||'')+'.',sayHi:'Jawab '+ans+' '+(unit||'')+' hai.',ops:[{op:'readout',value:ans,label:label+(unit?' ('+unit+')':'')},{op:'text',at:[0.7,1.2],text:formula,size:16,color:'green',hand:true}]},
-      {dur:1400,say:'Keep time units consistent with half-life.',sayHi:'Time units half-life ke saath same rakhein.',ops:[]}
+      {dur:1800,say:'Nuclear questions use half-life, decay constant, or mass-energy relation.',sayHi:'Nuclear sawalat half-life, decay constant, ya mass-energy relation use karte hain.',sayUr:toRomanUrdu('Nuclear sawalat half-life, decay constant, ya mass-energy relation use karte hain.'),ops:[{op:'text',at:[0.6,7.5],text:title,size:28,color:'ink',hand:true},{op:'text',at:[1.2,5.8],text:'N0',size:22,color:'blue',hand:true},{op:'line',from:[1.8,5.7],to:[3.0,4.8],color:'muted',width:1.6},{op:'text',at:[3.1,4.7],text:'N0/2',size:20,color:'accent',hand:true},{op:'line',from:[4.0,4.6],to:[5.2,3.8],color:'muted',width:1.6},{op:'text',at:[5.3,3.7],text:'N0/4',size:20,color:'green',hand:true}]},
+      {dur:2100,say:'The answer is '+ans+' '+(unit||'')+'.',sayHi:'Jawab '+ans+' '+(unit||'')+' hai.',sayUr:toRomanUrdu('Jawab '+ans+' '+(unit||'')+' hai.'),ops:[{op:'readout',value:ans,label:label+(unit?' ('+unit+')':'')},{op:'text',at:[0.7,1.2],text:formula,size:16,color:'green',hand:true}]},
+      {dur:1400,say:'Keep time units consistent with half-life.',sayHi:'Time units half-life ke saath same rakhein.',sayUr:toRomanUrdu('Time units half-life ke saath same rakhein.'),ops:[]}
     ]};
   }
 
@@ -8929,9 +9062,9 @@ function transistorLesson(q){
       {q:'Find moles in 44.8 dm3 of gas at STP.',a:'2 mol',hint:'n=V/22.4'},
       {q:'Theoretical yield 50 g, actual yield 40 g. Find % yield.',a:'80 %',hint:'actual/theoretical×100'}],
     beats:[
-      {dur:1800,say:'Stoichiometry connects moles, mass, and gas volume.',sayHi:'Stoichiometry moles, mass aur gas volume ko connect karti hai.',ops:[{op:'text',at:[0.6,7.5],text:title,size:28,color:'ink',hand:true},{op:'text',at:[1.5,5.2],text:'mass',size:20,color:'blue',hand:true},{op:'line',from:[2.5,5.2],to:[3.6,5.2],color:'muted',width:1.6},{op:'text',at:[3.8,5.2],text:'moles',size:20,color:'accent',hand:true},{op:'line',from:[4.9,5.2],to:[6.0,5.2],color:'muted',width:1.6},{op:'text',at:[6.2,5.2],text:'volume',size:20,color:'green',hand:true}]},
-      {dur:2100,say:'The answer is '+ans+' '+unit+'.',sayHi:'Jawab '+ans+' '+unit+' hai.',ops:[{op:'readout',value:ans,label:label+' ('+unit+')'},{op:'text',at:[0.7,1.2],text:formula,size:16,color:'green',hand:true}]},
-      {dur:1400,say:'At STP, one mole of any gas occupies 22.4 dm³.',sayHi:'STP par kisi bhi gas ka ek mole 22.4 dm³ leta hai.',ops:[]}
+      {dur:1800,say:'Stoichiometry connects moles, mass, and gas volume.',sayHi:'Stoichiometry moles, mass aur gas volume ko connect karti hai.',sayUr:toRomanUrdu('Stoichiometry moles, mass aur gas volume ko connect karti hai.'),ops:[{op:'text',at:[0.6,7.5],text:title,size:28,color:'ink',hand:true},{op:'text',at:[1.5,5.2],text:'mass',size:20,color:'blue',hand:true},{op:'line',from:[2.5,5.2],to:[3.6,5.2],color:'muted',width:1.6},{op:'text',at:[3.8,5.2],text:'moles',size:20,color:'accent',hand:true},{op:'line',from:[4.9,5.2],to:[6.0,5.2],color:'muted',width:1.6},{op:'text',at:[6.2,5.2],text:'volume',size:20,color:'green',hand:true}]},
+      {dur:2100,say:'The answer is '+ans+' '+unit+'.',sayHi:'Jawab '+ans+' '+unit+' hai.',sayUr:toRomanUrdu('Jawab '+ans+' '+unit+' hai.'),ops:[{op:'readout',value:ans,label:label+' ('+unit+')'},{op:'text',at:[0.7,1.2],text:formula,size:16,color:'green',hand:true}]},
+      {dur:1400,say:'At STP, one mole of any gas occupies 22.4 dm³.',sayHi:'STP par kisi bhi gas ka ek mole 22.4 dm³ leta hai.',sayUr:toRomanUrdu('STP par kisi bhi gas ka ek mole 22.4 dm³ leta hai.'),ops:[]}
     ]};
   }
 
@@ -8979,9 +9112,9 @@ function redoxLesson(q){
       {q:'Find the oxidation number of Cr in K2Cr2O7.',a:'6',hint:'2(+1)+2Cr+7(-2)=0.'}
     ],
     beats:[
-      {dur:1700,say:elemSym+' ka oxidation number '+formula+' mein nikalte hain.',sayHi:elemSym+' ka oxidation number '+formula+' mein nikalte hain.',ops:[{op:'text',at:[0.6,7.5],text:'Oxidation number: '+elemSym+' in '+formula,size:28,color:'ink',hand:true},{op:'text',at:[1.2,5.2],text:formula,size:40,color:'accent',hand:true},{op:'text',at:[1.0,3.8],text:'Rules: O = -2, H = +1, sum = charge',size:18,color:'muted',hand:true}]},
-      {dur:2000,say:'Oxidation number '+ans+' hai.',sayHi:'Oxidation number '+ans+' hai.',ops:[{op:'readout',value:ans,label:'oxidation state of '+elemSym},{op:'text',at:[0.6,1.2],text:eqn,size:18,color:'green',hand:true}]},
-      {dur:1200,say:'Unknown ko x maan kar sum rule lagayein.',sayHi:'Unknown ko x maan kar sum rule lagayein.',ops:[]}
+      {dur:1700,say:elemSym+' ka oxidation number '+formula+' mein nikalte hain.',sayHi:elemSym+' ka oxidation number '+formula+' mein nikalte hain.',sayUr:toRomanUrdu(elemSym+' ka oxidation number '+formula+' mein nikalte hain.'),ops:[{op:'text',at:[0.6,7.5],text:'Oxidation number: '+elemSym+' in '+formula,size:28,color:'ink',hand:true},{op:'text',at:[1.2,5.2],text:formula,size:40,color:'accent',hand:true},{op:'text',at:[1.0,3.8],text:'Rules: O = -2, H = +1, sum = charge',size:18,color:'muted',hand:true}]},
+      {dur:2000,say:'Oxidation number '+ans+' hai.',sayHi:'Oxidation number '+ans+' hai.',sayUr:toRomanUrdu('Oxidation number '+ans+' hai.'),ops:[{op:'readout',value:ans,label:'oxidation state of '+elemSym},{op:'text',at:[0.6,1.2],text:eqn,size:18,color:'green',hand:true}]},
+      {dur:1200,say:'Unknown ko x maan kar sum rule lagayein.',sayHi:'Unknown ko x maan kar sum rule lagayein.',sayUr:toRomanUrdu('Unknown ko x maan kar sum rule lagayein.'),ops:[]}
     ]};
 }
 
@@ -9015,9 +9148,9 @@ function logicLesson(q){
     quiz:{q:quizQ,options:[0,1],answer:ans,hint:'Use the '+G+' truth table.',solution:formula},
     practice:[{q:'Output of AND gate for A=1,B=0?',a:'0',hint:'AND needs both 1.'},{q:'Output of OR gate for A=0,B=1?',a:'1',hint:'OR needs any 1.'},{q:'Output of NOT gate for input 1?',a:'0',hint:'NOT inverts.'}],
     beats:[
-      {dur:1600,say:G+' gate ka output truth table se milta hai.',sayHi:G+' gate ka output truth table se milta hai.',ops:[{op:'text',at:[0.6,7.5],text:'Logic gate: '+G,size:28,color:'ink',hand:true},{op:'text',at:[1.2,5.2],text:'A = '+a,size:22,color:'blue',hand:true}].concat(b===null?[]:[{op:'text',at:[1.2,4.4],text:'B = '+b,size:22,color:'blue',hand:true}]).concat([{op:'text',at:[4.0,4.8],text:G,size:30,color:'accent',hand:true}])},
-      {dur:1800,say:'Output '+ans+' hai.',sayHi:'Output '+ans+' hai.',ops:[{op:'readout',value:ans,label:G+' output'},{op:'text',at:[0.7,1.2],text:formula,size:24,color:'green',hand:true}]},
-      {dur:1200,say:'Truth table row match karein.',sayHi:'Truth table row match karein.',ops:[]}
+      {dur:1600,say:G+' gate ka output truth table se milta hai.',sayHi:G+' gate ka output truth table se milta hai.',sayUr:toRomanUrdu(G+' gate ka output truth table se milta hai.'),ops:[{op:'text',at:[0.6,7.5],text:'Logic gate: '+G,size:28,color:'ink',hand:true},{op:'text',at:[1.2,5.2],text:'A = '+a,size:22,color:'blue',hand:true}].concat(b===null?[]:[{op:'text',at:[1.2,4.4],text:'B = '+b,size:22,color:'blue',hand:true}]).concat([{op:'text',at:[4.0,4.8],text:G,size:30,color:'accent',hand:true}])},
+      {dur:1800,say:'Output '+ans+' hai.',sayHi:'Output '+ans+' hai.',sayUr:toRomanUrdu('Output '+ans+' hai.'),ops:[{op:'readout',value:ans,label:G+' output'},{op:'text',at:[0.7,1.2],text:formula,size:24,color:'green',hand:true}]},
+      {dur:1200,say:'Truth table row match karein.',sayHi:'Truth table row match karein.',sayUr:toRomanUrdu('Truth table row match karein.'),ops:[]}
     ]};
 }
 
@@ -9052,9 +9185,9 @@ function transistorLesson(q){
     quiz:{q:quizQ,options:opts(ansNum),answer:ansNum,hint:'Use IC=βIB and IE=IC+IB.',solution:formula},
     practice:[{q:'β=100, IB=20 µA. Find IC.',a:'2 mA',hint:'IC=βIB.'},{q:'IC=5 mA, IB=50 µA. Find β.',a:'100',hint:'β=IC/IB.'},{q:'IC=2 mA, IB=0.02 mA. Find IE.',a:'2.02 mA',hint:'IE=IC+IB.'}],
     beats:[
-      {dur:1700,say:'BJT mein IE, IC aur IB ka relation use hota hai.',sayHi:'BJT mein IE, IC aur IB ka relation use hota hai.',ops:[{op:'text',at:[0.6,7.5],text:'Transistor: '+label,size:28,color:'ink',hand:true},{op:'line',from:[4.0,2.0],to:[4.0,6.0],color:'ink',width:2.5},{op:'line',from:[2.4,4.0],to:[4.0,4.0],color:'blue',width:2.2},{op:'line',from:[4.0,4.8],to:[5.6,6.0],color:'accent',width:2.2},{op:'line',from:[4.0,3.2],to:[5.6,2.0],color:'green',width:2.2},{op:'text',at:[1.2,4.1],text:'IB',size:18,color:'blue',hand:true},{op:'text',at:[5.8,6.2],text:'IC',size:18,color:'accent',hand:true},{op:'text',at:[5.8,1.7],text:'IE',size:18,color:'green',hand:true}]},
-      {dur:2000,say:'Jawab '+disp+' hai.',sayHi:'Jawab '+disp+' hai.',ops:[{op:'readout',value:ansNum,label:label},{op:'text',at:[0.6,1.2],text:formula,size:16,color:'green',hand:true}]},
-      {dur:1200,say:'IE sab se bara aur IB sab se chota hota hai.',sayHi:'IE sab se bara aur IB sab se chota hota hai.',ops:[]}
+      {dur:1700,say:'BJT mein IE, IC aur IB ka relation use hota hai.',sayHi:'BJT mein IE, IC aur IB ka relation use hota hai.',sayUr:toRomanUrdu('BJT mein IE, IC aur IB ka relation use hota hai.'),ops:[{op:'text',at:[0.6,7.5],text:'Transistor: '+label,size:28,color:'ink',hand:true},{op:'line',from:[4.0,2.0],to:[4.0,6.0],color:'ink',width:2.5},{op:'line',from:[2.4,4.0],to:[4.0,4.0],color:'blue',width:2.2},{op:'line',from:[4.0,4.8],to:[5.6,6.0],color:'accent',width:2.2},{op:'line',from:[4.0,3.2],to:[5.6,2.0],color:'green',width:2.2},{op:'text',at:[1.2,4.1],text:'IB',size:18,color:'blue',hand:true},{op:'text',at:[5.8,6.2],text:'IC',size:18,color:'accent',hand:true},{op:'text',at:[5.8,1.7],text:'IE',size:18,color:'green',hand:true}]},
+      {dur:2000,say:'Jawab '+disp+' hai.',sayHi:'Jawab '+disp+' hai.',sayUr:toRomanUrdu('Jawab '+disp+' hai.'),ops:[{op:'readout',value:ansNum,label:label},{op:'text',at:[0.6,1.2],text:formula,size:16,color:'green',hand:true}]},
+      {dur:1200,say:'IE sab se bara aur IB sab se chota hota hai.',sayHi:'IE sab se bara aur IB sab se chota hota hai.',sayUr:toRomanUrdu('IE sab se bara aur IB sab se chota hota hai.'),ops:[]}
     ]};
 }
 
@@ -9083,10 +9216,10 @@ function makeLesson(title,steps,answer,quizQ){
   var beats=[], y=7.05;
   steps.forEach(function(st,i){
     var ops=[{op:'text',at:[0.8,y],text:st.line,size:st.line.length>40?27:(st.line.length>32?32:(i===0?42:38)),color:i===0?'ink':'curve',hand:true}];
-    beats.push({dur:Math.max(1700,st.say.length*55),say:st.say,ops:ops});
+    beats.push({dur:Math.max(1700,st.say.length*55),say:st.say,sayUr:st.sayUr||toRomanUrdu(st.say),ops:ops});
     y-=0.98;
   });
-  beats.push({dur:2400,say:'So the answer is '+answer+'.',
+  beats.push({dur:2400,say:'So the answer is '+answer+'.',sayUr:'To jawab '+answer+' hai.',
     ops:[{op:'polygon',points:[[0.5,y-0.25],[7.6,y-0.25],[7.6,y+0.72],[0.5,y+0.72]],fill:'#eaf7ef',color:'green',width:2.4},
          {op:'text',at:[0.95,y+0.18],text:'Answer: '+answer,size:44,color:'green',hand:true}]});
   var am=String(answer).match(/(-?\d+(?:\.\d+)?)(.*)$/);
@@ -9267,9 +9400,9 @@ function chemUnknown(){
   return {id:'unknown',title:'Equation not understood',
     view:{x:[0,12],y:[0,8],pad:{l:40,r:40,t:30,b:30}},
     beats:[
-      {dur:2800,say:'I could not understand this equation. Write the formula correctly, with an arrow in the middle.',
+      {dur:2800,say:'I could not understand this equation. Write the formula correctly, with an arrow in the middle.',sayUr:'Ye equation samajh nahi aayi. Formula durust likhein aur darmiyan mein arrow lagayein.',
        ops:[{op:'text',at:[0.6,7.0],text:'Equation not understood',size:34,color:'ink',hand:true}]},
-      {dur:3600,say:'Write it like this: C H 4 plus O 2 arrow C O 2 plus H 2 O. I will balance it step by step on the board.',
+      {dur:3600,say:'Write it like this: C H 4 plus O 2 arrow C O 2 plus H 2 O. I will balance it step by step on the board.',sayUr:'Is tarah likhein: C H 4 jama O 2, arrow, C O 2 jama H 2 O. Main board par qadam ba qadam balance kar dunga.',
        ops:[{op:'text',at:[0.6,5.9],text:'Write it like this:',size:27,color:'curve',hand:true},
             {op:'text',at:[0.6,4.9],text:'CH₄ + O₂ -> CO₂ + H₂O',size:30,color:'ink',hand:true},
             {op:'text',at:[0.6,3.9],text:'or: balance H2 + O2 = H2O',size:27,color:'ink',hand:true}]}],
@@ -9319,30 +9452,32 @@ function solveChemistry(rawQ){
   var alreadyBalanced=steps.length===0&&!needScale;
 
   function eqSize(str){ return str.length>30?30:(str.length>24?34:40); }
-  function eqBeat(coeffsNow,say,extra){
+  function eqBeat(coeffsNow,say,extra,sayUr){
     var eq=eqString(species,coeffsNow);
     var ops=[{op:'text',at:[6,6.55],text:eq,size:eqSize(eq),color:'ink',anchor:'middle',hand:true}];
     (extra||[]).forEach(function(o){ops.push(o);});
-    return {dur:Math.max(2200,say.length*58),say:say,ops:ops};
+    return {dur:Math.max(2200,say.length*58),say:say,sayUr:sayUr||toRomanUrdu(say),ops:ops};
   }
   var beats=[];
   beats.push(eqBeat(ones,
     'We have to balance the equation. Balanced means: every element has the same number of atoms on both sides. Never change a formula, only put a number, the coefficient, in front.',
-    [{op:'text',at:[6,5.55],text:'Same atoms on both sides!',size:27,color:'curve',anchor:'middle',hand:true}]));
+    [{op:'text',at:[6,5.55],text:'Same atoms on both sides!',size:27,color:'curve',anchor:'middle',hand:true}],
+    'Equation ko balance karna hai. Balance ka matlab hai har element ke atoms ki tadaad dono taraf barabar ho. Formula kabhi na badlein, sirf aage number yani coefficient lagayein.'));
   /* atom tally */
   var tallyOps=[{op:'text',at:[1.1,7.15],text:'Atom tally (count):',size:29,color:'curve',hand:true}];
-  var tallySay=[];
+  var tallySay=[], tallyUr=[];
   order.forEach(function(el,i){
     var t=tallyOf(species,ones,el), eq2=Math.abs(t[0]-t[1])<1e-9;
     tallyOps.push({op:'text',at:[1.4,6.25-i*0.82],
       text:(ELNAME[el]||el)+' ('+el+') :   left '+fmt(t[0])+'    right '+fmt(t[1])+'   '+(eq2?'✓':'✗'),
       size:28,color:eq2?'green':'accent',hand:true});
     tallySay.push((ELNAME[el]||el)+' on the left '+fmt(t[0])+', on the right '+fmt(t[1])+(eq2?', equal':', not equal'));
+    tallyUr.push((ELNAME[el]||el)+' baayein taraf '+fmt(t[0])+', daayein taraf '+fmt(t[1])+(eq2?', barabar hai':', barabar nahi hai'));
   });
   beats.push({dur:Math.max(3000,tallySay.join('. ').length*52),
-    say:'First, count the atoms. '+tallySay.join('. ')+'.',ops:tallyOps});
+    say:'First, count the atoms. '+tallySay.join('. ')+'.',sayUr:'Pehle atoms ginein. '+tallyUr.join('. ')+'.',ops:tallyOps});
   if(alreadyBalanced){
-    beats.push(eqBeat(final,'This equation is already balanced. Every atom is equal on both sides. Nothing needs to be added.'));
+    beats.push(eqBeat(final,'This equation is already balanced. Every atom is equal on both sides. Nothing needs to be added.',null,'Ye equation pehle se balanced hai. Har atom dono taraf barabar hai. Kuch aur lagane ki zaroorat nahi.'));
   } else {
     var hasCHO=elements.indexOf('C')>=0||elements.indexOf('H')>=0;
     beats.push({dur:3200,
@@ -9350,30 +9485,36 @@ function solveChemistry(rawQ){
                :'Balance one element at a time. Always keep Oxygen for last, because it often appears in two places.',
       ops:[{op:'text',at:[6,6.3],text:hasCHO?'Order:  C  →  H  →  O':'Oxygen last of all!',
             size:38,color:'curve',anchor:'middle',hand:true},
-           {op:'text',at:[6,5.35],text:'(Oxygen last of all)',size:25,color:'muted',anchor:'middle',hand:true}]});
+           {op:'text',at:[6,5.35],text:'(Oxygen last of all)',size:25,color:'muted',anchor:'middle',hand:true}],
+      sayUr:hasCHO?'Tarteeb yaad rakhein: pehle Carbon, phir Hydrogen, aur Oxygen sab se aakhir mein. Yehi C H O ki tarteeb hai.'
+               :'Ek waqt mein ek element balance karein. Oxygen ko hamesha aakhir ke liye rakhein, kyun ke ye aksar do jagah aata hai.'});
     steps.forEach(function(st){
       var sp=species[st.idx], name=ELNAME[st.el]||st.el;
       var cf=fmtCoeff(st.coeffs[st.idx])||'1';
-      var say,line;
+      var say,line,sayUr;
       if(st.before){
         say='Look at '+name+': on the left '+fmt(st.before[0])+', on the right '+fmt(st.before[1])+
           '. Put '+cf+' in front of '+sp.f+'. Now '+name+' is '+fmt(st.after[0])+' equals '+fmt(st.after[1])+'.';
+        sayUr=name+' ko dekhein: baayein taraf '+fmt(st.before[0])+', daayein taraf '+fmt(st.before[1])+
+          '. '+sp.f+' ke aage '+cf+' lagayein. Ab '+name+' '+fmt(st.after[0])+' barabar '+fmt(st.after[1])+' ho gaya hai.';
         line=name+': '+fmt(st.before[0])+' ≠ '+fmt(st.before[1])+
           '  →  put '+cf+' in front of '+subFormula(sp.f)+'  →  '+fmt(st.after[0])+' = '+fmt(st.after[1])+' ✓';
       } else {
         say='Put '+cf+' in front of '+sp.f+'.';
+        sayUr=sp.f+' ke aage '+cf+' lagayein.';
         line='put '+cf+' in front of '+subFormula(sp.f);
       }
       beats.push(eqBeat(st.coeffs,say,
         [{op:'text',at:[6,5.3],text:line,size:line.length>44?24:27,
-          color:'green',anchor:'middle',hand:true}]));
+          color:'green',anchor:'middle',hand:true}],sayUr));
     });
     if(needScale){
       var mult=lcm/gAll;
       beats.push(eqBeat(final,
         'A fraction has appeared. Multiply every coefficient by '+fmt(mult)+' and the fraction will disappear. The equation stays balanced.',
         [{op:'text',at:[6,5.3],text:'Sab ko × '+fmt(mult)+'  (fraction khatam)',size:28,
-          color:'curve',anchor:'middle',hand:true}]));
+          color:'curve',anchor:'middle',hand:true}],
+        'Ek fraction aa gaya hai. Har coefficient ko '+fmt(mult)+' se zarb dein, fraction khatam ho jaye ga aur equation balanced rahe gi.'));
     }
   }
   /* final balanced + poori tally check */
@@ -9385,6 +9526,8 @@ function solveChemistry(rawQ){
   beats.push({dur:3600,
     say:'The balanced equation is ready: '+finalEq.replace(/→/g,'gives')+
       '. Finally check the count, every atom is equal on both sides.',
+    sayUr:'Balanced equation tayyar hai: '+finalEq.replace(/→/g,'se banta hai')+
+      '. Aakhir mein gintee jaanch lein, har atom dono taraf barabar hai.',
     ops:[{op:'polygon',points:[[0.5,5.55],[11.5,5.55],[11.5,7.15],[0.5,7.15]],
           fill:'#eaf7ef',color:'green',width:2.4},
          {op:'text',at:[6,6.45],text:finalEq,size:eqSize(finalEq),color:'green',anchor:'middle',hand:true},
@@ -9531,11 +9674,11 @@ function solvePhysics(rawQ){
       else if(p===null){ ans=1/(1/f-1/q); ansName='Object distance p'; sub='1/p = 1/'+fmt(f)+' − 1/'+fmt(q); }
       else { ans=1/(1/p+1/q); ansName='Focal length f'; sub='1/f = 1/'+fmt(p)+' + 1/'+fmt(q); }
       if(isFinite(ans)) return makeLesson('Lens/Mirror formula',[
-        {line:'1/f = 1/p + 1/q',say:'The lens and mirror formula is: one over f equals one over p plus one over q.'},
-        {line:'Sindh Board: real-is-positive',say:'Remember, in the Sindh Board the real is positive convention is used. A concave mirror has positive f, a convex lens has positive f.'},
+        {line:'1/f = 1/p + 1/q',say:'The lens and mirror formula is: one over f equals one over p plus one over q.',sayUr:'Lens aur mirror ka formula hai: ek taqseem f barabar ek taqseem p jama ek taqseem q.'},
+        {line:'Sindh Board: real-is-positive',say:'Remember, in the Sindh Board the real is positive convention is used. A concave mirror has positive f, a convex lens has positive f.',sayUr:'Yaad rakhein, Sindh Board mein real-is-positive usool istemaal hota hai. Concave mirror ka f positive hota hai aur convex lens ka f bhi positive hota hai.'},
         {line:'Given: '+(f!==null?'f = '+fmt(f)+' cm  ':'')+(p!==null?'p = '+fmt(p)+' cm  ':'')+(q!==null?'q = '+fmt(q)+' cm':''),
-         say:'Put the given values into the formula.'},
-        {line:sub,say:'Put the values in and calculate.'}],
+         say:'Put the given values into the formula.',sayUr:'Di gayi qeematein formula mein rakhein.'},
+        {line:sub,say:'Put the values in and calculate.',sayUr:'Qeematein rakh kar hisaab karein.'}],
         ansName+' = '+fmt(ans)+' cm');
     }
   }
@@ -9573,9 +9716,9 @@ function solvePhysics(rawQ){
       return vals[vr[0]]!==undefined?fmt(vals[vr[0]]):vr[0];
     }).join(' , ');
     return makeLesson(j.name+' numerical',[
-      {line:'Given: '+given,say:'First write the given values: '+given+'.'},
-      {line:'Formula: '+j.formula,say:'The formula is: '+j.formula+'.'},
-      {line:'Put the values: '+subst,say:'Now put the values into the formula and calculate.'}],
+      {line:'Given: '+given,say:'First write the given values: '+given+'.',sayUr:'Pehle di gayi qeematein likhein: '+given+'.'},
+      {line:'Formula: '+j.formula,say:'The formula is: '+j.formula+'.',sayUr:'Formula hai: '+j.formula+'.'},
+      {line:'Put the values: '+subst,say:'Now put the values into the formula and calculate.',sayUr:'Ab qeematein formula mein rakh kar hisaab karein.'}],
       target[1]+' = '+fmt(answer)+' '+target[2].trim());
   }
   return null;
@@ -9589,81 +9732,81 @@ function solveLocal(rawQ){
   m=s.match(/(?:square root of|sqrt)\s*(-?\d+(?:\.\d+)?)/) || s.match(/(-?\d+(?:\.\d+)?)\s+ka square root/);
   if(m){ a=parseFloat(m[1]);
     if(a<0) return makeLesson('Find the square root of '+fmt(a),[
-      {line:'√'+fmt(a)+' = ?',say:'Find the square root of '+fmt(a)+'.'},
-      {line:'A negative number has no real square root',say:'A negative number has no real square root, because any number multiplied by itself gives a positive number.'}],'no real answer');
+      {line:'√'+fmt(a)+' = ?',say:'Find the square root of '+fmt(a)+'.',sayUr:fmt(a)+' ka square root nikaalein.'},
+      {line:'A negative number has no real square root',say:'A negative number has no real square root, because any number multiplied by itself gives a positive number.',sayUr:'Manfi number ka koi asal square root nahi hota, kyun ke kisi bhi number ko khud se zarb dein to jawab musbat aata hai.'}],'no real answer');
     b=Math.sqrt(a); c=Math.floor(b);
     if(Math.abs(b-c)<1e-9) return makeLesson('Find the square root of '+fmt(a),[
-      {line:'√'+fmt(a)+' = ?',say:'The square root of '+fmt(a)+' means: which number multiplied by itself gives '+fmt(a)+'?'},
-      {line:'? × ? = '+fmt(a),say:'We need the number that multiplied by itself gives '+fmt(a)+'.'},
-      {line:fmt(c)+' × '+fmt(c)+' = '+fmt(a)+'  ✓',say:fmt(c)+' times '+fmt(c)+' equals '+fmt(a)+'. That is it!'}],fmt(c));
+      {line:'√'+fmt(a)+' = ?',say:'The square root of '+fmt(a)+' means: which number multiplied by itself gives '+fmt(a)+'?',sayUr:fmt(a)+' ke square root ka matlab hai: kaun sa number khud se zarb kha kar '+fmt(a)+' deta hai?'},
+      {line:'? × ? = '+fmt(a),say:'We need the number that multiplied by itself gives '+fmt(a)+'.',sayUr:'Humein woh number chahiye jo khud se zarb kha kar '+fmt(a)+' de.'},
+      {line:fmt(c)+' × '+fmt(c)+' = '+fmt(a)+'  ✓',say:fmt(c)+' times '+fmt(c)+' equals '+fmt(a)+'. That is it!',sayUr:fmt(c)+' zarb '+fmt(c)+' barabar '+fmt(a)+'. Yehi jawab hai!'}],fmt(c));
     return makeLesson('Find the square root of '+fmt(a),[
-      {line:'√'+fmt(a)+' = ?',say:'The square root of '+fmt(a)+' means: which number multiplied by itself gives '+fmt(a)+'?'},
-      {line:fmt(c)+'² = '+fmt(c*c)+'   and   '+fmt(c+1)+'² = '+fmt((c+1)*(c+1)),say:fmt(a)+' lies between '+fmt(c*c)+' and '+fmt((c+1)*(c+1))+', so the root lies between '+fmt(c)+' and '+fmt(c+1)+'.'},
-      {line:'√'+fmt(a)+' ≈ '+fmt(b),say:'With a calculator, the square root of '+fmt(a)+' is about '+fmt(b)+'.'}],'≈ '+fmt(b));
+      {line:'√'+fmt(a)+' = ?',say:'The square root of '+fmt(a)+' means: which number multiplied by itself gives '+fmt(a)+'?',sayUr:fmt(a)+' ke square root ka matlab hai: kaun sa number khud se zarb kha kar '+fmt(a)+' deta hai?'},
+      {line:fmt(c)+'² = '+fmt(c*c)+'   and   '+fmt(c+1)+'² = '+fmt((c+1)*(c+1)),say:fmt(a)+' lies between '+fmt(c*c)+' and '+fmt((c+1)*(c+1))+', so the root lies between '+fmt(c)+' and '+fmt(c+1)+'.',sayUr:fmt(a)+' , '+fmt(c*c)+' aur '+fmt((c+1)*(c+1))+' ke darmiyan hai, is liye root '+fmt(c)+' aur '+fmt(c+1)+' ke darmiyan hoga.'},
+      {line:'√'+fmt(a)+' ≈ '+fmt(b),say:'With a calculator, the square root of '+fmt(a)+' is about '+fmt(b)+'.',sayUr:'Calculator se '+fmt(a)+' ka square root taqreeban '+fmt(b)+' aata hai.'}],'≈ '+fmt(b));
   }
   /* percentage */
   m=s.match(/(-?\d+(?:\.\d+)?)\s*(?:%|percent|percentage)\s+of\s+(-?\d+(?:\.\d+)?)/);
   if(m){ a=parseFloat(m[1]); b=parseFloat(m[2]); c=a/100*b;
     return makeLesson(fmt(a)+'% of '+fmt(b),[
-      {line:fmt(a)+'% of '+fmt(b)+' = ?',say:'Nikalo: '+fmt(a)+' percent of '+fmt(b)+'?'},
-      {line:'Percent = per 100  →  '+fmt(a)+'/100',say:'Percent means per hundred, so write it like this: '+fmt(a)+' divided by 100.'},
-      {line:fmt(a)+'/100 × '+fmt(b)+' = '+fmt(a*b)+'/100',say:'Multiply '+fmt(a)+' divided by 100 by '+fmt(b)+'.'},
-      {line:fmt(a*b)+' ÷ 100 = '+fmt(c),say:'Divide by 100, the answer is '+fmt(c)+'.'}],fmt(c));
+      {line:fmt(a)+'% of '+fmt(b)+' = ?',say:'Nikalo: '+fmt(a)+' percent of '+fmt(b)+'?',sayUr:fmt(b)+' ka '+fmt(a)+' percent nikaalein.'},
+      {line:'Percent = per 100  →  '+fmt(a)+'/100',say:'Percent means per hundred, so write it like this: '+fmt(a)+' divided by 100.',sayUr:'Percent ka matlab hai har sau mein se, is liye isay yun likhein: '+fmt(a)+' taqseem 100.'},
+      {line:fmt(a)+'/100 × '+fmt(b)+' = '+fmt(a*b)+'/100',say:'Multiply '+fmt(a)+' divided by 100 by '+fmt(b)+'.',sayUr:fmt(a)+' taqseem 100 ko '+fmt(b)+' se zarb dein.'},
+      {line:fmt(a*b)+' ÷ 100 = '+fmt(c),say:'Divide by 100, the answer is '+fmt(c)+'.',sayUr:'100 se taqseem karein, jawab '+fmt(c)+' hai.'}],fmt(c));
   }
   /* area / perimeter */
   if(/area/.test(s)&&/circle/.test(s)){ m=s.match(/radius\s*(?:is|=)?\s*(-?\d+(?:\.\d+)?)/)||s.match(/(-?\d+(?:\.\d+)?)/);
     if(m){ a=parseFloat(m[1]); c=Math.PI*a*a;
       return makeLesson('Area of circle, radius '+fmt(a),[
-        {line:'Area = π × r²',say:'The area of a circle is pi times the radius squared.'},
-        {line:'r = '+fmt(a)+'  →  r² = '+fmt(a*a),say:'The radius is '+fmt(a)+', so the radius squared is '+fmt(a*a)+'.'},
-        {line:'Area = π × '+fmt(a*a)+' ≈ '+fmt(c),say:'Pi times '+fmt(a*a)+' gives '+fmt(c)+'.'}],'≈ '+fmt(c)); } }
+        {line:'Area = π × r²',say:'The area of a circle is pi times the radius squared.',sayUr:'Circle ka raqba pi zarb radius square hota hai.'},
+        {line:'r = '+fmt(a)+'  →  r² = '+fmt(a*a),say:'The radius is '+fmt(a)+', so the radius squared is '+fmt(a*a)+'.',sayUr:'Radius '+fmt(a)+' hai, is liye radius square '+fmt(a*a)+' hoga.'},
+        {line:'Area = π × '+fmt(a*a)+' ≈ '+fmt(c),say:'Pi times '+fmt(a*a)+' gives '+fmt(c)+'.',sayUr:'Pi zarb '+fmt(a*a)+' barabar '+fmt(c)+' aata hai.'}],'≈ '+fmt(c)); } }
   if(/circumference/.test(s)){ m=s.match(/radius\s*(?:is|=)?\s*(-?\d+(?:\.\d+)?)/)||s.match(/(-?\d+(?:\.\d+)?)/);
     if(m){ a=parseFloat(m[1]); c=2*Math.PI*a;
       return makeLesson('Circumference, radius '+fmt(a),[
-        {line:'Circumference = 2 × π × r',say:'The circumference is two times pi times the radius.'},
-        {line:'= 2 × π × '+fmt(a)+' ≈ '+fmt(c),say:'Two pi times '+fmt(a)+' gives '+fmt(c)+'.'}],'≈ '+fmt(c)); } }
+        {line:'Circumference = 2 × π × r',say:'The circumference is two times pi times the radius.',sayUr:'Circumference do zarb pi zarb radius hota hai.'},
+        {line:'= 2 × π × '+fmt(a)+' ≈ '+fmt(c),say:'Two pi times '+fmt(a)+' gives '+fmt(c)+'.',sayUr:'Do pi zarb '+fmt(a)+' barabar '+fmt(c)+' aata hai.'}],'≈ '+fmt(c)); } }
   if(/area/.test(s)&&/triangle/.test(s)){ var ns=nums(s);
     if(ns.length>=2){ a=ns[0]; b=ns[1]; c=a*b/2;
       return makeLesson('Area of triangle '+fmt(a)+' × '+fmt(b),[
-        {line:'Area = ½ × base × height',say:'The area of a triangle is one half times base times height.'},
-        {line:'= ½ × '+fmt(a)+' × '+fmt(b),say:'Base '+fmt(a)+', height '+fmt(b)+'.'},
-        {line:'= '+fmt(a*b)+' ÷ 2 = '+fmt(c),say:'Half of '+fmt(a*b)+' is '+fmt(c)+'.'}],fmt(c)); } }
+        {line:'Area = ½ × base × height',say:'The area of a triangle is one half times base times height.',sayUr:'Triangle ka raqba aadha zarb base zarb unchai hota hai.'},
+        {line:'= ½ × '+fmt(a)+' × '+fmt(b),say:'Base '+fmt(a)+', height '+fmt(b)+'.',sayUr:'Base '+fmt(a)+' hai aur unchai '+fmt(b)+' hai.'},
+        {line:'= '+fmt(a*b)+' ÷ 2 = '+fmt(c),say:'Half of '+fmt(a*b)+' is '+fmt(c)+'.',sayUr:fmt(a*b)+' ka aadha '+fmt(c)+' hai.'}],fmt(c)); } }
   if(/(area|perimeter)/.test(s)&&/(rectangle|square)/.test(s)){ var ns2=nums(s);
     if(ns2.length>=1){ a=ns2[0]; b=ns2.length>1?ns2[1]:a;
       if(/perimeter/.test(s)){ c=2*(a+b);
         return makeLesson('Perimeter '+fmt(a)+' × '+fmt(b),[
-          {line:'Perimeter = 2 × (length + width)',say:'The perimeter is two times length plus width.'},
-          {line:'= 2 × ('+fmt(a)+' + '+fmt(b)+') = 2 × '+fmt(a+b),say:'First add the two sides: '+fmt(a+b)+'.'},
-          {line:'= '+fmt(c),say:'Now multiply by two: '+fmt(c)+'.'}],fmt(c)); }
+          {line:'Perimeter = 2 × (length + width)',say:'The perimeter is two times length plus width.',sayUr:'Perimeter do zarb lambai jama chorai hota hai.'},
+          {line:'= 2 × ('+fmt(a)+' + '+fmt(b)+') = 2 × '+fmt(a+b),say:'First add the two sides: '+fmt(a+b)+'.',sayUr:'Pehle dono sides jama karein: '+fmt(a+b)+'.'},
+          {line:'= '+fmt(c),say:'Now multiply by two: '+fmt(c)+'.',sayUr:'Ab do se zarb dein: '+fmt(c)+'.'}],fmt(c)); }
       c=a*b;
       return makeLesson('Area '+fmt(a)+' × '+fmt(b),[
-        {line:'Area = length × width',say:'The area of a rectangle is length times width.'},
-        {line:'= '+fmt(a)+' × '+fmt(b)+' = '+fmt(c),say:fmt(a)+' times '+fmt(b)+' equals '+fmt(c)+'.'}],fmt(c)); } }
+        {line:'Area = length × width',say:'The area of a rectangle is length times width.',sayUr:'Rectangle ka raqba lambai zarb chorai hota hai.'},
+        {line:'= '+fmt(a)+' × '+fmt(b)+' = '+fmt(c),say:fmt(a)+' times '+fmt(b)+' equals '+fmt(c)+'.',sayUr:fmt(a)+' zarb '+fmt(b)+' barabar '+fmt(c)+' hai.'}],fmt(c)); } }
   /* fractions */
   m=s.match(/(-?\d+)\s*\/\s*(\d+)\s*(?:\+|add|plus|and|-|minus|\*|x|multiply|times|\/|divide|divided by)\s*(-?\d+)\s*\/\s*(\d+)/);
   if(m){ var n1=+m[1],d1=+m[2],n2=+m[3],d2=+m[4];
     var op=/divide|\//.test(s.split(m[1]+'/'+m[2])[1]||'')&&/\//.test(m[0].slice(m[0].indexOf(m[2])+String(m[2]).length,m[0].lastIndexOf(m[3]))) ? '/' :
       (/multiply|times|\*| x /.test(m[0])?'×':(/-|minus/.test(m[0].slice(m[0].indexOf(m[2])))?'-':'+'));
-    var rn,rd,steps=[{line:n1+'/'+d1+' '+op+' '+n2+'/'+d2+' = ?',say:'Let us solve: '+n1+' over '+d1+' '+op+' '+n2+' over '+d2+'.'}];
+    var rn,rd,steps=[{line:n1+'/'+d1+' '+op+' '+n2+'/'+d2+' = ?',say:'Let us solve: '+n1+' over '+d1+' '+op+' '+n2+' over '+d2+'.',sayUr:'Chaliye hal karte hain: '+n1+' bata '+d1+' '+op+' '+n2+' bata '+d2+'.'}];
     if(op==='+'||op==='-'){ var L=d1*d2/gcd(d1,d2);
-      steps.push({line:'Common denominator = '+L,say:'First make the denominators equal. The common denominator is '+L+'.'});
-      steps.push({line:'= '+(n1*L/d1)+'/'+L+' '+op+' '+(n2*L/d2)+'/'+L,say:'Rewrite both fractions with this denominator: '+L+'.'});
+      steps.push({line:'Common denominator = '+L,say:'First make the denominators equal. The common denominator is '+L+'.',sayUr:'Pehle denominators barabar karein. Mushtarka denominator '+L+' hai.'});
+      steps.push({line:'= '+(n1*L/d1)+'/'+L+' '+op+' '+(n2*L/d2)+'/'+L,say:'Rewrite both fractions with this denominator: '+L+'.',sayUr:'Dono fractions ko is denominator ke saath dobara likhein: '+L+'.'});
       rn=op==='+'?n1*L/d1+n2*L/d2:n1*L/d1-n2*L/d2; rd=L;
     } else if(op==='×'){ rn=n1*n2; rd=d1*d2;
-      steps.push({line:'= ('+n1+'×'+n2+') / ('+d1+'×'+d2+')',say:'Multiply the top numbers, and multiply the bottom numbers too.'});
+      steps.push({line:'= ('+n1+'×'+n2+') / ('+d1+'×'+d2+')',say:'Multiply the top numbers, and multiply the bottom numbers too.',sayUr:'Oopar wale numbers ko zarb dein aur neeche wale numbers ko bhi zarb dein.'});
     } else { rn=n1*d2; rd=d1*n2;
-      steps.push({line:'= '+n1+'/'+d1+' × '+d2+'/'+n2,say:'Dividing by a fraction means flipping it over and multiplying.'});
+      steps.push({line:'= '+n1+'/'+d1+' × '+d2+'/'+n2,say:'Dividing by a fraction means flipping it over and multiplying.',sayUr:'Fraction se taqseem karne ka matlab hai usay ulta kar ke zarb dena.'});
     }
     var g=gcd(rn,rd); if(rd<0){rn=-rn;rd=-rd;}
     var ans=(rd/g===1)?fmt(rn/g):(rn/g)+'/'+(rd/g);
-    if(g>1) steps.push({line:'= '+rn+'/'+rd+' = '+ans,say:'Simplify by dividing the top and bottom by '+g+'.'});
+    if(g>1) steps.push({line:'= '+rn+'/'+rd+' = '+ans,say:'Simplify by dividing the top and bottom by '+g+'.',sayUr:'Oopar aur neeche dono ko '+g+' se taqseem kar ke asaan shakal dein.'});
     return makeLesson(n1+'/'+d1+' '+op+' '+n2+'/'+d2,steps,ans);
   }
   /* derivative of a polynomial */
   if(/deriv/.test(s)){
     var expr=s.replace(/.*deriv\w*\s*(?:of)?/,'').replace(/equal.*$/,'').replace(/=.*$/,'').trim();
     var terms=expr.replace(/-/g,'+-').split('+').map(function(t){return t.trim();}).filter(Boolean);
-    var out=[],dsteps=[{line:'d/dx ('+(expr||'x^2')+') = ?',say:'Find the derivative. The rule is: bring the power down, then reduce the power by one.'}];
+    var out=[],dsteps=[{line:'d/dx ('+(expr||'x^2')+') = ?',say:'Find the derivative. The rule is: bring the power down, then reduce the power by one.',sayUr:'Derivative nikaalein. Usool ye hai: power ko neeche la kar zarb dein, phir power mein se ek kam kar dein.'}];
     var ok=terms.length>0;
     terms.forEach(function(t){
       var tm=t.match(/^(-?\d*(?:\.\d+)?)\s*x(?:\s*\^\s*(\d+))?$/);
@@ -9671,9 +9814,9 @@ function solveLocal(rawQ){
       if(tm){ var coef=tm[1]===''?1:(tm[1]==='-'?-1:parseFloat(tm[1]));
         var pw=tm[2]?parseInt(tm[2],10):1;
         var nc=coef*pw, np=pw-1;
-        dsteps.push({line:t+'  →  '+fmt(coef)+'×'+pw+' x^'+np,say:'For this part, '+t+': multiply by the power, the power is '+pw+', the new power will be '+np+'.'});
+        dsteps.push({line:t+'  →  '+fmt(coef)+'×'+pw+' x^'+np,say:'For this part, '+t+': multiply by the power, the power is '+pw+', the new power will be '+np+'.',sayUr:'Is hisse ke liye, '+t+': power se zarb dein, power '+pw+' hai, nayi power '+np+' hogi.'});
         out.push(np===0?fmt(nc):(np===1?fmt(nc)+'x':fmt(nc)+'x^'+np));
-      } else if(cm){ dsteps.push({line:t+'  →  0',say:'A constant number does not change, so its derivative is zero.'}); }
+      } else if(cm){ dsteps.push({line:t+'  →  0',say:'A constant number does not change, so its derivative is zero.',sayUr:'Sabit number badalta nahi, is liye is ka derivative zero hota hai.'}); }
       else ok=false;
     });
     if(ok&&out.length){
@@ -9688,14 +9831,14 @@ function solveLocal(rawQ){
     b=parseFloat(m[3])*(m[2]==='-'?-1:1); c=parseFloat(m[5])*(m[4]==='-'?-1:1);
     var disc=b*b-4*a*c, eq=fmt(a)+'x² '+(b<0?'- '+fmt(-b):'+ '+fmt(b))+'x '+(c<0?'- '+fmt(-c):'+ '+fmt(c))+' = 0';
     if(disc<0) return makeLesson('Roots of '+eq,[
-      {line:eq,say:'Find the roots of '+eq+'.'},
-      {line:'b² - 4ac = '+fmt(disc)+'  (negative)',say:'The discriminant is negative, so there are no real roots.'}],'no real roots');
+      {line:eq,say:'Find the roots of '+eq+'.',sayUr:eq+' ke roots nikaalein.'},
+      {line:'b² - 4ac = '+fmt(disc)+'  (negative)',say:'The discriminant is negative, so there are no real roots.',sayUr:'Discriminant manfi hai, is liye koi asal root nahi hai.'}],'no real roots');
     var r1=(-b+Math.sqrt(disc))/(2*a), r2=(-b-Math.sqrt(disc))/(2*a);
     return makeLesson('Roots of '+eq,[
-      {line:eq,say:'Find the roots. Use the quadratic formula.'},
-      {line:'x = [-b ± √(b²-4ac)] / 2a',say:'x equals minus b, plus or minus the square root of b squared minus four a c, all divided by two a.'},
-      {line:'b²-4ac = '+fmt(b*b)+' - '+fmt(4*a*c)+' = '+fmt(disc),say:'First find the discriminant: '+fmt(disc)+'.'},
-      {line:'x = ('+fmt(-b)+' ± '+fmt(Math.sqrt(disc))+') / '+fmt(2*a),say:'Now put the numbers into the formula.'}],
+      {line:eq,say:'Find the roots. Use the quadratic formula.',sayUr:'Roots nikaalein. Quadratic formula istemaal karein.'},
+      {line:'x = [-b ± √(b²-4ac)] / 2a',say:'x equals minus b, plus or minus the square root of b squared minus four a c, all divided by two a.',sayUr:'x barabar minus b, jama ya minus, b square minus chaar a c ka square root, aur poori cheez taqseem do a.'},
+      {line:'b²-4ac = '+fmt(b*b)+' - '+fmt(4*a*c)+' = '+fmt(disc),say:'First find the discriminant: '+fmt(disc)+'.',sayUr:'Pehle discriminant nikaalein: '+fmt(disc)+'.'},
+      {line:'x = ('+fmt(-b)+' ± '+fmt(Math.sqrt(disc))+') / '+fmt(2*a),say:'Now put the numbers into the formula.',sayUr:'Ab numbers formula mein rakhein.'}],
       'x = '+fmt(r1)+'  or  x = '+fmt(r2),'What are the roots?');
   }
   /* linear equation ax + b = c */
@@ -9703,9 +9846,9 @@ function solveLocal(rawQ){
   if(m){ a=m[1]===''?1:(m[1]==='-'?-1:parseFloat(m[1]));
     b=parseFloat(m[3])*(m[2]==='-'?-1:1); c=parseFloat(m[4]);
     return makeLesson('Solve '+fmt(a)+'x '+(b<0?'- '+fmt(-b):'+ '+fmt(b))+' = '+fmt(c),[
-      {line:fmt(a)+'x '+(b<0?'- '+fmt(-b):'+ '+fmt(b))+' = '+fmt(c),say:'Find the value of x. Keep both sides of the equation equal.'},
-      {line:fmt(a)+'x = '+fmt(c)+' '+(b<0?'+ '+fmt(-b):'- '+fmt(b))+' = '+fmt(c-b),say:'Take the number to the other side, its sign will flip.'},
-      {line:'x = '+fmt(c-b)+' ÷ '+fmt(a),say:'Now divide both sides by '+fmt(a)+'.'}],'x = '+fmt((c-b)/a));
+      {line:fmt(a)+'x '+(b<0?'- '+fmt(-b):'+ '+fmt(b))+' = '+fmt(c),say:'Find the value of x. Keep both sides of the equation equal.',sayUr:'x ki qeemat nikaalein. Equation ki dono taraf barabar rakhein.'},
+      {line:fmt(a)+'x = '+fmt(c)+' '+(b<0?'+ '+fmt(-b):'- '+fmt(b))+' = '+fmt(c-b),say:'Take the number to the other side, its sign will flip.',sayUr:'Number ko doosri taraf le jayein, is ka sign badal jaye ga.'},
+      {line:'x = '+fmt(c-b)+' ÷ '+fmt(a),say:'Now divide both sides by '+fmt(a)+'.',sayUr:'Ab dono taraf ko '+fmt(a)+' se taqseem karein.'}],'x = '+fmt((c-b)/a));
   }
   /* power / square / cube */
   m=s.match(/(-?\d+(?:\.\d+)?)\s*(?:to the power of|\^)\s*(-?\d+(?:\.\d+)?)/) ||
@@ -9718,16 +9861,16 @@ function solveLocal(rawQ){
   if(m){ a=parseFloat(m[1]); b=parseFloat(m[2]); c=Math.pow(a,b);
     var rep=[]; for(var i=0;i<Math.min(b,6);i++) rep.push(fmt(a));
     return makeLesson(fmt(a)+' ki power '+fmt(b),[
-      {line:fmt(a)+' ^ '+fmt(b)+' = ?',say:fmt(a)+' to the power '+fmt(b)+' means multiply '+fmt(a)+' by itself '+fmt(b)+' times.'},
-      {line:'= '+rep.join(' × ')+(b>6?' × …':''),say:'Write it out as repeated multiplication.'}],fmt(c));
+      {line:fmt(a)+' ^ '+fmt(b)+' = ?',say:fmt(a)+' to the power '+fmt(b)+' means multiply '+fmt(a)+' by itself '+fmt(b)+' times.',sayUr:fmt(a)+' ki power '+fmt(b)+' ka matlab hai '+fmt(a)+' ko khud se '+fmt(b)+' baar zarb dena.'},
+      {line:'= '+rep.join(' × ')+(b>6?' × …':''),say:'Write it out as repeated multiplication.',sayUr:'Isay baar baar zarb ki shakal mein likhein.'}],fmt(c));
   }
   /* pythagoras with numbers */
   if(/pythag|hypotenuse/.test(s)){ var pn=nums(s);
     if(pn.length>=2){ a=pn[0]; b=pn[1]; c=Math.sqrt(a*a+b*b);
       return makeLesson('Hypotenuse '+fmt(a)+', '+fmt(b),[
-        {line:'c² = a² + b²',say:'Pythagoras rule: the hypotenuse squared equals a squared plus b squared.'},
-        {line:'c² = '+fmt(a*a)+' + '+fmt(b*b)+' = '+fmt(a*a+b*b),say:'Square the two shorter sides and add them.'},
-        {line:'c = √'+fmt(a*a+b*b),say:'Now take the square root.'}],fmt(c)); } }
+        {line:'c² = a² + b²',say:'Pythagoras rule: the hypotenuse squared equals a squared plus b squared.',sayUr:'Pythagoras ka usool: hypotenuse square barabar a square jama b square.'},
+        {line:'c² = '+fmt(a*a)+' + '+fmt(b*b)+' = '+fmt(a*a+b*b),say:'Square the two shorter sides and add them.',sayUr:'Do chhoti sides ka square le kar dono ko jama karein.'},
+        {line:'c = √'+fmt(a*a+b*b),say:'Now take the square root.',sayUr:'Ab square root lein.'}],fmt(c)); } }
   /* simple arithmetic */
   var arith=s.replace(/what is|calculate|find|equals?|\?/g,' ')
     .replace(/\bplus\b/g,'+').replace(/\bminus\b/g,'-')
@@ -9742,7 +9885,7 @@ function solveLocal(rawQ){
         if(toks[pos]==='-'){pos++;return -parseF();} return parseFloat(toks[pos++]); };
       var val=parseE();
       if(isFinite(val)) return makeLesson(arith.replace(/\*/g,'×').replace(/\//g,'÷'),[
-        {line:arith.replace(/\*/g,' × ').replace(/\//g,' ÷ ')+' = ?',say:'Let us calculate step by step. Multiply and divide first, then add and subtract.'}],fmt(val));
+        {line:arith.replace(/\*/g,' × ').replace(/\//g,' ÷ ')+' = ?',say:'Let us calculate step by step. Multiply and divide first, then add and subtract.',sayUr:'Chaliye qadam ba qadam hisaab karte hain. Pehle zarb aur taqseem, phir jama aur minus.'}],fmt(val));
     }catch(e){}
   }
   return null;
@@ -9758,6 +9901,81 @@ window.ClientSmart=function(q){
 };
 })();
 
+</script>
+
+<div id="recSync" style="position:fixed;left:10px;right:10px;bottom:10px;z-index:9999;background:#22304a;color:#eef3ff;border-radius:16px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.5);font-family:system-ui,sans-serif;max-height:40vh;overflow:auto">
+<div style="font-weight:800;font-size:16px;text-align:center;margin-bottom:8px">Recorded Lectures — White Board Sync</div>
+<div id="recBtns" style="display:grid;grid-template-columns:1fr 1fr;gap:8px"></div>
+<div style="font-size:13px;line-height:1.55;margin-top:8px;text-align:center;color:#c9d6f2">White board par awaaz word-to-word sync chalegi: <b>Exponents Sehrish ki apni recording</b>, baqi lectures <b>Gemini Charon</b> awaaz. Sawal chips 1–17 par <b>Gemini Zephyr</b>, chips 18–40 par <b>Gemini Aoede</b> awaaz hai (Charon nahi, Sehrish ki recording nahi). </div>
+<audio id="recAudio" preload="none"></audio>
+</div>
+<script>
+(function(){
+  var __bbSup=0; try{ if(window.speechSynthesis){ var __sp=speechSynthesis.speak.bind(speechSynthesis); speechSynthesis.speak=function(u){ if(Date.now()<__bbSup) return; __sp(u); }; } }catch(e){}
+  function loadAudio(item,cb){ if(item._url){cb(item._url);return;} fetch(item.src).then(function(r){return r.text();}).then(function(t){ var bin=atob(t.trim()); var arr=new Uint8Array(bin.length); for(var i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i); item._url=URL.createObjectURL(new Blob([arr],{type:'audio/mpeg'})); cb(item._url); }).catch(function(){}); }
+  
+  document.addEventListener('click',function(e){
+    if(e.target && e.target.closest && e.target.closest('#voice')){ e.stopImmediatePropagation(); e.preventDefault(); }
+  },true);
+  var LEC={"derivative": {"label": "Lecture 1 Derivative \u2014 Charon", "starts": [0.0, 7.45, 14.95, 24.16, 34.36, 45.78, 55.01, 64.65], "dur": 69.19, "src": "boardbuddy-audio/a00.b64.txt"}, "pythagoras": {"label": "Lecture 2 Pythagoras \u2014 Charon", "starts": [0.0, 9.04, 13.65, 18.3, 22.02, 31.09], "dur": 37.92, "src": "boardbuddy-audio/a01.b64.txt"}, "linear": {"label": "Lecture 3 Linear Equation \u2014 Charon", "starts": [0.0, 5.98, 13.48, 16.13, 24.92, 29.16], "dur": 32.45, "src": "boardbuddy-audio/a02.b64.txt"}, "quadratic": {"label": "Lecture 4 Parabola \u2014 Charon", "starts": [0.0, 4.81, 10.11, 15.87, 20.99, 25.65, 29.81, 33.81], "dur": 35.47, "src": "boardbuddy-audio/a03.b64.txt"}, "area": {"label": "Lecture 5 Area of Triangle \u2014 Charon", "starts": [0.0, 3.62, 6.79, 9.45, 18.03], "dur": 21.96, "src": "boardbuddy-audio/a04.b64.txt"}, "percent": {"label": "Lecture 6 Percentage \u2014 Charon", "starts": [0.0, 5.04, 9.15, 13.76, 18.47], "dur": 22.67, "src": "boardbuddy-audio/a05.b64.txt"}, "fractions": {"label": "Lecture 7 Fractions \u2014 Charon", "starts": [0.0, 6.93, 13.21, 19.33, 24.86, 28.67], "dur": 32.08, "src": "boardbuddy-audio/a06.b64.txt"}, "circle": {"label": "Lecture 8 Area of Circle \u2014 Charon", "starts": [0.0, 5.82, 9.8, 13.46, 23.34, 28.12], "dur": 33.53, "src": "boardbuddy-audio/a07.b64.txt"}, "exponents": {"label": "Lecture 9 Exponents — Sehrish ki apni recording", "starts": [0.25, 4.5, 8.45, 11.8, 20.55], "dur": 25.32, "src": "boardbuddy-audio/a08.b64.txt"}, "brainstorm": {"label": "Lecture 10 Brainstorm \u2014 Charon", "starts": [0.0, 5.75, 11.46, 16.71, 23.95, 29.81], "dur": 34.41, "src": "boardbuddy-audio/a09.b64.txt"}};
+  var audio=document.getElementById('recAudio');
+  var wrap=document.getElementById('recBtns');
+  var timer=null, cur=null, curBtn=null;
+  function beatAt(t){ var b=0; for(var i=0;i<cur.starts.length;i++) if(t>=cur.starts[i]) b=i; return b; }
+  function syncStep(){
+    if(!cur||!window.TutorApp||!TutorApp.state||!TutorApp.state.lesson) return;
+    var want=beatAt(audio.currentTime);
+    if(TutorApp.state.beat!==want) TutorApp.goTo(want,true);
+  }
+  Object.keys(LEC).forEach(function(key){
+    var btn=document.createElement('button');
+    btn.textContent='▶ '+LEC[key].label;
+    btn.style.cssText='padding:9px 6px;border:0;border-radius:12px;background:#2f6bff;color:#fff;font-size:14px;font-weight:800;cursor:pointer';
+    btn.addEventListener('click',function(){
+      if(cur===LEC[key] && !audio.paused){ audio.pause(); btn.textContent='▶ '+LEC[key].label; return; }
+      if(curBtn&&cur) curBtn.textContent='▶ '+cur.label;
+      cur=LEC[key]; curBtn=btn;
+      var L=window.LESSONS&&window.LESSONS[key];
+      if(L&&L.beats){ L.beats.forEach(function(b,i){ var nx=(i+1<cur.starts.length)?cur.starts[i+1]:cur.dur; b.dur=Math.max(800,Math.round((nx-cur.starts[i])*1000)); }); }
+      if(window.TutorApp){ TutorApp.setCaptionLang&&TutorApp.setCaptionLang('ur'); TutorApp.start(key); }
+      var bw=document.querySelector('.boardwrap'); if(bw) bw.scrollIntoView({behavior:'smooth',block:'start'});
+      __bbSup=Date.now()+3000; try{speechSynthesis.cancel();}catch(e){}
+      loadAudio(cur,function(u){ audio.src=u; audio.currentTime=0; var pr=audio.play(); if(pr&&pr.catch) pr.catch(function(){}); });
+      btn.textContent='❚❚ Roko — '+cur.label;
+      if(timer) clearInterval(timer);
+      timer=setInterval(syncStep,100);
+    });
+    wrap.appendChild(btn);
+  });
+  audio.addEventListener('ended',function(){ if(timer) clearInterval(timer); if(curBtn&&cur) curBtn.textContent='↻ Dobara — '+cur.label; });
+
+  var CHIPS={"Why is the derivative of x² equal to 2x?": {"label": "Chip 1 Derivative — Gemini Zephyr", "dur": 9.57, "src": "boardbuddy-audio/a10.b64.txt"}, "Find the roots of x² − 4x + 3": {"label": "Chip 2 Roots — Gemini Zephyr", "dur": 10.71, "src": "boardbuddy-audio/a11.b64.txt"}, "Explain Pythagoras": {"label": "Chip 3 Pythagoras — Gemini Zephyr", "dur": 6.97, "src": "boardbuddy-audio/a12.b64.txt"}, "Area of a triangle with base 8 and height 6": {"label": "Chip 4 Triangle Area — Gemini Zephyr", "dur": 9.25, "src": "boardbuddy-audio/a13.b64.txt"}, "What is 25% of 80?": {"label": "Chip 5 Percentage — Gemini Zephyr", "dur": 8.63, "src": "boardbuddy-audio/a14.b64.txt"}, "Add 1/2 and 1/4": {"label": "Chip 6 Fractions — Gemini Zephyr", "dur": 7.01, "src": "boardbuddy-audio/a15.b64.txt"}, "Area of a circle with radius 3": {"label": "Chip 7 Circle Area — Gemini Zephyr", "dur": 10.51, "src": "boardbuddy-audio/a16.b64.txt"}, "What is 2 to the power of 4?": {"label": "Chip 8 Power — Gemini Zephyr", "dur": 6.37, "src": "boardbuddy-audio/a17.b64.txt"}, "A car accelerates from 5 m/s to 25 m/s in 8 s": {"label": "Chip 9 Acceleration Car — Gemini Zephyr", "dur": 10.23, "src": "boardbuddy-audio/a18.b64.txt"}, "Balance Fe + O2 -> Fe2O3": {"label": "Chip 10 Balancing — Gemini Zephyr", "dur": 10.4, "src": "boardbuddy-audio/a19.b64.txt"}, "A 12 V supply across a 4 ohm resistor — find current": {"label": "Chip 11 Current — Gemini Zephyr", "dur": 5.65, "src": "boardbuddy-audio/a20.b64.txt"}, "A force of 20 N acts on 5 kg — find acceleration": {"label": "Chip 12 Force Acceleration — Gemini Zephyr", "dur": 9.21, "src": "boardbuddy-audio/a21.b64.txt"}, "A force of 20 N moves an object 5 m — find work": {"label": "Chip 13 Work — Gemini Zephyr", "dur": 7.49, "src": "boardbuddy-audio/a22.b64.txt"}, "A wave has frequency 50 Hz and wavelength 2 m — find speed": {"label": "Chip 14 Wave Speed — Gemini Zephyr", "dur": 5.31, "src": "boardbuddy-audio/a23.b64.txt"}, "Light travels at 2 x 10^8 m/s — find refractive index": {"label": "Chip 15 Refractive Index — Gemini Zephyr", "dur": 11.19, "src": "boardbuddy-audio/a24.b64.txt"}, "A block of mass 2 kg has volume 0.5 m3 — find density": {"label": "Chip 16 Density — Gemini Zephyr", "dur": 13.07, "src": "boardbuddy-audio/a25.b64.txt"}, "A force of 50 N acts on 2 m2 — find pressure": {"label": "Chip 17 Pressure — Gemini Zephyr", "dur": 9.62, "src": "boardbuddy-audio/a26.b64.txt"}, "Heat 2 kg of water by 30 C — find the heat": {"label": "Chip 18 Heat Water — Gemini Aoede", "dur": 11.28, "src": "boardbuddy-audio/a27.b64.txt"}, "A 12 V supply drives 2 A — find the power": {"label": "Chip 19 Power — Gemini Aoede", "dur": 4.72, "src": "boardbuddy-audio/a28.b64.txt"}, "A gas occupies 2 L at 3 atm — find volume at 6 atm": {"label": "Chip 20 Gas Volume — Gemini Aoede", "dur": 7.46, "src": "boardbuddy-audio/a29.b64.txt"}, "0.5 mol in 2 L — find the molarity": {"label": "Chip 21 Molarity — Gemini Aoede", "dur": 6.58, "src": "boardbuddy-audio/a30.b64.txt"}, "A ball is projected at 20 m/s at 30 degrees — find maximum height": {"label": "Chip 22 Projectile Height — Gemini Aoede", "dur": 11.18, "src": "boardbuddy-audio/a31.b64.txt"}, "A force of 20 N acts at 0.5 m — find torque": {"label": "Chip 23 Torque — Gemini Aoede", "dur": 4.99, "src": "boardbuddy-audio/a32.b64.txt"}, "A gas absorbs 500 J and does 200 J — find internal energy": {"label": "Chip 24 Internal Energy — Gemini Aoede", "dur": 7.64, "src": "boardbuddy-audio/a33.b64.txt"}, "Two charges of 2 µC and 3 µC at 0.3 m — find force": {"label": "Chip 25 Charges Force — Gemini Aoede", "dur": 9.59, "src": "boardbuddy-audio/a34.b64.txt"}, "A transformer changes 240 V to 12 V with 1000 turns in the primary — find secondary turns": {"label": "Chip 26 Transformer — Gemini Aoede", "dur": 8.26, "src": "boardbuddy-audio/a35.b64.txt"}, "Find the moles in 36 g of H2O": {"label": "Chip 27 Moles — Gemini Aoede", "dur": 5.83, "src": "boardbuddy-audio/a36.b64.txt"}, "Find the pH of a 0.001 M HCl solution": {"label": "Chip 28 pH — Gemini Aoede", "dur": 7.64, "src": "boardbuddy-audio/a37.b64.txt"}, "Neutralise sulphuric acid with sodium hydroxide": {"label": "Chip 29 Neutralise — Gemini Aoede", "dur": 11.39, "src": "boardbuddy-audio/a38.b64.txt"}, "Two masses of 10 kg and 20 kg are 2 m apart — find gravitational force": {"label": "Chip 30 Gravitation — Gemini Aoede", "dur": 10.53, "src": "boardbuddy-audio/a39.b64.txt"}, "A 2 kg mass on a 200 N/m spring — find period": {"label": "Chip 31 Spring Period — Gemini Aoede", "dur": 11.71, "src": "boardbuddy-audio/a40.b64.txt"}, "An AC supply has a peak voltage of 340 V — find rms voltage": {"label": "Chip 32 RMS Voltage — Gemini Aoede", "dur": 9.5, "src": "boardbuddy-audio/a41.b64.txt"}, "The flux through a 200-turn coil changes by 0.05 Wb in 0.1 s — find induced emf": {"label": "Chip 33 Induced EMF — Gemini Aoede", "dur": 10.58, "src": "boardbuddy-audio/a42.b64.txt"}, "A current of 2 A passes for 30 min through copper solution — find mass deposited": {"label": "Chip 34 Electrolysis Mass — Gemini Aoede", "dur": 9.96, "src": "boardbuddy-audio/a43.b64.txt"}, "A wire of length 0.5 m carrying current 2 A in magnetic field 0.4 T — find force on wire": {"label": "Chip 35 Magnetic Force — Gemini Aoede", "dur": 9.68, "src": "boardbuddy-audio/a44.b64.txt"}, "A capacitor of 10 µF is charged to 12 V — find energy stored": {"label": "Chip 36 Capacitor Energy — Gemini Aoede", "dur": 8.11, "src": "boardbuddy-audio/a45.b64.txt"}, "Light of wavelength 500 nm — find photon energy": {"label": "Chip 37 Photon Energy — Gemini Aoede", "dur": 8.82, "src": "boardbuddy-audio/a46.b64.txt"}, "AND gate with inputs 1 and 0 — find output": {"label": "Chip 38 AND Gate — Gemini Aoede", "dur": 6.85, "src": "boardbuddy-audio/a47.b64.txt"}, "Find the oxidation number of S in H2SO4": {"label": "Chip 39 Oxidation Sulphur — Gemini Aoede", "dur": 9.47, "src": "boardbuddy-audio/a48.b64.txt"}, "Find the oxidation number of Mn in KMnO4": {"label": "Chip 40 Oxidation Manganese — Gemini Aoede", "dur": 9.34, "src": "boardbuddy-audio/a49.b64.txt"}};
+  var chipTimer=null;
+  document.addEventListener('click',function(e){
+    var b=e.target&&e.target.closest?e.target.closest('#examples .chip'):null;
+    if(!b) return;
+    var item=CHIPS[b.textContent.trim()];
+    if(!item) return;
+    b.title=item.label;
+    if(timer) clearInterval(timer);
+    if(chipTimer) clearInterval(chipTimer);
+    cur=null;
+    setTimeout(function(){
+      if(window.TutorApp&&TutorApp.setCaptionLang) TutorApp.setCaptionLang('ur');
+      __bbSup=Date.now()+3000; try{speechSynthesis.cancel();}catch(e){}
+      loadAudio(item,function(u){ audio.src=u; audio.currentTime=0; var pr=audio.play(); if(pr&&pr.catch) pr.catch(function(){}); });
+      chipTimer=setInterval(function(){
+        if(!window.TutorApp||!TutorApp.state||!TutorApp.state.lesson||!TutorApp.state.lesson.beats) return;
+        var n=TutorApp.state.lesson.beats.length; if(!n) return;
+        var want=Math.min(n-1,Math.floor((audio.currentTime/Math.max(0.1,item.dur))*n));
+        if(TutorApp.state.beat!==want) TutorApp.goTo(want,true);
+        if(audio.ended) clearInterval(chipTimer);
+      },120);
+    },350);
+  },true);
+  window.__chipSync={chips:CHIPS};
+  window.__recSync={audio:audio,lec:LEC,getCur:function(){return cur;},beatAt:function(t){return cur?beatAt(t):-1;}};
+})();
 </script>
 </body>
 </html>
