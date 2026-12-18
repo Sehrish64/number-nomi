@@ -306,6 +306,34 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:none;box-s
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
 </style>
+<style id="white-fix">
+/* White fix preview: blue/purple premium theme removed, page + lectures white */
+:root{--acc:#1c2433;--acc2:#1c2433;--gold:#1c2433;--ring:0 0 0 3px rgba(28,36,51,.18)}
+body,body.light{background:#f7f7f4!important;color:#1c2433!important}
+.logo b{background:none!important;-webkit-background-clip:initial;background-clip:initial;color:#1c2433!important}
+.tag,.vbtn,.modes{background:#fff!important;color:#41505f!important;border-color:#e0e0da!important}
+.mode{color:#5f6b7a!important}
+.mode.on,.play,.promptrow button,.coursetabs button.on{background:#1c2433!important;border-color:#1c2433!important;color:#fff!important;box-shadow:none!important}
+.boardwrap,.bcanvas{background:#ffffff!important;box-shadow:0 14px 36px rgba(0,0,0,.10),0 0 0 1px #e6e6e0!important}
+body.darkboard .boardwrap{background:#fff!important}
+body.darkboard #board{filter:none!important}
+.caption,.quiz,.ask,.planner,.course,.boardapp,.lib,.teacher,.why,.brainpanel{background:#fff!important;border-color:#e3e3de!important;color:#2b3542!important;box-shadow:0 10px 28px rgba(0,0,0,.07)!important}
+.planner::before{background:#e3e3de!important}
+button{background:#fff!important;border-color:#dcdcd6!important;color:#24303d!important}
+button:hover{background:#f2f2ee!important;border-color:#c9c9c2!important;box-shadow:none!important}
+.chip,.examples .chip,.attachbtn,.extracthead button,.pshow,.courseex .chip{background:#fff!important;border-color:#dcdcd6!important;color:#24303d!important;box-shadow:none!important}
+.chip:hover,.examples .chip:hover,.chapters button:hover{border-color:#9aa3ad!important;box-shadow:none!important}
+.inputrow input,.promptrow input,.extract textarea,select,.tbeat textarea,.tquiz input,.brainpanel textarea{background:#fff!important;border-color:#dcdcd6!important;color:#1c2433!important}
+.qtitle,.course h3,.libhead h3{color:#1c2433!important}
+#cap .w.hl{color:#1c2433!important;background:#ecece6!important;box-shadow:0 0 0 2px #ecece6!important}
+.caption .spk{background:#1c2433!important;box-shadow:none!important}
+.dot{background:#d8d8d2!important}.dot.on{background:#1c2433!important}.dot.cur{background:#5f6b7a!important;box-shadow:none!important}
+.chapters button.on{background:#f2f2ee!important;border-color:#1c2433!important}
+#chapterLectures,[id^="chapterLectures-"]{background:#ffffff!important;color:#1c2433!important;border:1px solid #e3e3de!important;box-shadow:0 10px 30px rgba(0,0,0,.08)!important}
+#recBtns button,[id^="chapBtns"] button{background:#ffffff!important;color:#1c2433!important;border:1px solid #d8d8d2!important;box-shadow:none!important}
+#recBtns button:hover,[id^="chapBtns"] button:hover{background:#f2f2ee!important}
+[id^="chapCaption"]{background:#ffffff!important;color:#1c2433!important;border:1px solid #e6e6e0}
+</style>
 </head>
 <body>
 <header style="max-width:1000px;margin:0 auto 12px;background:#fff8ef;border:2px solid #f2c894;border-radius:16px;padding:12px 14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,system-ui,sans-serif">
@@ -9904,9 +9932,9 @@ window.ClientSmart=function(q){
 </script>
 
 
-<div id="chapterLectures" style="max-width:980px;margin:18px auto 46vh;padding:16px;background:#22304a;color:#eef3ff;border-radius:16px;font-family:system-ui,sans-serif">
+<div id="chapterLectures" style="max-width:980px;margin:18px auto 46vh;padding:16px;background:#ffffff;color:#1c2433;border:1px solid #e3e3de;box-shadow:0 10px 30px rgba(0,0,0,.08);border-radius:16px;font-family:system-ui,sans-serif">
 <div style="font-weight:800;font-size:18px;text-align:center">Chapter Lectures — Class 9 Physics + Chemistry</div>
-<div style="font-size:13px;text-align:center;color:#c9d6f2;margin:6px 0 12px">Batch 1 ke 17 chapter lectures, awaaz <b>Gemini Kore</b> (Sehrish ki recording nahi). Heading crop hai, audio click par lazy load hoga.</div>
+<div style="font-size:13px;text-align:center;color:#5f6b7a;margin:6px 0 12px">Batch 1 ke 17 chapter lectures, awaaz <b>Gemini Kore</b> (Sehrish ki recording nahi). Heading crop hai, audio click par lazy load hoga.</div>
 <div id="chapBtns" style="display:grid;grid-template-columns:1fr 1fr;gap:8px"></div>
 <div id="chapCaption" style="margin-top:12px;background:#fbf8f1;color:#1c2433;border-radius:12px;padding:14px;font-size:17px;line-height:1.6;min-height:54px">Chapter chuno, board par line yahan chalegi.</div>
 <audio id="chapAudio" preload="none"></audio>
@@ -9918,7 +9946,7 @@ window.ClientSmart=function(q){
  function load(item,cb){if(item._url){cb(item._url);return;}fetch(item.src).then(function(r){return r.text();}).then(function(t){var bin=atob(t.trim());var arr=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);item._url=URL.createObjectURL(new Blob([arr],{type:'audio/mpeg'}));cb(item._url);});}
  CHAP.forEach(function(item){
   var b=document.createElement('button');b.type='button';b.textContent='▶ '+item.label;
-  b.style.cssText='padding:9px 6px;border:0;border-radius:12px;background:#7c4dff;color:#fff;font-size:13px;font-weight:800;cursor:pointer;text-align:left';
+  b.style.cssText='padding:9px 6px;border:0;border-radius:12px;background:#ffffff;color:#1c2433;border:1px solid #d8d8d2;font-size:13px;font-weight:800;cursor:pointer;text-align:left';
   b.addEventListener('click',function(){
    if(cur===item&&!audio.paused){audio.pause();b.textContent='▶ '+item.label;return;}
    if(curBtn&&cur)curBtn.textContent='▶ '+cur.label;
@@ -9934,10 +9962,10 @@ window.ClientSmart=function(q){
  window.__chapterSync={items:CHAP,audio:audio};
 })();
 </script>
-<div id="recSync" style="position:fixed;left:10px;right:10px;bottom:10px;z-index:9999;background:#22304a;color:#eef3ff;border-radius:16px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.5);font-family:system-ui,sans-serif;max-height:40vh;overflow:auto">
+<div id="recSync" style="position:fixed;left:10px;right:10px;bottom:10px;z-index:9999;background:#ffffff;color:#1c2433;border:1px solid #e3e3de;border-radius:16px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.5);font-family:system-ui,sans-serif;max-height:40vh;overflow:auto">
 <div style="font-weight:800;font-size:16px;text-align:center;margin-bottom:8px">Recorded Lectures — White Board Sync</div>
 <div id="recBtns" style="display:grid;grid-template-columns:1fr 1fr;gap:8px"></div>
-<div style="font-size:13px;line-height:1.55;margin-top:8px;text-align:center;color:#c9d6f2">White board par awaaz word-to-word sync chalegi: <b>Exponents Sehrish ki apni recording</b>, baqi lectures <b>Gemini Charon</b> awaaz. Sawal chips 1–17 par <b>Gemini Zephyr</b>, chips 18–40 par <b>Gemini Aoede</b> awaaz hai (Charon nahi, Sehrish ki recording nahi). </div>
+<div style="font-size:13px;line-height:1.55;margin-top:8px;text-align:center;color:#5f6b7a">White board par awaaz word-to-word sync chalegi: <b>Exponents Sehrish ki apni recording</b>, baqi lectures <b>Gemini Charon</b> awaaz. Sawal chips 1–17 par <b>Gemini Zephyr</b>, chips 18–40 par <b>Gemini Aoede</b> awaaz hai (Charon nahi, Sehrish ki recording nahi). </div>
 <audio id="recAudio" preload="none"></audio>
 </div>
 <script>
@@ -9961,7 +9989,7 @@ window.ClientSmart=function(q){
   Object.keys(LEC).forEach(function(key){
     var btn=document.createElement('button');
     btn.textContent='▶ '+LEC[key].label;
-    btn.style.cssText='padding:9px 6px;border:0;border-radius:12px;background:#2f6bff;color:#fff;font-size:14px;font-weight:800;cursor:pointer';
+    btn.style.cssText='padding:9px 6px;border:0;border-radius:12px;background:#ffffff;color:#1c2433;border:1px solid #d8d8d2;font-size:14px;font-weight:800;cursor:pointer';
     btn.addEventListener('click',function(){
       if(cur===LEC[key] && !audio.paused){ audio.pause(); btn.textContent='▶ '+LEC[key].label; return; }
       if(curBtn&&cur) curBtn.textContent='▶ '+cur.label;
