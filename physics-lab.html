@@ -186,6 +186,19 @@ input[type=range]{width:100%;height:30px;accent-color:var(--teal)}
 .board-ans{margin-top:10px}
 @media(max-width:600px){.tabs{gap:13px;padding:0 12px}.tabs button{font-size:13px}.quiz-q h3{font-size:15.5px}.qopt{font-size:15px}}
 .tabs{gap:10px;padding-left:12px}.tabs button{font-size:12.5px;letter-spacing:.02em}@media(max-width:600px){.tabs{gap:9px;padding:0 8px;overflow-x:visible}.tabs button{font-size:11.5px}}
+
+/* Suno — chapter recording (Sehrish ki apni awaaz), audio click par load hota hai */
+.suno-box{display:flex;align-items:center;gap:12px;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin:12px 0 14px;max-width:520px}
+.suno-btn{flex:0 0 auto;display:inline-flex;align-items:center;gap:8px;background:var(--teal-deep);color:#fff;font-weight:700;font-size:16px;border-radius:999px;padding:11px 20px;min-height:48px;box-shadow:0 2px 8px #3f7f8e44}
+.suno-btn:active{transform:scale(.97)}
+.suno-btn svg{width:16px;height:16px;fill:#fff}
+.suno-meta{flex:1;min-width:0}
+.suno-meta b{display:block;color:var(--navy);font-size:15px;line-height:19px}
+.suno-meta span{display:block;color:var(--muted);font-size:13px;line-height:17px;margin-top:1px}
+.suno-track{height:6px;background:var(--line-soft);border-radius:4px;margin-top:8px;overflow:hidden;cursor:pointer}
+.suno-fill{height:100%;width:0;background:var(--teal);border-radius:4px}
+@media(max-width:560px){.suno-box{flex-direction:column;align-items:stretch}.suno-btn{justify-content:center}.suno-badge{align-self:flex-start}}
+.suno-badge{flex:0 0 auto;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--teal-deep);border:1.5px solid var(--teal);border-radius:999px;padding:3px 9px}
 </style></head>
 <body>
 <div class="app">
@@ -1720,14 +1733,47 @@ function wireQuiz(){
  const r=$('qReset');if(r)r.onclick=()=>renderBody();
  document.querySelectorAll('[data-reveal]').forEach(b=>b.onclick=()=>{const t=$(b.dataset.reveal);if(t){t.hidden=!t.hidden;b.textContent=t.hidden?(b.dataset.reveal==='boardNumAns'?'Hal dekho':'Model jawab dekho'):'Band karo'}});
 }
+
+/* Suno: chapter recording map — sirf jin chapters ki recording aayi hai */
+const CHAPTER_AUDIO={
+ '9|Measurement':{label:'Chapter 1 \u00b7 Measurement',src:'audio/class9-ch1-measurement.js',dur:'0:49'},
+ '9|Kinematics':{label:'Chapter 2 \u00b7 Kinematics',src:'audio/class9-ch2-kinematics.js',dur:'0:45'},
+ "9|Dynamics (Newton's laws)":{label:'Chapter 3 \u00b7 Dynamics',src:'audio/class9-ch3-dynamics.js',dur:'0:43'},
+ '9|Work and Energy':{label:'Chapter 4 \u00b7 Work and Energy',src:'audio/class9-ch4-work-and-energy.js',dur:'0:40'},
+ '9|Thermal Properties':{label:'Chapter 5 \u00b7 Thermal Properties',src:'audio/class9-ch5-thermal-properties.js',dur:'0:46'}
+};
+let sunoAudio=null;
+const SUNO_PLAY='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l9 6-9 6z"/></svg>';
+const SUNO_PAUSE='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg>';
+function sunoHtml(L){
+ const a=CHAPTER_AUDIO[L.cls+'|'+L.chapter];if(!a)return '';
+ return `<div class="suno-box"><button type="button" class="suno-btn" id="sunoBtn" aria-label="${a.label} ki recording suno">${SUNO_PLAY}<span id="sunoBtnTxt">Suno</span></button><div class="suno-meta"><b>${a.label}</b><span>Awaaz: Sehrish ki apni recording \u00b7 <span id="sunoTime">0:00 / ${a.dur}</span></span><div class="suno-track" id="sunoTrack"><div class="suno-fill" id="sunoFill"></div></div></div></div>`;
+}
+function fmtT(s){s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function wireSuno(){
+ if(sunoAudio){sunoAudio.pause();sunoAudio.removeAttribute('src');sunoAudio.load();sunoAudio=null}
+ const btn=$('sunoBtn');if(!btn)return;
+ const L=LESSONS[idx],a=CHAPTER_AUDIO[L.cls+'|'+L.chapter];if(!a)return;
+ btn.onclick=()=>{
+  if(!sunoAudio){
+   sunoAudio=new Audio();sunoAudio.preload='none';const sc=document.createElement('script');sc.src=a.src;sc.onload=()=>{sunoAudio.src='data:audio/mpeg;base64,'+window.SUNO_B64;sunoAudio.play()};document.head.appendChild(sc);
+   sunoAudio.ontimeupdate=()=>{const f=$('sunoFill'),t=$('sunoTime');if(f&&sunoAudio.duration)f.style.width=(sunoAudio.currentTime/sunoAudio.duration*100)+'%';if(t)t.textContent=fmtT(sunoAudio.currentTime)+' / '+(sunoAudio.duration?fmtT(sunoAudio.duration):a.dur)};
+   sunoAudio.onended=()=>{btn.firstChild.outerHTML=SUNO_PLAY;$('sunoBtnTxt').textContent='Phir suno'};
+  }
+  if(sunoAudio.paused){sunoAudio.play();btn.firstChild.outerHTML=SUNO_PAUSE;$('sunoBtnTxt').textContent='Ruko'}
+  else{sunoAudio.pause();btn.firstChild.outerHTML=SUNO_PLAY;$('sunoBtnTxt').textContent='Suno'}
+ };
+ const tr=$('sunoTrack');
+ if(tr)tr.onclick=e=>{if(sunoAudio&&sunoAudio.duration){const r=tr.getBoundingClientRect();sunoAudio.currentTime=(e.clientX-r.left)/r.width*sunoAudio.duration}};
+}
 function renderBody(){
  const L=LESSONS[idx],p=vals[0];let h='';
- if(tab==='overview')h=`<h2>${L.title}</h2><p class="lede">${L.lede}</p><p class="lede">${L.lede2}</p><ul class="features">${L.features.map((f,i)=>`<li><span class="fi">${svgIc(['battery','resistor','meter'][i]||'bulb')}</span>${f}</li>`).join('')}</ul><div id="sld"></div><p class="hintline">Drag = ghumao · Q/E = rotate · WASD = pan · Scroll = zoom</p>`;
+ if(tab==='overview')h=`<h2>${L.title}</h2>${sunoHtml(L)}<p class="lede">${L.lede}</p><p class="lede">${L.lede2}</p><ul class="features">${L.features.map((f,i)=>`<li><span class="fi">${svgIc(['battery','resistor','meter'][i]||'bulb')}</span>${f}</li>`).join('')}</ul><div id="sld"></div><p class="hintline">Drag = ghumao · Q/E = rotate · WASD = pan · Scroll = zoom</p>`;
  if(tab==='parts')h=`<h2>Components</h2><p class="lede">Is model ke hissa — callout par click karein ya slider badlein.</p>${L.parts.map((q,i)=>`<div class="part"><span class="sw" style="background:${['#18213d','#d0412f','#1aa3a1','#c0652d'][i%4]}"></span><div><b>${q[1]}</b><span>${q[2]}</span></div></div>`).join('')}`;
  if(tab==='formula')h=L.formula?`<h2>Formula</h2><p class="lede">Slider ke saath values live update hoti hain.</p>${L.formula(p).map(f=>`<div class="eq"><b>${f[0]}:</b> ${f[1]}${f[2]}</div>`).join('')}<div id="sld"></div>`:`<h2>Formula</h2><div class="eq">${liveHtml()}</div><div id="sld"></div>`;
  if(tab==='example')h=L.example?`<h2>Numerical</h2>${L.example(p)}`:`<h2>Numerical</h2><p><b>Sawal:</b> ${L.sliders[0].l} = ${p} ${L.sliders[0].u} par ${L.title} ka natija?</p><div class="eq">${liveHtml()}</div>`;
  if(tab==='quiz')h=quizHtml();
- $('body').innerHTML=h;
+ $('body').innerHTML=h;wireSuno();
  if(tab==='quiz')wireQuiz();
  const host=$('sld');if(host){host.innerHTML=L.sliders.map((s,k)=>`<div class="slider"><label for="ss${k}"><span>${s.l}</span><span id="svv${k}">${vals[k]} ${s.u}</span></label><input id="ss${k}" type="range" min="${s.min}" max="${s.max}" step="${s.step}" value="${vals[k]}"></div>`).join('');
   L.sliders.forEach((s,k)=>{$('ss'+k).oninput=()=>{vals[k]=+$('ss'+k).value;$('svv'+k).textContent=vals[k]+' '+s.u;chart();const old=$('s'+k);if(old){old.value=vals[k];$('sv'+k).textContent=vals[k]+' '+s.u}}})}
